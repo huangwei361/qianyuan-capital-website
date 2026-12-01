@@ -21,7 +21,7 @@ website/
 ├── asset.html              # 乾元资产处理
 ├── asset-npl.html          # 不良资产抄底业务线
 ├── loan-assist.html        # 助贷业务线（模式 · 监管 · 一笔业务怎么跑）
-├── loan-guide.html         # 助贷知识课（债务复利 · 网贷vs银行 · 征信 · 置换避坑）
+├── loan-guide.html         # └ 助贷业务线子页 · 知识课（债务复利 · 网贷vs银行 · 征信 · 置换避坑）
 │
 ├── style.css               # 主站样式
 ├── _sub.css                # 子站共享样式
