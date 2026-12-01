@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>助贷知识课 · 债务复利、网贷与银行、征信与置换 · 乾元投融资子公司</title>
+  <meta name="description" content="乾元资本集团旗下 乾元投融资子公司 · 助贷知识课：网贷债务的复利滚雪球模型、网贷与银行的 9 维对比与 12 张实算表、个人征信与好征信的五个字、贷款置换的真实账、借款前的 4 项准备与 8 个避坑要点">
+  <meta name="keywords" content="助贷,网贷,银行贷,个人征信,贷款置换,债务复利,综合融资成本,乾元资本">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #26A69A;
+      --brand-light: #4DB6AC;
+      --brand-dim: rgba(38, 166, 154, 0.16);
+    }
+    /* ===== 图形图示 ===== */
+    .figure {
+      margin: 30px 0 6px;
+      padding: 26px 24px 20px;
+      background: rgba(10, 37, 64, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .figure-title {
+      font-size: 12.5px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 18px;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fig-scroll::-webkit-scrollbar { height: 6px; }
+    .fig-scroll::-webkit-scrollbar-thumb { background: rgba(77, 182, 172, 0.45); border-radius: 3px; }
+    .figure-cap {
+      margin-top: 16px; padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); text-align: center;
+      letter-spacing: 0.5px; line-height: 1.75;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+
+    /* ===== 模块导航 ===== */
+    .chip-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 16px; font-size: 13px; font-weight: 600;
+      background: rgba(38, 166, 154, 0.10);
+      border: 1px solid rgba(38, 166, 154, 0.35);
+      border-radius: 20px; color: var(--brand-light);
+      transition: 0.2s;
+    }
+    .chip:hover { background: rgba(38, 166, 154, 0.24); color: #fff; border-color: var(--brand); }
+    .chip .n { font-family: Consolas, Menlo, monospace; font-weight: 800; }
+
+    /* ===== 通用块 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(38, 166, 154, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85;
+      padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .note-box b { color: var(--brand-light); }
+    .note-box.warn { background: rgba(122,42,42,0.16); border-color: rgba(229,115,115,0.32); }
+    .note-box.warn h4 { color: #EF9A9A; }
+
+    /* ===== 表格 ===== */
+    .tbl-wrap {
+      margin: 26px 0 6px; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: rgba(10, 37, 64, 0.4);
+    }
+    .tbl-wrap table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .tbl-wrap th {
+      background: rgba(38,166,154,0.14);
+      color: var(--brand-light); font-weight: 800;
+      text-align: left; padding: 12px 14px; white-space: nowrap;
+      letter-spacing: 0.5px; border-bottom: 1px solid var(--border);
+    }
+    .tbl-wrap td {
+      padding: 11px 14px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; line-height: 1.65;
+    }
+    .tbl-wrap tr:last-child td { border-bottom: none; }
+    .tbl-wrap td.nm { color: #E8EEF5; font-weight: 700; }
+    .tbl-wrap td.num { font-family: Consolas, Menlo, monospace; color: #E0B94A; white-space: nowrap; }
+    .tbl-wrap td.ok { color: #7FD1AE; font-weight: 700; }
+    .tbl-wrap td.bad { color: #EF9A9A; font-weight: 700; }
+    .tbl-wrap td.b { color: #E8EEF5; font-weight: 700; }
+    .tbl-wrap td small { color: #7E93A4; font-size: 11.5px; }
+    .tbl-wrap th.hot { background: rgba(229,115,115,0.22); color: #F0B6B6; }
+    .tbl-wrap th.cold { background: rgba(79,195,247,0.18); color: #B3E5FC; }
+
+    /* ===== 算例框 ===== */
+    .calc-box {
+      margin-top: 24px; padding: 22px 26px;
+      background: rgba(6, 24, 42, 0.55);
+      border: 1px solid rgba(38,166,154,0.28);
+      border-radius: 12px;
+    }
+    .calc-h { font-size: 12px; font-weight: 800; color: var(--brand); letter-spacing: 2px; margin-bottom: 14px; }
+    .calc-line {
+      font-size: 13px; color: #B9C7D3; line-height: 2.05;
+      font-family: Consolas, Menlo, monospace;
+    }
+    .calc-line .num { color: #E0B94A; }
+    .calc-line .bad { color: #EF9A9A; font-weight: 700; }
+    .calc-line .good { color: #7FD1AE; font-weight: 700; }
+    .calc-note {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); line-height: 1.8;
+    }
+    .calc-note b { color: var(--brand-light); }
+
+    /* ===== 卡片网格 ===== */
+    .cmp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 26px; }
+    .cmp {
+      padding: 22px 24px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+    }
+    .cmp.t-loan { border-left: 3px solid #E57373; }
+    .cmp.t-bank { border-left: 3px solid #4FC3F7; }
+    .cmp-h { font-size: 17px; font-weight: 800; color: #E8EEF5; margin-bottom: 4px; }
+    .cmp-s { font-size: 11px; color: var(--text-dim); letter-spacing: 1.5px; margin-bottom: 14px; }
+    .cmp ul { list-style: none; }
+    .cmp li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.8;
+      padding-left: 15px; position: relative; margin-bottom: 5px;
+    }
+    .cmp li::before { content: '·'; position: absolute; left: 2px; font-weight: 800; }
+    .cmp.t-loan li::before { color: #E57373; }
+    .cmp.t-bank li::before { color: #4FC3F7; }
+    .cmp li b { color: #E8EEF5; font-weight: 700; }
+
+    /* ===== 避坑卡 ===== */
+    .pit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+    .pit {
+      padding: 18px 18px 16px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+    .pit-n { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: 2px; margin-bottom: 6px; }
+    .pit-h { font-size: 14px; font-weight: 800; color: #E8EEF5; margin-bottom: 6px; }
+    .pit-v { font-size: 12px; color: var(--text-dim); line-height: 1.7; }
+
+    /* ===== 准备卡 ===== */
+    .prep-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+    .prep {
+      padding: 22px 22px 20px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 12px;
+    }
+    .prep-n { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: 2px; margin-bottom: 8px; }
+    .prep-h { font-size: 16px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; }
+    .prep-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.75; }
+
+    /* ===== 三原则 ===== */
+    .prin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .prin {
+      padding: 24px 22px; text-align: center;
+      background: linear-gradient(135deg, rgba(38,166,154,0.14) 0%, rgba(38,166,154,0.04) 100%);
+      border: 1.5px solid rgba(38,166,154,0.4);
+      border-radius: 12px;
+    }
+    .prin-h { font-size: 19px; font-weight: 800; color: var(--brand-light); margin-bottom: 8px; letter-spacing: 2px; }
+    .prin-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.75; }
+
+    /* ===== 征信五字 ===== */
+    .five-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 26px; }
+    .five {
+      padding: 18px 12px; text-align: center;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid rgba(38,166,154,0.35);
+      border-radius: 10px;
+    }
+    .five-c { font-size: 26px; font-weight: 800; color: var(--brand-light); margin-bottom: 6px; letter-spacing: 2px; }
+    .five-t { font-size: 13px; font-weight: 800; color: #E8EEF5; margin-bottom: 5px; }
+    .five-v { font-size: 11.5px; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== 真相卡 ===== */
+    .truth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+    .truth {
+      padding: 24px 26px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid #E0B94A;
+      border-radius: 12px;
+    }
+    .truth-n { font-size: 26px; font-weight: 800; color: #E0B94A; font-family: Consolas, Menlo, monospace; margin-bottom: 8px; }
+    .truth-h { font-size: 17px; font-weight: 800; color: #E8EEF5; margin-bottom: 12px; }
+    .truth-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; }
+    .truth-v b { color: #E8EEF5; }
+    .meter { margin-top: 14px; }
+    .meter-bar { height: 16px; border-radius: 8px; background: rgba(255,255,255,0.08); position: relative; overflow: hidden; }
+    .meter-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #4DB6AC, #E0B94A); border-radius: 8px; }
+    .meter-mark { position: absolute; top: -3px; bottom: -3px; width: 3px; background: #FFD54F; }
+    .meter-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-dim); margin-top: 6px; font-family: Consolas, Menlo, monospace; }
+
+    @media (max-width: 1100px) {
+      .pit-grid { grid-template-columns: 1fr 1fr; }
+      .prep-grid { grid-template-columns: 1fr 1fr; }
+      .five-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .fig-scroll svg { min-width: 760px; }
+      .figure::after {
+        content: "图示可左右滑动查看完整内容";
+        display: block; margin-top: 10px;
+        font-size: 11.5px; color: var(--text-dim); text-align: center;
+      }
+      .figure { padding: 18px 12px 14px; }
+      .figure-title { letter-spacing: 1px; }
+      .cmp-grid { grid-template-columns: 1fr; }
+      .truth-grid { grid-template-columns: 1fr; }
+      .pit-grid { grid-template-columns: 1fr 1fr; }
+      .prep-grid { grid-template-columns: 1fr 1fr; }
+      .prin-grid { grid-template-columns: 1fr; }
+      .five-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .pit-grid { grid-template-columns: 1fr; }
+      .prep-grid { grid-template-columns: 1fr; }
+      .five-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2326A69A'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>课</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="loan-assist.html" class="brand">
+      <div class="brand-mark">课</div>
+      <span>乾元助贷知识课 · 借款人的账本</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#trap">债务复利</a></li>
+      <li><a href="#compare">网贷vs银行</a></li>
+      <li><a href="#credit">征信课</a></li>
+      <li><a href="#refi">置换续贷</a></li>
+      <li><a href="#prepare">借款准备</a></li>
+      <li><a href="loan-assist.html" class="back-link">← 助贷业务线</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团 · 乾元投融资子公司 · 助贷业务线 · 知识课</div>
+    <h1>
+      <span class="hl">助贷知识课</span>
+      <span class="sm">借款人的账本 · 5 个模块 12 张实算表</span>
+    </h1>
+    <p class="hero-sub">
+      这一页不推荐任何贷款产品，不代办、不受理申请、不收任何费用。<br>
+      它只做一件事：<strong>把网贷和银行的钱、账、征信摊开算一遍</strong>——<br>
+      算给你看，也留给自己看：<strong>这门生意的钱是怎么赚的，坑是怎么埋的。</strong>
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">24%</div><div class="lbl">综合成本红线上限</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">5 个</div><div class="lbl">知识模块</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">12 张</div><div class="lbl">全部实算的表</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">0 个</div><div class="lbl">产品推荐</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 写在最前面 ===== -->
+<section class="about" id="intro" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">写 在 最 前 面</div>
+    <h2 class="section-title">这一页的三个约定</h2>
+    <p class="section-sub">
+      看之前先说清楚三件事，免得误会。
+    </p>
+
+    <div class="card-grid cols-3" style="margin-top: 24px;">
+      <div class="card">
+        <div class="card-icon">🧮</div>
+        <h4>所有数字都标口径</h4>
+        <p>每一张表都写清楚假设条件——利率、期限、还款方式、是否含费用。<b>你可以拿自己的数字复算一遍</b>，结论对不对自己说了算。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚫</div>
+        <h4>不推荐、不代办、不收费</h4>
+        <p>这一页不出现任何具体贷款产品、额度表、利率表；不受理申请；不代办；<b>不收任何费用</b>。它只是知识。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📌</div>
+        <h4>以官方口径为准</h4>
+        <p>涉及资质、政策的部分，以监管机构与机构官方发布的信息为准。<b>本页是个人整理的理解，不构成任何法律或财务意见。</b></p>
+      </div>
+    </div>
+
+    <div class="chip-nav">
+      <a href="#trap" class="chip"><span class="n">01</span> 债务是怎么滚起来的</a>
+      <a href="#compare" class="chip"><span class="n">02</span> 网贷和银行差在哪</a>
+      <a href="#credit" class="chip"><span class="n">03</span> 征信课</a>
+      <a href="#refi" class="chip"><span class="n">04</span> 置换与续贷</a>
+      <a href="#prepare" class="chip"><span class="n">05</span> 借款前怎么准备</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 01 债务复利 ===== -->
+<section class="content" id="trap">
+  <div class="container">
+    <div class="section-tag">模 块 01</div>
+    <h2 class="section-title">债务是怎么滚起来的</h2>
+    <p class="section-sub">
+      很多人欠上钱，不是败在一次大额借款上，而是败在<strong>"下一期还不上，就再借一笔"</strong>这个动作。<br>
+      把它拆开看，路径其实只有五步。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">下 沉 链 路 · 从 一 个 借 款 入 口 到 债 务 深 渊</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 430" role="img" aria-label="网贷债务下沉的五个阶段链路图">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="34" width="920" height="46" rx="10" fill="rgba(212,175,55,0.14)" stroke="#D4AF37" stroke-width="1.6"/>
+          <text x="500" y="62" fill="#FFD54F" font-size="16" font-weight="800" text-anchor="middle">网 贷 入 口</text>
+
+          <rect x="108" y="92" width="852" height="46" rx="10" fill="rgba(212,175,55,0.12)" stroke="rgba(212,175,55,0.55)"/>
+          <text x="534" y="120" fill="#E8EEF5" font-size="15.5" font-weight="700" text-anchor="middle">小 额 借 款</text>
+          <text x="920" y="120" fill="#9FB3C2" font-size="12" text-anchor="end">门槛低 · 几千到几万</text>
+
+          <rect x="176" y="150" width="784" height="46" rx="10" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.45)"/>
+          <text x="568" y="178" fill="#E8EEF5" font-size="15.5" font-weight="700" text-anchor="middle">超 前 消 费</text>
+          <text x="920" y="178" fill="#9FB3C2" font-size="12" text-anchor="end">用未来的钱补今天的缺口</text>
+
+          <rect x="244" y="208" width="716" height="46" rx="10" fill="rgba(224,145,60,0.14)" stroke="rgba(224,145,60,0.55)"/>
+          <text x="602" y="236" fill="#F0C08A" font-size="15.5" font-weight="700" text-anchor="middle">借 新 还 旧</text>
+          <text x="920" y="236" fill="#9FB3C2" font-size="12" text-anchor="end">利息没还上 · 再借一笔本金</text>
+
+          <rect x="312" y="266" width="648" height="46" rx="10" fill="rgba(229,115,115,0.16)" stroke="rgba(229,115,115,0.6)"/>
+          <text x="636" y="294" fill="#F0B6B6" font-size="15.5" font-weight="700" text-anchor="middle">利 息 逾 期</text>
+          <text x="920" y="294" fill="#9FB3C2" font-size="12" text-anchor="end">罚息 · 征信 · 催收上门</text>
+
+          <path d="M 312,320 L 312,344 L 400,404 L 540,404 L 628,344 L 628,320" fill="rgba(122,42,42,0.55)" stroke="#E57373" stroke-width="1.8"/>
+          <text x="470" y="360" fill="#EF9A9A" font-size="19" font-weight="800" text-anchor="middle">债 务 深 渊</text>
+          <text x="470" y="382" fill="#D9A5A5" font-size="11.5" text-anchor="middle">每一步看起来都不大，叠起来就是全部</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">真正让人失控的从来不是第一步，而是<b>第四步</b>——用新债还旧债，债务规模从此开始自己长大。</div>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-h">复 利 公 式 · 债 务 是 如 何 自 己 长 大 的</div>
+      <div class="calc-line">
+        F = P (1 + r)<sup>n</sup>　　<span class="num">P</span> = 本金　<span class="num">r</span> = 月利率　<span class="num">n</span> = 期数<br>
+        按网贷常见的<span class="bad">年化 24%</span>（月利率 <span class="num">2%</span>）计，假设<b>只滚不还</b>——本金一分不还、利息全额滚进本金：
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>本金</th><th>1 年后负债</th><th>2 年后负债</th><th>3 年后负债</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">10 万</td>
+            <td class="nm">12.7 万 <small>（息 2.7 万）</small></td>
+            <td class="nm">16.1 万 <small>（息 6.1 万）</small></td>
+            <td class="bad">20.4 万 <small>（息 10.4 万）</small></td>
+          </tr>
+          <tr>
+            <td class="num">20 万</td>
+            <td class="nm">25.4 万 <small>（息 5.4 万）</small></td>
+            <td class="nm">32.2 万 <small>（息 12.2 万）</small></td>
+            <td class="bad">40.8 万 <small>（息 20.8 万）</small></td>
+          </tr>
+          <tr>
+            <td class="num">30 万</td>
+            <td class="nm">38.0 万 <small>（息 8.0 万）</small></td>
+            <td class="nm">48.3 万 <small>（息 18.3 万）</small></td>
+            <td class="bad">61.2 万 <small>（息 31.2 万）</small></td>
+          </tr>
+          <tr>
+            <td class="num">50 万</td>
+            <td class="nm">63.4 万 <small>（息 13.4 万）</small></td>
+            <td class="nm">80.4 万 <small>（息 30.4 万）</small></td>
+            <td class="bad">102.0 万 <small>（息 52.0 万）</small></td>
+          </tr>
+          <tr>
+            <td class="num">80 万</td>
+            <td class="nm">101.5 万 <small>（息 21.5 万）</small></td>
+            <td class="nm">128.7 万 <small>（息 48.7 万）</small></td>
+            <td class="bad">163.2 万 <small>（息 83.2 万）</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc-note" style="margin-top:14px;">
+      <b>怎么读这张表</b>　三年时间，借 80 万、什么都不还，负债会自己长到 163 万——多出来的 83 万全是利息。
+      这就是"借新还旧"的算术后果：<b>你以为在还债，其实只是在给利息打工。</b><br>
+      <b>还要注意</b>　短期借款更狠。7 天期的年化 24%，单期利息只有本金的 0.46%，看起来很少；
+      但只要一年滚动 52 次，实际年化仍在 24% 上下，而且<b>本金几乎没还</b>——短周期只是把压力推后，没有把成本降低。
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-h">现 金 流 算 例 · 月 收 入 3 千、借 9 万 会 怎 么 样</div>
+      <div class="calc-line">
+        30 个月工资　　<span class="num">3,000 × 30 = 90,000</span> 元　　<span style="color:#7E93A4;">（业内常说：网贷总额别超过 30 个月工资）</span><br>
+        按年化 <span class="num">24%</span> 计　年利息 <span class="num">21,600</span> 元　月利息 <span class="num">1,800</span> 元<br>
+        每月留 <span class="num">1,000</span> 元生活，剩下 <span class="num">2,000</span> 元还　→　<span class="bad">实际只还得上本金 200 元 / 月</span><br>
+        还清 9 万本金需要　<span class="bad">450 个月 ≈ 37 年 5 个月</span>
+      </div>
+      <div class="calc-note">
+        这不是危言耸听，而是<b>现金流</b>算出来的结果：月利息 1,800 元吃掉了 2,000 元还款额的 90%，
+        剩下的 200 元要还本金。债务本身没怎么动，钱全被利息拿走了。<br>
+        <b>这就是为什么第一步永远是"先算现金流，再谈借多少"</b>——不是先问能借多少。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 网贷 vs 银行 ===== -->
+<section class="content" id="compare" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">模 块 02</div>
+    <h2 class="section-title">网贷和银行，到底差在哪</h2>
+    <p class="section-sub">
+      网上讲这个的帖子很多，但大多只比"利率低多少"。<br>
+      真正决定你未来三年过得好不好的，是下面这 <strong>9 个维度</strong>——以及三个<strong>还款方式</strong>的区别。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>维度</th><th class="hot">网贷（互联网贷款）</th><th class="cold">银行贷款</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">利息</td>
+            <td>年化 <b>10%–24%</b>，个别更高；实际成本还常常高于名义利率</td>
+            <td>年化 <b>3%–6%</b> 属正规低息区间；抵押贷更低</td>
+          </tr>
+          <tr>
+            <td class="nm">还款方式</td>
+            <td>多为<b>等本等息</b>、等息；名义利率一样，实际利息高得多</td>
+            <td><b>等额本息</b>、先息后本、随借随还，方式可选择</td>
+          </tr>
+          <tr>
+            <td class="nm">月供压力</td>
+            <td>单期看着不高，<b>总利息惊人</b>；期限短，摊得急</td>
+            <td>期限长、压力平，<b>总成本低</b></td>
+          </tr>
+          <tr>
+            <td class="nm">征信影响</td>
+            <td>每申请一次就查一次征信，<b>极易把征信查花</b></td>
+            <td>查询少、账户干净，<b>利于后续融资</b></td>
+          </tr>
+          <tr>
+            <td class="nm">额度</td>
+            <td>小额分散，单笔几千到几万</td>
+            <td>大额，几万到上百万；有抵押可更高</td>
+          </tr>
+          <tr>
+            <td class="nm">到账速度</td>
+            <td>快，几分钟到账</td>
+            <td>慢，1–3 个工作日</td>
+          </tr>
+          <tr>
+            <td class="nm">风控</td>
+            <td>主要看系统评分与征信，宽松、易通过</td>
+            <td>审核较严，<b>更看重收入、资产、经营稳定性</b></td>
+          </tr>
+          <tr>
+            <td class="nm">逾期后果</td>
+            <td>罚息 + 影响房贷车贷审批，催收强度大</td>
+            <td>走正规流程，按合同与征信规则处理</td>
+          </tr>
+          <tr>
+            <td class="nm">适合场景</td>
+            <td>应急、短期周转，<b>不适合长期使用</b></td>
+            <td>买房、经营周转、长期用款</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmp-grid">
+      <div class="cmp t-loan">
+        <div class="cmp-h">网贷的钱，是"贵在结构"</div>
+        <div class="cmp-s">WHY IT COSTS MORE</div>
+        <ul>
+          <li><b>短期限</b>：常见 6–12 期，同样一笔钱要在很短时间内还完</li>
+          <li><b>等本等息</b>：利息按原始本金长期计算，比等额本息贵</li>
+          <li><b>高频查询</b>：申请即查询征信，多次申请直接损伤后续授信</li>
+          <li><b>低门槛</b>：审批容易，说明风控筛得松，成本必然由价格补上</li>
+        </ul>
+      </div>
+      <div class="cmp t-bank">
+        <div class="cmp-h">银行的钱，是"贵在资格"</div>
+        <div class="cmp-s">WHY IT COSTS LESS</div>
+        <ul>
+          <li><b>长期限</b>：常见 3 年起，部分产品可到 5–7 年，摊得慢</li>
+          <li><b>先息后本</b>：前期只还息，现金流压力最小（到期需还本）</li>
+          <li><b>看真实资质</b>：收入流水、资产、经营稳定性——这些都是长期积累</li>
+          <li><b>有抵押更好</b>：抵押贷利率通常明显更低</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;color:var(--brand);margin-top:34px;">先把三种还款方式分清楚</h3>
+    <p class="section-sub" style="margin-bottom:18px;">
+      同样一笔钱、同样一个名义利率，还款方式不同，总利息能差出一大截——<b>这是最常被忽略、也最致命的一个变量。</b>
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>还款方式</th><th>月供怎么算</th><th>总利息特点</th><th>适合谁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">等本等息</td>
+            <td>本金 ÷ 期数 + <b>原始本金</b> × 月利率</td>
+            <td class="bad">利息始终按原始本金算，<b>最贵</b>，网贷最常见</td>
+            <td>平台默认的还款方式——借款人通常不会主动选</td>
+          </tr>
+          <tr>
+            <td class="nm">等额本息</td>
+            <td>每期还款额固定，<b>本金与利息比例逐期变化</b></td>
+            <td class="ok">总利息居中，是银行主流产品</td>
+            <td>想要月供可预期、期限适中的人</td>
+          </tr>
+          <tr>
+            <td class="nm">先息后本</td>
+            <td>前期只还利息，<b>本金到期一次性还</b></td>
+            <td class="ok">总利息最低，但<strong>到期要一次性还本金</strong></td>
+            <td>经营周转、预期到账有大笔回款的人</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:19px;color:var(--brand);margin-top:34px;">同借 30 万，两条路各是什么结果</h3>
+    <p class="section-sub" style="margin-bottom:18px;">
+      网贷侧取典型的<strong>年化 22%、24 期、等本等息</strong>；银行侧取<strong>年化 3%、36 期、等额本息</strong>与<strong>先息后本</strong>两种。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>项目</th><th class="hot">网贷 22% · 24 期 · 等本等息</th><th class="cold">银行 3% · 36 期 · 等额本息</th><th>银行 3% · 36 期 · 先息后本</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">月供</td>
+            <td class="num bad">18,000</td>
+            <td class="num ok">8,724</td>
+            <td class="num">750 <small>（利息）＋到期还本</small></td>
+          </tr>
+          <tr>
+            <td class="nm">总还款</td>
+            <td class="num">432,000</td>
+            <td class="num">314,077</td>
+            <td class="num">327,000</td>
+          </tr>
+          <tr>
+            <td class="nm">总利息</td>
+            <td class="num bad">132,000</td>
+            <td class="num ok">14,077</td>
+            <td class="num">27,000</td>
+          </tr>
+          <tr>
+            <td class="nm">利息 / 本金</td>
+            <td class="bad">44.0%</td>
+            <td class="ok">4.7%</td>
+            <td class="ok">9.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc-note" style="margin-top:14px;">
+      <b>一句话</b>　同样借 30 万，网贷路径的总利息是银行路径的 <b>9.4 倍</b>。
+      差额不是来自"平台更黑"，而是来自<b>利率差 × 期限短 × 等本等息</b>这三件事的叠加——每一项都是可以自己算出来的。
+    </div>
+
+    <h3 style="font-size:19px;color:var(--brand);margin-top:34px;">月供明细表：6 档本金，三种方式</h3>
+    <p class="section-sub" style="margin-bottom:18px;">
+      下面这张表可以直接拿去对照自己的合同——<b>看你的月供落在哪一列</b>，就知道自己的产品结构是什么。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>贷款金额</th>
+            <th class="hot">网贷月供<br><small style="font-weight:400;color:#9FB3C2;">24% · 12 期 · 等本等息</small></th>
+            <th class="cold">银行月供<br><small style="font-weight:400;color:#9FB3C2;">3% · 60 期 · 等额本息</small></th>
+            <th>银行先息后本月供息<br><small style="font-weight:400;color:#9FB3C2;">3% · 按月计息</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">5 万</td><td class="num bad">5,167</td><td class="num ok">898</td><td class="num">125</td></tr>
+          <tr><td class="num">10 万</td><td class="num bad">10,333</td><td class="num ok">1,797</td><td class="num">250</td></tr>
+          <tr><td class="num">20 万</td><td class="num bad">20,667</td><td class="num ok">3,594</td><td class="num">500</td></tr>
+          <tr><td class="num">30 万</td><td class="num bad">31,000</td><td class="num ok">5,391</td><td class="num">750</td></tr>
+          <tr><td class="num">50 万</td><td class="num bad">51,667</td><td class="num ok">8,984</td><td class="num">1,250</td></tr>
+          <tr><td class="num">100 万</td><td class="num bad">103,333</td><td class="num ok">17,969</td><td class="num">2,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc-note" style="margin-top:14px;">
+      <b>口径说明</b>　网贷列按等本等息计算：月供 = 本金 ÷ 12 + 本金 × 2%（年化 24% ÷ 12）。
+      银行等额本息列按年金公式计算；先息后本列只列每月利息，本金到期一次性偿还。
+      <b>这张表是"结构对比"，不是"产品推荐"</b>——真实审批结果取决于你的资质与资金方的定价。
+    </div>
+
+    <div class="note-box">
+      <h4>顺带把"线上还是线下"也分清楚</h4>
+      <ul>
+        <li><b>线上贷款</b>：流程快、操作方便，更依赖系统评分与征信数据；查询次数多容易影响审批；适合小额、短期、信用记录较好的情况。</li>
+        <li><b>线下贷款</b>：银行或机构线下渠道，对查询次数的包容度可能更高，更看重收入、资产、经营稳定性；适合有真实还款能力、资质较复杂的情况。</li>
+        <li><b>两者中间的三样东西</b>：银行资料、银行网点、工资流水——线下多出来的不是"关系"，是<b>人工核验</b>。</li>
+        <li><b>结论</b>：征信花不等于办不了，<b>但要有稳定还款能力</b>。银行拒掉的是风险，不是某一次查询。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 征信课 ===== -->
+<section class="content" id="credit">
+  <div class="container">
+    <div class="section-tag">模 块 03</div>
+    <h2 class="section-title">征信课：你的征信到底是什么</h2>
+    <p class="section-sub">
+      简单说：<strong>个人征信是记录个人信用情况的信息档案，反映过往的借贷、还款等信用行为。</strong><br>
+      它决定的不是"你能不能借到钱"，而是"<b>你借得到多少钱、借多贵、还能借几次</b>"。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">好 征 信 的 五 个 字 · 银 行 看 的 不 是 单 点 瑕 疵</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 400" role="img" aria-label="好征信五个字的盾牌结构示意图">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <defs>
+            <clipPath id="shieldClip">
+              <path d="M 500,40 L 700,96 C 700,214 612,300 500,344 C 388,300 300,214 300,96 Z"/>
+            </clipPath>
+          </defs>
+          <path d="M 500,40 L 700,96 C 700,214 612,300 500,344 C 388,300 300,214 300,96 Z"
+                fill="rgba(38,166,154,0.10)" stroke="#4DB6AC" stroke-width="2.4"/>
+          <g clip-path="url(#shieldClip)">
+            <line x1="500" y1="40" x2="500" y2="344" stroke="rgba(77,182,172,0.28)" stroke-width="1.2"/>
+            <line x1="300" y1="96" x2="500" y2="196" stroke="rgba(77,182,172,0.28)" stroke-width="1.2"/>
+            <line x1="700" y1="96" x2="500" y2="196" stroke="rgba(77,182,172,0.28)" stroke-width="1.2"/>
+            <line x1="300" y1="196" x2="700" y2="196" stroke="rgba(77,182,172,0.28)" stroke-width="1.2"/>
+            <line x1="388" y1="300" x2="500" y2="196" stroke="rgba(77,182,172,0.28)" stroke-width="1.2"/>
+            <line x1="612" y1="300" x2="500" y2="196" stroke="rgba(77,182,172,0.28)" stroke-width="1.2"/>
+          </g>
+
+          <text x="500" y="80" fill="#4DB6AC" font-size="22" font-weight="800" text-anchor="middle">不 白</text>
+          <text x="500" y="102" fill="#9FB3C2" font-size="11.5" text-anchor="middle">有适度信用记录</text>
+
+          <text x="398" y="148" fill="#4DB6AC" font-size="22" font-weight="800" text-anchor="middle">不 黑</text>
+          <text x="398" y="170" fill="#9FB3C2" font-size="11.5" text-anchor="middle">没有严重逾期</text>
+
+          <text x="602" y="148" fill="#4DB6AC" font-size="22" font-weight="800" text-anchor="middle">不 花</text>
+          <text x="602" y="170" fill="#9FB3C2" font-size="11.5" text-anchor="middle">查询次数不频繁</text>
+
+          <text x="410" y="252" fill="#4DB6AC" font-size="22" font-weight="800" text-anchor="middle">不 乱</text>
+          <text x="410" y="274" fill="#9FB3C2" font-size="11.5" text-anchor="middle">负债结构简单</text>
+
+          <text x="590" y="252" fill="#4DB6AC" font-size="22" font-weight="800" text-anchor="middle">不 高</text>
+          <text x="590" y="274" fill="#9FB3C2" font-size="11.5" text-anchor="middle">负债率可控</text>
+
+          <circle cx="500" cy="196" r="38" fill="rgba(212,175,55,0.16)" stroke="#D4AF37" stroke-width="1.8"/>
+          <text x="500" y="192" fill="#FFD54F" font-size="12.5" font-weight="800" text-anchor="middle">整体</text>
+          <text x="500" y="208" fill="#FFD54F" font-size="12.5" font-weight="800" text-anchor="middle">可控</text>
+
+          <text x="500" y="384" fill="#7E93A4" font-size="12" text-anchor="middle">先记住这五个字，再回头看细节判断</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">银行审批看的不是单点瑕疵，而是<b>整体风险是否可控</b>。某一处不理想，其他几处能补，就还有空间；五处同时出问题，才是真的没空间。</div>
+    </div>
+
+    <div class="five-grid">
+      <div class="five">
+        <div class="five-c">不黑</div>
+        <div class="five-t">没有严重逾期</div>
+        <div class="five-v">逾期是征信里最硬的伤。连本带息按时还上，逾期记录会随时间逐步淡化。</div>
+      </div>
+      <div class="five">
+        <div class="five-c">不白</div>
+        <div class="five-t">有适度信用记录</div>
+        <div class="five-v">一张干净的空白征信同样不被喜欢——没有任何记录，资金方无从判断。</div>
+      </div>
+      <div class="five">
+        <div class="five-c">不花</div>
+        <div class="five-t">查询次数不频繁</div>
+        <div class="five-v">短期密集查询会被读作"到处借钱"，直接压低授信额度与定价。</div>
+      </div>
+      <div class="five">
+        <div class="five-c">不乱</div>
+        <div class="five-t">负债结构简单</div>
+        <div class="five-v">七八笔不同平台的小额，比一笔规规矩矩的贷款看起来风险更高。</div>
+      </div>
+      <div class="five">
+        <div class="five-c">不高</div>
+        <div class="five-t">负债率可控</div>
+        <div class="five-v">月供总额与收入的比例，决定了银行敢借多少、敢按什么利率借。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;color:var(--brand);margin-top:34px;">贷款前必须知道的两个真相</h3>
+    <p class="section-sub" style="margin-bottom:18px;">
+      很多人被拒，<b>问题不在资质，而在这两处细节</b>。
+    </p>
+
+    <div class="truth-grid">
+      <div class="truth">
+        <div class="truth-n">01</div>
+        <div class="truth-h">别随手点"测额度"</div>
+        <div class="truth-v">
+          <b>点一次，可能就多一条查询记录。</b><br>
+          · 在各个 App 之间来回试额度，短期查询记录会明显增多<br>
+          · 银行看到密集查询，容易判断客户资金偏紧、风险偏高<br>
+          · 是否留痕，取决于平台有没有拿到征信查询授权——但你自己往往分不清<br>
+          <div class="meter">
+            <div class="meter-bar">
+              <div class="meter-fill" style="width:100%;"></div>
+              <div class="meter-mark" style="left:25%;"></div>
+              <div class="meter-mark" style="left:100%;"></div>
+            </div>
+            <div class="meter-labels"><span>3 个月</span><span style="color:#FFD54F;">记录刷新 · 具体看多久各行口径不一样</span><span>12 个月</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="truth">
+        <div class="truth-n">02</div>
+        <div class="truth-h">信用卡使用率别长期顶满</div>
+        <div class="truth-v">
+          <b>70% 是一条经验参考线，不是全国统一的红线。</b><br>
+          · 比例不是统一红线，各行认定口径不同<br>
+          · 长期刷到接近额度，通常会被认为资金紧张<br>
+          · 真刷空了，短期内很难再调整回来——额度要慢慢养<br>
+          <div class="meter">
+            <div class="meter-bar">
+              <div class="meter-fill" style="width:70%;"></div>
+              <div class="meter-mark" style="left:70%;"></div>
+            </div>
+            <div class="meter-labels"><span>0</span><span style="color:#FFD54F;">70% 参考线</span><span>100%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>还有一件小事，但影响很大</h4>
+      <ul>
+        <li><b>按时还款，避免逾期</b>——这是保护征信最直接、成本最低的一步。</li>
+        <li><b>理性借贷，量力而行</b>——不是"能不能借到"，而是"还不还得起"。</li>
+        <li><b>定期查询，关注记录</b>——定期自查征信，尤其是准备申请大额贷款前。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 置换与续贷 ===== -->
+<section class="content" id="refi" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">模 块 04</div>
+    <h2 class="section-title">置换与续贷：这是助贷这门生意真正的客户来源</h2>
+    <p class="section-sub">
+      助贷平台上最常见的两类需求：<strong>手上有一笔先息后本即将到期</strong>，或者<strong>一堆高息网贷想换成银行贷款</strong>。<br>
+      客户要的不是"再借一笔"，而是"<b>把月供降下来、把总利息省下来</b>"。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>50 万置换账</th><th class="hot">置换前 · 高息网贷</th><th class="cold">置换后 · 银行贷款</th><th>变化</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">年化利率</td>
+            <td class="num">22%</td>
+            <td class="num">3%</td>
+            <td class="ok">成本降 19 个百分点</td>
+          </tr>
+          <tr>
+            <td class="nm">期限 / 还款方式</td>
+            <td>24 期 · 等本等息</td>
+            <td>60 期 · 等额本息</td>
+            <td>拉长期限，拉平月供</td>
+          </tr>
+          <tr>
+            <td class="nm">月供</td>
+            <td class="num">30,000</td>
+            <td class="num">8,984</td>
+            <td class="ok">下降 70.1%</td>
+          </tr>
+          <tr>
+            <td class="nm">总还款</td>
+            <td class="num">720,000</td>
+            <td class="num">539,061</td>
+            <td class="ok">少还 18 万</td>
+          </tr>
+          <tr>
+            <td class="nm">总利息</td>
+            <td class="num">220,000</td>
+            <td class="num">39,061</td>
+            <td class="ok">利息降 82.2%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cmp-grid">
+      <div class="cmp t-bank">
+        <div class="cmp-h">什么情况下值得换</div>
+        <div class="cmp-s">GOOD FIT</div>
+        <ul>
+          <li>有<b>稳定收入来源</b>——这是能不能通过银行审批的第一前提</li>
+          <li><b>网贷笔数多、利率高</b>，且月供已经压得喘不过气</li>
+          <li><b>征信良好、无重大逾期</b>——有瑕疵也能批，但定价会不同</li>
+          <li>希望<b>降低还款压力</b>，而不是单纯多借一笔钱</li>
+          <li>手上有<b>可抵押资产</b>（房产、车辆）——能显著拉低利率</li>
+        </ul>
+      </div>
+      <div class="cmp t-loan">
+        <div class="cmp-h">什么情况下换了更亏</div>
+        <div class="cmp-s">BAD FIT</div>
+        <ul>
+          <li>没有稳定收入——银行大概率不批，换了只是把网贷换成银行贷款的利息</li>
+          <li>只是<b>想多借一笔</b>去消费，而不是解决成本问题</li>
+          <li>征信已经严重受损——网贷能批的银行未必能批</li>
+          <li>新旧贷款审批有<b>空窗期</b>，期间还款压力翻倍</li>
+          <li>没算清<b>服务费</b>，置换省下的利息被费用吃掉</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box warn">
+      <h4 style="color:#EF9A9A;">置换容易出现的四个变化</h4>
+      <ul>
+        <li><b>利率可能更低</b>——银行产品定价相对低，但要看资质，不是人人适用。</li>
+        <li><b>期限选择更灵活</b>——可以按自己的现金流节奏选年限，而不是被 6–12 期绑死。</li>
+        <li><b>月供压力可减轻</b>——这是置换最直接的价值。</li>
+        <li><b>总利息更可控</b>——在相同或更长的期限下，整体成本更清晰。</li>
+        <li>但要注意：<b>置换不是免费的</b>。新旧审批之间有空窗期，可能需要担保安排，个别情况还会产生服务费；这些都要在签约前算进总成本里。</li>
+      </ul>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-h">一 笔 置 换 业 务 的 完 整 流 程 · 与 六 条 红 线</div>
+      <div class="calc-line">
+        01 需求诊断 → 02 产品匹配 → 03 资料准备 → 04 审批跟进 → 05 放款结清 → 06 服务费结算
+      </div>
+      <div class="calc-note">
+        <b>流程的关键点</b>　第 4 步的审批结论<b>由银行独立作出</b>，平台只做材料补充与进度沟通；
+        第 5 步的新贷款<b>由银行直接放至客户本人账户</b>，旧债由客户自行结清；
+        第 6 步的服务费<b>明细写进合同、单独列示</b>，不与利息混同。<br>
+        <b>六条红线</b>　① 不承诺放款　② 不垫资　③ 不经手客户资金　④ 不在授权范围外展业　⑤ 服务费必须明示　⑥ 不碰客户征信资料
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>为什么乾元现在不承接这类业务</h4>
+      <ul>
+        <li><b>身份</b>——发起人是央企在职身份，集团规划期内不开公司、不工商注册、不岗中经商。</li>
+        <li><b>资质</b>——助贷平台的入场券是银行与消费金融公司的合作白名单，个人和未注册主体拿不到。</li>
+        <li><b>规则</b>——2026 年 9 月 30 日起，未经金融机构正式授权，任何组织和个人不得开展或变相开展金融产品网络营销。</li>
+        <li><b>所以</b>——这一页只把业务讲清楚：怎么跑、账怎么算、坑在哪、哪几条不能碰。<b>等身份与资质都具备的那天，再谈承接。</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 借款准备 ===== -->
+<section class="content" id="prepare">
+  <div class="container">
+    <div class="section-tag">模 块 05</div>
+    <h2 class="section-title">真要借钱，先做好这四件事</h2>
+    <p class="section-sub">
+      顺序不能反：<strong>先想清楚用途，再算清还款能力，然后看懂成本，最后核验机构</strong>——<br>
+      而不是反过来先看能借多少。
+    </p>
+
+    <div class="prep-grid">
+      <div class="prep">
+        <div class="prep-n">01</div>
+        <div class="prep-h">明确资金用途</div>
+        <div class="prep-v">梳理实际需求与资金用途，<b>避免冲动借贷</b>。用途写不清楚，后面所有成本都算不准。</div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">02</div>
+        <div class="prep-h">核算还款能力</div>
+        <div class="prep-v">结合稳定收入、日常支出和现有负债，测算<b>可承担的月供</b>。月供超过月收入三成，就要重新想。</div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">03</div>
+        <div class="prep-h">看懂贷款成本</div>
+        <div class="prep-v">重点了解<b>年化利率、费用项目、还款方式</b>及提前还款约定。只问"利率多少"是最容易吃亏的问法。</div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">04</div>
+        <div class="prep-h">核验机构信息</div>
+        <div class="prep-v">通过<b>正规官方渠道</b>核实机构资质与合同内容，谨慎保护个人信息。这一步花的时间，通常值回所有利息。</div>
+      </div>
+    </div>
+
+    <div class="prin-grid">
+      <div class="prin">
+        <div class="prin-h">量 入 为 出</div>
+        <div class="prin-v">借的钱应该是收入的一部分，不是收入之外的意外之财。超出承受能力的借款，成本会自动变成压力。</div>
+      </div>
+      <div class="prin">
+        <div class="prin-h">仔 细 阅 读 合 同</div>
+        <div class="prin-v">费率、期限、还款方式、提前还款违约金、争议解决方式——每一页都看完再签，尤其是小字。</div>
+      </div>
+      <div class="prin">
+        <div class="prin-h">按 约 履 行 还 款</div>
+        <div class="prin-v">按约定还，别拖、别躲。逾期的影响远不止那点罚息，它会同时作用于征信、授信和未来所有金融动作。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;color:var(--brand);margin-top:34px;">八个避坑要点</h3>
+    <p class="section-sub" style="margin-bottom:18px;">
+      按重要性排序，不按顺序凑数。
+    </p>
+
+    <div class="pit-grid">
+      <div class="pit">
+        <div class="pit-n">01</div>
+        <div class="pit-h">先认资金方是谁</div>
+        <div class="pit-v">钱必须来自持牌机构。看合同上的出借人是谁、平台在不在银行白名单里，而不是看平台自称"合作银行有多少家"。</div>
+      </div>
+      <div class="pit">
+        <div class="pit-n">02</div>
+        <div class="pit-h">查白名单，不看广告</div>
+        <div class="pit-v">名单由银行官方渠道公开披露。平台说自己是"某某银行核心合作伙伴"没有任何意义，查一下就知道。</div>
+      </div>
+      <div class="pit">
+        <div class="pit-n">03</div>
+        <div class="pit-h">算综合成本</div>
+        <div class="pit-v">利息 + 担保费 + 会员费 + 服务费，全部加起来占本金的比例，再乘以实际占用天数。别只听"利率"。</div>
+      </div>
+      <div class="pit">
+        <div class="pit-n">04</div>
+        <div class="pit-h">看清到手金额</div>
+        <div class="pit-v">合同 10 万、到账 9 万，这 1 万已从本金削掉，你的还款义务却仍按 10 万算。</div>
+      </div>
+      <div class="pit">
+        <div class="pit-n">05</div>
+        <div class="pit-h">看清是几方合同</div>
+        <div class="pit-v">金融机构、平台、增信方分别是谁、各自负责什么、谁承担代偿——三方合同里每一方角色都要写清楚。</div>
+      </div>
+      <div class="pit">
+        <div class="pit-n">06</div>
+        <div class="pit-h">授权范围最小化</div>
+        <div class="pit-v">身份证、银行卡、人脸、通讯录一概只在官方授权渠道提交；不该给的一概不给，"帮你美化资料"一律拒绝。</div>
+      </div>
+      <div class="pit">
+        <div class="pit-n">07</div>
+        <div class="pit-h">管住征信查询次数</div>
+        <div class="pit-v">多头借贷会让查询次数激增，直接压低后续所有渠道的授信额度——这是最贵的隐形成本。</div>
+      </div>
+      <div class="pit">
+        <div class="pit-n">08</div>
+        <div class="pit-h">留好协商路径</div>
+        <div class="pit-v">还款困难第一时间找官方客服谈展期、停息、重组。不要转向私人渠道，也不要接任何自称"帮你处理债务"的中介。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;color:var(--brand);margin-top:34px;">六句常听到的话，逐句拆开看</h3>
+    <p class="section-sub" style="margin-bottom:18px;">
+      下面这些话，几乎每一条都在某个地方被禁止使用。<b>它们共同的特点是：把不该承诺的事承诺了。</b>
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>听到的话</th><th>实际含义</th><th>该怎么判断</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">"黑户可贷"</td>
+            <td>征信有瑕疵的客户，多数机构不做；愿意做的要么成本极高，要么就是高风险口子</td>
+            <td>问清资金方是谁、增信方是谁、真实综合成本多少</td>
+          </tr>
+          <tr>
+            <td class="nm">"秒批秒放"</td>
+            <td>多数只是额度测算或预审通过，不是放款承诺</td>
+            <td>承诺"一定放"的属违规诱导用语，2026 年 9 月 30 日起禁用</td>
+          </tr>
+          <tr>
+            <td class="nm">"零门槛、无任何费用"</td>
+            <td>费用没消失，只是换了名字：担保费、会员费、服务费</td>
+            <td>要求书面明示综合融资成本清单，逐项核对</td>
+          </tr>
+          <tr>
+            <td class="nm">"内部渠道、关系户"</td>
+            <td>银行实行名单制，名单外机构一律不得合作</td>
+            <td>让他出示白名单截图，到银行官网核对</td>
+          </tr>
+          <tr>
+            <td class="nm">"可以帮你美化资料"</td>
+            <td>资料不实一旦被查，贷款会被收回，责任全部由借款人承担</td>
+            <td>一律拒绝；任何承诺修改个人资料的说法都要警惕</td>
+          </tr>
+          <tr>
+            <td class="nm">"先交保证金，额度马上下来"</td>
+            <td>典型诈骗话术，放款前不存在"解冻费""保证金"这类正当名目</td>
+            <td>放款前要求转账的，立即停止并报警</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <h4>一句话总结</h4>
+      <ul>
+        <li><b>持牌机构 + 官方白名单 + 书面明示综合成本 + 到手金额与合同一致</b>——四个条件缺一个，就先别签。</li>
+        <li>着急用钱的时候，人最容易做错决定。<b>把合同拿回家看两天，成本会低很多。</b></li>
+        <li>如果借了 30 万，月供 3 万，年化 20%——先别急着借第二笔，<b>回到模块 01 把账算一遍</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 兄弟公司 ===== -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <a href="global.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元出海</div></a>
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">🟡 业务</div><div class="sl-name">乾元量化</div></a>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+      <div class="sibling-link sibling-link-quant" style="grid-column: span 2;">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="loan-assist.html" style="background: rgba(38,166,154,0.22); color:#4DB6AC;">🏦 助贷业务线</a>
+          <a href="loan-guide.html" style="background: rgba(38,166,154,0.22); color:#4DB6AC;">📖 助贷知识课</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">乾元助贷知识课</strong> · 乾元投融资子公司旗下</p>
+    <p><a href="loan-assist.html">← 助贷业务线</a> · <a href="invest.html">← 乾元投融资子公司</a> · <a href="index.html">← 乾元资本集团主站</a></p>
+    <p>© 2026 乾元资本 · 本页为金融知识科普，不推荐任何贷款产品、不代办、不受理申请、不收取费用</p>
+    <p>本网站为个人博客性质，所载数字均为按公开条件测算的示意结果，不构成任何贷款推荐、法律或财务意见</p>
+  </div>
+</footer>
+
+</body>
+</html>

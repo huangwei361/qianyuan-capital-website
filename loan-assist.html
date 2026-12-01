@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>助贷业务线 · 模式拆解、监管红线与借款人避坑 · 乾元投融资子公司</title>
+  <meta name="description" content="乾元资本集团旗下 乾元投融资子公司 · 助贷业务线：助贷是什么、四方链路与四种主流模式、24% 综合融资成本怎么算、2025-2026 三道监管新规、个人做这件事的三条法律红线、借款人八个避坑要点，以及乾元未来若要落地的三条合规路径">
+  <meta name="keywords" content="助贷,助贷新规,综合融资成本,助贷白名单,金融产品网络营销,乾元资本,乾元投融资">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #26A69A;
+      --brand-light: #4DB6AC;
+      --brand-dim: rgba(38, 166, 154, 0.16);
+    }
+    /* ===== 图形图示 ===== */
+    .figure {
+      margin: 30px 0 6px;
+      padding: 26px 24px 20px;
+      background: rgba(10, 37, 64, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .figure-title {
+      font-size: 12.5px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 18px;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fig-scroll::-webkit-scrollbar { height: 6px; }
+    .fig-scroll::-webkit-scrollbar-thumb { background: rgba(77, 182, 172, 0.45); border-radius: 3px; }
+    .figure-cap {
+      margin-top: 16px; padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); text-align: center;
+      letter-spacing: 0.5px; line-height: 1.75;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+
+    /* ===== 知识课入口 ===== */
+    .guide-entry {
+      display: flex; align-items: center; gap: 24px;
+      margin: 26px 0 0; padding: 24px 28px;
+      background: linear-gradient(135deg, rgba(38, 166, 154, 0.16) 0%, rgba(38, 166, 154, 0.05) 100%);
+      border: 1.5px solid rgba(38, 166, 154, 0.45);
+      border-radius: 14px; text-decoration: none; color: inherit;
+      transition: 0.25s;
+    }
+    .guide-entry:hover {
+      background: linear-gradient(135deg, rgba(38, 166, 154, 0.26) 0%, rgba(38, 166, 154, 0.10) 100%);
+      border-color: var(--brand); transform: translateY(-2px);
+    }
+    .ge-icon { font-size: 44px; flex-shrink: 0; line-height: 1; }
+    .ge-body { flex: 1; min-width: 0; }
+    .ge-tag {
+      display: inline-block; font-size: 11px; color: var(--brand-light);
+      background: rgba(38, 166, 154, 0.20); border: 1px solid rgba(38, 166, 154, 0.45);
+      padding: 3px 10px; border-radius: 10px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px;
+    }
+    .ge-body h3 { font-size: 19px; color: #fff; margin-bottom: 6px; font-weight: 800; letter-spacing: 0.5px; }
+    .ge-body p { font-size: 13px; color: rgba(255,255,255,0.7); margin: 0; line-height: 1.65; }
+    .ge-arrow {
+      font-size: 14px; font-weight: 800; color: var(--brand-light);
+      padding: 12px 22px; border: 1.5px solid var(--brand-light);
+      border-radius: 24px; white-space: nowrap; flex-shrink: 0; transition: 0.25s;
+    }
+    .guide-entry:hover .ge-arrow { background: var(--brand-light); color: var(--navy-deep); letter-spacing: 1px; }
+    @media (max-width: 760px) {
+      .guide-entry { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+
+    /* ===== 业务流程 6 步 ===== */
+    .flow6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 26px; }
+    .flow-step {
+      padding: 16px 14px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+      position: relative;
+    }
+    .flow-n {
+      font-size: 11px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 6px;
+    }
+    .flow-h { font-size: 13.5px; font-weight: 800; color: #E8EEF5; margin-bottom: 6px; }
+    .flow-v { font-size: 11.5px; color: var(--text-dim); line-height: 1.65; }
+
+    /* ===== 通用小节 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(38, 166, 154, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85;
+      padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .note-box b { color: var(--brand-light); }
+
+    /* ===== 四方角色卡 ===== */
+    .role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+    .role {
+      padding: 20px 20px 18px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .role-h { font-size: 15px; font-weight: 800; color: #E8EEF5; margin-bottom: 4px; }
+    .role-s { font-size: 11px; color: #7E93A4; letter-spacing: 1px; margin-bottom: 12px; }
+    .role-row { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; margin-bottom: 7px; }
+    .role-row b { color: var(--brand-light); font-weight: 700; }
+    .role-tag {
+      display: inline-block; margin-top: 4px; padding: 2px 9px; border-radius: 20px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+    }
+    .t-blue { background: rgba(79,195,247,0.16); color: #81D4FA; border: 1px solid rgba(79,195,247,0.4); }
+    .t-gold { background: rgba(212,175,55,0.16); color: #FFD54F; border: 1px solid rgba(212,175,55,0.45); }
+    .t-red  { background: rgba(229,115,115,0.16); color: #EF9A9A; border: 1px solid rgba(229,115,115,0.42); }
+    .t-teal { background: rgba(38,166,154,0.18); color: var(--brand-light); border: 1px solid rgba(38,166,154,0.45); }
+
+    /* ===== 模式卡 ===== */
+    .mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 26px; }
+    .mode {
+      padding: 24px 24px 22px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+    }
+    .mode.hit { border-color: rgba(38,166,154,0.55); background: rgba(38,166,154,0.08); }
+    .mode-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .mode-t { font-size: 18px; font-weight: 800; color: #E8EEF5; letter-spacing: 0.5px; }
+    .mode-en { font-size: 10px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 12px; }
+    .mode ul { list-style: none; margin-bottom: 12px; }
+    .mode li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.75;
+      padding-left: 15px; position: relative; margin-bottom: 3px;
+    }
+    .mode li::before {
+      content: '·'; position: absolute; left: 2px; color: var(--brand); font-weight: 800;
+    }
+    .mode li b { color: var(--brand-light); font-weight: 700; }
+    .mode-foot {
+      margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); line-height: 1.7;
+    }
+    .mode-foot b { color: #E0B94A; }
+
+    /* ===== 表格 ===== */
+    .tbl-wrap {
+      margin: 26px 0 6px; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 12px;
+      background: rgba(10, 37, 64, 0.4);
+    }
+    .tbl-wrap table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .tbl-wrap th {
+      background: rgba(38,166,154,0.14);
+      color: var(--brand-light); font-weight: 800;
+      text-align: left; padding: 12px 14px; white-space: nowrap;
+      letter-spacing: 0.5px; border-bottom: 1px solid var(--border);
+    }
+    .tbl-wrap td {
+      padding: 11px 14px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; line-height: 1.65;
+    }
+    .tbl-wrap tr:last-child td { border-bottom: none; }
+    .tbl-wrap td.nm { color: #E8EEF5; font-weight: 700; }
+    .tbl-wrap td.num { font-family: Consolas, Menlo, monospace; color: #E0B94A; white-space: nowrap; }
+    .tbl-wrap td.ok { color: #7FD1AE; font-weight: 700; }
+    .tbl-wrap td.bad { color: #EF9A9A; font-weight: 700; }
+    .tbl-wrap td b { color: var(--brand-light); }
+
+    /* ===== 算例框 ===== */
+    .calc-box {
+      margin-top: 24px; padding: 22px 26px;
+      background: rgba(6, 24, 42, 0.55);
+      border: 1px solid rgba(38,166,154,0.28);
+      border-radius: 12px;
+    }
+    .calc-h {
+      font-size: 12px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 14px;
+    }
+    .calc-line {
+      font-size: 13px; color: #B9C7D3; line-height: 2.05;
+      font-family: Consolas, Menlo, monospace;
+    }
+    .calc-line .num { color: #E0B94A; }
+    .calc-line .bad { color: #EF9A9A; font-weight: 700; }
+    .calc-line .good { color: #7FD1AE; font-weight: 700; }
+    .calc-note {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); line-height: 1.8;
+    }
+    .calc-note b { color: var(--brand-light); }
+
+    /* ===== 红线卡 ===== */
+    .no-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .no-item {
+      padding: 20px;
+      background: rgba(122, 42, 42, 0.20);
+      border: 1px solid rgba(229, 115, 115, 0.35);
+      border-radius: 10px;
+    }
+    .no-item h4 { font-size: 14.5px; font-weight: 800; color: #EF9A9A; margin-bottom: 8px; }
+    .no-item p { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+    .no-item p b { color: #F0B6B6; }
+    .no-x { font-size: 22px; margin-bottom: 8px; }
+
+    /* ===== 硬要求 ===== */
+    .gate-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .gate {
+      padding: 20px 22px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .gate-h { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 6px; letter-spacing: 0.5px; }
+    .gate-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+
+    /* ===== 避坑卡 ===== */
+    .pit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 26px; }
+    .pit {
+      padding: 18px 18px 16px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+    .pit-n {
+      font-size: 11px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 6px;
+    }
+    .pit-h { font-size: 14px; font-weight: 800; color: #E8EEF5; margin-bottom: 6px; }
+    .pit-v { font-size: 12px; color: var(--text-dim); line-height: 1.7; }
+
+    /* ===== 路径卡 ===== */
+    .path-list { display: grid; gap: 16px; margin-top: 26px; }
+    .path {
+      display: grid; grid-template-columns: 56px 1fr 200px; gap: 22px; align-items: start;
+      padding: 22px 24px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 12px;
+    }
+    .path.hit { border-color: rgba(38,166,154,0.55); background: rgba(38,166,154,0.08); }
+    .path-n {
+      font-size: 26px; font-weight: 800; color: var(--brand);
+      font-family: Consolas, Menlo, monospace; line-height: 1.1;
+    }
+    .path-h { font-size: 17px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .path-p { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; margin-bottom: 10px; }
+    .path-p b { color: var(--brand-light); }
+    .path-need {
+      font-size: 11.5px; color: #9FB3C2; line-height: 1.85;
+      background: rgba(0,0,0,0.25); border-radius: 8px; padding: 12px 14px;
+    }
+    .path-need b { color: #E0B94A; }
+
+    /* ===== 联动卡 ===== */
+    .syn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .syn {
+      padding: 20px 22px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+    }
+    .syn-i { font-size: 24px; margin-bottom: 8px; }
+    .syn-h { font-size: 14.5px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; }
+    .syn-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.75; }
+    .syn-v b { color: var(--brand-light); }
+
+    /* ===== 阶段卡 ===== */
+    .stage-card { background: rgba(15, 45, 77, 0.4); border: 1px solid var(--border); border-radius: 10px; padding: 24px; }
+    .stage-card .stage {
+      display: inline-block; background: var(--brand-dim); color: var(--brand);
+      font-size: 11px; padding: 3px 10px; border-radius: 12px; margin-bottom: 10px; font-weight: 600;
+    }
+    .stage-card h4 { font-size: 15px; color: var(--text); margin-bottom: 8px; }
+    .stage-card p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+    @media (max-width: 1100px) {
+      .role-grid { grid-template-columns: 1fr 1fr; }
+      .pit-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .fig-scroll svg { min-width: 760px; }
+      .figure::after {
+        content: "图示可左右滑动查看完整内容";
+        display: block; margin-top: 10px;
+        font-size: 11.5px; color: var(--text-dim); text-align: center;
+      }
+      .figure { padding: 18px 12px 14px; }
+      .figure-title { letter-spacing: 1px; }
+      .no-grid { grid-template-columns: 1fr; }
+      .gate-grid { grid-template-columns: 1fr; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .role-grid { grid-template-columns: 1fr 1fr; }
+      .pit-grid { grid-template-columns: 1fr 1fr; }
+      .syn-grid { grid-template-columns: 1fr; }
+      .path { grid-template-columns: 40px 1fr; }
+      .path-need { grid-column: 1 / -1; }
+      .flow6 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .role-grid { grid-template-columns: 1fr; }
+      .pit-grid { grid-template-columns: 1fr; }
+      .flow6 { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2326A69A'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>助</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="invest.html" class="brand">
+      <div class="brand-mark">助</div>
+      <span>乾元投融资子公司 · 助贷业务线</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#about">业务定位</a></li>
+      <li><a href="#chain">链路拆解</a></li>
+      <li><a href="#models">四种模式</a></li>
+      <li><a href="#cost">成本怎么算</a></li>
+      <li><a href="#rules">监管规则</a></li>
+      <li><a href="#redline">法律红线</a></li>
+      <li><a href="#know">避坑</a></li>
+      <li><a href="#path">合规路径</a></li>
+      <li><a href="loan-guide.html">📖 知识课</a></li>
+      <li><a href="invest.html" class="back-link">← 投融资子公司</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团 · 乾元投融资子公司 · 研究期业务线</div>
+    <h1>
+      <span class="hl">助贷业务线</span>
+      <span class="sm">模式拆解 · 监管红线 · 借款人避坑</span>
+    </h1>
+    <p class="hero-sub">
+      助贷不是"帮你要到钱"，是<strong>帮持牌资金方找到人、把人筛干净、把风险管住</strong>。<br>
+      这一页把整条链路拆开：钱从哪来、谁赚什么钱、要什么牌照、哪三条法律红线绝对不能碰，<br>
+      以及借款人怎么识别套路、算出自己真实的融资成本。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">24%</div><div class="lbl">单笔综合融资成本上限</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">4 类</div><div class="lbl">主流业务模式</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">3 条</div><div class="lbl">个人法律红线</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4DB6AC;">0 个</div><div class="lbl">站内放款入口</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 业务定位 ===== -->
+<section class="about" id="about" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">业 务 定 位</div>
+    <h2 class="section-title">这条线到底在做什么</h2>
+    <p class="section-sub">
+      先说清楚监管口径下的"助贷"是什么，再说乾元在这一环上准备站到哪。<br>
+      <strong style="color:#4DB6AC;">这是一个研究期业务线，不是展业页。</strong>
+    </p>
+
+    <div class="card-grid cols-2" style="margin-top: 24px;">
+      <div class="card">
+        <div class="card-icon">🏦</div>
+        <h4>监管定义里的"助贷"</h4>
+        <p>
+          商业银行借助<strong>外部互联网平台</strong>发放互联网贷款的合作模式：平台负责
+          <strong>营销获客、数据分析、技术应用、贷后管理</strong>等环节，
+          银行作为<strong>资金提供方</strong>完成最终审批与放款。<br>
+          服务对象主要是个人消费和小微企业、个体工商户生产经营。
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧭</div>
+        <h4>这句话里最关键的三个字</h4>
+        <p>
+          "<strong>最终审批与放款</strong>"。<br>
+          助贷平台<strong>不是放款人</strong>，也不是决定批不批的人——这两件事都在持牌机构手里。<br>
+          平台真正能卖的，只有<strong>流量、数据、技术、贷后服务</strong>这四样。
+        </p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>乾元这条线在研究期做三件事</h4>
+      <ul>
+        <li><b>把生意算清楚</b>：钱从哪来、赚的是谁的钱、成本多少、风险落在谁头上——先当学生，不当玩家。</li>
+        <li><b>把知识沉淀下来</b>：监管规则怎么读、综合成本怎么算、借款人的坑在哪——写给需要的人，也写给未来的自己。</li>
+        <li><b>找合规的切入点</b>：如果有一天要真做，必须找到一条<strong>不碰资金、不做审批、不承诺增信</strong>的路。</li>
+      </ul>
+    </div>
+
+    <div class="note-box" style="background: rgba(122,42,42,0.16); border-color: rgba(229,115,115,0.32);">
+      <h4 style="color:#EF9A9A;">为什么这一页没有"申请额度"入口</h4>
+      <ul>
+        <li>2026 年 9 月 30 日起施行的《金融产品网络营销管理办法》明确：<b>金融机构和第三方互联网平台之外的其他组织或个人，不得开展或变相开展金融产品网络营销</b>。个人做贷款中介发广告这条路，法律上已经封死。</li>
+        <li>未经监管部门批准，以营利为目的<strong>经常性向社会不特定对象出借资金</strong>（2 年内 10 次以上），可能构成非法经营罪；中间收取的"中介费"不但不能免责，还可能一并被收缴。</li>
+        <li>乾元发起人目前是<strong>在职身份</strong>，集团 5-8 年规划期内不开公司、不工商注册、不做任何形式的个人展业。<b>这一页不受理贷款申请、不发布贷款广告、不撮合资金、不收取任何费用。</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 链路拆解 ===== -->
+<section class="content" id="chain">
+  <div class="container">
+    <div class="section-tag">链 路 拆 解</div>
+    <h2 class="section-title">一筆贷款从借到还，中间站着四个角色</h2>
+    <p class="section-sub">
+      助贷这门生意，本质是<strong>四方分工</strong>：谁出钱、谁导流、谁担责、谁收钱。<br>
+      把这张图看清楚，后面所有的模式、红线、避坑就都好理解了。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">资 金 与 服 务 链 路 · 谁 在 哪 一 环 拿 钱</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 400" role="img" aria-label="助贷四方链路结构图：借款人、平台运营机构、持牌资金方、增信服务机构与贷后管理">
+        <defs>
+          <marker id="la" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#4DB6AC"/>
+          </marker>
+          <marker id="lab" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+
+          <text x="40" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">主 链 路 · 钱 从 借 款 人 到 资 金 方</text>
+
+          <rect x="40" y="44" width="190" height="96" rx="11" fill="rgba(15,45,77,0.6)" stroke="rgba(212,175,55,0.35)"/>
+          <text x="135" y="80" fill="#E8EEF5" font-size="16" font-weight="700" text-anchor="middle">借款人</text>
+          <text x="135" y="104" fill="#9FB3C2" font-size="12" text-anchor="middle">有需求 · 有信用记录</text>
+          <text x="135" y="124" fill="#C9B06A" font-size="11.5" text-anchor="middle">付利息 + 付费用</text>
+
+          <line x1="234" y1="92" x2="264" y2="92" stroke="#4DB6AC" stroke-width="1.8" marker-end="url(#la)"/>
+
+          <rect x="268" y="44" width="210" height="96" rx="11" fill="rgba(38,166,154,0.13)" stroke="#4DB6AC" stroke-width="1.6"/>
+          <text x="373" y="78" fill="#4DB6AC" font-size="16" font-weight="800" text-anchor="middle">平台运营机构</text>
+          <text x="373" y="102" fill="#9FB3C2" font-size="12" text-anchor="middle">获客 · 数据 · 初筛 · 技术</text>
+          <text x="373" y="122" fill="#C9B06A" font-size="11.5" text-anchor="middle">收合作费用 / 技术服务费</text>
+
+          <line x1="482" y1="92" x2="512" y2="92" stroke="#4DB6AC" stroke-width="1.8" marker-end="url(#la)"/>
+
+          <rect x="516" y="44" width="210" height="96" rx="11" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.4)"/>
+          <text x="621" y="78" fill="#E8EEF5" font-size="16" font-weight="700" text-anchor="middle">持牌资金方</text>
+          <text x="621" y="102" fill="#9FB3C2" font-size="12" text-anchor="middle">银行 / 消费金融 / 小贷</text>
+          <text x="621" y="122" fill="#C9B06A" font-size="11.5" text-anchor="middle">审批 · 出资 · 定价</text>
+
+          <line x1="730" y1="92" x2="760" y2="92" stroke="#4DB6AC" stroke-width="1.8" marker-end="url(#la)"/>
+
+          <rect x="764" y="44" width="196" height="96" rx="11" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="862" y="80" fill="#E8EEF5" font-size="16" font-weight="700" text-anchor="middle">放款到账</text>
+          <text x="862" y="104" fill="#9FB3C2" font-size="12" text-anchor="middle">资金直达借款人</text>
+          <text x="862" y="124" fill="#EF9A9A" font-size="11.5" text-anchor="middle">到手金额可能已被扣减</text>
+
+          <line x1="373" y1="214" x2="373" y2="152" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#lab)"/>
+          <line x1="621" y1="214" x2="621" y2="152" stroke="#90A4AE" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#lab)"/>
+
+          <rect x="268" y="218" width="210" height="92" rx="11" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="373" y="250" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">增信服务机构</text>
+          <text x="373" y="272" fill="#9FB3C2" font-size="12" text-anchor="middle">持牌融资担保等</text>
+          <text x="373" y="292" fill="#EF9A9A" font-size="11.5" text-anchor="middle">担保费计入综合成本</text>
+
+          <rect x="516" y="218" width="210" height="92" rx="11" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="621" y="250" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">贷后管理</text>
+          <text x="621" y="272" fill="#9FB3C2" font-size="12" text-anchor="middle">催收 · 风险监测</text>
+          <text x="621" y="292" fill="#EF9A9A" font-size="11.5" text-anchor="middle">谁做谁担责</text>
+
+          <text x="40" y="228" fill="#8FA6B8" font-size="11" letter-spacing="2">支 撑 环 节 · 增 信 与 贷 后</text>
+
+          <rect x="40" y="330" width="920" height="54" rx="11" fill="rgba(38,166,154,0.10)" stroke="#4DB6AC" stroke-width="1.4"/>
+          <text x="500" y="354" fill="#E8EEF5" font-size="14.5" font-weight="700" text-anchor="middle">新规之后：银行自主风控 + 合作机构名单制</text>
+          <text x="500" y="374" fill="#9FB3C2" font-size="12" text-anchor="middle">平台只能做流量、数据、技术三件事 · 越过审批边界就越界 · 不在白名单外与银行合作</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">平台负责把"人"找出来、把数据洗干净、把技术做好；<b>审批、出资、定价永远在持牌资金方手里</b>；增信和贷后是两道必须有人负责的责任。</div>
+    </div>
+
+    <div class="role-grid">
+      <div class="role">
+        <div class="role-h">借款人</div>
+        <div class="role-s">BORROWER</div>
+        <div class="role-row"><b>要什么</b>　钱，要得快，要得体面</div>
+        <div class="role-row"><b>付出什么</b>　利息 + 各种名目的费用</div>
+        <div class="role-row"><b>承担什么</b>　还款义务；以及被诱导借超负荷的钱</div>
+        <span class="role-tag t-gold">成本承受方</span>
+      </div>
+      <div class="role">
+        <div class="role-h">平台运营机构</div>
+        <div class="role-s">PLATFORM</div>
+        <div class="role-row"><b>做什么</b>　获客、初筛、数据、技术、贷后协同</div>
+        <div class="role-row"><b>赚什么</b>　合作费用（分润）或技术服务费</div>
+        <div class="role-row"><b>不做什么</b>　不出资、不审批、不兜底、不代收客户资金</div>
+        <span class="role-tag t-teal">流量与技术方</span>
+      </div>
+      <div class="role">
+        <div class="role-h">持牌资金方</div>
+        <div class="role-s">FUNDER</div>
+        <div class="role-row"><b>做什么</b>　独立风控、审批、放款、定价</div>
+        <div class="role-row"><b>赚什么</b>　利息收入</div>
+        <div class="role-row"><b>担什么</b>　总行集中管理、自主风控、穿透成本</div>
+        <span class="role-tag t-blue">风险最终承担方</span>
+      </div>
+      <div class="role">
+        <div class="role-h">增信服务机构</div>
+        <div class="role-s">GUARANTOR</div>
+        <div class="role-row"><b>做什么</b>　提供担保或增信，出风险时代偿</div>
+        <div class="role-row"><b>赚什么</b>　担保费</div>
+        <div class="role-row"><b>代价</b>　需持牌，且担保费计入综合融资成本</div>
+        <span class="role-tag t-red">承担信用风险</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四种模式 ===== -->
+<section class="content" id="models" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">四 种 模 式</div>
+    <h2 class="section-title">助贷不是一个生意，是四个生意</h2>
+    <p class="section-sub">
+      同样叫"助贷"，风险、资本占用、法律身份完全不同。<br>
+      2025 年 10 月新规之后，行业整体从<strong>流量驱动</strong>转向<strong>合规驱动</strong>，从"息费分成"转向"技术服务费"。
+    </p>
+
+    <div class="mode-grid">
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">导流型</div><span class="role-tag t-gold">最轻</span></div>
+        <div class="mode-en">TRAFFIC ONLY</div>
+        <ul>
+          <li>只做<b>流量与线索</b>：把人引到持牌机构的自有渠道</li>
+          <li>不做初筛模型、不碰数据、不参与贷后</li>
+          <li>收入形态：按线索计价或按放款额分成</li>
+        </ul>
+        <div class="mode-foot"><b>现状</b>　2026 年 9 月 30 日后，个人与非持牌主体做金融产品网络营销已被明令禁止；机构也必须受金融机构正式委托、以金融机构名义发布信息。</div>
+      </div>
+
+      <div class="mode hit">
+        <div class="mode-top"><div class="mode-t">技术服务型</div><span class="role-tag t-teal">乾元可能的落点</span></div>
+        <div class="mode-en">TECHNOLOGY SERVICE</div>
+        <ul>
+          <li>不碰资金、不做审批、不承担信用风险</li>
+          <li>输出<b>风控模型、获客筛选、额度测算、贷后工具</b></li>
+          <li>收入形态：技术服务费、模型授权费，与放款结果脱钩</li>
+        </ul>
+        <div class="mode-foot"><b>为什么是它</b>　新规后行业明确从"息费分成"转向"技术服务费"；这条路<strong>不涉及放贷、不涉及增信、不需要资金</strong>，与乾元"不碰资金方"的既有红线天然不冲突。</div>
+      </div>
+
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">融资担保型</div><span class="role-tag t-red">最重</span></div>
+        <div class="mode-en">GUARANTEE</div>
+        <ul>
+          <li>以<b>持牌融资担保公司</b>身份提供增信，出险时代偿</li>
+          <li>对银行而言是"风险分担"，但银行必须把增信方的代偿能力纳入统一授信</li>
+          <li>收入形态：担保费；<b>担保费必须计入借款人综合融资成本</b></li>
+        </ul>
+        <div class="mode-foot"><b>门槛</b>　需取得融资担保业务许可，受《融资担保公司监督管理条例》约束，有实缴资本、资产比例、代偿能力等硬指标，并接受属地金融监管的持续检查。</div>
+      </div>
+
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">联合贷型</div><span class="role-tag t-red">杠杆模式</span></div>
+        <div class="mode-en">CO-LENDING</div>
+        <ul>
+          <li>银行与平台<b>共同出资</b>，平台按份额承担风险</li>
+          <li>平台端出资放大杠杆，收益也随倍数放大</li>
+          <li>新规要求银行自主风控、审慎核定合作费用，杠杆空间被明显压缩</li>
+        </ul>
+        <div class="mode-foot"><b>代价</b>　在银行自主风控 + 名单制 + 费用穿透的框架下，靠放大杠杆赚分润的旧逻辑被切断，这也是行业整体收缩的主因。</div>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">模 式 定 位 图 · 资 金 参 与 深 度 × 资 本 与 牌 照 门 槛</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 520" role="img" aria-label="四种助贷模式在资金参与深度与资本牌照门槛两个维度上的分布定位图">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <!-- 坐标轴 -->
+          <line x1="130" y1="440" x2="940" y2="440" stroke="#7E93A4" stroke-width="1.6"/>
+          <line x1="130" y1="440" x2="130" y2="60" stroke="#7E93A4" stroke-width="1.6"/>
+          <path d="M940,440 l-12,-6 l0,12 z" fill="#7E93A4"/>
+          <path d="M130,60 l-6,12 l12,0 z" fill="#7E93A4"/>
+
+          <text x="535" y="474" fill="#8FA6B8" font-size="12" text-anchor="middle" letter-spacing="2">资 金 参 与 深 度 　浅 　——————————→　　深</text>
+          <text x="60" y="250" fill="#8FA6B8" font-size="12" text-anchor="middle" letter-spacing="2" transform="rotate(-90 60 250)">资 本 与 牌 照 门 槛</text>
+          <text x="118" y="76" fill="#7E93A4" font-size="11.5" text-anchor="end">高</text>
+          <text x="118" y="432" fill="#7E93A4" font-size="11.5" text-anchor="end">低</text>
+
+          <!-- 象限底色 -->
+          <rect x="132" y="62" width="402" height="188" fill="rgba(229,115,115,0.06)"/>
+          <rect x="536" y="62" width="402" height="188" fill="rgba(212,175,55,0.05)"/>
+          <rect x="132" y="252" width="402" height="186" fill="rgba(38,166,154,0.06)"/>
+          <rect x="536" y="252" width="402" height="186" fill="rgba(144,164,174,0.05)"/>
+
+          <!-- 联合贷型 -->
+          <circle cx="830" cy="140" r="52" fill="rgba(122,42,42,0.35)" stroke="#E57373" stroke-width="1.8"/>
+          <text x="830" y="135" fill="#EF9A9A" font-size="15" font-weight="800" text-anchor="middle">联合贷型</text>
+          <text x="830" y="156" fill="#D9A5A5" font-size="11.5" text-anchor="middle">共同出资 · 杠杆</text>
+
+          <!-- 融资担保型 -->
+          <circle cx="660" cy="112" r="52" fill="rgba(122,42,42,0.35)" stroke="#E57373" stroke-width="1.8"/>
+          <text x="660" y="107" fill="#EF9A9A" font-size="15" font-weight="800" text-anchor="middle">融资担保型</text>
+          <text x="660" y="128" fill="#D9A5A5" font-size="11.5" text-anchor="middle">持牌 · 代偿 · 重资本</text>
+
+          <!-- 技术服务型 -->
+          <circle cx="300" cy="212" r="60" fill="rgba(38,166,154,0.22)" stroke="#4DB6AC" stroke-width="2.4"/>
+          <text x="300" y="205" fill="#7FD1AE" font-size="15" font-weight="800" text-anchor="middle">技术服务型</text>
+          <text x="300" y="226" fill="#A8DCD6" font-size="11.5" text-anchor="middle">不碰资金 · 收技术服务费</text>
+          <text x="300" y="288" fill="#4DB6AC" font-size="12" font-weight="800" text-anchor="middle">↑ 乾元最可能站的位置</text>
+
+          <!-- 导流型 -->
+          <circle cx="190" cy="330" r="48" fill="rgba(212,175,55,0.22)" stroke="#D4AF37" stroke-width="1.8"/>
+          <text x="190" y="326" fill="#FFD54F" font-size="15" font-weight="800" text-anchor="middle">导流型</text>
+          <text x="190" y="346" fill="#D6C08A" font-size="11.5" text-anchor="middle">只做流量</text>
+
+          <text x="333" y="415" fill="#7E93A4" font-size="11.5" text-anchor="middle">不碰资金 · 不做审批 · 不承诺增信</text>
+          <text x="737" y="415" fill="#7E93A4" font-size="11.5" text-anchor="middle">要出钱 · 要牌照 · 要担风险</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">右下角最轻但被法规压缩，左上角最重且要本钱；<b>真正被新规"挤"出来的空位，是右上角——用技术和数据换服务费，但一分钱本金都不碰。</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 成本怎么算 ===== -->
+<section class="content" id="cost">
+  <div class="container">
+    <div class="section-tag">成 本 怎 么 算</div>
+    <h2 class="section-title">24% 这条线，坑在"怎么算"上</h2>
+    <p class="section-sub">
+      助贷新规要求：借款人<strong>单笔贷款支付的综合融资成本</strong>符合最高人民法院的有关规定，<strong>不超过 24%</strong>；并且<strong>增信服务费必须计入</strong>。<br>
+      关键在于——"综合"两个字。很多机构把成本拆到名字上看不出来。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>成本项</th><th>常见名目</th><th>是否计入综合融资成本</th><th>合规状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">贷款利息</td>
+            <td>合同利率、罚息、复利</td>
+            <td class="ok">计入</td>
+            <td>基础项，利率本身受合同与司法解释约束</td>
+          </tr>
+          <tr>
+            <td class="nm">增信服务费</td>
+            <td>担保费、增信费、担保服务费</td>
+            <td class="ok">计入</td>
+            <td>新规明确要求计入并穿透监控</td>
+          </tr>
+          <tr>
+            <td class="nm">权益类费用</td>
+            <td>会员费、权益包、增值服务费</td>
+            <td class="ok">计入</td>
+            <td>过去最常见的"体外收费"，是重点整治对象</td>
+          </tr>
+          <tr>
+            <td class="nm">咨询与顾问费</td>
+            <td>咨询费、顾问费、服务费、管理费</td>
+            <td class="ok">计入</td>
+            <td>新规明令禁止以此名义变相提高费率</td>
+          </tr>
+          <tr>
+            <td class="nm">第三方成本</td>
+            <td>渠道服务费、支付通道费、评估费</td>
+            <td class="ok">计入</td>
+            <td>银行须完整、准确掌握增信机构实际收费情况</td>
+          </tr>
+          <tr>
+            <td class="nm">资金占用成本</td>
+            <td>放款前先扣、先扣后放</td>
+            <td class="bad">实质等于本金被削</td>
+            <td>借款人真实年化被大幅抬高，本金争议高发</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc-box">
+      <div class="calc-h">算 例 · 同 一 笔 借 款 · 三 个 口 径 给 出 三 个 结 论</div>
+      <div class="calc-line">
+        名义本金 <span class="num">100,000</span> 元 · 合同年化 <span class="num">18%</span> · 等额本息 <span class="num">12</span> 期<br>
+        另收服务费 <span class="num">3,000</span> 元 + 担保费 <span class="num">2,000</span> 元（放款时先行扣除）<br>
+        月供 <span class="num">9,168.00</span> 元 · 总还款 <span class="num">110,016</span> 元 · 借款人实际到手 <span class="num">95,000</span> 元
+      </div>
+      <div class="calc-line" style="margin-top:14px;">
+        口径① 合同利率　　　　<span class="num">18.0%</span>　　<span class="good">看起来最"低"</span><br>
+        口径② 总成本 ÷ 到手本金　<span class="num">15.8%</span>　　<span class="bad">比合同利率还低 —— 错在忽略了本金是分 12 个月逐步还的</span><br>
+        口径③ 内部收益率（IRR）　<span class="num">28.0%</span>　　<span class="bad">这才是借款人真正面对的年化成本</span>
+      </div>
+      <div class="calc-note">
+        结论：<b>表面 18% + 5% 的费用 = 23%，看上去离 24% 还有 1 个点的安全距离；实际把费用从本金里扣掉之后，真实年化冲到 28%，已经破了线。</b><br>
+        这就是"费用不算进本金"这一招的全部价值——它把成本从监管口径里挪到了借款人实际感受之外。<br>
+        提示：以上为示意算例，等额本息、12 期、费用一次性前置扣除的假设下测算；提前还款、展期、逾期罚息都会进一步改变实际成本，真实测算必须按实际现金流逐笔计算。
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>三条能马上用的判断</h4>
+      <ul>
+        <li><b>先看"到手多少钱"，再看"合同多少钱"</b>：合同 10 万、到手 9 万，那 1 万的差额已经先行计入了你的成本基数。</li>
+        <li><b>要求书面明示综合融资成本</b>：2026 年 8 月 1 日起施行的《个人贷款业务明示综合融资成本规定》要求明示；未明示的，借款人可以直接向金融监管部门举报投诉。</li>
+        <li><b>把每一笔费用换算成"占本金的比例 × 实际占用天数"</b>，而不是听"这个费用不多"——多数人算不清账，恰恰是因为从来没人替他算过。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 监管规则 ===== -->
+<section class="content" id="rules" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">监 管 规 则</div>
+    <h2 class="section-title">三道新规，把这个行业的旧玩法全封了</h2>
+    <p class="section-sub">
+      2025 年 4 月到 2026 年 9 月，一年半里三份文件依次落地，节奏很清晰：<strong>先管准入，再管定价，最后管获客入口</strong>。
+    </p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>时间</th><th>文件</th><th>核心要求</th><th>对谁影响最大</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">2025-04-03 发布<br><span style="color:#7E93A4;font-weight:400">2025-10-01 施行</span></td>
+            <td class="nm">《关于加强商业银行互联网助贷业务管理提升金融服务质效的通知》<br><span style="color:#7E93A4;font-weight:400">金规〔2025〕9 号</span></td>
+            <td>总行集中管理、权责收益匹配、风险定价合理、业务规模适度；<b>合作机构名单制</b>；银行<b>自主风控</b>；<b>增信服务费计入综合融资成本，单笔不超过 24%</b>；合作费用支付进度与本金收回进度匹配</td>
+            <td>所有助贷平台、增信机构</td>
+          </tr>
+          <tr>
+            <td class="nm">2026-03 发布<br><span style="color:#7E93A4;font-weight:400">2026-08-01 施行</span></td>
+            <td class="nm">《个人贷款业务明示综合融资成本规定》</td>
+            <td>要求向借款人<b>明示综合融资成本</b>，覆盖利息与各项费用；放贷人未事先明示的，借款人可向金融监管部门举报投诉</td>
+            <td>资金方、增信方、平台</td>
+          </tr>
+          <tr>
+            <td class="nm">2026-09-30 施行</td>
+            <td class="nm">《金融产品网络营销管理办法》<br><span style="color:#7E93A4;font-weight:400">人民银行等八部门</span></td>
+            <td>禁止使用"低风险""低门槛""秒到账""高收益""低利率""无成本"等诱导性用语；<b>金融机构和第三方互联网平台之外的其他组织或个人，不得开展或变相开展金融产品网络营销</b>；禁止超范围与转委托、禁止支付与信贷捆绑</td>
+            <td>个人中介、无牌导流方</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="gate-grid">
+      <div class="gate">
+        <div class="gate-h">① 名单制管理</div>
+        <div class="gate-v">银行对平台运营机构、增信服务机构实行名单制管理，通过官网与 App 披露，<b>不得与名单外机构合作</b>。截至 2025 年 10 月底，已有 119 家金融机构完成白名单披露。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">② 银行自主风控</div>
+        <div class="gate-v">银行必须独立开展风险评价，把增信机构余额纳入统一授信并按季评估代偿能力。<b>平台替银行做风控的老模式被禁止</b>，银行还要对系统、流程、人员配置投入。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">③ 成本穿透</div>
+        <div class="gate-v">增信服务费计入综合融资成本，禁止以咨询费、顾问费等名义变相加价；银行须<b>完整、准确掌握</b>增信机构实际收费，确保单笔综合成本不超过 24%。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">④ 风险共担</div>
+        <div class="gate-v">按贷款实收利息向平台支付合作费用的，<b>支付进度须与贷款本金收回进度匹配</b>。逾期和坏账不能只由一方承担，"躺着收分润"的模式走不通。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">⑤ 获客入口收紧</div>
+        <div class="gate-v">中介只能作为"渠道"，不能作为"发声主体"；即使拿到金融机构授权，也须<b>由金融机构以自身名义</b>发布产品信息，禁止"××信贷顾问"一类名义对外发声。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">⑥ 行业已出清</div>
+        <div class="gate-v">2026 年上半年，7 家上市助贷平台中仅 1 家撮合放款量正增长，其余多家大幅下滑，多家利润腰斩甚至由盈转亏。<b>合规能力已经成为入场门槛</b>，不再是从业门槛。</div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>为什么这几份文件对"个人"尤其致命</h4>
+      <ul>
+        <li>名单制意味着：<b>你不在名单里，银行就不能和你合作</b>——没有名单资格，谈什么业务模式。</li>
+        <li>自主风控意味着：<b>平台不能替银行承担或替代风险判断</b>——靠"帮银行筛人"卖人头价值的空间被压缩。</li>
+        <li>网络营销新规意味着：<b>个人发一条贷款广告就可能违法</b>——过去"中介靠信息差和流量赚钱"的整个模式被封。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 法律红线 ===== -->
+<section class="content" id="redline">
+  <div class="container">
+    <div class="section-tag">法 律 红 线</div>
+    <h2 class="section-title">如果是一个人想自己做，有三条线不能碰</h2>
+    <p class="section-sub">
+      这一节不是写给乾元的，是写给所有想"先干起来再说"的人的。<br>
+      助贷看起来只是"介绍生意"，但它同时可能踩到<strong>非法经营</strong>、<strong>合同效力</strong>和<strong>网络营销准入</strong>三块硬约束。
+    </p>
+
+    <div class="no-grid">
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>红线一：非法经营</h4>
+        <p>
+          未经监管部门批准，或者超越经营范围，以营利为目的<strong>经常性向社会不特定对象发放贷款</strong>、扰乱金融市场秩序，情节严重的，按非法经营罪处理。<br><br>
+          认定口径很具体：<b>2 年内向不特定多数人（10 次以上）出借资金</b>。达到这个量级，性质就不是"生意"而是"经营"了。
+        </p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>红线二：合同无效</h4>
+        <p>
+          未依法取得放贷资格的出借人，以营利为目的向社会不特定对象提供借款的，<strong>民间借贷合同无效</strong>。<br><br>
+          后果是：约定的利息<b>不受法律保护</b>，本金能不能要回来都要看个案事实；一旦出事，想靠合同主张权利是主张不了的。
+        </p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>红线三：网络营销准入</h4>
+        <p>
+          2026 年 9 月 30 日起，<strong>金融机构和第三方互联网平台之外的其他组织或个人，不得开展或者变相开展金融产品网络营销</strong>。<br><br>
+          也就是说：没有金融机构正式委托的个人，去发贷款广告、发产品信息、承接口批咨询，性质上就是"变相开展金融产品网络营销"。
+        </p>
+      </div>
+    </div>
+
+    <div class="note-box" style="background: rgba(122,42,42,0.16); border-color: rgba(229,115,115,0.32);">
+      <h4 style="color:#EF9A9A;">还有一条容易被忽略的：收中介费不免责</h4>
+      <ul>
+        <li>如果替非法放贷的人介绍客户、撮合资金，一旦借贷行为被定性为非法经营，<b>可能构成共犯</b>。</li>
+        <li>已经收取的费用，可能作为<b>非法所得被依法收缴</b>，甚至承担刑事责任。</li>
+        <li>所以"我只是介绍，我不碰钱"这句话，在法律上不构成任何免责事由。</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <h4>乾元自己的三条不做清单（与全站一致）</h4>
+      <ul>
+        <li>不做资金方，不参与配资——<b>不出资</b>，赚的是技术和服务的钱。</li>
+        <li>不做代持、不让家人办照、岗中不经商——这条适用于集团全部业务线，没有例外。</li>
+        <li>不做"快速致富"承诺，不做任何形式的个人展业——包括不在站内发布贷款广告、不受理贷款申请。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 知识课导读 ===== -->
+<section class="content" id="know" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">知 识 课</div>
+    <h2 class="section-title">这一页讲生意，另一页讲你怎么把账算清</h2>
+    <p class="section-sub">
+      业务线主页解决的是"这门生意怎么做、哪里是红线"。<br>
+      真正帮到人的，是另一页——<strong>把网贷和银行的钱、账、征信摊开算一遍</strong>。
+    </p>
+
+    <a href="loan-guide.html" class="guide-entry">
+      <div class="ge-icon">📖</div>
+      <div class="ge-body">
+        <div class="ge-tag">助贷知识课 · 借款人的账本</div>
+        <h3>5 个模块、12 张算过的表，全部用真实公式重算</h3>
+        <p>不做"大概是这样"的估算，也不推荐任何产品——只把成本、征信、风险这三件事讲透。</p>
+      </div>
+      <div class="ge-arrow">进入知识课 →</div>
+    </a>
+
+    <div class="mode-grid" style="margin-top:22px;">
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">① 债务是怎么滚起来的</div></div>
+        <div class="mode-en">THE COMPOUND TRAP</div>
+        <ul>
+          <li>网贷入口 → 小额借款 → 超前消费 → 借新还旧 → 利息逾期的下沉链路</li>
+          <li><b>复利公式</b> F = P(1+r)<sup>n</sup> 与一张按月滚动的负债表</li>
+          <li>月入 3 千、借 9 万，按 24% 滚下去要还多少年</li>
+        </ul>
+      </div>
+
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">② 网贷和银行差在哪</div></div>
+        <div class="mode-en">NET LOAN VS BANK</div>
+        <ul>
+          <li>9 个维度逐项对比：利率、还款方式、征信、额度、到账、风控、后果</li>
+          <li>同借 <b>30 万</b>，两条路的月供、总利息差多少</li>
+          <li>6 档本金的<b>月供明细表</b>，含等额本息与先息后本</li>
+        </ul>
+      </div>
+
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">③ 征信课</div></div>
+        <div class="mode-en">CREDIT SCORE 101</div>
+        <ul>
+          <li>个人征信到底记录了什么，它怎么影响审批</li>
+          <li>好征信的<b>五个字</b>：不黑、不白、不花、不乱、不高</li>
+          <li>贷款前必须知道的<b>两个真相</b>：测额度的代价、信用卡使用率</li>
+        </ul>
+      </div>
+
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">④ 置换与续贷</div></div>
+        <div class="mode-en">REFINANCING</div>
+        <ul>
+          <li>用银行贷款置换高息网贷，<b>50 万的真实账</b></li>
+          <li>什么情况下值得换，什么情况下换了更亏</li>
+          <li>续贷业务的六条红线，以及为什么现在不能承接</li>
+        </ul>
+      </div>
+
+      <div class="mode">
+        <div class="mode-top"><div class="mode-t">⑤ 借款前怎么准备</div></div>
+        <div class="mode-en">BEFORE YOU SIGN</div>
+        <ul>
+          <li><b>4 项准备</b>：资金用途、还款能力、贷款成本、机构资质</li>
+          <li><b>8 个避坑要点</b>：从认资金方到留好协商路径</li>
+          <li><b>6 句常见话术</b>逐句拆解，看穿它到底在说什么</li>
+        </ul>
+      </div>
+
+      <div class="mode hit">
+        <div class="mode-top"><div class="mode-t">写在最前面</div></div>
+        <div class="mode-en">READ ME FIRST</div>
+        <ul>
+          <li>这一页<b>不推荐任何贷款产品</b>，不代办、不受理申请、不收任何费用</li>
+          <li>所有数字都标注了测算口径与假设，<b>可以自己复算</b></li>
+          <li>涉及具体资质与政策的，以监管机构与机构官方信息为准</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== 合规路径 ===== -->
+<section class="content" id="path">
+  <div class="container">
+    <div class="section-tag">如 果 要 做</div>
+    <h2 class="section-title">三条路，只有第三条不碰资金</h2>
+    <p class="section-sub">
+      假设有一天集团真的要把助贷做成业务，摆在面前的就这三条路。<br>
+      每一条的<strong>牌照、资本、时间、合规压力</strong>都不一样。
+    </p>
+
+    <div class="path-list">
+      <div class="path">
+        <div class="path-n">A</div>
+        <div>
+          <div class="path-h">做持牌融资担保公司</div>
+          <div class="path-p">
+            以<b>增信方</b>身份进入链路：借款人资信不够时由担保公司兜底，赚担保费。<br>
+            这是最"正统"也最重的路——你要真的承担代偿风险，且担保费必须计入借款人综合融资成本。
+          </div>
+        </div>
+        <div class="path-need">
+          <b>要什么</b>　融资担保业务许可、实缴资本、资产比例与代偿能力指标、属地金融监管持续检查<br>
+          <b>代价</b>　资本占用重；监管处罚案例集中在自有资金运用与比例不合规<br>
+          <b>匹配度</b>　与乾元"不碰资金"的红线直接冲突
+        </div>
+      </div>
+
+      <div class="path">
+        <div class="path-n">B</div>
+        <div>
+          <div class="path-h">做联合贷的出资方</div>
+          <div class="path-p">
+            平台与银行共同出资，共享利息、共享坏账。<br>
+            杠杆放大收益，但在总行集中管理、自主风控、费用穿透的框架下，<b>这条路的空间被系统性压缩</b>。
+          </div>
+        </div>
+        <div class="path-need">
+          <b>要什么</b>　大额资金、风险定价能力、数据与风控体系<br>
+          <b>代价</b>　本金风险自担；新规后银行话语权提升，分润比例与费用上限由银行核定<br>
+          <b>匹配度</b>　与乾元"不做资金方"的红线直接冲突
+        </div>
+      </div>
+
+      <div class="path hit">
+        <div class="path-n">C</div>
+        <div>
+          <div class="path-h">做持牌机构的技术与数据服务方 <span class="role-tag t-teal" style="margin-left:8px;">乾元最可能落点</span></div>
+          <div class="path-p">
+            不出资、不审批、不增信、不兜底。只提供<b>风控模型、获客筛选、额度测算、贷后工具</b>，
+            按技术服务收费，与放款结果脱钩。<br>
+            这正是新规之后行业被挤出来的方向：<b>收费从"息费分成"转向"技术服务费"</b>。
+          </div>
+        </div>
+        <div class="path-need">
+          <b>要什么</b>　真正的技术能力、可被银行验证的效果、进入银行白名单的资质<br>
+          <b>好处</b>　不碰资金、不承担信用风险、不产生代偿敞口，与乾元全部红线不冲突<br>
+          <b>难点</b>　门槛不在牌照，在技术——这是唯一可以靠长期积累慢慢逼近的路径
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>还有第四种：不入局，做买方</h4>
+      <ul>
+        <li>乾元未来如果要做中小企业融资，<b>助贷渠道本身就是一个服务供给方</b>——理解资金方的定价逻辑、准入偏好和成本结构，才知道自己的企业该以什么姿态去谈。</li>
+        <li>这条路径现在就可以开始，而且<b>不需要任何牌照、不需要一分钱本金</b>——它只需要你真的懂。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 一笔业务怎么跑完 ===== -->
+<section class="content" id="deal" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">一 笔 业 务</div>
+    <h2 class="section-title">一笔助贷业务，是怎么从头跑到尾的</h2>
+    <p class="section-sub">
+      以最常见的一类需求为例：<strong>手上有一笔先息后本即将到期，或高息网贷想换成银行贷款</strong>——<br>
+      客户要的是"把月供降下来"，平台做的是"把这件事办成"。
+    </p>
+
+    <div class="flow6">
+      <div class="flow-step">
+        <div class="flow-n">01</div>
+        <div class="flow-h">需求诊断</div>
+        <div class="flow-v">摸清现有负债：笔数、余额、实际利率、到期日、征信状态、有无抵押物</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">02</div>
+        <div class="flow-h">产品匹配</div>
+        <div class="flow-v">在合作资金方的产品线里找适配的：期限、还款方式、抵押要求、准入门槛</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">03</div>
+        <div class="flow-h">资料准备</div>
+        <div class="flow-v">银行资料、工资流水、征信报告、资产与经营证明，按资金方要求整理</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">04</div>
+        <div class="flow-h">审批跟进</div>
+        <div class="flow-v">由银行独立审批出结论；平台只做材料补充与进度沟通</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">05</div>
+        <div class="flow-h">放款结清</div>
+        <div class="flow-v">新贷款由银行直接放至借款人账户，由借款人自行结清原债务</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">06</div>
+        <div class="flow-h">服务费结算</div>
+        <div class="flow-v">按约定收取服务费，明细写进合同，单独列示，不与利息混同</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>50 万置换账</th><th>置换前 · 高息网贷</th><th>置换后 · 银行贷款</th><th>变化</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="nm">年化利率</td>
+            <td class="num">22%</td>
+            <td class="num">3%</td>
+            <td class="ok">成本降 19 个百分点</td>
+          </tr>
+          <tr>
+            <td class="nm">期限 / 还款方式</td>
+            <td>24 期 · 等本等息</td>
+            <td>60 期 · 等额本息</td>
+            <td>拉长期限，拉平月供</td>
+          </tr>
+          <tr>
+            <td class="nm">月供</td>
+            <td class="num">30,000</td>
+            <td class="num">8,984</td>
+            <td class="ok">下降 70%</td>
+          </tr>
+          <tr>
+            <td class="nm">总还款</td>
+            <td class="num">720,000</td>
+            <td class="num">539,061</td>
+            <td class="ok">少还 18 万</td>
+          </tr>
+          <tr>
+            <td class="nm">总利息</td>
+            <td class="num">220,000</td>
+            <td class="num">39,061</td>
+            <td class="ok">利息降 82%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="calc-note" style="margin-top:14px;">
+      测算口径：置换前按网贷常见的<strong>等本等息</strong>（月供 = 本金 ÷ 期数 + 本金 × 月利率），置换后按银行常见的<strong>等额本息</strong>；
+      均为各自产品结构的典型形态，实际以合同为准。<strong>置换不是免费的</strong>——新旧贷款审批期间存在空窗期，
+      银行通常还要看真实收入、资产与征信，未必批得出比原来更好的条件。
+    </div>
+
+    <div class="no-grid" style="margin-top:26px;">
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不承诺放款</h4>
+        <p>"包批""包过""百分百续贷"既超出平台权限，也是 2026 年 9 月 30 日起明令禁止的营销话术。<b>审批权在银行，平台没有任何资格替银行许诺结果。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不垫资</h4>
+        <p>若平台或关联方先行垫款替客户还旧债，本质上就是在放贷。对不特定多数人反复做，触碰<b>非法经营</b>红线；垫资成本最终也只会转嫁给借款人。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不经手资金</h4>
+        <p>新贷款应由银行直接放至客户本人账户，旧债由客户自行结清。<b>平台不经手任何资金收付</b>——这是合规与风控的分界线。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不在授权外展业</h4>
+        <p>2026 年 9 月 30 日起，金融机构和第三方互联网平台之外的组织或个人，不得开展或变相开展金融产品网络营销。<b>发一条贷款广告就可能违法。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>服务费必须明示</h4>
+        <p>2026 年 8 月 1 日起施行的《个人贷款业务明示综合融资成本规定》要求明示综合融资成本，服务费属于必须计入项，<b>不得以咨询费、顾问费等名义变相加价</b>。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不碰客户征信</h4>
+        <p>不得代客提交征信查询授权、不得修改任何资料。<b>资料不实一旦被查，贷款被收回，后果全部由借款人承担</b>，中介也难逃责任。</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>那乾元现在为什么不做这门生意</h4>
+      <ul>
+        <li><b>身份不允许</b>——发起人是央企在职身份，集团 5-8 年规划期内不开公司、不工商注册、不岗中经商，这条红线对所有业务线一视同仁。</li>
+        <li><b>资质不允许</b>——助贷平台的入场券是银行与消费金融公司的合作白名单，个人和未注册主体拿不到这张牌。</li>
+        <li><b>规则不允许</b>——2026 年 9 月 30 日之后，未经金融机构正式授权，任何组织和个人不得开展或变相开展金融产品网络营销。</li>
+        <li><b>所以这一页能做的，是把事情讲清楚</b>——业务怎么跑、账怎么算、钱坑在哪、哪几条线不能碰。<b>等身份和资质都具备的那一天，再谈承接。</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 与兄弟业务线联动 ===== -->
+<section class="content" id="synergy" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">业 务 联 动</div>
+    <h2 class="section-title">这条线和乾元另外几条线怎么接上</h2>
+    <p class="section-sub">
+      助贷本身不是终点，它的真实价值在于：<strong>它是理解资金端的窗口，也是另一条业务线的货源上游</strong>。
+    </p>
+
+    <div class="syn-grid">
+      <div class="syn">
+        <div class="syn-i">🔗</div>
+        <div class="syn-h">通向「不良资产抄底」</div>
+        <div class="syn-v">助贷规模收窄 → 银行零售不良上行 → <b>不良资产供给增加</b>。理解助贷行业，等于理解这批资产是从哪个链条里漏出来的：什么样的客群、什么样的定价、什么样的催收失灵。<b>这直接决定了抄底时怎么定价、怎么分拣。</b></div>
+      </div>
+      <div class="syn">
+        <div class="syn-i">💳</div>
+        <div class="syn-h">通向「投融资主业」</div>
+        <div class="syn-v">找钱这件事，绕不开银行与持牌机构的口径。<b>知道资金方在意什么（合规、定价、额度、风险定价），才知道自己以什么条件去融</b>。助贷是资金端最直接的一堂观察课。</div>
+      </div>
+      <div class="syn">
+        <div class="syn-i">📈</div>
+        <div class="syn-h">通向「信用飞轮」</div>
+        <div class="syn-v">5-8 年规划期内，乾元要做的第一件事是<b>把自己的信用记录修干净、把负债结构调好</b>。这件事本身就是理解金融体系的最好练习——先把自己算明白，才有资格替别人算账。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5-8 年规划 ===== -->
+<section class="content" id="plan">
+  <div class="container">
+    <div class="section-tag">5-8 年 规 划</div>
+    <h2 class="section-title">这条线按三个阶段走</h2>
+    <p class="section-sub">
+      和集团其他业务线同一个节奏：<strong>先研究、再试水、最后才谈落地</strong>。
+    </p>
+
+    <div class="card-grid cols-3" style="margin-top: 24px;">
+      <div class="stage-card">
+        <div class="stage">🌱 5-6 年 · 只读不算</div>
+        <h4>把规则读透，把账算清</h4>
+        <p>把三道新规逐条拆成"对谁有影响、怎么落地"；把综合成本的三个口径写成能复用的测算表；把借款人的坑整理成一份可对外的避坑指南。<strong>阶段产出：知识，不含业务。</strong></p>
+      </div>
+      <div class="stage-card">
+        <div class="stage">🌿 7 年 · 试技术服务</div>
+        <h4>用小项目验证风控能力</h4>
+        <p>以合作方或顾问身份，参与真实项目的风控模型与获客筛选工作，验证方法论而不是验证规模。<strong>全程不出资、不审批、不承诺增信。</strong></p>
+      </div>
+      <div class="stage-card">
+        <div class="stage">🌳 8 年后 · 谈落地</div>
+        <h4>找到合规主体再说</h4>
+        <p>退休或找到合规合伙人后，才评估"要不要做、怎么做、用什么主体做"。届时优先考虑<b>技术服务型路径</b>；涉及资金与增信的路径，除非有持牌主体，否则一律不做。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 内容边界 ===== -->
+<section class="content" id="boundary" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">内 容 边 界</div>
+    <h2 class="section-title">这一页刻意没写什么</h2>
+    <p class="section-sub">把话说清楚，比把话说满更重要。以下内容，即便我们将来具备资质与能力，也不打算放在这个页面上。</p>
+
+    <div class="note-box">
+      <ul>
+        <li><b>没有贷款产品、没有额度表、没有利率表</b>——一旦挂上具体产品，这个页面就变成了营销页面，而 2026 年 9 月 30 日起，个人和未获授权的机构没有资格做这件事。</li>
+        <li><b>没有申请入口、没有"帮你申请"、没有代客操作</b>——这一页是研究与科普，不是展业。</li>
+        <li><b>没有资金方名单与具体机构名称</b>——名单由银行官方披露，我们转述规则，不替任何机构背书，也不做合作暗示。</li>
+        <li><b>没有收益承诺、没有"月入多少"的测算</b>——助贷新规下这门生意的利润空间正在快速收窄，任何收益测算都是误导。</li>
+        <li><b>没有话术模板、没有转化技巧、没有拓客方法</b>——需要这些的人，多半正站在法律红线的另一边。</li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <h4>如果你想继续往下看</h4>
+      <ul>
+        <li><b>监管原文</b>　去国家金融监督管理总局官网查"互联网助贷"与"个人贷款业务明示综合融资成本规定"，原文比任何解读都准。</li>
+        <li><b>知识课</b>　<a href="loan-guide.html">乾元助贷知识课</a>——把网贷和银行的钱、账、征信摊开算一遍，12 张表都可复算。</li>
+        <li><b>白名单</b>　各银行官网与 App 都有合作机构名单披露入口，这是判断一个平台是否合规的第一手依据。</li>
+        <li><b>要借钱</b>　请走持牌机构的官方渠道，签合同前把综合成本要一份书面明细。</li>
+        <li><b>要谈业务合作</b>　可以邮件联系集团业务邮箱 <a href="mailto:qygc@163.com?subject=助贷业务线交流">qygc@163.com</a>，说明机构名称与合作方向。<b>该邮箱仅用于机构合作与研究讨论，不受理任何借款咨询与贷款申请。</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 兄弟公司 ===== -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <a href="global.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元出海</div></a>
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">🟡 业务</div><div class="sl-name">乾元量化</div></a>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+      <div class="sibling-link sibling-link-quant" style="grid-column: span 2;">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="loan-assist.html" style="background: rgba(38,166,154,0.22); color:#4DB6AC;">🏦 助贷业务线</a>
+          <a href="loan-guide.html" style="background: rgba(38,166,154,0.22); color:#4DB6AC;">📖 助贷知识课</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">乾元助贷业务线</strong> · 乾元投融资子公司旗下</p>
+    <p><a href="invest.html">← 乾元投融资子公司</a> · <a href="loan-guide.html">📖 助贷知识课</a> · <a href="index.html">← 乾元资本集团主站</a></p>
+    <p>© 2026 乾元资本 · 本页为业务研究与知识科普，不受理贷款申请、不发布贷款广告、不撮合资金</p>
+    <p>本网站为个人博客性质，不构成投资建议、不构成贷款推荐或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
