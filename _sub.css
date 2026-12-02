@@ -743,6 +743,36 @@ section { padding: 60px 0; }
   background: rgba(0, 0, 0, 0.18);
 }
 
+/* === 兄弟链接 · 出海集群的子链接 === */
+.sibling-link-global .sl-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.sibling-link-global .sl-subs a {
+  font-size: 11px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.2s;
+}
+.sibling-link-global .sl-subs a:hover {
+  background: var(--brand-dim);
+  color: var(--brand-light);
+}
+.sibling-link-global {
+  background: rgba(15, 45, 77, 0.5);
+  border-color: var(--border);
+  cursor: default;
+}
+.sibling-link-global:hover { border-color: var(--brand); }
+
 /* === 响应式 === */
 @media (max-width: 900px) {
   .nav-menu { display: none; }
