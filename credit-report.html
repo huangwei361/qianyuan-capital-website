@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>征信专栏 · 个人征信与企业征信的结构、风险维度与修复路径 · 乾元投融资子公司</title>
+  <meta name="description" content="乾元资本集团旗下 乾元投融资 · 征信专栏：个人信用报告与企业征信报告怎么读、机器先看的十类风险维度、流水可算的六项指标、补真实证据的修复路径与三个月复核节奏，以及我们明确不做的四件事">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #90A4AE;
+      --brand-light: #B1BFC6;
+      --brand-dim: rgba(144, 164, 174, 0.15);
+    }
+    /* 报告分区三卡 */
+    .prep-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px;
+    }
+    .prep {
+      padding: 20px 22px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .prep-n {
+      font-size: 11px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 8px;
+    }
+    .prep-h { font-size: 15px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .prep-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+    /* 表格 */
+    .case-summary {
+      margin: 26px 0 6px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .case-summary table {
+      width: 100%; border-collapse: collapse; min-width: 720px;
+    }
+    .case-summary th {
+      background: rgba(15, 45, 77, 0.95);
+      color: var(--brand); font-size: 12px; font-weight: 800;
+      text-align: left; padding: 12px 14px; letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .case-summary td {
+      padding: 11px 14px; font-size: 12.5px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(144, 164, 174, 0.12); line-height: 1.65;
+    }
+    .case-summary tr:last-child td { border-bottom: none; }
+    .case-summary td.nm { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .case-summary td.num { font-family: Consolas, Menlo, monospace; color: #C9B06A; white-space: nowrap; }
+    /* 等级徽章 */
+    .verdict {
+      display: inline-block; padding: 2px 9px; border-radius: 20px;
+      font-size: 11px; font-weight: 800; white-space: nowrap; letter-spacing: 0.5px;
+    }
+    .v-no   { background: rgba(122,42,42,0.35);  color: #EF9A9A; border: 1px solid rgba(229,115,115,0.45); }
+    .v-mid  { background: rgba(184,134,11,0.22); color: #E0B94A; border: 1px solid rgba(184,134,11,0.45); }
+    .v-ok   { background: rgba(30,110,84,0.30);  color: #7FD1AE; border: 1px solid rgba(80,190,150,0.45); }
+    .v-info { background: rgba(63,81,181,0.28);  color: #9FB0F0; border: 1px solid rgba(120,140,220,0.45); }
+    /* 不做的红线 */
+    .no-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px;
+    }
+    .no-item {
+      padding: 20px;
+      background: rgba(122, 42, 42, 0.20);
+      border: 1px solid rgba(229, 115, 115, 0.35);
+      border-radius: 10px;
+    }
+    .no-item h4 { font-size: 14.5px; font-weight: 800; color: #EF9A9A; margin-bottom: 8px; }
+    .no-item p { font-size: 12.5px; color: var(--text-dim); line-height: 1.6; }
+    .no-x { font-size: 22px; margin-bottom: 8px; }
+    /* 边界声明 */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85;
+      padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    /* 图示 */
+    .figure {
+      margin-top: 30px; padding: 24px 26px;
+      background: rgba(10, 37, 64, 0.42);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .figure-title {
+      font-size: 13px; color: var(--brand); letter-spacing: 3px;
+      margin-bottom: 16px; text-align: center; font-weight: 700;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .figure-cap {
+      margin-top: 14px; font-size: 12.5px; color: var(--text-dim);
+      line-height: 1.75; text-align: center;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+    .fig-scroll { overflow-x: auto; }
+    @media (max-width: 900px) {
+      .prep-grid { grid-template-columns: 1fr 1fr; }
+      .no-grid { grid-template-columns: 1fr 1fr; }
+      .figure { padding: 18px 12px 14px; }
+      .figure-title { letter-spacing: 1px; }
+    }
+    @media (max-width: 560px) {
+      .prep-grid { grid-template-columns: 1fr; }
+      .no-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%2390A4AE'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>信</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="invest.html" class="brand">
+      <div class="brand-mark">信</div>
+      <span>乾元投融资 · 征信专栏</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#struct">报告结构</a></li>
+      <li><a href="#risk">风险维度</a></li>
+      <li><a href="#flow">流水指标</a></li>
+      <li><a href="#fix">修复路径</a></li>
+      <li><a href="#settle">结清减负</a></li>
+      <li><a href="#rules">不做什么</a></li>
+      <li><a href="#link">投融资接口</a></li>
+      <li><a href="invest.html" class="back-link">← 投融资主业</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团 · 乾元投融资子公司 · 征信研究 · 专栏</div>
+    <h1>
+      <span class="hl">征信专栏</span>
+      <span class="sm">个人征信 · 企业征信 · 信用资产</span>
+    </h1>
+    <p class="hero-sub">
+      征信报告不是用来"查"的，是用来"看"的。<br>
+      银行看的从来不只是"有没有逾期"，而是<strong>钱是怎么流动的、证据能不能核验</strong>。<br>
+      这一篇把报告的结构、机器先看的维度、流水可算的指标和补真实证据的路径，摊开讲清楚。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">10 类</div><div class="lbl">机器先看的风险维度</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">6 项</div><div class="lbl">流水可算指标</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">4 项</div><div class="lbl">补真实证据的动作</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">3 个月</div><div class="lbl">一轮养护与复核</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 报告结构 ===== -->
+<section class="content" id="struct">
+  <div class="container">
+    <div class="section-tag">报 告 结 构</div>
+    <h2 class="section-title">征信报告怎么读：先分三层</h2>
+    <p class="section-sub">
+      个人信用报告与企业征信报告长得不一样，但被阅读的逻辑是同一套：<br>
+      <strong style="color:#B1BFC6;">第一层是事实，第二层是结构，第三层才是判断。</strong>
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">报 告 的 三 层 读 法</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 372" role="img" aria-label="征信报告的三层读法：事实层、结构层、判断层">
+        <defs>
+          <marker id="arwX1" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+
+          <text x="46" y="80" fill="#8FA6B8" font-size="12" font-weight="800" letter-spacing="2">第 一 层</text>
+          <text x="46" y="98" fill="#7E93A4" font-size="11">事 实</text>
+          <text x="46" y="210" fill="#8FA6B8" font-size="12" font-weight="800" letter-spacing="2">第 二 层</text>
+          <text x="46" y="228" fill="#7E93A4" font-size="11">结 构</text>
+          <text x="46" y="326" fill="#8FA6B8" font-size="12" font-weight="800" letter-spacing="2">第 三 层</text>
+          <text x="46" y="344" fill="#7E93A4" font-size="11">判 断</text>
+
+          <!-- 第一层 -->
+          <rect x="130" y="54" width="196" height="72" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(144,164,174,0.30)"/>
+          <text x="228" y="82" fill="#E8EEF5" font-size="13.5" font-weight="700" text-anchor="middle">基础信息与主体</text>
+          <text x="228" y="104" fill="#9FB3C2" font-size="11.5" text-anchor="middle">身份 · 资质 · 联系方式</text>
+
+          <rect x="348" y="54" width="196" height="72" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(144,164,174,0.30)"/>
+          <text x="446" y="82" fill="#E8EEF5" font-size="13.5" font-weight="700" text-anchor="middle">信贷账户明细</text>
+          <text x="446" y="104" fill="#9FB3C2" font-size="11.5" text-anchor="middle">授信 · 已用 · 余额 · 五级分类</text>
+
+          <rect x="566" y="54" width="196" height="72" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(144,164,174,0.30)"/>
+          <text x="664" y="82" fill="#E8EEF5" font-size="13.5" font-weight="700" text-anchor="middle">逾期与透支汇总</text>
+          <text x="664" y="104" fill="#9FB3C2" font-size="11.5" text-anchor="middle">账户类型 · 历史逾期笔数</text>
+
+          <rect x="784" y="54" width="196" height="72" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(144,164,174,0.30)"/>
+          <text x="882" y="82" fill="#E8EEF5" font-size="13.5" font-weight="700" text-anchor="middle">公共信息</text>
+          <text x="882" y="104" fill="#9FB3C2" font-size="11.5" text-anchor="middle">查询记录 · 担保 · 公积金</text>
+
+          <line x1="530" y1="132" x2="530" y2="166" stroke="#D4AF37" stroke-width="2" marker-end="url(#arwX1)"/>
+
+          <!-- 第二层 -->
+          <rect x="130" y="176" width="196" height="80" rx="9" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.42)"/>
+          <text x="228" y="206" fill="#D4AF37" font-size="13.5" font-weight="700" text-anchor="middle">身份与资质</text>
+          <text x="228" y="228" fill="#C9B06A" font-size="11.5" text-anchor="middle">能不能被银行认</text>
+          <text x="228" y="246" fill="#9FB3C2" font-size="10.5" text-anchor="middle">科技型 · 高企 · 专精特新</text>
+
+          <rect x="348" y="176" width="196" height="80" rx="9" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.42)"/>
+          <text x="446" y="206" fill="#D4AF37" font-size="13.5" font-weight="700" text-anchor="middle">负债与额度</text>
+          <text x="446" y="228" fill="#C9B06A" font-size="11.5" text-anchor="middle">还能借多少</text>
+          <text x="446" y="246" fill="#9FB3C2" font-size="10.5" text-anchor="middle">授信总额 − 已用</text>
+
+          <rect x="566" y="176" width="196" height="80" rx="9" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.42)"/>
+          <text x="664" y="206" fill="#D4AF37" font-size="13.5" font-weight="700" text-anchor="middle">履约与逾期</text>
+          <text x="664" y="228" fill="#C9B06A" font-size="11.5" text-anchor="middle">说话算不算数</text>
+          <text x="664" y="246" fill="#9FB3C2" font-size="10.5" text-anchor="middle">结清 · 展期 · 代偿</text>
+
+          <rect x="784" y="176" width="196" height="80" rx="9" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.42)"/>
+          <text x="882" y="206" fill="#D4AF37" font-size="13.5" font-weight="700" text-anchor="middle">流水与交易结构</text>
+          <text x="882" y="228" fill="#C9B06A" font-size="11.5" text-anchor="middle">钱是怎么走的</text>
+          <text x="882" y="246" fill="#9FB3C2" font-size="10.5" text-anchor="middle">机器风险标签在这里</text>
+
+          <line x1="530" y1="262" x2="530" y2="296" stroke="#D4AF37" stroke-width="2" marker-end="url(#arwX1)"/>
+
+          <!-- 第三层 -->
+          <rect x="130" y="306" width="850" height="58" rx="11" fill="rgba(30,110,84,0.24)" stroke="rgba(80,190,150,0.48)"/>
+          <text x="555" y="330" fill="#7FD1AE" font-size="14" font-weight="800" text-anchor="middle">前 两 层 是 事 实 与 结 构 ， 第 三 层 才 是 判 断</text>
+          <text x="555" y="352" fill="#9FB3C2" font-size="12" text-anchor="middle">银行真正要回答的问题是：还 得 不 还 得 起 、 敢 不 敢 给 额 度</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">绝大多数人只读了第一层。<b>真正决定额度的是第二层</b>——尤其是右下角那一格：流水与交易结构。</div>
+    </div>
+
+    <div class="prep-grid">
+      <div class="prep">
+        <div class="prep-n">0 1</div>
+        <div class="prep-h">个人信用报告</div>
+        <div class="prep-v">
+          主体是自然人。看的是：<strong>身份与在贷账户</strong>、<strong>历史逾期</strong>、<strong>流水结构</strong>、<strong>对外担保与查询记录</strong>。<br><br>
+          银行给个人信用贷时，核心是「收入能不能覆盖在贷余额」与「流水是不是真的」。
+        </div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">0 2</div>
+        <div class="prep-h">企业征信报告</div>
+        <div class="prep-v">
+          主体是企业。看的是：<strong>经营状态</strong>、<strong>对外投资与担保</strong>、<strong>行政处罚与司法涉诉</strong>、<strong>上下游应收应付</strong>。<br><br>
+          企业贷看的是「主体现状」，所以<strong>企业的资质、营收、资产要在企业身上，而不是只在老板身上</strong>。
+        </div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">0 3</div>
+        <div class="prep-h">这一页在做什么</div>
+        <div class="prep-v">
+          我们把报告读法、<strong>机器先看的风险维度</strong>、<strong>流水可算的指标</strong>和<strong>补真实证据的路径</strong>整理成一套可复用的方法。<br><br>
+          <strong style="color:#EF9A9A;">目的是把负向标签从自己的报告里清掉，不是教人把数字做好看。</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>先说清楚三件事</h4>
+      <ul>
+        <li><strong>征信报告由持牌机构出具、通过官方渠道查询</strong>；本页不提供查询通道，不提供"修复服务"，不承诺任何结果</li>
+        <li><strong>页内数值全部是公开示例样本</strong>（来自课程口径的报告样张），用于解释指标的算法与含义，<strong>不代表任何具体主体的征信状况</strong></li>
+        <li><strong>任何"代查""代还""包装流水""买壳换资质"的路子，本页一概不讲、也不接</strong>——详见下方「我们不做的」</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 风险维度 ===== -->
+<section class="content" id="risk" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">风 险 维 度</div>
+    <h2 class="section-title">机器先看的，是这十个维度</h2>
+    <p class="section-sub">
+      现在的征信分析工具，会按固定规则把报告里的流水扫一遍，打上结构化标签。<br>
+      <strong style="color:#B1BFC6;">银行系统先看这些，再看人。</strong>
+    </p>
+
+    <div class="case-summary">
+      <table>
+        <thead>
+          <tr><th style="width:40px;">#</th><th style="width:188px;">风险维度</th><th style="width:76px;">等级</th><th>系统判语（示例样本）</th><th style="width:236px;">它真正在问什么</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="nm">1</td><td class="nm">同额重复交易风险</td><td><span class="verdict v-mid">中性</span></td><td>收入金额 500.00 元在 7 天内重复 3 次，存在明显同额重复交易</td><td>你的收入是不是真的？同一笔生意怎么会同额出现这么多次</td></tr>
+          <tr><td class="nm">2</td><td class="nm">归集后分发风险</td><td><span class="verdict v-no">高危</span></td><td>发现 5 次归集后分发模式匹配，高频归集后分发，疑似代收代付或资金归集行为</td><td>这个账户是不是在替别人收钱</td></tr>
+          <tr><td class="nm">3</td><td class="nm">分散流入集中流出风险</td><td><span class="verdict v-no">高危</span></td><td>发现 31 次分散流入后集中流出匹配，高频分散流入集中流出，疑似资金归集或洗钱行为</td><td>钱是不是从多个口子进、从一个口子出</td></tr>
+          <tr><td class="nm">4</td><td class="nm">结息偏低风险</td><td><span class="verdict v-mid">中性</span></td><td>结息偏离度 11.6%，实际结息明显低于预期</td><td>计息口径与减免是否正常，有无少还</td></tr>
+          <tr><td class="nm">5</td><td class="nm">收支失衡风险</td><td><span class="verdict v-mid">中性</span></td><td>收支比 1.0014，支出占收入 100.1%</td><td>赚的钱够不够自己花，还剩不剩得下</td></tr>
+          <tr><td class="nm">6</td><td class="nm">疑似异常归集账户风险</td><td><span class="verdict v-mid">中性</span></td><td>命中 2 项异常归集关联指标，归集账户特征较明显</td><td>这个账户的角色是不是"中转站"</td></tr>
+          <tr><td class="nm">7</td><td class="nm">疑似异常分发账户风险</td><td><span class="verdict v-mid">中性</span></td><td>命中 2 项异常分发关联指标，分发账户特征较明显</td><td>这个账户是不是在"往外派钱"</td></tr>
+          <tr><td class="nm">8</td><td class="nm">低余额沉淀风险</td><td><span class="verdict v-ok">优良</span></td><td>余额沉淀比 145.8%，月均余额 11995.35 元，资金沉淀充足</td><td>钱进来以后待得住吗（这是好标签）</td></tr>
+          <tr><td class="nm">9</td><td class="nm">对手方异常分散风险</td><td><span class="verdict v-ok">优良</span></td><td>个人账户，对手分散率 3.4%（2 个对手 / 59 笔），交易对手集中，结构正常</td><td>客户是真实存在的老客户吗</td></tr>
+          <tr><td class="nm">10</td><td class="nm">收入来源不稳定风险</td><td><span class="verdict v-info">低风险</span></td><td>月收入波动为中风险，但对手重合度 80.0%，延续性较好</td><td>收入是持续的还是一波一波的</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <h4>读这张表的三个要点</h4>
+      <ul>
+        <li><strong>标签是"结构描述"，不是"道德判断"</strong>：同额重复不必然是坏事（小微企业的代发、结算本来就会同额），系统只是把它标出来等你去解释</li>
+        <li><strong>高危标签集中在"账户角色"上</strong>：归集后分发、分散流入集中流出，指向的是代收代付与资金归集——<strong>这类风险来自业务模式本身，不是靠改数字能消掉的</strong>，只能靠调整账户用途与业务归口</li>
+        <li><strong>良性标签（沉淀、对手集中）同样重要</strong>：银行不只看扣分项，也看加分项——沉淀比与对手重合度是"经营性"的两个最硬证据</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 流水指标 ===== -->
+<section class="content" id="flow">
+  <div class="container">
+    <div class="section-tag">流 水 指 标</div>
+    <h2 class="section-title">流水的质量，可以用六个数算出来</h2>
+    <p class="section-sub">
+      银行不看"流水多少"，看"流水的结构"。下面六个指标都能自己算，<br>
+      <strong style="color:#B1BFC6;">算一遍，就知道自己的报告长什么样。</strong>
+    </p>
+
+    <div class="case-summary">
+      <table>
+        <thead>
+          <tr><th style="width:40px;">#</th><th style="width:172px;">指标</th><th style="width:300px;">算法</th><th>好区间意味着什么</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="nm">1</td><td class="nm">收入月均流水</td><td class="num">收入总额 ÷ 记账月数</td><td>稳定的月均收入，是营收贷额度的基数</td></tr>
+          <tr><td class="nm">2</td><td class="nm">余额沉淀比</td><td class="num">平均余额 ÷ 月均流水</td><td>钱进来待得住；沉淀比高说明账户是经营主账户</td></tr>
+          <tr><td class="nm">3</td><td class="nm">收支比</td><td class="num">支出累计 ÷ 收入总额</td><td>长期大于 1 说明入不敷出，经营在靠借新还旧</td></tr>
+          <tr><td class="nm">4</td><td class="nm">对手分散率</td><td class="num">对手个数 ÷ 交易笔数</td><td>对手集中说明客户是真实的老客户；过于分散反而可疑</td></tr>
+          <tr><td class="nm">5</td><td class="nm">同额重复频率</td><td class="num">同额笔数 ÷ 周期天数</td><td>同一金额反复出现，是机器最容易抓到的特征</td></tr>
+          <tr><td class="nm">6</td><td class="nm">快进快出匹配占比</td><td class="num">匹配金额 ÷ 总金额</td><td>当天进当天出，会被直接判定为资金过手</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">流 水 报 告 的 六 个 切 面</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 404" role="img" aria-label="流水质量的六个可算指标与它们在征信报告中的位置">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+
+          <text x="500" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2" text-anchor="middle">同 一 份 流 水 ， 机 器 从 六 个 角 度 看 它</text>
+
+          <!-- 第一行 -->
+          <rect x="32" y="46" width="300" height="120" rx="11" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="52" y="74" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">0 1</text>
+          <text x="52" y="100" fill="#E8EEF5" font-size="15" font-weight="800">收入月均流水</text>
+          <text x="52" y="124" fill="#C9B06A" font-size="11.5" font-family="Consolas, Menlo, monospace">收入总额 ÷ 记账月数</text>
+          <text x="52" y="148" fill="#9FB3C2" font-size="11.5">例：8 913.68 元 / 月</text>
+
+          <rect x="350" y="46" width="300" height="120" rx="11" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="370" y="74" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">0 2</text>
+          <text x="370" y="100" fill="#E8EEF5" font-size="15" font-weight="800">余额沉淀比</text>
+          <text x="370" y="124" fill="#C9B06A" font-size="11.5" font-family="Consolas, Menlo, monospace">平均余额 ÷ 月均流水</text>
+          <text x="370" y="148" fill="#9FB3C2" font-size="11.5">例：145.8% ／ 1.2%（后者为高危）</text>
+
+          <rect x="668" y="46" width="300" height="120" rx="11" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="688" y="74" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">0 3</text>
+          <text x="688" y="100" fill="#E8EEF5" font-size="15" font-weight="800">收支比</text>
+          <text x="688" y="124" fill="#C9B06A" font-size="11.5" font-family="Consolas, Menlo, monospace">支出累计 ÷ 收入总额</text>
+          <text x="688" y="148" fill="#9FB3C2" font-size="11.5">例：1.0014（支出占收入 100.1%）</text>
+
+          <!-- 第二行 -->
+          <rect x="32" y="186" width="300" height="120" rx="11" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="52" y="214" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">0 4</text>
+          <text x="52" y="240" fill="#E8EEF5" font-size="15" font-weight="800">对手分散率</text>
+          <text x="52" y="264" fill="#C9B06A" font-size="11.5" font-family="Consolas, Menlo, monospace">对手个数 ÷ 交易笔数</text>
+          <text x="52" y="288" fill="#9FB3C2" font-size="11.5">例：3.4%（2 个对手 / 59 笔）</text>
+
+          <rect x="350" y="186" width="300" height="120" rx="11" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="370" y="214" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">0 5</text>
+          <text x="370" y="240" fill="#E8EEF5" font-size="15" font-weight="800">同额重复频率</text>
+          <text x="370" y="264" fill="#C9B06A" font-size="11.5" font-family="Consolas, Menlo, monospace">同额笔数 ÷ 周期天数</text>
+          <text x="370" y="288" fill="#9FB3C2" font-size="11.5">例：500.00 元在 7 天内重复 3～6 次</text>
+
+          <rect x="668" y="186" width="300" height="120" rx="11" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="688" y="214" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">0 6</text>
+          <text x="688" y="240" fill="#E8EEF5" font-size="15" font-weight="800">快进快出匹配占比</text>
+          <text x="688" y="264" fill="#C9B06A" font-size="11.5" font-family="Consolas, Menlo, monospace">匹配金额 ÷ 总金额</text>
+          <text x="688" y="288" fill="#9FB3C2" font-size="11.5">例：213 笔快进快出匹配</text>
+
+          <!-- 结论 -->
+          <rect x="32" y="326" width="936" height="62" rx="11" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.40)"/>
+          <text x="500" y="352" fill="#D4AF37" font-size="13.5" font-weight="800" text-anchor="middle">六 个 指 标 里 ， 「 沉 淀 比 」 和 「 对 手 集 中 度 」 是 最 难 伪 造 的 两 个</text>
+          <text x="500" y="376" fill="#9FB3C2" font-size="12" text-anchor="middle">因为它们只能靠真实经营慢慢长出来——这也正是「补真实证据」这条路成立的底层原因</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">可造的数字很多，<b>造不出的只有沉淀与对手</b>——所以我们把力气花在经营上，不花在报表上。</div>
+    </div>
+
+    <div class="note-box">
+      <h4>一个必须分清的概念</h4>
+      <ul>
+        <li><strong>「流水养护」这个词有两种意思</strong>：一种是把真实经营做扎实、补齐凭证；一种是把流水人为做漂亮。<strong>本页只讲前一种</strong></li>
+        <li>前者是<strong>补证据</strong>——真实资产证明、社保公积金记录、科创资质、知识产权，每一项都可核验；后者是<strong>造数据</strong>，风险标签只会越补越多</li>
+        <li><strong>判断标准很简单：这条流水能不能说清楚"是谁、为什么、凭什么"</strong>。说不清楚就别放进经营账户</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 修复路径 ===== -->
+<section class="content" id="fix" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">修 复 路 径</div>
+    <h2 class="section-title">征信是补出来的，不是修出来的</h2>
+    <p class="section-sub">
+      系统标签不能被"修复"，能被修复的只有<strong>支撑这些标签的真实证据</strong>。<br>
+      补齐证据，标签会自己降下去；<strong style="color:#B1BFC6;">补不出来的东西，再包装也留痕迹。</strong>
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">一 轮 养 护 的 节 奏 与 动 作</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 412" role="img" aria-label="征信养护的三个月节奏、四个补证动作与预期效果">
+        <defs>
+          <marker id="arwY1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+
+          <text x="500" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2" text-anchor="middle">第 1 个 月 执 行 · 第 3 个 月 复 核 · 第 6 个 月 再 评 估</text>
+
+          <!-- 时间轴 -->
+          <rect x="32" y="46" width="936" height="84" rx="12" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.30)"/>
+          <line x1="120" y1="88" x2="880" y2="88" stroke="#D4AF37" stroke-width="1.8" opacity="0.75"/>
+          <circle cx="170" cy="88" r="7" fill="#D4AF37"/>
+          <circle cx="500" cy="88" r="7" fill="#D4AF37"/>
+          <circle cx="830" cy="88" r="7" fill="#D4AF37"/>
+          <text x="170" y="72" fill="#D4AF37" font-size="13" font-weight="800" text-anchor="middle">第 1 个月</text>
+          <text x="170" y="116" fill="#9FB3C2" font-size="11.5" text-anchor="middle">开始执行 · 材料即时归档</text>
+          <text x="500" y="72" fill="#D4AF37" font-size="13" font-weight="800" text-anchor="middle">第 3 个月</text>
+          <text x="500" y="116" fill="#9FB3C2" font-size="11.5" text-anchor="middle">复核</text>
+          <text x="830" y="72" fill="#D4AF37" font-size="13" font-weight="800" text-anchor="middle">第 6 个月</text>
+          <text x="830" y="116" fill="#9FB3C2" font-size="11.5" text-anchor="middle">再评估国有大行低息产品</text>
+
+          <!-- 四个动作 -->
+          <rect x="32" y="152" width="222" height="132" rx="11" fill="rgba(10,37,64,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="52" y="180" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">动 作 0 1</text>
+          <text x="52" y="204" fill="#E8EEF5" font-size="14" font-weight="800">补真实资产证明</text>
+          <text x="52" y="228" fill="#9FB3C2" font-size="11.5">房产 · 车产 · 本行理财等</text>
+          <text x="52" y="252" fill="#7FD1AE" font-size="11.5">补的是：资产维度</text>
+          <text x="52" y="272" fill="#7FD1AE" font-size="11.5">作用：提高行内评分</text>
+
+          <rect x="270" y="152" width="222" height="132" rx="11" fill="rgba(10,37,64,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="290" y="180" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">动 作 0 2</text>
+          <text x="290" y="204" fill="#E8EEF5" font-size="14" font-weight="800">授权社保与公积金</text>
+          <text x="290" y="228" fill="#9FB3C2" font-size="11.5">连续缴纳记录</text>
+          <text x="290" y="252" fill="#7FD1AE" font-size="11.5">补的是：稳定性与还款能力</text>
+          <text x="290" y="272" fill="#7FD1AE" font-size="11.5">作用：让收入可核验</text>
+
+          <rect x="508" y="152" width="222" height="132" rx="11" fill="rgba(10,37,64,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="528" y="180" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">动 作 0 3</text>
+          <text x="528" y="204" fill="#E8EEF5" font-size="14" font-weight="800">补齐科创资质</text>
+          <text x="528" y="228" fill="#9FB3C2" font-size="11.5">专精特新 · 科技型中小企业</text>
+          <text x="528" y="252" fill="#7FD1AE" font-size="11.5">补的是：主体加分</text>
+          <text x="528" y="272" fill="#7FD1AE" font-size="11.5">作用：把资质做成加分项</text>
+
+          <rect x="746" y="152" width="222" height="132" rx="11" fill="rgba(10,37,64,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="766" y="180" fill="#D4AF37" font-size="11" font-weight="800" letter-spacing="2">动 作 0 4</text>
+          <text x="766" y="204" fill="#E8EEF5" font-size="14" font-weight="800">补知识产权材料</text>
+          <text x="766" y="228" fill="#9FB3C2" font-size="11.5">发明专利 · 软著</text>
+          <text x="766" y="252" fill="#EF9A9A" font-size="11.5">不能仅以商标替代</text>
+          <text x="766" y="272" fill="#7FD1AE" font-size="11.5">补的是：科技属性</text>
+
+          <!-- 效果 -->
+          <rect x="32" y="304" width="936" height="88" rx="12" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.45)"/>
+          <text x="500" y="332" fill="#7FD1AE" font-size="13.5" font-weight="800" text-anchor="middle">预 期 效 果 ： 形 成 连 续 、 真 实 、 可 识 别 的 经 营 流 水</text>
+          <text x="500" y="356" fill="#9FB3C2" font-size="12" text-anchor="middle">提高资金沉淀与银行认可度；补齐可验证的资产、社保公积金与企业加分证据</text>
+          <text x="500" y="378" fill="#C9B06A" font-size="11.5" text-anchor="middle">「真实」和「可识别」是关键词——只有能被第三方核验的流水，才算银行认的流水</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">四个动作<b>都是补证据</b>，没有一项是改数据。这是整件事唯一可行的路径。</div>
+    </div>
+
+    <div class="note-box">
+      <h4>执行上的三条纪律</h4>
+      <ul>
+        <li><strong>先补真实性，再谈优化</strong>：逾期与关注类记录是硬伤，优先处理；交易结构（归集、分发、快进快出）属于业务模式问题，只能靠账户用途归口和业务整改</li>
+        <li><strong>材料即时归档</strong>：补进来的每一项资产凭证、社保公积金记录、资质证书、专利软著，都要有可追溯的归档位置——<strong>三个月后复核时拿不出原件，等于没补</strong></li>
+        <li><strong>不做"修复承诺"</strong>：本页与我们的任何服务，都不承诺消除任何标签、不承诺通过任何审批、不承诺放款结果</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 结清减负 ===== -->
+<section class="content" id="settle">
+  <div class="container">
+    <div class="section-tag">结 清 与 减 负</div>
+    <h2 class="section-title">在补之前，先把该结的结掉</h2>
+    <p class="section-sub">
+      报告上每一个未结清的账户，都是一笔占额度的负债。<br>
+      <strong style="color:#B1BFC6;">该结的结清，是在给未来的自己腾额度。</strong>
+    </p>
+
+    <div class="prep-grid">
+      <div class="prep">
+        <div class="prep-n">0 1</div>
+        <div class="prep-h">第一步 · 清单化</div>
+        <div class="prep-v">
+          把报告里<strong>全部在贷账户</strong>列成一张清单：机构、类型、余额、月供、是否逾期、结清需要什么。<br><br>
+          要点：<strong>账户数量本身就是一个维度</strong>——散落在多家机构的多个小额账户，往往比一笔大额更影响评分。
+        </div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">0 2</div>
+        <div class="prep-h">第二步 · 按成本排</div>
+        <div class="prep-v">
+          按<strong>综合年化成本</strong>从高到低排序，优先处理高息的；同时算清结清后释放的额度。<br><br>
+          要点：<strong>结清高成本负债</strong>同时做两件事——降负债率、腾出授信空间，这比多借一笔更划算。
+        </div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">0 3</div>
+        <div class="prep-h">第三步 · 留痕与冻结</div>
+        <div class="prep-v">
+          结清后<strong>索取结清证明</strong>并归档；短期不再新增非必要的查询与申请。<br><br>
+          要点：<strong>频繁的贷款申请会在报告里留下查询记录</strong>，短期内密集申请会影响审批结论——<strong>先把信用做稳，再去申请额度</strong>。
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>关于"结清技巧"这类内容</h4>
+      <ul>
+        <li>课程口径里有一节讲各机构的结清方式与手续费差异。<strong>本页不列具体机构名单、客服电话与产品清单</strong>——这类清单随时间失效，也会让读者误以为"换个渠道结清就能修好征信"</li>
+        <li><strong>结清只解决"负债"这一维</strong>，不解决"流水结构"这一维。真正影响额度的是两者一起：<strong>负债降下来 + 流水补上去</strong></li>
+        <li>如果你需要逐笔核对，<strong>以本人征信报告原件与对应机构的官方渠道为准</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 不做什么 ===== -->
+<section class="content" id="rules" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">我 们 不 做 的</div>
+    <h2 class="section-title">这一页最想说明白的事</h2>
+    <p class="section-sub">
+      征信修复这个话题上，最热闹的恰恰是<strong>最不该做的那几条路</strong>。<br>
+      我们把它们写在前面，是因为<strong style="color:#B1BFC6;">不做，才是这个专栏真正的内容。</strong>
+    </p>
+
+    <div class="no-grid">
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做包装流水</h4>
+        <p>不虚增交易、不回款走账、不做代收代付、不做资金归集。流水必须由真实交易形成，且能说清楚是谁、为什么、凭什么。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不碰同额与快进快出</h4>
+        <p>同额重复、快进快出是被机器直接盯住的两类特征。我们不提供任何"过系统"的方法——这类操作留下的痕迹会一直跟着主体。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不代查不代办</h4>
+        <p>征信报告的查询与获取通过本人官方渠道完成。我们不代查、不代办、不做"内部渠道"这类话术。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不承诺修复结果</h4>
+        <p>标签由数据产生，不因承诺而消失。我们不承诺消除标签、不承诺通过审批、不承诺放款，也不做效果保证。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做空壳与资质买卖</h4>
+        <p>不代持、不买壳、不做资质包装、不通过更换法人与股东结构来获得资质——资质必须主体自身申请取得。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做资金方</h4>
+        <p>不提供垫资、不参与配资、不做资金通道。我们只做规划、方法与咨询，出资与放款由持牌机构按其规则执行。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 投融资接口 ===== -->
+<section class="content" id="link">
+  <div class="container">
+    <div class="section-tag">投 融 资 接 口</div>
+    <h2 class="section-title">征信在乾元投融资主业里的位置</h2>
+    <p class="section-sub">
+      征信不是一条独立的业务，它是<strong>拿款的前置条件</strong>。<br>
+      信用决定能不能开始，资产决定能走多远，<strong style="color:#B1BFC6;">顺序不能反。</strong>
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">从 征 信 到 拿 款 的 完 整 路 径</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 268" role="img" aria-label="征信专栏与拿款顺序、好资产标准、解债路径三条主线的衔接关系">
+        <defs>
+          <marker id="arwZ1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#D4AF37"/>
+          </marker>
+          <marker id="arwZ2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L9,3 z" fill="#B1BFC6"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+
+          <rect x="34" y="96" width="200" height="96" rx="12" fill="rgba(212,175,55,0.12)" stroke="rgba(212,175,55,0.45)"/>
+          <text x="134" y="126" fill="#D4AF37" font-size="11" letter-spacing="2" text-anchor="middle">专 栏</text>
+          <text x="134" y="152" fill="#E8EEF5" font-size="16" font-weight="800" text-anchor="middle">征信</text>
+          <text x="134" y="174" fill="#C9B06A" font-size="11.5" text-anchor="middle">信用 · 流水 · 补证</text>
+
+          <line x1="240" y1="144" x2="286" y2="144" stroke="#D4AF37" stroke-width="2" marker-end="url(#arwZ1)"/>
+
+          <rect x="292" y="40" width="216" height="96" rx="12" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="400" y="70" fill="#9FB3C2" font-size="11" letter-spacing="2" text-anchor="middle">第 一 步</text>
+          <text x="400" y="96" fill="#E8EEF5" font-size="14.5" font-weight="800" text-anchor="middle">先信用贷，后抵押贷</text>
+          <text x="400" y="118" fill="#9FB3C2" font-size="11.5" text-anchor="middle">顺序反了，额度对折</text>
+
+          <rect x="292" y="152" width="216" height="96" rx="12" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="400" y="182" fill="#9FB3C2" font-size="11" letter-spacing="2" text-anchor="middle">第 二 步</text>
+          <text x="400" y="208" fill="#E8EEF5" font-size="14.5" font-weight="800" text-anchor="middle">配资产，好资产三问</text>
+          <text x="400" y="230" fill="#9FB3C2" font-size="11.5" text-anchor="middle">折价 · 现金流 · 再融资</text>
+
+          <line x1="514" y1="88" x2="560" y2="88" stroke="#B1BFC6" stroke-width="2" marker-end="url(#arwZ2)"/>
+          <line x1="514" y1="200" x2="560" y2="200" stroke="#B1BFC6" stroke-width="2" marker-end="url(#arwZ2)"/>
+
+          <rect x="566" y="40" width="216" height="96" rx="12" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="674" y="70" fill="#9FB3C2" font-size="11" letter-spacing="2" text-anchor="middle">第 三 步</text>
+          <text x="674" y="96" fill="#E8EEF5" font-size="14.5" font-weight="800" text-anchor="middle">解债的两条路</text>
+          <text x="674" y="118" fill="#9FB3C2" font-size="11.5" text-anchor="middle">我们只讲匹配，不讲放大</text>
+
+          <rect x="566" y="152" width="216" height="96" rx="12" fill="rgba(15,45,77,0.62)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="674" y="182" fill="#9FB3C2" font-size="11" letter-spacing="2" text-anchor="middle">第 四 步</text>
+          <text x="674" y="208" fill="#E8EEF5" font-size="14.5" font-weight="800" text-anchor="middle">自有资金不加杠杆</text>
+          <text x="674" y="230" fill="#9FB3C2" font-size="11.5" text-anchor="middle">把选择权交回给你</text>
+
+          <rect x="800" y="40" width="166" height="208" rx="12" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.45)"/>
+          <text x="883" y="76" fill="#7FD1AE" font-size="11" letter-spacing="2" text-anchor="middle">结 果</text>
+          <text x="883" y="110" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">能借到</text>
+          <text x="883" y="134" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">借得久</text>
+          <text x="883" y="158" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">还得起</text>
+          <text x="883" y="192" fill="#9FB3C2" font-size="11.5" text-anchor="middle">额度是结果</text>
+          <text x="883" y="212" fill="#9FB3C2" font-size="11.5" text-anchor="middle">不是起点</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">征信是<b>第 0 步</b>：它不直接产生额度，但它决定了后面三步能走多远。</div>
+    </div>
+
+    <div class="prep-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="prep">
+        <div class="prep-n">→</div>
+        <div class="prep-h">不良资产抄底业务线</div>
+        <div class="prep-v">「拿款顺序」「好资产三问」「解债的两条路」三节，与本页的前置条件是同一件事的两面：<strong>先有信用，才谈得上配置资产</strong>。<br><br><a href="asset-npl.html" style="color:var(--brand-light);">→ 进入不良资产抄底业务线</a></div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">→</div>
+        <div class="prep-h">投融资方案</div>
+        <div class="prep-v">「三大系统」「13 种融资方法」「额度测算公式」里，<strong>信用永远是第一个约束条件</strong>——公式算的是上限，前提是信用撑得住。<br><br><a href="invest-plan.html" style="color:var(--brand-light);">→ 进入投融资方案</a></div>
+      </div>
+      <div class="prep">
+        <div class="prep-n">→</div>
+        <div class="prep-h">融资前置</div>
+        <div class="prep-v">企业资质、营收、资产的体检表，与本页的「三张体检表」可以合并成一张表用：<strong>信用、身份、筹码</strong>。<br><br><a href="invest-plan.html#s2" style="color:var(--brand-light);">→ 查看额度测算与三要素</a></div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>免责与边界</h4>
+      <ul>
+        <li>本页所有内容为<strong>方向性表述</strong>，不构成征信修复服务、投资建议、要约或商业承诺</li>
+        <li>页内数值与判语为<strong>公开示例样本</strong>，仅用于解释指标算法与含义；<strong>实际认定以征信报告出具方与银行最终判定为准</strong></li>
+        <li>征信报告的查询、修复相关操作须通过<strong>持牌机构与官方渠道</strong>进行；我们不受理征信业务、不代查、不代办</li>
+        <li>涉及股权、担保、资产处置的结构安排，须由<strong>律所出具协议文本</strong>并做资金合规设计，不可凭经验落地</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 兄弟部门 -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 方法论</a>
+          <a href="global-shop.html">🛒 全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="credit-report.html">🪪 征信专栏</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">征信专栏</strong> · 乾元投融资子公司 · 乾元资本集团旗下</p>
+    <p><a href="invest.html">← 乾元投融资子公司</a> · <a href="asset-npl.html">不良资产抄底业务线</a> · <a href="invest-plan.html">投融资方案</a> · <a href="index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
