@@ -43,12 +43,19 @@ a:hover { color: var(--brand-light); }
   max-width: 1200px; margin: 0 auto;
   padding: 0 24px;
   display: flex; align-items: center; justify-content: space-between;
+  gap: 20px;
 }
 .brand {
   display: flex; align-items: center; gap: 10px;
   font-weight: 700; font-size: 15px;
   color: var(--brand);
   letter-spacing: 1px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.brand > span {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .brand-mark {
   width: 32px; height: 32px;
@@ -59,14 +66,34 @@ a:hover { color: var(--brand-light); }
   font-weight: 800;
   font-size: 14px;
   font-family: serif;
+  flex-shrink: 0;
 }
 .nav-menu {
   display: flex; gap: 22px; list-style: none;
+  flex-shrink: 0;
 }
+/* 导航项文字不得被压成竖排 */
+.nav-menu li { white-space: nowrap; flex-shrink: 0; }
 .nav-menu a {
   color: var(--text);
   font-size: 13.5px;
   font-weight: 500;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* 菜单项较多时（>=1200px 视口仍放不下）压缩间距与字号 */
+@media (max-width: 1440px) {
+  .nav-menu { gap: 15px; }
+  .nav-menu a { font-size: 12.5px; }
+  .brand { font-size: 14px; letter-spacing: 0.5px; }
+}
+@media (max-width: 1180px) {
+  .nav-inner { padding: 0 16px; gap: 12px; }
+  .nav-menu { gap: 11px; }
+  .nav-menu a { font-size: 12px; }
+  .brand { font-size: 13px; }
+  .brand-mark { width: 28px; height: 28px; font-size: 13px; }
 }
 
 /* === Hero === */
