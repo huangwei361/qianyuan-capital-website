@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>不良资产课程档案 · 8 门课逐案复算 · 乾元资产处理</title>
+  <meta name="description" content="乾元资本集团旗下 乾元资产处理 · 不良资产抄底业务线 · 课程档案：8 门外部课程（2026-11-03 至 12-04）逐案复算，33 个案例、租售比与杠杆倍数总表、28 条合规红线、19 条可迁移结论，并写清本页公开口径与刻意不写的内容">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #90A4AE;
+      --brand-light: #B1BFC6;
+      --brand-dim: rgba(144, 164, 174, 0.15);
+    }
+
+    /* ===== 课程索引表 ===== */
+    .course-index {
+      margin: 26px 0 6px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(10, 37, 64, 0.4);
+    }
+    .course-index table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .course-index th {
+      background: rgba(144,164,174,0.14);
+      color: var(--brand-light); font-weight: 800;
+      text-align: left; padding: 12px 14px; white-space: nowrap;
+      letter-spacing: 0.5px; border-bottom: 1px solid var(--border);
+    }
+    .course-index td {
+      padding: 11px 14px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; line-height: 1.6;
+    }
+    .course-index tr:last-child td { border-bottom: none; }
+    .course-index td.no { font-family: Consolas, Menlo, monospace; color: #D4AF37; font-weight: 800; white-space: nowrap; }
+    .course-index td.t { color: #E8EEF5; font-weight: 700; min-width: 220px; }
+    .course-index td.dt { font-family: Consolas, Menlo, monospace; color: #C9B06A; white-space: nowrap; }
+    .course-index td.n { font-family: Consolas, Menlo, monospace; white-space: nowrap; }
+    .course-index tr.new td { background: rgba(212,175,55,0.05); }
+
+    /* ===== 逐课详解 ===== */
+    .course-list { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+    .course {
+      padding: 22px 24px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 12px;
+    }
+    .course.no { border-left-color: #E57373; }
+    .course.mid { border-left-color: #E0B94A; }
+    .course.ok { border-left-color: #4FBF95; }
+    .course-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .course-no {
+      font-family: Consolas, Menlo, monospace; font-size: 13px; font-weight: 800;
+      color: var(--brand); background: rgba(144,164,174,0.14);
+      border-radius: 6px; padding: 2px 9px; letter-spacing: 0.5px;
+    }
+    .course-new {
+      font-size: 10.5px; font-weight: 800; color: #D4AF37;
+      background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 20px; padding: 2px 9px; letter-spacing: 0.5px;
+    }
+    .course-t { font-size: 15.5px; font-weight: 800; color: #E8EEF5; line-height: 1.45; }
+    .course-meta {
+      font-size: 11.5px; color: #7E93A4; letter-spacing: 0.6px; margin-bottom: 14px;
+      font-family: Consolas, Menlo, monospace;
+    }
+    .course-k { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; margin-bottom: 12px; }
+    .course-k li { list-style: none; padding-left: 15px; position: relative; margin-bottom: 6px; }
+    .course-k li::before { content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .course-k b { color: var(--brand-light); }
+    .course-k .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+    .calc {
+      background: rgba(6,24,42,0.55);
+      border: 1px solid rgba(144,164,174,0.22);
+      border-radius: 9px; padding: 14px 16px; margin-bottom: 12px;
+    }
+    .calc-h { font-size: 11.5px; font-weight: 800; color: var(--brand); letter-spacing: 1.5px; margin-bottom: 8px; }
+    .calc-l { font-size: 12.5px; color: #B9C7D3; line-height: 1.85; }
+    .calc-l .num { font-family: Consolas, Menlo, monospace; color: #E0B94A; }
+    .calc-l .bad { color: #EF9A9A; font-weight: 700; }
+    .calc-l .good { color: #7FD1AE; font-weight: 700; }
+
+    .verdict {
+      display: inline-block; padding: 2px 9px; border-radius: 20px;
+      font-size: 11px; font-weight: 800; white-space: nowrap; letter-spacing: 0.5px;
+    }
+    .v-no  { background: rgba(122,42,42,0.35);  color: #EF9A9A; border: 1px solid rgba(229,115,115,0.45); }
+    .v-mid { background: rgba(184,134,11,0.22); color: #E0B94A; border: 1px solid rgba(184,134,11,0.45); }
+    .v-ok  { background: rgba(30,110,84,0.30);  color: #7FD1AE; border: 1px solid rgba(80,190,150,0.45); }
+
+    .course-v {
+      font-size: 12.5px; line-height: 1.75;
+      padding-top: 12px; border-top: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+    .course-v b { color: var(--brand-light); }
+    .course-v .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+
+    /* ===== 红线 ===== */
+    .no-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .no-item {
+      padding: 20px;
+      background: rgba(122, 42, 42, 0.20);
+      border: 1px solid rgba(229, 115, 115, 0.35);
+      border-radius: 10px;
+    }
+    .no-item h4 { font-size: 14px; font-weight: 800; color: #EF9A9A; margin-bottom: 8px; line-height: 1.5; }
+    .no-item p { font-size: 12.5px; color: var(--text-dim); line-height: 1.65; }
+    .no-item p .num { font-family: Consolas, Menlo, monospace; color: #E0B94A; }
+    .no-x { font-size: 20px; margin-bottom: 8px; }
+
+    /* ===== 边界声明 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li { font-size: 12.5px; color: var(--text-dim); line-height: 1.9; padding-left: 16px; position: relative; }
+    .note-box li::before { content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .note-box li b { color: var(--brand-light); }
+    .note-box li .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+
+    /* ===== 阶段卡 ===== */
+    .stage-wrap { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .stage-card {
+      padding: 22px 24px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .stage-card .stage {
+      display: inline-block; font-size: 11px; font-weight: 800; color: var(--navy-deep);
+      background: var(--brand); border-radius: 20px; padding: 3px 12px; letter-spacing: 1px; margin-bottom: 10px;
+    }
+    .stage-card h4 { font-size: 15px; color: var(--text); margin-bottom: 8px; }
+    .stage-card p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+    .stage-card .sc-list { list-style: none; padding: 0; margin: 12px 0 0; }
+    .stage-card .sc-list li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.75;
+      padding: 7px 0 7px 16px; position: relative; border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .stage-card .sc-list li:first-child { border-top: none; }
+    .stage-card .sc-list li::before { content: '▸'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .stage-card .sc-list li b { color: var(--brand-light); }
+    .stage-card .sc-list li .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+
+    /* ===== 方法卡 ===== */
+    .take-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 26px; }
+    .take {
+      padding: 20px 22px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .take-n { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: 2px; margin-bottom: 8px; }
+    .take-h { font-size: 15px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .take-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+    .take-v b { color: var(--brand-light); }
+    .take-v .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+
+    /* ===== 复算表 ===== */
+    .case-summary {
+      margin: 26px 0 6px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(10, 37, 64, 0.4);
+    }
+    .case-summary table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .case-summary th {
+      background: rgba(144,164,174,0.14);
+      color: var(--brand-light); font-weight: 800;
+      text-align: left; padding: 12px 14px; white-space: nowrap;
+      letter-spacing: 0.5px; border-bottom: 1px solid var(--border);
+    }
+    .case-summary td {
+      padding: 10px 14px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; line-height: 1.6;
+    }
+    .case-summary tr:last-child td { border-bottom: none; }
+    .case-summary td.nm { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .case-summary td.num { font-family: Consolas, Menlo, monospace; color: #C9B06A; white-space: nowrap; }
+
+    /* ===== 图形图示 ===== */
+    .figure {
+      margin: 30px 0 6px;
+      padding: 26px 24px 20px;
+      background: rgba(10, 37, 64, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .figure-title {
+      font-size: 12.5px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 18px;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fig-scroll::-webkit-scrollbar { height: 6px; }
+    .fig-scroll::-webkit-scrollbar-thumb { background: rgba(144,164,174,0.45); border-radius: 3px; }
+    .figure-cap {
+      margin-top: 16px; padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); text-align: center;
+      letter-spacing: 0.5px; line-height: 1.75;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+
+    /* ===== 下一步卡 ===== */
+    .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .next-card {
+      display: block; text-decoration: none;
+      padding: 22px 24px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      transition: border-color .2s, transform .2s;
+    }
+    .next-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+    .next-t { font-size: 16px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .next-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+    .next-a { font-size: 12px; color: var(--brand); margin-top: 12px; letter-spacing: 0.5px; }
+
+    @media (max-width: 900px) {
+      .fig-scroll svg { min-width: 760px; }
+      .figure::after {
+        content: "图示可左右滑动查看完整内容";
+        display: block; margin-top: 10px;
+        font-size: 11.5px; color: var(--text-dim); text-align: center;
+      }
+      .course-list { grid-template-columns: 1fr; }
+      .no-grid { grid-template-columns: 1fr 1fr; }
+      .stage-wrap { grid-template-columns: 1fr; }
+      .take-grid { grid-template-columns: 1fr; }
+      .next-grid { grid-template-columns: 1fr; }
+      .figure { padding: 18px 12px 14px; }
+      .figure-title { letter-spacing: 1px; }
+    }
+    @media (max-width: 560px) {
+      .no-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== 面包屑 ===== -->
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">乾元资本集团</a><span class="bc-sep">›</span>
+    <a href="invest.html">乾元投融资子公司</a><span class="bc-sep">›</span>
+    <a href="asset.html">乾元资产处理</a><span class="bc-sep">›</span>
+    <a href="asset-npl.html">不良资产抄底业务线</a><span class="bc-sep">›</span>
+    <span class="bc-cur">课程档案</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="asset-npl.html" class="brand">
+      <div class="brand-mark">课</div>
+      <span>乾元资产处理 · 不良资产抄底 · 课程档案</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#about">这份档案</a></li>
+      <li><a href="#source">8 门课索引</a></li>
+      <li><a href="#phases">课程主线</a></li>
+      <li><a href="#detail">逐课详解</a></li>
+      <li><a href="#calc">复算方法</a></li>
+      <li><a href="#rules">踩过的红线</a></li>
+      <li><a href="#take">带走的结论</a></li>
+      <li><a href="asset-npl.html" class="back-link">← 抄底业务线</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团 · 乾元投融资子公司 · 乾元资产处理 · 不良资产抄底 · 课程档案</div>
+    <h1>
+      <span class="hl">课程档案</span>
+      <span class="sm">8 门外部课程 · 33 个案例 · 逐案复算</span>
+    </h1>
+    <p class="hero-sub">
+      这是我们过去两个月听的<strong>外部付费课程</strong>的完整归档与独立复算。<br>
+      课程名、日期、时长与讲师讲了什么，都按原始记录保留；<br>
+      但<strong>每一个数字都被我们用课程自己给的数据重算了一遍</strong>——包括那些听起来很顺的。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">8 门</div><div class="lbl">2026-11-03 至 12-04</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">33 案</div><div class="lbl">已逐案复算</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">28 条</div><div class="lbl">合规红线</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">19 条</div><div class="lbl">可迁移结论</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 这份档案是什么 ===== -->
+<section class="about" id="about" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">关 于 本 页</div>
+    <h2 class="section-title">这不是课程推荐，是一份复算档案</h2>
+    <p class="section-sub">
+      课程本身是别人的，结论是我们自己算的。<br>
+      我们把每门课里出现的案例、金额、收益率全部拆出来，<strong>只用课程自己给的数字重算一遍</strong>，
+      再把「课程口径」和「乾元口径」并排放在一起——<br>
+      因为<strong>大部分差异，恰恰出现在这些看起来最顺的数字里</strong>。
+    </p>
+
+    <div class="card-grid cols-3" style="margin-top:26px;">
+      <div class="card">
+        <div class="card-icon">🗂</div>
+        <h3>独立归档</h3>
+        <p>8 门课全部按原始记录（智能总结 + 课堂实录 + 逐字原文）完整入库，一字不漏，<strong>不做改写、不做删减</strong>。课程讲了什么，就存什么。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧮</div>
+        <h3>逐案复算</h3>
+        <p>共 <strong>33 个可辨识案例</strong>，每一个都做了租售比、杠杆倍数、安全垫三重测算。缺输入的一律标注「课程未给」，<strong>不替课程补假设</strong>。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚧</div>
+        <h3>不做推广</h3>
+        <p>本页与课程方<strong>无任何关系</strong>，不提供报名、不代购、不导流。课程中的收费结构与参与门槛，只作为<strong>风险识别样本</strong>登记。</p>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">档 案 在 乾 元 体 系 中 的 位 置</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 210" role="img" aria-label="课程档案在乾元资本集团体系中的位置与产出关系">
+        <defs>
+          <marker id="arwC" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="40" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">业 务 链 路</text>
+
+          <rect x="40" y="42" width="300" height="70" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
+          <text x="190" y="72" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">乾元资产处理</text>
+          <text x="190" y="94" fill="#8FA6B8" font-size="11.5" text-anchor="middle">法拍房 / 不良债权 / 困境重组 / 融资性资产配置</text>
+
+          <rect x="40" y="132" width="300" height="58" rx="10" fill="rgba(144,164,174,0.14)" stroke="#90A4AE"/>
+          <text x="190" y="158" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">不良资产抄底业务线</text>
+          <text x="190" y="177" fill="#B1BFC6" font-size="11.5" text-anchor="middle">折价买入 · 价值修复 · 明确退出</text>
+
+          <line x1="340" y1="161" x2="404" y2="161" stroke="#D4AF37" stroke-width="1.6" marker-end="url(#arwC)"/>
+
+          <rect x="420" y="118" width="250" height="72" rx="10" fill="rgba(212,175,55,0.14)" stroke="#D4AF37" stroke-width="1.6"/>
+          <text x="545" y="148" fill="#D4AF37" font-size="15" font-weight="800" text-anchor="middle">课程档案（本页）</text>
+          <text x="545" y="170" fill="#B9C7D3" font-size="11.5" text-anchor="middle">8 门课 · 33 案 · 逐案复算</text>
+
+          <line x1="670" y1="154" x2="724" y2="92" stroke="#90A4AE" stroke-width="1.4" marker-end="url(#arwC)"/>
+          <line x1="670" y1="154" x2="724" y2="154" stroke="#90A4AE" stroke-width="1.4" marker-end="url(#arwC)"/>
+          <line x1="670" y1="154" x2="724" y2="190" stroke="#90A4AE" stroke-width="1.4" marker-end="url(#arwC)"/>
+
+          <rect x="740" y="58" width="220" height="52" rx="9" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="850" y="80" fill="#E8EEF5" font-size="13.5" font-weight="700" text-anchor="middle">33 个案例复算</text>
+          <text x="850" y="98" fill="#8FA6B8" font-size="11" text-anchor="middle">租售比 / 杠杆 / 安全垫</text>
+
+          <rect x="740" y="128" width="220" height="52" rx="9" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="850" y="150" fill="#E8EEF5" font-size="13.5" font-weight="700" text-anchor="middle">28 条合规红线</text>
+          <text x="850" y="168" fill="#8FA6B8" font-size="11" text-anchor="middle">合规自查 · 不做清单</text>
+
+          <rect x="740" y="170" width="220" height="52" rx="9" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="850" y="192" fill="#E8EEF5" font-size="13.5" font-weight="700" text-anchor="middle">19 条可迁移结论</text>
+          <text x="850" y="210" fill="#8FA6B8" font-size="11" text-anchor="middle">进方法论与硬门槛</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">课程是<b>输入</b>，复算才是<b>产出</b>——本页记录的是从输入到产出的全过程</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8 门课索引 ===== -->
+<section class="content" id="source">
+  <div class="container">
+    <div class="section-tag">课 程 索 引</div>
+    <h2 class="section-title">8 门课，2026-11-03 到 12-04</h2>
+    <p class="section-sub">
+      来源为【得到大脑】的付费课程实录音频转写 + 官方智能总结 PDF。<br>
+      <strong>课程名、授课时间、时长与领域均按原始记录照录</strong>，便于你在任何公开渠道核对这份档案的出处。
+    </p>
+
+    <div class="course-index">
+      <table>
+        <thead>
+          <tr><th>#</th><th>课程名称</th><th>授课时间</th><th>时长</th><th>领域</th><th>档案产出</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="no">①</td>
+            <td class="t">融资闭环：资质优化、资产配置与不良资产抄底实操讲解</td>
+            <td class="dt">2026-11-03 19:37</td><td class="n">59 分钟</td>
+            <td>金融实务 / 融资规划与不良资产配置</td>
+            <td>4 案 · 顺序不可颠倒</td>
+          </tr>
+          <tr>
+            <td class="no">②</td>
+            <td class="t">不良资产与融资规划线上答疑会</td>
+            <td class="dt">2026-11-03 20:38</td><td class="n">60 分钟</td>
+            <td>职业技能 / 不良资产投资与融资规划</td>
+            <td>12 案 · 全库最密集的一节</td>
+          </tr>
+          <tr>
+            <td class="no">③</td>
+            <td class="t">中小微企业现金流规划与不良资产社群分享</td>
+            <td class="dt">2026-11-03 21:38</td><td class="n">10 分钟</td>
+            <td>金融实务 / 不良资产与企业融资</td>
+            <td>3 要点 · 最短也最锋利</td>
+          </tr>
+          <tr>
+            <td class="no">④</td>
+            <td class="t">不良资产联盟项目分享会：云岭花园与荔波酒店项目答疑</td>
+            <td class="dt">2026-11-10 20:46</td><td class="n">59 分钟</td>
+            <td>不良资产投资 / 房地产金融</td>
+            <td>2 案 + 7 项复算</td>
+          </tr>
+          <tr>
+            <td class="no">⑤</td>
+            <td class="t">不良资产投资与融资规划答疑交流会</td>
+            <td class="dt">2026-11-17 20:44</td><td class="n">59 分钟</td>
+            <td>不良资产投资 / 个人与企业融资规划</td>
+            <td>5 案 · 主体与额度</td>
+          </tr>
+          <tr>
+            <td class="no">⑥</td>
+            <td class="t">融资规划与不良资产配置落地全解析</td>
+            <td class="dt">2026-11-17 19:50</td><td class="n">53 分钟</td>
+            <td>职业技能 / 融资规划与不良资产投资</td>
+            <td>5 案 · 口径偷换最严重</td>
+          </tr>
+          <tr class="new">
+            <td class="no">⑦</td>
+            <td class="t">不良资产投资实战：贵阳富力新天地与荔波酒店项目推介及产融结合策略</td>
+            <td class="dt">2026-12-04 19:34</td><td class="n">59 分钟</td>
+            <td>不良资产投资 / 产融结合 / 项目融资</td>
+            <td>2 案 · 单项目完整结构</td>
+          </tr>
+          <tr class="new">
+            <td class="no">⑧</td>
+            <td class="t">不良资产投资项目解析与融资风控指南</td>
+            <td class="dt">2026-12-04 20:39</td><td class="n">60 分钟</td>
+            <td>不良资产投资 / 融资实务 / 财富认知</td>
+            <td>3 案 · 唯一可整条采纳</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <h4>本页的公开口径（必读）</h4>
+      <ul>
+        <li><b>公开</b>：课程名称、授课时间、时长、领域、课程讲的内容与数字，以及【得到大脑】这一来源标注——<b>这是事实性标注，也是你核对这份档案出处的依据</b>。</li>
+        <li><b>不公开</b>：讲师个人姓名、课程方联盟的品牌名称、学员个人身份与其财务明细。这些不影响复算结论，属于无助于理解的部分。</li>
+        <li><b>不背书</b>：本页与课程方无任何关系，不提供报名或购买通道，也不为课程内容做任何推荐。课程中的收费结构、参与门槛与收益承诺，一律只作为<b>风险识别样本</b>出现。</li>
+        <li><b>课程口径 ≠ 事实</b>：课程里的每一个数字都是讲师口径，未经独立核实。本档案只说明「按课程自己给的数据推下去会得到什么」，<b>不构成对标的真实价值的判断</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 课程主线 ===== -->
+<section class="content" id="phases" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">课 程 主 线</div>
+    <h2 class="section-title">两个月，八节课，一条越来越具体的线</h2>
+    <p class="section-sub">
+      八门课不是八个专题，是<strong>一条线</strong>：先讲道理（①—③），再讲具体项目（④—⑥），最后把单个项目的交易结构整个摊开（⑦—⑧）。<br>
+      越往后，颗粒度越细，<strong>可复算性也越高</strong>——而复算的结果，越往后越难看。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">8 门 课 的 时 间 轴 与 颗 粒 度</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 250" role="img" aria-label="八门课程的时间轴与颗粒度递进">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <line x1="50" y1="118" x2="950" y2="118" stroke="rgba(255,255,255,0.20)" stroke-width="2"/>
+
+          <circle cx="90"  cy="118" r="7" fill="#90A4AE"/>
+          <circle cx="215" cy="118" r="7" fill="#90A4AE"/>
+          <circle cx="320" cy="118" r="7" fill="#90A4AE"/>
+          <circle cx="440" cy="118" r="7" fill="#B1BFC6"/>
+          <circle cx="560" cy="118" r="7" fill="#B1BFC6"/>
+          <circle cx="665" cy="118" r="7" fill="#B1BFC6"/>
+          <circle cx="810" cy="118" r="7" fill="#D4AF37"/>
+          <circle cx="915" cy="118" r="7" fill="#D4AF37"/>
+
+          <text x="90"  y="100" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">①</text>
+          <text x="215" y="100" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">②</text>
+          <text x="320" y="100" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">③</text>
+          <text x="440" y="100" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">④</text>
+          <text x="560" y="100" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">⑤</text>
+          <text x="665" y="100" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">⑥</text>
+          <text x="810" y="100" fill="#D4AF37" font-size="15" font-weight="800" text-anchor="middle">⑦</text>
+          <text x="915" y="100" fill="#D4AF37" font-size="15" font-weight="800" text-anchor="middle">⑧</text>
+
+          <text x="90"  y="140" fill="#8FA6B8" font-size="10.5" text-anchor="middle">11-03</text>
+          <text x="215" y="140" fill="#8FA6B8" font-size="10.5" text-anchor="middle">11-03</text>
+          <text x="320" y="140" fill="#8FA6B8" font-size="10.5" text-anchor="middle">11-03</text>
+          <text x="440" y="140" fill="#8FA6B8" font-size="10.5" text-anchor="middle">11-10</text>
+          <text x="560" y="140" fill="#8FA6B8" font-size="10.5" text-anchor="middle">11-17</text>
+          <text x="665" y="140" fill="#8FA6B8" font-size="10.5" text-anchor="middle">11-17</text>
+          <text x="810" y="140" fill="#D4AF37" font-size="10.5" text-anchor="middle">12-04</text>
+          <text x="915" y="140" fill="#D4AF37" font-size="10.5" text-anchor="middle">12-04</text>
+
+          <rect x="50" y="26" width="270" height="58" rx="9" fill="rgba(144,164,174,0.12)" stroke="rgba(144,164,174,0.35)"/>
+          <text x="185" y="48" fill="#B1BFC6" font-size="13" font-weight="700" text-anchor="middle">阶段一 · 建立认知</text>
+          <text x="185" y="68" fill="#8FA6B8" font-size="11" text-anchor="middle">①②③ ｜ 讲道理：主体、资产、顺序</text>
+
+          <rect x="365" y="26" width="340" height="58" rx="9" fill="rgba(177,191,198,0.12)" stroke="rgba(177,191,198,0.35)"/>
+          <text x="535" y="48" fill="#B1BFC6" font-size="13" font-weight="700" text-anchor="middle">阶段二 · 落到项目</text>
+          <text x="535" y="68" fill="#8FA6B8" font-size="11" text-anchor="middle">④⑤⑥ ｜ 讲项目：云岭、荔波、15 层酒店、门面</text>
+
+          <rect x="750" y="26" width="230" height="58" rx="9" fill="rgba(212,175,55,0.13)" stroke="rgba(212,175,55,0.45)"/>
+          <text x="865" y="48" fill="#D4AF37" font-size="13" font-weight="700" text-anchor="middle">阶段三 · 摊开结构</text>
+          <text x="865" y="68" fill="#B9C7D3" font-size="11" text-anchor="middle">⑦⑧ ｜ 讲结构：单项目全账</text>
+
+          <rect x="50" y="172" width="450" height="62" rx="9" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.14)"/>
+          <text x="275" y="196" fill="#E8EEF5" font-size="13" font-weight="700" text-anchor="middle">颗粒度 ↑　·　可复算性 ↑</text>
+          <text x="275" y="218" fill="#8FA6B8" font-size="11" text-anchor="middle">①②③ 多为口述比例 → ⑦⑧ 给出总价、租金、利息、月供、首付</text>
+
+          <rect x="530" y="172" width="450" height="62" rx="9" fill="rgba(122,42,42,0.18)" stroke="rgba(229,115,115,0.35)"/>
+          <text x="755" y="196" fill="#EF9A9A" font-size="13" font-weight="700" text-anchor="middle">复算通过率 ↓</text>
+          <text x="755" y="218" fill="#B9C7D3" font-size="11" text-anchor="middle">阶段一：口径多为缺失 → 阶段三：信息齐全，结论仍不成立</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">越往后，数字越具体，可复算性越高——<b>而复算结果越往后越难看</b></div>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="stage-card">
+        <div class="stage">阶段一</div>
+        <h4>建立认知：顺序、主体、资产</h4>
+        <p>三节课解决「先做什么、后做什么」这个最基础的问题，也是全库唯一接近「方法论正确」的部分。</p>
+        <ul class="sc-list">
+          <li><b>① 融资闭环</b>：资质 → 数据 → 资产，顺序不可颠倒；引入资产功能三分法（提升资质 / 融资性 / 不良资产）</li>
+          <li><b>② 线上答疑会</b>：个体户与公司的额度天花板、资产的居住与经营属性、融资性资产的前置条件</li>
+          <li><b>③ 现金流规划</b>（10 分钟）：授信放不大的根因是「死守单一区域」；直给式交付</li>
+        </ul>
+      </div>
+      <div class="stage-card">
+        <div class="stage">阶段二</div>
+        <h4>落到项目：具体标的与具体数字</h4>
+        <p>开始出现可以算的案例。也就是从这一阶段起，复算才真正有意义——<strong>数字越具体，算完越难看</strong>。</p>
+        <ul class="sc-list">
+          <li><b>④ 联盟项目分享会</b>：云岭花园上车项目、荔波酒店长线持有，7 项复算首次出现「毛口径 vs 净口径」的分歧</li>
+          <li><b>⑤ 答疑交流会</b>：融资主体选择、资质性 vs 融资性资产、联盟的四层收益与溢价结构</li>
+          <li><b>⑥ 配置落地全解析</b>：4 个门面与贵阳 15 层酒店拆层，<b>口径偷换最严重的一节</b></li>
+        </ul>
+      </div>
+      <div class="stage-card">
+        <div class="stage">阶段三</div>
+        <h4>摊开结构：单个项目的完整账</h4>
+        <p>12 月 4 日两节课把一个项目的买卖、贷款、兜底、退出全部摊在桌面上——<strong>这是全库信息最完整、也最经不起复算的两节课</strong>。</p>
+        <ul class="sc-list">
+          <li><b>⑦ 项目推介</b>：90 多套批量收购、<span class="num">12%</span> 兜底、荔波酒店商业住宅分层与三种退出</li>
+          <li><b>⑧ 融资风控</b>：个人融资优先于企业融资、合理性审查、资产化债模型，以及明确拒绝「刷流水」</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 逐课详解 ===== -->
+<section class="content" id="detail">
+  <div class="container">
+    <div class="section-tag">逐 课 详 解</div>
+    <h2 class="section-title">每门课讲了什么，我们算出什么</h2>
+    <p class="section-sub">
+      下面八张卡片，每张包含四件事：<strong>课程讲了什么、关键数字是多少、我们的复算结论是什么、以及它在乾元体系里的位置</strong>。<br>
+      凡标 <span class="verdict v-no">不成立</span> 的，都是<strong>按课程自己的数据推下去得不出</strong>——不是我们另加假设。
+    </p>
+
+    <div class="course-list">
+
+      <!-- ① -->
+      <div class="course no">
+        <div class="course-h"><span class="course-no">课程 ①</span></div>
+        <div class="course-t">融资闭环：资质优化、资产配置与不良资产抄底实操讲解</div>
+        <div class="course-meta">2026-11-03 19:37 ｜ 59 分钟 ｜ 金融实务 / 融资规划与不良资产配置</div>
+        <ul class="course-k">
+          <li>提出<b>资产功能三分法</b>：提升资质型资产 / 融资性资产 / 不良资产；并给出「算价 → 压价 → 实测融资属性 → 测租金覆盖 → 信息齐备再发布」的获取标准流程。</li>
+          <li>确立全库最重要的原则：<b>顺序不可颠倒——资质 → 数据 → 资产</b>。</li>
+          <li>四个案例：肇庆四会别墅、贵阳住宅、重庆商业 4 铺子、成都不良资产。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论</div>
+          <div class="calc-l">
+            ① 肇庆四会：总价 <span class="num">120 多万</span> 贷 <span class="num">150 万</span> → 需评估 <span class="bad">≥214 万</span>，缺口约 <span class="num">40 万</span>无来源。<br>
+            ② 贵阳住宅：租售比 <span class="num">5.71%</span> → <span class="bad">差 0.29 个点</span>没到 6% 门槛。<br>
+            ③ 重庆商业：租售比 <span class="num">6.31%</span> → 全库<span class="good">唯一成立</span>的一条，<b>但恰恰也是高评高贷最严重的</b>（评估 <span class="num">1.6 万/㎡</span>，需 <span class="num">2.3-2.5 万/㎡</span> 才够贷）。<br>
+            ④ 成都：<span class="num">3000 买 / 12000 评 / 6000 贷</span> → 等效真实首付 <span class="num">20%</span>，不是说的 <span class="num">10%</span>。
+          </div>
+        </div>
+        <div class="course-v"><span class="verdict v-no">4 案全部不成立</span> <b>唯一真正被学走的是方法论本身</b>：资产三分法、获取流程、顺序原则——这三条在乾元体系里完整保留。</div>
+      </div>
+
+      <!-- ② -->
+      <div class="course no">
+        <div class="course-h"><span class="course-no">课程 ②</span></div>
+        <div class="course-t">不良资产与融资规划线上答疑会</div>
+        <div class="course-meta">2026-11-03 20:38 ｜ 60 分钟 ｜ 职业技能 / 不良资产投资与融资规划</div>
+        <ul class="course-k">
+          <li>讲清融资性资产的<strong>四个先决条件</strong>：公司成立一年以上、真实经营、负债率 50% 以下、开票金额大于 1000 万。</li>
+          <li>提出<b>年固定现金成本全表</b>：利息、税费、物业、维护、空置、运营人工、退出成本——这是全库最有价值的工具。</li>
+          <li>12 个案例，从「配资购房六步闭环」到「59 岁学员」，是全库最密集的一节。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论</div>
+          <div class="calc-l">
+            贵阳配资购房六步闭环：自出 <span class="num">8 万</span> + 配资十几万 → 垫资比例实际 <span class="num">63%-73%</span>，不是说的 <span class="num">40%/60%</span>。<br>
+            云岭花园：租售比 <span class="num">1.8%-2.4%</span> → <span class="bad">远不覆盖利息</span>。<br>
+            贵人项目成本细账：社保公积金 <span class="num">9 万/年</span> + 并购补贴 <span class="num">7-11 万/年</span> → <b>收入是借来的</b>。<br>
+            荆州街门面：起拍 <span class="num">18888 元</span>、年租 <span class="num">4 万</span> → 租售比 <span class="num">211.8%</span>，<span class="good">这是引流价，不是资产</span>（讲师自己打假）。
+          </div>
+        </div>
+        <div class="course-v"><span class="verdict v-mid">口径缺失 5 · 不成立 5 · 可迁移 2</span> <b>本节贡献了「假法拍识别三法」</b>：租售比 &gt; 30% 即引流价、「仪式感尾数」是平台模板、成交价必须回查同户型真实成交。</div>
+      </div>
+
+      <!-- ③ -->
+      <div class="course mid">
+        <div class="course-h"><span class="course-no">课程 ③</span></div>
+        <div class="course-t">中小微企业现金流规划与不良资产社群分享</div>
+        <div class="course-meta">2026-11-03 21:38 ｜ 10 分钟 ｜ 金融实务 / 不良资产与企业融资</div>
+        <ul class="course-k">
+          <li>全库最短的一课，<strong>10 分钟讲完 3 个要点</strong>，密度反而最高。</li>
+          <li>要点一：<b>融资必须前置</b>——先有资质与数据，再谈资产。</li>
+          <li>要点二：<b>授信放不大的根因是「死守单一区域」</b>；要点三：直给式交付。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论</div>
+          <div class="calc-l">本节以原则为主，<span class="good">无独立可复算的案例</span>——这在全库 8 门课里是唯一一次。<br>三个要点与乾元「顺序不可颠倒」<b>完全一致</b>，且不涉及任何违法动作。</div>
+        </div>
+        <div class="course-v"><span class="verdict v-ok">可迁移</span> <b>全库最短、最干净的一节</b>。唯一一条我们标注为「不迁移」的结论是「先做大再变现」——乾元版是把自己的业务做深，不是把别人的资产装进来再装出去。</div>
+      </div>
+
+      <!-- ④ -->
+      <div class="course no">
+        <div class="course-h"><span class="course-no">课程 ④</span></div>
+        <div class="course-t">不良资产联盟项目分享会：云岭花园与荔波酒店项目答疑</div>
+        <div class="course-meta">2026-11-10 20:46 ｜ 59 分钟 ｜ 不良资产投资 / 房地产金融</div>
+        <ul class="course-k">
+          <li>第一次出现<strong>整栋标的</strong>：荔波准四星酒店，<span class="num">1 万㎡</span>、流拍 <span class="num">2600 万</span>、评估 <span class="num">4000 多万</span>、贷 7 成。</li>
+          <li>首次出现<b>杠杆带出</b>（贷的比买的多 15%-45%）与「年 7%」的收益口径。</li>
+          <li>云岭花园作为「上车项目」，<span class="num">2000-3000 元/㎡</span> 对 <span class="num">6000-8000 元/㎡</span>。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论（7 项）</div>
+          <div class="calc-l">
+            荔波：贷 <span class="num">2800-3000 万</span> &gt; 买价 <span class="num">2000 多万</span> → <span class="bad">贷/购 108%-150%</span>。<br>
+            「年 7%」与另一课的「5 年 15%+」<b>互相打脸</b>；且 7% 的分母是买价，讲师自己纠正过这个陷阱。<br>
+            全年只营业 <span class="num">6-7 个月</span>，成本却按 12 个月走 → <b>扣完为负</b>。<br>
+            「10 年还本金」= <span class="bad">前 10 年现金流为负</span>。
+          </div>
+        </div>
+        <div class="course-v"><span class="verdict v-no">全链路不成立</span> <b>本节第一次把「空置期与改造期无收入但有成本」写进成本表</b>——这条后来成为乾元硬门槛 v2.0 第 7 条。</div>
+      </div>
+
+      <!-- ⑤ -->
+      <div class="course mid">
+        <div class="course-h"><span class="course-no">课程 ⑤</span></div>
+        <div class="course-t">不良资产投资与融资规划答疑交流会</div>
+        <div class="course-meta">2026-11-17 20:44 ｜ 59 分钟 ｜ 不良资产投资 / 个人与企业融资规划</div>
+        <ul class="course-k">
+          <li><b>融资主体的选择</b>：个体户与自然人绑定，个人授信普遍 <span class="num">300-500 万</span>封顶；公司是独立法人，贷款看公司不看个人，多城市可分别设立分别融资。</li>
+          <li><b>资质性资产 vs 融资性资产</b>：前者全是个人名下住房，后者含商业，商业装在公司名下。</li>
+          <li>课程方自陈其<strong>四层收益</strong>：名声、拼单拿低价、拿下楼上后顺势拿下楼下、对外销售的资产超额溢价 <span class="num">2000 多 → 2600 → 3300-3800</span>；服务费 <span class="num">3-5 个点</span>。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论</div>
+          <div class="calc-l">
+            贵阳 15 层酒店：租 <span class="num">10 元/㎡/月</span>、买 <span class="num">2500 元/㎡</span> → 毛回报 <span class="num">4.8%</span>，扣息后净 <span class="bad">1.8%</span>；且 <span class="num">50㎡ 月供 990 元 vs 租金 500 元</span>，月缺口 <span class="num">490 元</span>。<br>
+            「20 年等额本息」是按揭口径，模型却是经营贷 3 年一续 → <span class="bad">期限错配</span>。<br>
+            联盟溢价结构：完整定价链 <span class="num">2000 多 → 2600 → 3300-3800</span> 全透明，<b>风险-收益严重错配</b>。
+          </div>
+        </div>
+        <div class="course-v"><span class="verdict v-mid">方法论可迁移，执行不可用</span> <b>「安全垫 = 租金 −（利息 + 全部固定现金成本 + 折旧），剩余 ≥ 30%」</b>即出自本节的复算，已写进乾元硬门槛。</div>
+      </div>
+
+      <!-- ⑥ -->
+      <div class="course no">
+        <div class="course-h"><span class="course-no">课程 ⑥</span></div>
+        <div class="course-t">融资规划与不良资产配置落地全解析</div>
+        <div class="course-meta">2026-11-17 19:50 ｜ 53 分钟 ｜ 职业技能 / 融资规划与不良资产投资</div>
+        <ul class="course-k">
+          <li><b>4 个门面</b>：买入 <span class="num">200 多万</span> → 评估 <span class="num">600-700 万</span> → 贷 <span class="num">300-400 万</span>，称回报 <span class="num">6.3%</span>。</li>
+          <li><b>小老板资质路径</b>：公司变更到本人名下 + 发 <span class="num">1.5-1.8 万</span>月薪 + 单边缴社保公积金。</li>
+          <li>首提<b>明股实债与工程垫资</b>，并给出外部监管信号（工行查贸易增量，「三个一起拉黑」）。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论（4 项 + 1 项跨课打架）</div>
+          <div class="calc-l">
+            4 个门面：评估 = 买价 <span class="num">3 倍</span> → 租售比单铺 <span class="num">5%</span>、合计 <span class="num">1.25%</span>，<span class="bad">覆盖不了 13 万利息</span>；<span class="num">6.3%</span> 无来源。<br>
+            「不是高评高贷」经不起算；「租金完全覆盖利息」两种口径都不成立。<br>
+            小老板路径：<span class="bad">代持 + 虚增工资 + 虚假用工</span> 三线叠加。<br>
+            跨课冲突：本课说「全部贷款」，另一课说 7 成成数——<b>同一标的两套杠杆口径</b>。
+          </div>
+        </div>
+        <div class="course-v"><span class="verdict v-no">口径偷换最严重</span> <b>三条硬门槛由此确立</b>：可贷额 ÷ 买价 &gt; 100% 一律不做；评估价 ÷ 买价 &gt; 1.5 一律不做；法拍到手价须扣税费佣金欠费腾退。</div>
+      </div>
+
+      <!-- ⑦ -->
+      <div class="course no">
+        <div class="course-h"><span class="course-no">课程 ⑦</span><span class="course-new">本轮新增</span></div>
+        <div class="course-t">不良资产投资实战：贵阳富力新天地与荔波酒店项目推介及产融结合策略</div>
+        <div class="course-meta">2026-12-04 19:34 ｜ 59 分钟 ｜ 不良资产投资 / 产融结合 / 项目融资</div>
+        <ul class="course-k">
+          <li><b>贵阳富力新天地</b>：<span class="num">90 多套</span>批量收购，三四层为整层，联盟准备<b>四家公司主体</b>承接约<b>七八十套</b>，参与者成为公司投资人。</li>
+          <li>兜底收益因买入价下调，由 <span class="num">10%</span> 上调至 <span class="num">12%</span>（4 个月总收益，讲者称折年 <span class="num">36%</span>）；按实际出资本金计算，<b>不区分户型</b>。</li>
+          <li><b>荔波九州酒店</b>：<span class="num">1-4 层</span>商业由联盟自持，<span class="num">5-20 层</span>住宅给参与者；单价 <span class="num">2600 元/平</span>、评估 <span class="num">4200-4500 元/平</span>、首付 3 成。</li>
+          <li>退出三选一：一年退 / 两年卖给联盟或其客户 / 长期持有约 5 年并过户带出；满一年可多带出约 <span class="num">15%</span>。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论（8 项）</div>
+          <div class="calc-l">
+            <b>① 致命的一处</b>：同一份材料里，智能总结写「兜底 12%」，而讲者在逐字实录 <span class="num">00:29:46</span> 明确说「<span class="bad">我们也不会去给大家做兜底的承诺</span>」——<b>卖点被讲者本人收回</b>。<br>
+            <b>② 安全边际算错档位</b>：「40 多平 28 万」÷ 40 = <span class="num">7000 元/平</span>，与写的「约 4000 元/平」差 <span class="num">75%</span>；「4000 元/平」其实是 45 平 16 万那档的价格。<br>
+            <b>③ 买价三个口径打架</b>：13-15 万 / 最便宜 16 万 / 均价 3500 元每平 —— 且「实际 13-15 万」<b>低于法拍底价 16 万</b>，缺口无来源。<br>
+            <b>④ 门槛四个数</b>：3 万 / 4-5 万 / 8 万 / 16 万（同日两节课）。<br>
+            <b>⑤ 产权年限未分层</b>：2015 年拿地，住宅剩约 35 年、商业剩约 25 年；「50 年」用的是住宅口径，而年限最短的恰是联盟自持的商业层。<br>
+            <b>⑥ 酒店与住宅现金流混算</b>：酒店日租 <span class="num">400 元</span>，住宅日租约 <span class="num">22 元</span>，差 <span class="num">18 倍</span>，却用后者算收益、用前者论证价值。
+          </div>
+        </div>
+        <div class="course-v"><span class="verdict v-no">结构性问题 · 非表述瑕疵</span> <b>本课最大的价值是暴露了一个方法论风险：AI 智能总结 ≠ 讲者的口径。</b>此后乾元所有对外数字，必须回到逐字实录复核一遍——这条已写进硬门槛 v3.0 第 8 条。</div>
+      </div>
+
+      <!-- ⑧ -->
+      <div class="course ok">
+        <div class="course-h"><span class="course-no">课程 ⑧</span><span class="course-new">本轮新增</span></div>
+        <div class="course-t">不良资产投资项目解析与融资风控指南</div>
+        <div class="course-meta">2026-12-04 20:39 ｜ 60 分钟 ｜ 不良资产投资 / 融资实务 / 财富认知</div>
+        <ul class="course-k">
+          <li><b>融资层级顺序</b>：个人融资在前、企业在后；个人到顶后企业极难突破，<b>企业要融到资必须在个人数据上有体现</b>。</li>
+          <li><b>合理性是第一道审查</b>：公司营收两三千万、个人名下却只有二三十万流水、连房子都没有、一两年不分红——信贷经理一眼看出不合常理。</li>
+          <li><b>个人流水 = 多元化综合体现</b>：消费、打卡工资、社保公积金、分红型收入、投资型收入。</li>
+          <li><b>资产化债模型</b>：欠 <span class="num">100 万</span> 拿不出现金；借 <span class="num">60 万</span> 取得资产、右抵 <span class="num">100 万</span> 债务，负债降到 60 万。</li>
+          <li><b>明确拒绝刷流水</b>：银行已在抽查 20 年前的贷款资料。</li>
+        </ul>
+        <div class="calc">
+          <div class="calc-h">复 算 结 论</div>
+          <div class="calc-l">
+            荔波单套现金流（最完整的一条）：总价 <span class="num">15.6 万</span>、首付 3 成 <span class="num">4.68 万</span>、贷款 <span class="num">10.92 万</span>；年租金 <span class="num">8000</span>、年利息约 <span class="num">4000</span> → 年净收益 <span class="num">4000 元</span>。<br>
+            对<b>自有首付</b>：<span class="num">4000 ÷ 46800 = 8.55%</span>（≈课程说的 10%）；<br>
+            对<b>总资产</b>：<span class="num">4000 ÷ 156000 = 2.56%</span> → <span class="bad">不到 6% 门槛的一半</span>。<br>
+            资产化债：60 万买断 100 万债权 = 毛收益 <span class="num">66.7%</span>，扣 <span class="num">25%</span> 处置成本后 <span class="num">45%</span>，按 2 年周期年化约 <span class="num">20.8%</span>。<br>
+            广州 <span class="num">7000 多万 / 40 套 / 十几人</span> → 人均出资约 <span class="num">450-580 万</span>，而团队 2023 年「大部分人掏不出 10 万」。
+          </div>
+        </div>
+        <div class="course-v"><span class="verdict v-ok">唯一可整条采纳的一节</span> <b>顺序、合理性、真实经营、拒绝刷流水</b>四条全部可用且不涉违法，乾元采用方式是「只取这四条，其余不取」。<br>资产化债模型是<b>八门课里方法论比表述更值钱的一条</b>——它其实就是不良债权折价收购，已写进乾元业务储备，<b>但标注为当前不可执行</b>（需办主体或垫资，与「5 年内不开公司」冲突）。</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== 复算方法 ===== -->
+<section class="content" id="calc" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">复 算 方 法</div>
+    <h2 class="section-title">我们是怎么把这些数字算穿的</h2>
+    <p class="section-sub">
+      全库共用四条公式和三条纪律。<strong>所有复算只使用课程自己给出的数字</strong>，缺失的输入一律标注「课程未给」，<br>
+      <strong>不替课程补假设</strong>——这是这份档案能被信任的唯一前提。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">同 一 个 案 子 ， 两 个 分 母 · 两 个 结 论</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 340" role="img" aria-label="荔波单套资产的净收益在自有资金口径与总资产口径下的两种结论">
+        <defs>
+          <marker id="arwD" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="20" width="920" height="62" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)"/>
+          <text x="500" y="45" fill="#B9C7D3" font-size="12.5" text-anchor="middle">荔波 1 套住宅（课程⑧口径）</text>
+          <text x="500" y="68" fill="#E8EEF5" font-size="14" font-weight="700" text-anchor="middle">
+            总价 15.6 万 ＝ 2600 元/㎡ × 60㎡　｜　首付 3 成 ＝ 4.68 万　｜　贷款 ＝ 10.92 万
+          </text>
+
+          <path d="M260,84 L260,104" stroke="#90A4AE" stroke-width="1.4" marker-end="url(#arwD)"/>
+          <path d="M740,84 L740,104" stroke="#90A4AE" stroke-width="1.4" marker-end="url(#arwD)"/>
+
+          <rect x="40" y="112" width="440" height="176" rx="10" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.45)"/>
+          <text x="260" y="138" fill="#D4AF37" font-size="13" font-weight="800" text-anchor="middle">分母①　自有资金口径（课程口径）</text>
+          <text x="60" y="168" fill="#B9C7D3" font-size="12">年租金</text>
+          <text x="460" y="168" fill="#E0B94A" font-size="12.5" font-weight="700" text-anchor="end" font-family="Consolas, monospace">8000</text>
+          <text x="60" y="192" fill="#B9C7D3" font-size="12">年利息（月供 300 多元 × 12）</text>
+          <text x="460" y="192" fill="#EF9A9A" font-size="12.5" font-weight="700" text-anchor="end" font-family="Consolas, monospace">- 4000</text>
+          <line x1="60" y1="204" x2="460" y2="204" stroke="rgba(255,255,255,0.14)"/>
+          <text x="60" y="226" fill="#B9C7D3" font-size="12">年净收益</text>
+          <text x="460" y="226" fill="#E0B94A" font-size="12.5" font-weight="700" text-anchor="end" font-family="Consolas, monospace">4000</text>
+          <text x="60" y="256" fill="#8FA6B8" font-size="12">÷ 自有首付 4.68 万</text>
+          <text x="460" y="258" fill="#D4AF37" font-size="18" font-weight="800" text-anchor="end" font-family="Consolas, monospace">8.55%</text>
+          <text x="260" y="278" fill="#8FA6B8" font-size="10.5" text-anchor="middle">课程表述：「单套加杠杆净收益可达 10%」</text>
+
+          <rect x="520" y="112" width="440" height="176" rx="10" fill="rgba(122,42,42,0.16)" stroke="rgba(229,115,115,0.45)"/>
+          <text x="740" y="138" fill="#EF9A9A" font-size="13" font-weight="800" text-anchor="middle">分母②　总资产口径（乾元口径）</text>
+          <text x="540" y="168" fill="#B9C7D3" font-size="12">年净收益（同一个 4000 元）</text>
+          <text x="940" y="168" fill="#E0B94A" font-size="12.5" font-weight="700" text-anchor="end" font-family="Consolas, monospace">4000</text>
+          <text x="540" y="196" fill="#B9C7D3" font-size="12">÷ 总房款 15.6 万</text>
+          <text x="940" y="198" fill="#EF9A9A" font-size="18" font-weight="800" text-anchor="end" font-family="Consolas, monospace">2.56%</text>
+          <line x1="540" y1="212" x2="940" y2="212" stroke="rgba(255,255,255,0.12)"/>
+          <text x="540" y="234" fill="#B9C7D3" font-size="12">乾元硬门槛：租售比 ≥ 6%</text>
+          <text x="940" y="236" fill="#EF9A9A" font-size="13" font-weight="800" text-anchor="end">5.0%　不过线</text>
+          <text x="740" y="266" fill="#8FA6B8" font-size="10.5" text-anchor="middle">同一套资产、同一个 4000 元，换个分母就差 3 倍</text>
+
+          <rect x="40" y="300" width="920" height="30" rx="8" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.35)"/>
+          <text x="500" y="320" fill="#D4AF37" font-size="12" font-weight="700" text-anchor="middle">
+            硬门槛 v3.0 第 9 条：任何收益率必须同时用「总资产口径」与「自有资金口径」两个分母复算，只在自有资金口径下达标的方案不予受理
+          </text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">课程数字全部为真，但<b>分母一变，结论就变</b>——这是全库最隐蔽、也最要命的一类问题</div>
+    </div>
+
+    <div class="card-grid cols-2" style="margin-top:26px;">
+      <div class="card">
+        <h3>公式一 · 租售比</h3>
+        <p><b>年租金 ÷ 买入总价</b>，硬门槛 ≥ 6%。<br>全库 16 个案例进入测算：6 个缺输入无法计算，10 个能算出数——<strong>真正成立的只有 1 个</strong>，而那一个恰恰也是高评高贷最严重的。</p>
+      </div>
+      <div class="card">
+        <h3>公式二 · 杠杆倍数</h3>
+        <p><b>可贷额 ÷ 买价</b>，&gt; 100% 一律不做；<b>评估价 ÷ 买价</b>，&gt; 1.5 一律不做。<br>八课里命中「评估/买价 &gt; 1.5」的有 4 个，命中「贷/购 &gt; 100%」的有 2 个——<strong>它们是同一个杠杆的两次发力</strong>：低买 + 高评。</p>
+      </div>
+      <div class="card">
+        <h3>公式三 · 安全垫</h3>
+        <p><b>租金 −（利息 + 全部固定现金成本 + 折旧）</b>，剩余 ≥ 30%。<br>课程里最常见的说法是「租金覆盖利息就是安全垫」——<strong>只覆盖利息的安全垫，等于没有安全垫</strong>（15 层酒店案例月缺口 490 元）。</p>
+      </div>
+      <div class="card">
+        <h3>公式四 · 到手价</h3>
+        <p><b>成交价 − 税费 − 佣金 − 欠费 − 腾退成本</b>，再算价差。<br>课程普遍把「成交价」直接当「到手价」用，这一项扣减在全库多个案例中<strong>完全缺席</strong>。</p>
+      </div>
+    </div>
+
+    <div class="card-grid cols-3" style="margin-top:16px;">
+      <div class="card">
+        <h4>纪律一</h4>
+        <p>只用课程自己给的数字。缺输入标「<b>课程未给</b>」，不替课程补假设——否则复算就变成了替课程背书。</p>
+      </div>
+      <div class="card">
+        <h4>纪律二</h4>
+        <p>数字与结论<b>分列不合并</b>。课堂口径与第三方可核验口径（如评估价 vs 真实成交价）分开写，不合并成一个数。</p>
+      </div>
+      <div class="card">
+        <h4>纪律三</h4>
+        <p><b>AI 智能总结不算口径</b>。任何要对外发布的数字，必须回到逐字实录复核一遍——这是课程⑦给我们的教训。</p>
+      </div>
+    </div>
+
+    <div class="case-summary">
+      <table>
+        <thead>
+          <tr><th>横向总表</th><th>课程口径</th><th>复算后</th><th>结论</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="nm">租售比 · 16 案</td><td class="num">宣称 6% 可覆盖成本</td><td class="num">仅 1 案成立（6.31%）</td><td>🔴 其余 9 案不成立 / 6 案缺输入</td></tr>
+          <tr><td class="nm">杠杆倍数 · 评估/买价</td><td class="num">宣称「不是高评高贷」</td><td class="num">4 案 &gt; 1.5（最高 3 倍）</td><td>🔴 硬门槛 v2.0 第 1 条</td></tr>
+          <tr><td class="nm">安全垫 · 15 层酒店</td><td class="num">「租金完全覆盖利息」</td><td class="num">净 1.8% · 月缺口 490 元</td><td>🔴 只覆盖利息 = 没有安全垫</td></tr>
+          <tr><td class="nm">荔波单套 · 净收益</td><td class="num">「可达 10%」</td><td class="num">8.55%（自有）/ 2.56%（总资产）</td><td>🔴 分母偷换 · 租售比 5.0% 不过线</td></tr>
+          <tr><td class="nm">富力新天地 · 兜底</td><td class="num">12% / 4 个月（智能总结）</td><td class="num">讲者原话：不作兜底承诺</td><td>🔴 同源材料自相矛盾</td></tr>
+          <tr><td class="nm">资产化债 · 60 抵 100</td><td class="num">负债 100 万 → 60 万</td><td class="num">毛 66.7% / 净 45% / 年化 20.8%</td><td>🟡 方法论成立，执行受限</td></tr>
+          <tr><td class="nm">广州 40 套房</td><td class="num">7000 多万 · 十几人</td><td class="num">人均 450-580 万</td><td>🟡 平台自认门槛在涨 = 出局信号</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="figure-cap" style="border:none;padding-top:12px;margin-top:0;">完整总表（租售比 16 案 / 杠杆倍数 / 时间窗与合规命中 / 课程口径 vs 乾元口径）见内部案例库档案</div>
+  </div>
+</section>
+
+<!-- ===== 红线 ===== -->
+<section class="content" id="rules">
+  <div class="container">
+    <div class="section-tag">踩 过 的 红 线</div>
+    <h2 class="section-title">28 条红线里，最该记住的 8 条</h2>
+    <p class="section-sub">
+      课程里大量动作——配资、壳公司嫁接、资质包装、代持、刷流水——<strong>对央企在职员工几乎全部命中红线</strong>。<br>
+      下面 8 条是原样登记的<strong>负面样本</strong>。我们把它们写出来，是因为<strong>看懂一个案子怎么塌，比记住一个数字有用得多</strong>。
+    </p>
+
+    <div class="no-grid">
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>注册或「买」一家公司</h4>
+        <p>在贵阳 / 重庆 / 厦门 / 项目所在地注册空壳公司持有资产，约 <span class="num">1000 多元</span> + 代理记账几百元一个月。命中《国有企业管理人员处分条例》第二十一条第一项。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>把公司变更到自己名下</h4>
+        <p>课程原话是「成为这个老板」：公司变更到本人名下 + 给自己发 <span class="num">1.5-1.8 万</span>月薪 + 单边缴社保公积金。三线同时踩。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>家人代持</h4>
+        <p>课程里出现过「身边有家人可代持则可以」这样的说法。<b>这是我们明确不采纳的路径</b>——代持本身违法，且一旦被发现，个人职业风险不可控。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>房产交易后短期内办经营贷</h4>
+        <p>先个人按揭、一年后公司用经营贷贷出，是课程明说的路径。命中 39 号文第四条——<b>房产交易完成后短期内申请经营用途贷款属重点审查区间</b>。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>参与配资</h4>
+        <p>年化 <span class="num">8%</span> 出资、左手 100 万还右手 100 万。构成职业放贷 / 非法经营（刑法第 176 条），出借合同无效、利息不受保护。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>做流水、做贸易增量</h4>
+        <p>注入并购产业拉数据、把工资社保公积金「做上」、数据控制在 500 万以内避一般纳税人。骗取贷款 / 虚假贸易 / 伪造劳动关系三线叠加。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>以「公司股东」身份出资进他人公司</h4>
+        <p>课程⑦的富力新天地项目：联盟四家公司承接 90 多套，参与者成为公司投资人；荔波项目还设计「资质好的当大股东、资质差的出小钱参与分配」。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>入场即负债</h4>
+        <p><span class="num">2 万意向金 + 1 万出资款 = 3 万起投</span>，名义可退、实为入场即负债，直接撞「5 年内不新增贷款」。同一项目门槛还说成 4-5 万、8 万、16 万。</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>叠加到个人身上，是一道更硬的墙</h4>
+      <ul>
+        <li><b>央企在职</b>：《国有企业管理人员处分条例》第二十一条第一项直接适用——经商办企业、从事有偿中介活动都算。</li>
+        <li><b>已有 53 万债务</b>（46 万 + 7 万信用卡）：课程门槛看着只有 3 万，但要求「借或凑」，直接踩「5 年内不新增贷款」。</li>
+        <li><b>5 年内不开公司</b>：上述 7 条里有 5 条的执行前提都是「有个公司」，一条都做不了。</li>
+        <li><b>外部监管在收紧</b>：银行已抽查 20 年前的贷款资料；工行查贸易增量「上下游三个一起拉黑」。<b>对乾元是利好</b>——越合规越安全。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 带走的结论 ===== -->
+<section class="content" id="take" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">带 走 的 结 论</div>
+    <h2 class="section-title">19 条可迁移结论里，最重要的 8 条</h2>
+    <p class="section-sub">
+      反面教材的价值，恰恰在它能反着照出正确做法。<br>
+      这 8 条已经进了乾元的方法论与硬门槛，<strong>每一条后面都标了它出自哪门课</strong>。
+    </p>
+
+    <div class="take-grid">
+      <div class="take">
+        <div class="take-n">01 ｜ 来自课程 ① ③ ⑧</div>
+        <div class="take-h">顺序不可颠倒：资质 → 数据 → 资产</div>
+        <div class="take-v">三门课从不同角度讲同一件事。乾元把它定为投融资集群的第一原则，<b>也是全库最没有争议的一条</b>。</div>
+      </div>
+      <div class="take">
+        <div class="take-n">02 ｜ 来自课程 ⑧</div>
+        <div class="take-h">融资是手段，赚钱是目的</div>
+        <div class="take-v">可算版本：融 <span class="num">50 万</span> 去赚 <span class="num">20 万</span>，到期还清 50 万后用赚的 20 万还旧 30 万，<b>净剩 10 万</b>。融到 50 万是手段，赚到 20 万才是目的。</div>
+      </div>
+      <div class="take">
+        <div class="take-n">03 ｜ 来自课程 ⑧</div>
+        <div class="take-h">合理性是融资的第一道审查</div>
+        <div class="take-v">公司营收两三千万、个人名下却只有二三十万流水、连房子都没有、一两年不分红——<b>不合常理就是不合常理</b>。这条已落成乾元的借款人画像自查表。</div>
+      </div>
+      <div class="take">
+        <div class="take-n">04 ｜ 来自课程 ② ⑥</div>
+        <div class="take-h">年固定现金成本全表</div>
+        <div class="take-v">利息、税费、物业、维护、空置、运营人工、退出成本，<b>再加一行空置期与改造期</b>（无收入但有成本）。任何标的评审，这张表是必填项。</div>
+      </div>
+      <div class="take">
+        <div class="take-n">05 ｜ 来自课程 ⑤⑥</div>
+        <div class="take-h">安全垫 = 租金 −（利息 + 全部固定成本 + 折旧）</div>
+        <div class="take-v">剩余 ≥ <span class="num">30%</span>。课程里最常见的「租金覆盖利息就是安全垫」——<b>只覆盖利息的安全垫等于没有安全垫</b>。</div>
+      </div>
+      <div class="take">
+        <div class="take-n">06 ｜ 来自课程 ⑤⑥</div>
+        <div class="take-h">平台价 ≠ 便宜价</div>
+        <div class="take-v">先问三句：<b>谁出的钱、谁让的利、谁兜底</b>。课程方的完整定价链 <span class="num">2000 多 → 2600 → 3300-3800</span> 全透明，风险-收益严重错配。</div>
+      </div>
+      <div class="take">
+        <div class="take-n">07 ｜ 来自课程 ⑧</div>
+        <div class="take-h">资产化债 = 折价收购债权</div>
+        <div class="take-v"><span class="num">60 万</span> 取资产抵 <span class="num">100 万</span> 债务 = <span class="num">66.7%</span> 毛收益率，扣处置成本后 <span class="num">45%</span>。这是乾元「不良债权」业务线的原型——<b>方法论已入库，但标注为当前不可执行</b>。</div>
+      </div>
+      <div class="take">
+        <div class="take-n">08 ｜ 来自课程 ②⑤</div>
+        <div class="take-h">假法拍识别三法</div>
+        <div class="take-v">租售比 &gt; <span class="num">30%</span> 即引流价；「仪式感尾数」（如起拍 <span class="num">18888</span>）是平台模板；成交价必须回查<b>同户型真实成交</b>，不能只看挂牌价。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 边界声明 ===== -->
+<section class="content" id="boundary">
+  <div class="container">
+    <div class="section-tag">边 界 声 明</div>
+    <h2 class="section-title">这一页刻意没写什么</h2>
+    <p class="section-sub">
+      把不该公开的东西写清楚，和把该公开的东西写清楚，同样重要。
+    </p>
+
+    <div class="note-box">
+      <h4>本页不写，也不建议你去做的</h4>
+      <ul>
+        <li><b>不写讲师姓名与课程方联盟的品牌名</b>——不影响复算结论，属于无助于理解的部分；课程名与来源保留，是为了让你能独立核对这份档案的出处。</li>
+        <li><b>不写学员个人身份、所在城市与财务明细</b>——凡涉及具体个人的部分，一律做匿名化处理后只保留方法论与判断。</li>
+        <li><b>不写任何可以直接照做的操作步骤</b>——本页讲的是<b>一笔生意为什么可能不成立</b>，不是「怎么把它做成」。课程里那些直接可执行的动作（参拍、注册公司、拼单出资、签代持协议），一律只作为红线样本出现。</li>
+        <li><b>不写课程方的收费与门槛作为「参与建议」</b>——它们只出现在风险识别清单里。</li>
+        <li><b>不承诺任何收益</b>——页面内所有数字要么是课程口径（已标注），要么是按课程数据的复算结果（已标注口径），<b>没有任何一个数字是乾元的收益预期</b>。</li>
+        <li><b>不替课程背书，也不替课程方背锅</b>——我们只对「按课程自己给的数据推下去会得到什么」负责。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 下一步 ===== -->
+<section class="content" id="next" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">接 下 来 看</div>
+    <h2 class="section-title">从这份档案，往哪走</h2>
+    <div class="next-grid">
+      <a href="asset-npl.html" class="next-card">
+        <div class="next-t">← 不良资产抄底业务线</div>
+        <div class="next-v">方法论、硬门槛、好资产三问、买入-修复-退出的完整链路。这份档案是它的<b>证据来源</b>，那一页是它的<b>结论</b>。</div>
+        <div class="next-a">进入业务线 →</div>
+      </a>
+      <a href="credit-report.html" class="next-card">
+        <div class="next-t">征信专栏 →</div>
+        <div class="next-v">把「顺序不可颠倒」的第一步做实：征信报告怎么读、风险维度有哪些、流水能算出什么、补证据走哪几步。</div>
+        <div class="next-a">进入征信专栏 →</div>
+      </a>
+      <a href="asset.html" class="next-card">
+        <div class="next-t">乾元资产处理 →</div>
+        <div class="next-v">法拍房 / 不良债权 / 困境重组 / 融资性资产配置 / 不良资产抄底——五条业务线各自的位置与边界。</div>
+        <div class="next-a">进入资产处理 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 方法论</a>
+          <a href="global-selection.html">🎯 选品与素材</a>
+          <a href="global-shop.html">🛒 全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="credit-report.html">🪪 征信专栏</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">课程档案</strong> · 不良资产抄底业务线 · 乾元资产处理 · 乾元资本集团旗下</p>
+    <p><a href="asset-npl.html">← 不良资产抄底业务线</a> · <a href="asset.html">乾元资产处理</a> · <a href="invest.html">乾元投融资子公司</a> · <a href="index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺 · 课程内容版权归原作者所有</p>
+  </div>
+</footer>
+
+</body>
+</html>
