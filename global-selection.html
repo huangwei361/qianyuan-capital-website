@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出海选品与素材 · 乾元出海 · 乾元系</title>
+  <meta name="description" content="乾元出海业务线选品与素材方法底稿：出海模式四象限、选品四大步骤与五大因素、五种母题选品法、市场体量与竞争四象限、定价与利润测算、投流测评双指标、素材 1.0-4.0 与黄金 3 秒、AI 智能体工具链、五阶段业务骨架">
+  <meta name="keywords" content="乾元出海,TikTok Shop,选品,素材,短视频带货,黄金3秒,AI智能体,跨境电商,利润测算,乾元资本">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #4FC3F7;
+      --brand-light: #81D4FA;
+      --brand-dim: rgba(79, 195, 247, 0.15);
+      --warn: #EF9A9A;
+    }
+
+    /* ===== 图形图示 ===== */
+    .figure {
+      margin: 30px 0 6px;
+      padding: 26px 24px 20px;
+      background: rgba(10, 37, 64, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .figure-title {
+      font-size: 12.5px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 18px;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fig-scroll::-webkit-scrollbar { height: 6px; }
+    .fig-scroll::-webkit-scrollbar-thumb { background: rgba(129, 212, 250, 0.45); border-radius: 3px; }
+    .figure-cap {
+      margin-top: 16px; padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); text-align: center;
+      letter-spacing: 0.5px; line-height: 1.75;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+
+    /* ===== 口径提示框 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(79, 195, 247, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85;
+      padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .note-box b { color: var(--brand-light); }
+
+    /* ===== 通用表格 ===== */
+    .tbl {
+      width: 100%; border-collapse: collapse; margin-top: 20px;
+      font-size: 13px; line-height: 1.7;
+    }
+    .tbl th {
+      background: rgba(79, 195, 247, 0.1); color: var(--brand-light);
+      font-weight: 700; text-align: left; padding: 11px 13px;
+      border-bottom: 2px solid rgba(79, 195, 247, 0.3); white-space: nowrap;
+    }
+    .tbl td {
+      padding: 11px 13px; border-bottom: 1px solid var(--border);
+      color: var(--text-dim); vertical-align: top;
+    }
+    .tbl tr:hover td { background: rgba(255, 255, 255, 0.03); }
+    .tbl td b, .tbl td strong { color: var(--brand-light); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 4px; }
+    .tbl-wrap::-webkit-scrollbar { height: 6px; }
+    .tbl-wrap::-webkit-scrollbar-thumb { background: rgba(129, 212, 250, 0.45); border-radius: 3px; }
+
+    /* ===== 卡片网格 ===== */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .card {
+      padding: 20px 22px; border-radius: 12px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+    }
+    .card-num {
+      font-size: 12px; font-weight: 800; color: var(--brand);
+      letter-spacing: 1.5px; margin-bottom: 8px;
+    }
+    .card h4 { font-size: 15px; color: #fff; margin-bottom: 8px; font-weight: 700; }
+    .card p { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; }
+    .card p b { color: var(--brand-light); }
+    .card ol, .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .card ol li, .card ul li { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; }
+    .card ol li b, .card ul li b { color: var(--brand-light); }
+
+    /* ===== 阶梯（素材 1.0-4.0） ===== */
+    .tier-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; align-items: end; }
+    .tier {
+      padding: 18px 16px; border-radius: 12px; text-align: center;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--brand);
+    }
+    .tier.t1 { min-height: 132px; }
+    .tier.t2 { min-height: 158px; }
+    .tier.t3 { min-height: 186px; }
+    .tier.t4 { min-height: 214px; opacity: 0.72; }
+    .tier-v { font-size: 26px; font-weight: 800; color: var(--brand); }
+    .tier h5 { font-size: 14px; color: #fff; margin: 6px 0 8px; font-weight: 700; }
+    .tier p { font-size: 12px; color: var(--text-dim); line-height: 1.7; }
+    .tier .tier-tag {
+      display: inline-block; margin-top: 10px; font-size: 10.5px;
+      padding: 3px 8px; border-radius: 4px;
+      background: var(--brand-dim); color: var(--brand-light); font-weight: 700;
+    }
+
+    /* ===== 五阶段 ===== */
+    .stage-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 24px; }
+    .stage {
+      padding: 18px 15px; border-radius: 12px; position: relative;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+    }
+    .stage .st-n { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: 1px; }
+    .stage h5 { font-size: 13.5px; color: #fff; margin: 6px 0 8px; font-weight: 700; }
+    .stage p { font-size: 11.5px; color: var(--text-dim); line-height: 1.75; }
+    .stage .st-arrow {
+      position: absolute; right: -13px; top: 50%; transform: translateY(-50%);
+      color: var(--brand); font-size: 15px; font-weight: 800; z-index: 2;
+    }
+    .stage:last-child .st-arrow { display: none; }
+    .dep-chain {
+      margin-top: 18px; padding: 16px 20px; border-radius: 10px;
+      background: rgba(239, 154, 154, 0.08);
+      border-left: 3px solid var(--warn);
+      font-size: 13px; color: var(--text-dim); line-height: 1.9;
+    }
+    .dep-chain b { color: var(--warn); }
+
+    /* ===== 红线 ===== */
+    .no-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .no-item {
+      padding: 20px 22px; border-radius: 12px;
+      background: rgba(239, 154, 154, 0.05);
+      border: 1px solid rgba(239, 154, 154, 0.22);
+    }
+    .no-x { font-size: 20px; margin-bottom: 8px; }
+    .no-item h4 { font-size: 14.5px; color: #fff; margin-bottom: 8px; font-weight: 700; }
+    .no-item p { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; }
+    .no-item p b { color: var(--warn); }
+
+    /* ===== 禁用清单 ===== */
+    .ban-list { margin-top: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 20px; }
+    .ban-item {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.8;
+      padding-left: 22px; position: relative;
+    }
+    .ban-item::before {
+      content: '✕'; position: absolute; left: 0; top: 0;
+      color: var(--warn); font-weight: 800;
+    }
+    .ban-item b { color: var(--warn); }
+
+    /* ===== 来源 ===== */
+    .src-list { margin-top: 16px; list-style: none; padding: 0; }
+    .src-list li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.9;
+      padding-left: 18px; position: relative;
+    }
+    .src-list li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .src-list b { color: var(--brand-light); }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 1100px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .tier-wrap { grid-template-columns: repeat(2, 1fr); }
+      .stage-flow { grid-template-columns: repeat(2, 1fr); }
+      .stage .st-arrow { display: none; }
+    }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .no-grid, .ban-list { grid-template-columns: 1fr; }
+      .tier-wrap { grid-template-columns: 1fr; }
+      .stage-flow { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%234FC3F7'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>出</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="global.html" class="brand">
+      <div class="brand-mark">出</div>
+      <span>乾元出海 · 乾元系</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#mode">模式定位</a></li>
+      <li><a href="#selection">选品</a></li>
+      <li><a href="#creative">素材</a></li>
+      <li><a href="#ai">AI 智能体</a></li>
+      <li><a href="#flow">五阶段</a></li>
+      <li><a href="global.html" class="back-link">← 出海总览</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">乾元资本集团</a>
+    <span class="bc-sep">›</span>
+    <a href="global.html">乾元出海</a>
+    <span class="bc-sep">›</span>
+    <a href="global-method.html">方法论与工作计划</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-cur">选品与素材</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团旗下 · 乾元出海 · 选品与素材</div>
+    <h1>
+      <span class="hl">选品与素材</span>
+      <span class="sm">卖什么 · 怎么做视频 · 怎么落地 —— 产品是 1，流量是后面的 0</span>
+    </h1>
+    <p class="hero-sub">
+      本页是乾元出海业务线的<strong>选品与素材方法底稿</strong>。<br>
+      内容整理自第 1 次复训材料，并逐条核对公开数据口径。<br>
+      <strong>当前处于规划研究期：不注册主体、不开店、不备货、不投放、不对外接单。</strong>
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color:#4FC3F7;">4</div><div class="lbl">选品步骤</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4FC3F7;">5</div><div class="lbl">选品因素</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4FC3F7;">3</div><div class="lbl">智能体角色</div></div>
+      <div class="hero-stat"><div class="num" style="color:#4FC3F7;">5</div><div class="lbl">业务阶段</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 口径 ===== -->
+<section class="content" id="position">
+  <div class="container">
+    <div class="section-tag">口 径 说 明</div>
+    <h2 class="section-title">课程归课程讲，我们归我们的判断</h2>
+    <p class="section-sub">
+      本页所有内容来自第三方培训课程的转述稿。课程讲的是"跨境电商这件事怎么做"，<b>乾元出海当前处在规划研究期</b>。
+      两栏分开，不混同。
+    </p>
+    <div class="note-box">
+      <h4>四条必读的口径</h4>
+      <ul>
+        <li>本页所有收益、订单、ROAS、GMV 类数字，都是<b>课堂上的历史个案</b>，不是乾元出海的预期收益，也不构成任何形式的收益承诺或商业承诺。</li>
+        <li>课程讲的是"怎么做跨境电商"的方法论；乾元出海当前处在<b>规划研究期</b> —— 不开公司、不注册店铺、不备货、不投放、不对外接单、不做代理招商。</li>
+        <li>凡<b>课堂口径</b>与<b>公开可核验口径</b>不一致的地方，本页分别标注、<b>不做合并</b>；做决策用可核验的绝对值，判断窗口期位置用相对比较。</li>
+        <li>课程中的商业条款、授课方与个人称呼、工具报价、学员业绩<b>一律不转载</b>；课程中提示存在违规风险的路径，<b>只作红线登记、不转述为做法</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 一、模式定位 ===== -->
+<section class="content" id="mode" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">模 式 定 位</div>
+    <h2 class="section-title">为什么落在「线上 To C」</h2>
+    <p class="section-sub">
+      复训第一天信息量最大的一段。它解释了<b>为什么新平台对没有历史积累的中小卖家有意义</b> —— 这跟我们判断市场的标准直接相关。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">出 海 模 式 四 象 限</div>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 440" role="img" aria-label="出海商业模式四象限：线上线下与 To B To C 两个维度">
+          <defs>
+            <marker id="ah1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#4FC3F7"/>
+            </marker>
+          </defs>
+
+          <!-- 轴 -->
+          <line x1="132" y1="26" x2="132" y2="386" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+          <line x1="132" y1="212" x2="972" y2="212" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/>
+
+          <!-- 左上：线上 To C（高亮） -->
+          <rect x="142" y="36" width="405" height="166" rx="9" fill="rgba(79,195,247,.18)" stroke="#4FC3F7" stroke-width="2"/>
+          <text x="344" y="72" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">线上 · To C</text>
+          <text x="344" y="100" font-size="14" fill="#81D4FA" text-anchor="middle">跨境电商</text>
+          <text x="344" y="126" font-size="12.5" fill="rgba(255,255,255,.72)" text-anchor="middle">个人 / 中小卖家 / 新手</text>
+          <rect x="238" y="148" width="212" height="32" rx="16" fill="#4FC3F7"/>
+          <text x="344" y="169" font-size="13" font-weight="800" fill="#0A2540" text-anchor="middle">乾元出海的落点</text>
+
+          <!-- 右上：线下 To C -->
+          <rect x="557" y="36" width="405" height="166" rx="9" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+          <text x="759" y="72" font-size="17" font-weight="800" fill="rgba(255,255,255,.85)" text-anchor="middle">线下 · To C</text>
+          <text x="759" y="100" font-size="14" fill="rgba(255,255,255,.6)" text-anchor="middle">海外实体店 / 入驻大型商超</text>
+          <text x="759" y="126" font-size="12.5" fill="rgba(255,255,255,.45)" text-anchor="middle">缺品牌、供应链与商务资源</text>
+          <text x="759" y="152" font-size="12.5" fill="rgba(255,255,255,.45)" text-anchor="middle">门槛高，不适合起步</text>
+
+          <!-- 左下：线上 To B -->
+          <rect x="142" y="222" width="405" height="154" rx="9" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+          <text x="344" y="258" font-size="17" font-weight="800" fill="rgba(255,255,255,.85)" text-anchor="middle">线上 · To B</text>
+          <text x="344" y="286" font-size="14" fill="rgba(255,255,255,.6)" text-anchor="middle">海外分销 / 传统外贸</text>
+          <text x="344" y="312" font-size="12.5" fill="rgba(255,255,255,.45)" text-anchor="middle">成交周期 3 ~ 半年</text>
+          <text x="344" y="338" font-size="12.5" fill="rgba(255,255,255,.45)" text-anchor="middle">适合品牌方与供应链</text>
+
+          <!-- 右下：线下 To B -->
+          <rect x="557" y="222" width="405" height="154" rx="9" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)" stroke-width="1.5"/>
+          <text x="759" y="258" font-size="17" font-weight="800" fill="rgba(255,255,255,.85)" text-anchor="middle">线下 · To B</text>
+          <text x="759" y="286" font-size="14" fill="rgba(255,255,255,.6)" text-anchor="middle">线下批发</text>
+          <text x="759" y="312" font-size="12.5" fill="rgba(255,255,255,.45)" text-anchor="middle">依赖供应链与本地渠道</text>
+
+          <!-- 轴标签 -->
+          <text x="118" y="120" font-size="13.5" font-weight="700" fill="#81D4FA" text-anchor="end">To C</text>
+          <text x="118" y="300" font-size="13.5" font-weight="700" fill="rgba(255,255,255,.6)" text-anchor="end">To B</text>
+          <text x="344" y="412" font-size="13.5" font-weight="700" fill="#81D4FA" text-anchor="middle">线上</text>
+          <text x="759" y="412" font-size="13.5" font-weight="700" fill="rgba(255,255,255,.6)" text-anchor="middle">线下</text>
+          <text x="1000" y="0" font-size="0" fill="none">arrow</text>
+        </svg>
+      </div>
+      <div class="figure-cap">
+        课程口径：出海商业模式分 <b>线上 / 线下</b> 与 <b>To B / To C</b> 两个维度。<b>没有海外资产与渠道资源的普通卖家，唯一可选的是线上 To C</b>，其余三个象限要么靠资源、要么靠周期。
+      </div>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">搜索电商 vs 兴趣电商：平台选择的第一性判断</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:120px;">维度</th><th>搜索电商（货架电商）</th><th>兴趣电商（内容电商）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>代表平台</b></td><td>Amazon、Temu、淘宝、京东、拼多多</td><td>抖音、快手、小红书、TikTok</td></tr>
+          <tr><td><b>流量逻辑</b></td><td><b>人找货</b> —— 有明确需求才打开</td><td><b>货找人</b> —— 本为娱乐而来，刷着被种草</td></tr>
+          <tr><td><b>消费行为</b></td><td>搜关键词出来一堆同质化商品，<b>一定货比三家</b></td><td>很少货比三家，内容做好就能拿到结果</td></tr>
+          <tr><td><b>对白牌卖家</b></td><td>0 销量排到关键词 50 页之后，抢不到站内广告位，<b>基本看不到</b></td><td>内容做得好、找对达人，<b>就能出单</b></td></tr>
+          <tr><td><b>结论</b></td><td>中小卖家基本没有位置 —— 不是不努力，是<b>排名与广告机制天然偏向有销量、有品牌、有预算的卖家</b></td><td>兴趣电商把<b>起跑线重新拉平</b>了</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <h4>这一条对我们最重要的价值</h4>
+      <ul>
+        <li>我们判断的从来不是"哪个平台佣金低、规则松"，而是<b>平台的流量分配机制对没有历史积累的新进入者是否友好</b>。</li>
+        <li>这个判断标准<b>可以复用到未来评估任何新市场</b>，不限于内容电商。</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">平台代际：不要在充分竞争的市场里证明自己</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:150px;">平台</th><th style="width:180px;">成立年份 / 至今</th><th>课堂判断</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Amazon</b></td><td>1994 年成立，32 年</td><td>非常卷，利润率与增速双降</td></tr>
+          <tr><td><b>eBay</b></td><td>1995 年成立，31 年</td><td>非常卷</td></tr>
+          <tr><td><b>Shopee（虾皮）</b></td><td>2010 年成立，16 年</td><td>比较卷</td></tr>
+          <tr><td><b>SHEIN</b></td><td>从品牌转向平台招商</td><td>未上市，体量与流量天花板有限</td></tr>
+          <tr><td><b>Temu</b></td><td>平台主导</td><td>商家定价权弱，非供应链型卖家无优势</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-sub" style="margin-top:14px;">
+      <b>参照量级（公开可核验口径）</b>：Amazon 2025 年全球 GMV 约 8300 亿美元，其中<b>美国站约 4400 亿美元、占全球 53%</b>，整体同比增速约 9%。
+      课程里"美区一个国家 7200 亿美元"是把全球口径误标成了美国站 —— <b>对外材料不采用该表述</b>。
+    </p>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">窗口期的来源：同平台在不同国家之间的时间差</h3>
+    <p class="section-sub">
+      这是全篇最关键的论证，也是<a href="global-method.html#why">方法论页"信息差"判断</a>的展开。
+    </p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:130px;">市场</th><th style="width:150px;">开通时间</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>印尼</b></td><td>2021 年 2 月</td><td>首个电商试点市场</td></tr>
+          <tr><td><b>英国</b></td><td>2021 年</td><td>官方仅标年份，媒体口径不一，不写具体月份</td></tr>
+          <tr><td><b>西班牙 / 爱尔兰</b></td><td>2024 年 12 月</td><td>同批开放</td></tr>
+          <tr><td><b>美国</b></td><td>2023 年 9 月 12 日</td><td>2023 年 8 月为全闭环试点起点，非正式上线</td></tr>
+          <tr><td><b>墨西哥</b></td><td>2025 年 1 月开放入驻，2 月商城开放</td><td>—</td></tr>
+          <tr><td><b>德国 / 法国 / 意大利</b></td><td>2025 年 3 月 31 日</td><td>同批开放</td></tr>
+          <tr><td><b>巴西</b></td><td>2025 年 5 月 8 日</td><td>—</td></tr>
+          <tr><td><b>日本</b></td><td>2025 年 6 月 30 日</td><td>—</td></tr>
+          <tr style="background:rgba(239,154,154,.06);"><td><b>尚未开通</b></td><td>—</td><td><b>加拿大、澳大利亚、印度</b>均未开通本地卖家注册；印度自 2020 年 6 月起禁用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note-box">
+      <h4>口径修正提示</h4>
+      <ul>
+        <li>课程称"TikTok Shop 覆盖 157 个国家、已开发 25 个、还有 130 多个没开放"。公开可核验口径是 <b>2025 年 16 个市场、2026 年 6 月新增后约 20 个</b>（平台官方不发布总数），且课程的三组数字自身也不自洽。<b>157 / 25 / 130 一律不采用。</b></li>
+        <li>课程的"日本 2025 年 6 月 3 号开放"为口误，<b>正确为 6 月 30 日</b>。</li>
+      </ul>
+    </div>
+    <p class="section-sub" style="margin-top:18px;">
+      <b>滞后两层原因</b>：① <b>表层</b> —— 目标国前一两年要培育市场，用户还没有"在短视频里买东西"的习惯；② <b>深层</b> —— 要解决政策合规与文化融合问题，美国市场的合规架构直到 <b>2025 年底签约、2026 年 1 月交割</b>才落地（字节持 19.9% 为最大单一股东，合资方负责数据保护与内容审核）。
+    </p>
+    <div class="dep-chain">
+      <b>结论（方法论第四条）</b>：同样是内容电商，<b>同平台的成熟市场与新兴市场基本不并存</b>；窗口期来自"同平台在不同国家之间的时间差"。美国开放约 2 年半，德国法国意大利巴西不到一年半 —— 仍处在较早阶段。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二、选品方法论 ===== -->
+<section class="content" id="selection">
+  <div class="container">
+    <div class="section-tag">选 品 方 法 论</div>
+    <h2 class="section-title">产品是「1」，流量是后面无限个「0」</h2>
+    <p class="section-sub">
+      课程对选品的定位非常硬：<b>选品不对，后面所有运营动作、做的视频、投流的广告预算基本白费</b>。
+      能不能拿到结果看两个维度 —— 有没有好爆品、有没有掌握核心技能打法，<b>缺一不可</b>。
+    </p>
+    <div class="note-box">
+      <h4>选品公式</h4>
+      <ul>
+        <li><b>选品 = 正确的选品方法 + 专业的选品工具</b>，两者缺一不可。</li>
+        <li>只有方法没有工具，靠人肉翻几十万个商品；只有工具没有方法，筛出来的东西不知道该不该做。</li>
+        <li>课堂口径的行业经验值：<b>"7 分选品，3 分运营"</b>。</li>
+      </ul>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">选 品 四 漏 斗 · 范 围 逐 步 收 窄</div>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 410" role="img" aria-label="选品四大步骤漏斗：选国家、选品类、选具体产品、投流测评">
+          <defs>
+            <marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#4FC3F7"/>
+            </marker>
+          </defs>
+
+          <!-- 第1层 -->
+          <rect x="110" y="26" width="700" height="64" rx="8" fill="rgba(79,195,247,.26)" stroke="#4FC3F7" stroke-width="1.8"/>
+          <text x="150" y="54" font-size="16" font-weight="800" fill="#fff">① 选国家</text>
+          <text x="150" y="76" font-size="12" fill="rgba(255,255,255,.72)">方法论页已讲：流量 / 市场 / 政策 / 门槛 四维度</text>
+
+          <!-- 第2层 -->
+          <rect x="170" y="112" width="580" height="64" rx="8" fill="rgba(79,195,247,.22)" stroke="rgba(79,195,247,.7)" stroke-width="1.6"/>
+          <text x="210" y="140" font-size="16" font-weight="800" fill="#fff">② 选品类</text>
+          <text x="210" y="162" font-size="12" fill="rgba(255,255,255,.72)">选一个能长期经营的类目，别频繁换</text>
+
+          <!-- 第3层 -->
+          <rect x="240" y="198" width="440" height="64" rx="8" fill="rgba(79,195,247,.18)" stroke="rgba(79,195,247,.55)" stroke-width="1.5"/>
+          <text x="280" y="226" font-size="16" font-weight="800" fill="#fff">③ 选具体产品</text>
+          <text x="280" y="248" font-size="12" fill="rgba(255,255,255,.72)">在品类下选具体 SKU</text>
+
+          <!-- 第4层 -->
+          <rect x="320" y="284" width="280" height="64" rx="8" fill="rgba(129,212,250,.16)" stroke="rgba(129,212,250,.5)" stroke-width="1.5"/>
+          <text x="360" y="312" font-size="16" font-weight="800" fill="#fff">④ 投流测评</text>
+          <text x="360" y="334" font-size="12" fill="rgba(255,255,255,.72)">用小样本数据验证</text>
+
+          <!-- 收窄箭头 -->
+          <line x1="826" y1="60" x2="826" y2="316" stroke="#4FC3F7" stroke-width="2" marker-end="url(#ah2)"/>
+          <text x="846" y="184" font-size="12.5" font-weight="700" fill="#81D4FA">范围逐步收窄</text>
+          <text x="846" y="206" font-size="12" fill="rgba(255,255,255,.6)">命中率提升</text>
+
+          <!-- 底部标注 -->
+          <text x="460" y="386" font-size="12.5" fill="rgba(255,255,255,.62)" text-anchor="middle">学习路径：从"在十几二十个里盲目选" → "七八个里选出潜力品" → "三四个里精准选出"</text>
+        </svg>
+      </div>
+      <div class="figure-cap">
+        选品的本质是一道<b>漏斗题</b>：1 个品出 1 个爆品（难度很高）→ 2~3 个出 1 个 → 5~6 个出 1 个 → 7~8 个出 1 个。
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>两个必须记住的规则</h4>
+      <ul>
+        <li><b>先研究选品，再注册店铺。</b> 注册本身只是填手机号、邮箱、证件、执照、选类目，中文界面一天就能搞定；但<b>选品要花三五天到一个礼拜</b>。</li>
+        <li><b>类目不是随便能换的。</b> 以国内营业执照注册的跨境店，<b>前半年只能卖一个类目，半年内可改两次，改第三次要等半年之后</b>（课堂口径）。这反而给了我们一条纪律 —— <b>真实开店后半年内换不了方向，选品研究必须一次做扎实</b>。</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">五大选品类核心因素</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">因 素 一</div>
+        <h4>特殊供应链资源关系</h4>
+        <p>自家或亲戚工厂、长期只做某一垂直品类并有多年供应链积累 → <b>有则优先选</b>。</p>
+        <p>没有也不成问题：中国是世界工厂，产业带与供应链资源密度全球最高。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">因 素 二</div>
+        <h4>品类运营操作难度</h4>
+        <p>高体积 / 高重量 / 高客单 / 高退款 → <b>不适合中小卖家</b>。</p>
+        <ul>
+          <li>大件家具、大家电：成本与运费太高</li>
+          <li>珠宝属定销，不是自主运营</li>
+          <li>女装颜色尺码多（6 色 × 6 码 = 36 个 SKU）压货大</li>
+          <li>易燃易碎液体</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-num">因 素 三</div>
+        <h4>市场体量</h4>
+        <p>代表该品类的<b>消费人群宽度 + 主流客单价</b>。</p>
+        <p>女装人群比女装里的母婴人群更广；珠宝客单价通常高于日用百货。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">因 素 四</div>
+        <h4>市场竞争程度</h4>
+        <p>卷不卷、同行价格低不低、品牌卖家多不多。</p>
+        <p>课堂的比喻很准：跟"幼儿园小学生"打容易赢，跟"泰森"打一下被 KO —— <b>能力没变，对手强弱变了</b>。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">因 素 五</div>
+        <h4>能否选出 20 个潜力产品</h4>
+        <p>围绕一个好卖品类<b>先备出 20 个可替换候选</b>，这个不行还有 19 个。</p>
+        <p>这是把"赌一个品"变成"有 19 个替补"的关键。</p>
+      </div>
+      <div class="card" style="border-top-color:#81D4FA;">
+        <div class="card-num">额 外 一 票 否 决</div>
+        <h4>适不适合拍视频</h4>
+        <p>做内容电商还要额外考虑：<b>产品适不适合拍视频、卖点好不好用画面展现</b>。</p>
+        <p>这是选品环节独有的、货架电商没有的一票否决项。</p>
+      </div>
+    </div>
+
+    <p class="section-sub" style="margin-top:22px;">
+      <b>关于产业带</b>：课程列举的中国产业带地图可以直接作为选品起点 —— 广州美妆、广州女装、深圳 3C 数码、中山灯具、顺德小家电、虎门女装、东莞电子、汕头潮汕内衣、澄海玩具、泉州运动鞋服、宁德个护按摩器、温州鞋革、宁波慈溪小家电、湖州织里童装、杭州四季青女装、义乌日用百货等。
+    </p>
+    <div class="note-box">
+      <h4>口径修正提示 · 产业带数量</h4>
+      <ul>
+        <li>课程说"中国有 1500 个产业带"，讲者自己承认这是"问 AI 得来的估算"，<b>没有可核验来源，不采用</b>。</li>
+        <li>可核验的替代口径：全国特色产业集群<b>超 800 个</b>、"电商+产业带"<b>超 2000 个</b>（社科院报告）；抖音电商兴趣产业带<b>超 2.35 万个</b>（官方年度数据报告）。</li>
+        <li>注意"产业带"在不同统计口径下<b>差一个数量级</b>，引用时必须带出处，否则就是拿一个说不清的数字当依据。</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">五种母题选品法</h3>
+    <p class="section-sub">
+      课程的说法：1000 个电商卖家有 1000 种选品方法，但可以归纳成 <b>5 种母题</b> —— 就像小学数学掌握了计算公式，题型怎么变都能解。
+    </p>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">母 题 一</div>
+        <h4>精选联盟选品法</h4>
+        <p>按品类打开国内短视频平台的精选联盟 → 按销量从高到低排序 → 取销量最高的 10 款 → <b>逐个看这 10 款在目标市场有没有人在卖</b>。</p>
+        <p>如果 10 款里有 2 款在卖、8 款没人卖，<b>那 8 款就是可以测的候选</b>。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">母 题 二</div>
+        <h4>本国本平台爆品跟品法</h4>
+        <p>做美国就从美国找同行最近爆品。</p>
+        <p>这是大卖家验证自身产品的方式；对中小卖家是"跟品"，但<b>属于第三步，别忘了先选品类</b>。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">母 题 三</div>
+        <h4>跨国交流选品法</h4>
+        <p>把一个市场的爆品搬到另一个市场。</p>
+        <p><b>风险最高的一种</b>：国内卖爆不代表这边卖得爆 —— 经济发达程度、消费能力、风俗习惯、购买习惯都有差异。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">母 题 四</div>
+        <h4>目标国第一大搜索平台选品法</h4>
+        <p>美国从 Amazon、日本从乐天选品。</p>
+        <p>借成熟平台的销量与评价做<b>需求验证</b>。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">母 题 五</div>
+        <h4>产品直投直测法</h4>
+        <p>直接投广告测。</p>
+        <p>适合自研或有独家货源的团队。</p>
+      </div>
+      <div class="card" style="border-top-color:#81D4FA;">
+        <div class="card-num">附 · 跟 品 三 指 标</div>
+        <h4>跟的是"最近的新爆品"</h4>
+        <ul>
+          <li>上架时间：跟最近的新品，<b>不跟老品</b></li>
+          <li>月销量：<b>&gt; 1000 件</b>且<b>&lt; 1 万件</b></li>
+          <li>评价率：<b>&lt; 10%</b> 且评分 <b>&gt; 4.6</b></li>
+        </ul>
+        <p style="margin-top:8px;">评价率 = 评价数 ÷ 销量；卖 500~1000 件却零评价，往往是最新爆品。<b>不要跟差评率高的品</b>，否则售后麻烦。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">市场体量 × 竞争程度：四象限选法</h3>
+    <div class="grid-2">
+      <div class="card" style="border-top-color:#81D4FA;">
+        <div class="card-num">象 限</div>
+        <h4>谁该选哪一格</h4>
+        <ul>
+          <li><b>A（体量大 + 竞争不激烈）</b>：中小卖家首选</li>
+          <li><b>C（体量小 + 竞争不激烈）</b>：中小卖家次选，蓝海细分也够吃</li>
+          <li><b>B（体量大 + 竞争激烈）</b>：中大卖家、品牌次选</li>
+          <li><b>D（体量小 + 竞争激烈）</b>：不选</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-num">技 术 点</div>
+        <h4>类目层级要会倒推</h4>
+        <p>三级类目在所属类目里<b>占比过低的不要碰</b>。</p>
+        <p>课堂例子：运动内衣在三级类目里占比仅 1%，一个月销售额 200 多万美元，<b>可能还不够三五个大卖家抢</b>。正确做法是改选销售额占比高、竞争不太激烈的三级类目；或反过来倒推二级类目。</p>
+      </div>
+    </div>
+    <div class="dep-chain">
+      <b>核心原则</b>：<b>品类往往决定销售体量规模，不要选特别细分小众的</b>，否则没有量、拿不到结果。
+      这条同样适用于我们做投融资端的行业研究 —— <b>看一个细分赛道的绝对规模，而不是只看它的增速</b>。
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">定价逻辑：不是拍脑袋，是两道约束</h3>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">约 束 一</div>
+        <h4>成本毛利空间</h4>
+        <p>采购成本 + 头程运费 + 尾程运费 + 平台佣金 + 退款货损 → 算出<b>毛利空间</b>与<b>广告投放保本线</b>。</p>
+        <p><b>毛利空间很低、挣不到钱的产品直接 pass</b> —— 换别的产品，不纠结。</p>
+        <p style="margin-top:8px; font-size:11.5px; opacity:.72;">课堂口径：表格与算法来自课程，未见公开来源。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">约 束 二</div>
+        <h4>符合主流客单价与消费者认知</h4>
+        <p>矿泉水在消费者认知里就是 2 块钱，你卖 100 块消费者不买，定价 1 万更没用。</p>
+        <p><b>反直觉但成立的组合</b>：如果定价<b>低于</b>主流客单价，但毛利空间仍达 60%~70%，那不是问题 —— <b>说明供应链成本优势更大</b>。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">第四步 · 投流测评：把"觉得会爆"变成"数据说好"</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">做 法</div>
+        <h4>一个产品 10 条素材</h4>
+        <p>产品若有 A / B / C 三个卖点，每个卖点做 3 条，共约 10 条；素材来源是找对标同行的爆款视频，做 AI 或混剪仿拍；跑出去，用数据筛素材、验产品。</p>
+      </div>
+      <div class="card" style="border-top-color:#81D4FA;">
+        <div class="card-num">样 本 量</div>
+        <h4>最容易被忽略的一条</h4>
+        <p>只有几十个点击、十几二十个访客，<b>判断不标准</b>。</p>
+        <p><b>需要两三百个访客量</b>来验证。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">两 个 指 标</div>
+        <h4>加购率 & 转化率</h4>
+        <ul>
+          <li><b>加购率 &gt; 10%</b>：加购人数 ÷ 总访客</li>
+          <li><b>转化率 &gt; 3%</b>：购买人数 ÷ 总访客</li>
+        </ul>
+        <p style="margin-top:8px; font-size:11.5px; opacity:.72;">课堂口径，未见公开统计来源。</p>
+      </div>
+    </div>
+    <div class="note-box">
+      <h4>测什么取决于选品来源 —— 本节最精细的判断</h4>
+      <ul>
+        <li><b>跟"确定性爆品"没投正</b> → 不是产品不行，是<b>技能没到位、素材出问题，或毛利空间不够</b>（人家 60% 毛利，你 40% 就投不正）。</li>
+        <li><b>跨国交流选品没投正</b> → 除了素材与毛利问题，还可能是<b>市场接受度</b>问题。</li>
+        <li><b>自研自产</b> → 直接按数据指标测即可。</li>
+      </ul>
+    </div>
+    <div class="dep-chain">
+      <b>给乾元出海的一条实操纪律</b>：测评不通过时，<b>先分清是"产品不行"还是"我做得不对"</b>，再决定换品还是改做法。把这两个原因混为一谈，会同时损失时间和机会成本。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三、素材方法论 ===== -->
+<section class="content" id="creative" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">素 材 方 法 论</div>
+    <h2 class="section-title">核心是「找」，不是「做」</h2>
+    <p class="section-sub">
+      课程的原话很直接：<b>没找到对标优秀素材，所有的"做"都是盲目无用功。</b>
+    </p>
+    <div class="note-box">
+      <h4>标准流程固定三步</h4>
+      <ul>
+        <li><b>找对标素材 → 拆解素材 → 围绕爆款复制裂变</b></li>
+        <li>工具的作用是<b>用来找，不用来想</b>。具体工具与报价不在本站转载范围。</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">素材 1.0 → 4.0：海外整体还停在 1.0-2.0</h3>
+    <div class="tier-wrap">
+      <div class="tier t1">
+        <div class="tier-v">1.0</div>
+        <h5>混剪</h5>
+        <p>用 AI 生成视频</p>
+        <span class="tier-tag">海外新手起点</span>
+      </div>
+      <div class="tier t2">
+        <div class="tier-v">2.0</div>
+        <h5>实拍</h5>
+        <p>找中腰部达人带货产生素材</p>
+        <span class="tier-tag">慢慢增加</span>
+      </div>
+      <div class="tier t3">
+        <div class="tier-v">3.0</div>
+        <h5>达人种草</h5>
+        <p>找达人产出带货短视频</p>
+        <span class="tier-tag">拼达人资源</span>
+      </div>
+      <div class="tier t4">
+        <div class="tier-v">4.0</div>
+        <h5>明星 / 头部达人</h5>
+        <p>海外尚未形成明星带货或头部达人现象</p>
+        <span class="tier-tag">国内抖音已是 4.0</span>
+      </div>
+    </div>
+    <div class="dep-chain">
+      <b>这是复训里对我们最有价值的一个判断</b>：海外内容生态<b>整体比国内落后一到两个代次</b>。
+      国内同行已经在 4.0，海外还卡在 1.0-2.0 —— <b>这不是"我们技术落后"，这是"窗口期还在"</b>。
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">黄金 3 秒</h3>
+    <div class="note-box">
+      <ul>
+        <li><b>做爆款视频素材，核心在前 3 秒。</b> 只有先吸引停留，后面才有机会转化与注册。</li>
+        <li><b>观众 1 秒钟刷走，中间和尾部做得再好也没用。</b></li>
+        <li>这是全套素材方法里唯一一条<b>硬指标型</b>的规则 —— 不是风格建议，是判定标准。</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:44px; color:#fff;">拆解表：把爆款拆成可以复制的格子</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:130px;">维度</th><th>逐段记录项</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>时间轴</b></td><td>发布时间 · 前 3 秒画面 · 中间 5~10 秒画面 · 10~20 秒画面 · 尾部行动号召画面</td></tr>
+          <tr><td><b>文案</b></td><td>每句台词 + 中英文对照</td></tr>
+          <tr><td><b>表现</b></td><td>点赞 · 评论 · 播放量 · 出单与带货数据</td></tr>
+          <tr><td><b>要素</b></td><td>镜头 · 产品卖点 · 画面 · 文案 · 配音 · 场景 · 人物</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-sub" style="margin-top:14px;">
+      <b>为什么要逐段记</b>：因为后面的"测试"必须能精确定位到是<b>哪一段</b>出了问题。
+    </p>
+
+    <h3 style="font-size:19px; margin-top:36px; color:#fff;">测试顺序与裂变</h3>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">测 试 顺 序</div>
+        <h4>先测画面，再测文案</h4>
+        <ul>
+          <li>先测画面 —— <b>尤其前 3 秒，这是起量核心</b></li>
+          <li>再测文案 —— <b>尤其第一句话</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-num">裂 变 方 式</div>
+        <h4>找到模板后无限复制</h4>
+        <ul>
+          <li><b>结构裂变</b>：换片头 · 换片中 · 换片尾</li>
+          <li><b>元素裂变</b>：换画面 · 换场景 · 换人物 · 换音乐 · 换模特演员 · 换文案</li>
+          <li>从 1 条裂变到二三十条、100 条</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:36px; color:#fff;">内容搭积木：一条视频不好，不代表整条不好</h3>
+    <div class="note-box">
+      <h4>用数据定位是哪一段不行</h4>
+      <ul>
+        <li>课程比喻：<b>"鱼尾巴漏了苍蝇，不代表鱼不能吃。"</b></li>
+        <li><b>片头</b>点击率低 → 换高点击率开头</li>
+        <li><b>中间</b>停留率低 → 拉高中段停留</li>
+        <li><b>尾部</b>转化率低 → 换高转化率尾部素材</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:36px; color:#fff;">自然流、投流与达人：三者怎么配合</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">判 断 标 准</div>
+        <h4>投流能投正才最值钱</h4>
+        <p>自然流量不值钱。<b>哪怕自然播放只有几百，也可以无限追投预算</b> —— 判断标准是<b>投流能否投正</b>，不是自然播放量。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">爆 款 来 源</div>
+        <h4>勤奋与创意的分工</h4>
+        <p><b>小爆款靠勤奋，几百万到上千万播放的大爆款靠创意。</b></p>
+      </div>
+      <div class="card" style="border-top-color:#81D4FA;">
+        <div class="card-num">短 视 频 × 达 人</div>
+        <h4>相辅相成，不是替代</h4>
+        <p>只做短视频，单店单天上限可能<b>两三千到三五千单</b>；想出大几千单或 1 万单需要结合达人。</p>
+        <p>100 个达人里出两三条爆款脚本，就够吃两三个月。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四、AI 智能体 ===== -->
+<section class="content" id="ai">
+  <div class="container">
+    <div class="section-tag">A I 智 能 体</div>
+    <h2 class="section-title">从「问答模型」到「能干活的工作流」</h2>
+    <p class="section-sub">
+      复训里关于 AI 的部分，<b>最值钱的不是效率数字，是两个判断</b>：智能体与对话模型的区别，以及"白纸效应"决定的投入顺序。
+    </p>
+
+    <h3 style="font-size:19px; margin-top:34px; color:#fff;">三大角色</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-num">角 色 一</div>
+        <h4>市场顾问</h4>
+        <p>选品、市场竞品调研。</p>
+        <p>按类目 + 上架时间 + 竞争商家数 + 体积 + 试错成本筛出候选产品，给出推荐理由、竞争格局与<b>风险点排序</b>。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">角 色 二</div>
+        <h4>创意总监</h4>
+        <p>做视频。</p>
+        <p>围绕主推卖点生成带货视频素材。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">角 色 三</div>
+        <h4>社媒管家</h4>
+        <p>管理账号矩阵。</p>
+        <p>管理 TikTok 矩阵账号及 ins、YouTube 等社媒账号。</p>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top:18px;">
+      <b>完整链路的演示顺序</b>：市场调研 → 竞品与风险分析（含跨平台竞品对照）→ 找 3 家货源供应链（按工厂年限、综合评分、复购率等 10 个维度筛选）→ 结合工厂商品图生成上架全套资料（主图、标题、详情页、SKU 定价）与上架建议 → 生成带货视频。
+    </p>
+
+    <h3 style="font-size:19px; margin-top:36px; color:#fff;">智能体与对话模型的区别（本节最重要的一条）</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:130px;">对比项</th><th>通用对话大模型</th><th>智能体 / 自动化工作流</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>交互形态</b></td><td><b>问答式</b></td><td><b>任务式</b></td></tr>
+          <tr><td><b>能否直接干活</b></td><td>不能，只能给建议</td><td>能：接管电脑、读取本地文件、操作浏览器抓数据、用技能包打通接口、接通剪辑工具直接出片</td></tr>
+          <tr><td><b>适合的角色</b></td><td>问它、它答</td><td>像一个能上手的执行岗</td></tr>
+          <tr><td><b>判断标准</b></td><td colspan="2"><b>它能不能在你不在场的时候把活干完</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <h4>白纸效应：先喂方法，再谈自动化</h4>
+      <ul>
+        <li>课程原话要点：<b>"智能体像一张白纸，要喂知识库、喂专业选品方法，它才能按你的方法自动化选品，否则就是白纸。"</b></li>
+        <li>❌ <b>先买工具 → 再想办法用起来</b></li>
+        <li>✅ <b>先把方法论写成规则 → 再喂给工具 → 才谈自动化</b></li>
+        <li><b>推论</b>：乾元出海现阶段最该投入的不是工具，而是<b>把选品方法、拆解维度、测评阈值写成可执行的规则集</b>。规则集没沉淀下来之前，任何自动化都是在放大混乱。</li>
+      </ul>
+    </div>
+
+    <div class="dep-chain">
+      <b>效率口径（课堂口径，降级使用）</b>：以前从选品、市场调研、找供应链、做图片素材、商品上架到拍摄剪辑带货视频，至少需一周甚至一个月；用智能体后<b>不到 20 分钟</b>；一天 8~9 小时的工作可节省 6 小时，效率提升约 90%。
+      <br><br>这是<b>课程演示环境下的对比，不是普适基准</b>。引用时只作为"工具能压缩流程长度"的定性参考，<b>不做为乾元出海的效率承诺</b>。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 五、五阶段 ===== -->
+<section class="content" id="flow" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">业 务 骨 架</div>
+    <h2 class="section-title">把方法论变成流程：五个阶段</h2>
+    <p class="section-sub">
+      这是本次复训最值得吸收的<b>结构性成果</b> —— 把"选品""素材""投流""达人"这些散点串成一条有先后依赖的链。
+    </p>
+
+    <div class="stage-flow">
+      <div class="stage">
+        <div class="st-n">阶 段 一</div>
+        <h5>基础与主体</h5>
+        <p>设备与网络环境、账号下载注册、店铺入驻申请、广告账户开户与绑定</p>
+        <span class="st-arrow">▶</span>
+      </div>
+      <div class="stage">
+        <div class="st-n">阶 段 二</div>
+        <h5>选品与供应链</h5>
+        <p>选品方法与表格、AI 选品工具、竞品分析、货源对比、<b>利润测算</b>、上架与店铺设置、支付物流海外仓</p>
+        <span class="st-arrow">▶</span>
+      </div>
+      <div class="stage">
+        <div class="st-n">阶 段 三</div>
+        <h5>短视频内容</h5>
+        <p>起号养号、找对标素材、拆解素材、剪辑实操、AI 素材、数据诊断与复盘</p>
+        <span class="st-arrow">▶</span>
+      </div>
+      <div class="stage">
+        <div class="st-n">阶 段 四</div>
+        <h5>广告投放</h5>
+        <p>投放底层逻辑、策略与实操、调整、数据优化复盘</p>
+        <span class="st-arrow">▶</span>
+      </div>
+      <div class="stage">
+        <div class="st-n">阶 段 五</div>
+        <h5>达人带货</h5>
+        <p>达人营销策略、批量邀约、邀约量与成功率提升</p>
+      </div>
+    </div>
+
+    <div class="dep-chain">
+      <b>阶段之间是强依赖，不是可以并行开工的六个任务。</b>
+      <br>· <b>没有好产品，素材再好也没用</b>（阶段二 → 阶段三）
+      <br>· <b>素材没做好，投流越多亏越多</b>（阶段三 → 阶段四）
+      <br>· <b>投流与达人互补，不是替代</b>（阶段四 → 阶段五）
+    </div>
+
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-num">阶 段 二 最 重 要 的 一 环</div>
+        <h4>利润测算</h4>
+        <p>采购成本 + 目标国家 + 头程尾程运费 → 算出<b>毛利空间</b>与<b>广告投放保本线</b>。</p>
+        <p>课程反复强调这是"最重要环节"，也是我们要沉淀成模板的第一张表。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">阶 段 三 最 容 易 翻 车 的 一 环</div>
+        <h4>养号</h4>
+        <p>课程强调<b>必须养号</b>，否则可能 0 播放、低播放。</p>
+        <p>这属于主体落地后才执行的动作，登记备查。</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>课堂个案 · 11 天跑通五阶段</h4>
+      <ul>
+        <li>一位<b>无电商经验</b>的学员：确定陪跑与建组 → 办营业执照（约三五天）→ 正式开始第一阶段（约 3 天）→ 第二阶段 → 第三阶段（打磨三四天）→ 第四阶段广告投放<b>当天出单</b> → 第五阶段达人带货 → 约 11 天后投流为正、开始出单。</li>
+        <li><b>口径提示</b>：这是课堂上的单个历史个案，<b>不代表乾元出海的时间预期</b>。它的价值在于说明<b>这五个阶段的顺序与依赖关系是成立的</b>，而不在于 11 天这个数字。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 六、筹备期落地 ===== -->
+<section class="content" id="use">
+  <div class="container">
+    <div class="section-tag">筹 备 期 落 地</div>
+    <h2 class="section-title">现在做，和主体落地后才做</h2>
+    <p class="section-sub">
+      课程讲的是"真刀真枪怎么做"，我们是<b>先把方法论和台账做扎实，等主体条件具备再执行</b>。
+    </p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:48px;">#</th><th style="width:300px;">现在做（规划研究期内）</th><th>产出物</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>把<b>选品方法</b>写成规则集：四漏斗 / 五因素 / 五母题 / 四象限 / 跟品三指标 / 五个选品特性 / 定价两道约束 / 测评双指标</td><td>可复用的《选品方法规则集》</td></tr>
+          <tr><td>2</td><td>建<b>选品台账</b>：国家 → 品类 → 具体产品 → 供应链 → 成本与毛利 → 风险点</td><td>一张可累积的表</td></tr>
+          <tr><td>3</td><td>建<b>利润测算表</b>：采购成本 + 目标国家 + 头程尾程 → 毛利空间 + 投流保本线</td><td>可复用的测算模板</td></tr>
+          <tr><td>4</td><td>建<b>素材对标库与拆解表</b>：逐段记录时间轴、台词中英对照、卖点、画面、配音、场景、人物</td><td>素材结构化数据库</td></tr>
+          <tr><td>5</td><td>把<b>市场结构差异</b>做成横向对比表（成交结构、履约方式、客单价区间）</td><td>市场对比表</td></tr>
+          <tr><td>6</td><td>研究<b>AI 工具链</b>：智能体与对话模型的边界、可自动化与不可自动化的环节</td><td>工具选型结论</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <h4>主体落地后才执行（只登记，不指导）</h4>
+      <ul>
+        <li>开店与类目选择（注意<b>半年一个类目、半年内改两次</b>的约束）</li>
+        <li>账号起号养号、广告账户开户与绑定</li>
+        <li>投流测试与预算管理</li>
+        <li>达人批量邀约与寄样</li>
+        <li>海外仓与头程尾程物流方案</li>
+      </ul>
+    </div>
+
+    <div class="dep-chain">
+      <b>一条纪律</b>：<b>先选对国家，再选对品类，再选对产品，最后用数据验证 —— 顺序不能换，验证必须有样本量。</b>
+      <br><br>对应到规划期，我们的顺序是：<b>先把方法论和台账建起来 → 再谈具体市场与品类 → 最后才谈执行。</b>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 七、红线 ===== -->
+<section class="content" id="boundary" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">风 险 与 红 线</div>
+    <h2 class="section-title">不做什么，比做什么更重要</h2>
+
+    <h3 style="font-size:19px; margin-top:30px; color:#fff;">课程自身就提示了违规风险的路径 —— 我们不采纳</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:210px;">路径</th><th>课程自身的表述</th><th style="width:170px;">我们的处理</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>把内容从其他平台搬运、混剪后发到 TikTok</b></td><td>课程按"查重严格程度"排了序，把跨平台搬运列为"最轻"的一种</td><td><b>不采纳</b>。这属于规避版权与平台审核的路径，不转述、不转写、不暗示</td></tr>
+          <tr><td><b>做 IP 引流到独立站或私域</b></td><td>课程明确说这类模式"只有高毛利暴利产品才能支撑，一般是黑五类产品、F 牌侵权擦边产品，这些违规甚至违法"</td><td><b>列为我方红线</b>：不做独立站与私域引流，不做擦边与仿牌</td></tr>
+          <tr><td><b>撮合达人带货、抽佣金差</b></td><td>课程讲的是给主播 20%、给达人 15%、赚 5 个点</td><td><b>不采纳</b>：涉及无资质居间与商业分成</td></tr>
+          <tr><td><b>低价截流跟卖</b></td><td>课程自身批评这是盲目新手做法</td><td><b>不采纳</b>：不作为推荐动作</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:40px; color:#fff;">乾元出海自己的红线</h3>
+    <div class="no-grid">
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>规划研究期不经营</h4>
+        <p>不注册主体、不开店、不备货、不投放、不对外接单、不做代理招商。<b>站内不挂商品售卖链接。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>不承诺收益</h4>
+        <p>站内所有收益、订单、ROAS、GMV 数字<b>一律标注为课堂历史个案</b>，不构成任何收益承诺。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>不转载课程商业条款</h4>
+        <p>不出现报价、权益包、赠品、领取机制、授课方与个人称呼、学员业绩。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>不做资金方</h4>
+        <p>不做资金方，不参与资金撮合与资金流转安排。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>不碰平台与版权灰区</h4>
+        <p>不做流量刷取，不虚报经营数据，不搬运规避审核，不做仿牌侵权。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>不做个人化引流</h4>
+        <p>不代查代办征信，不留个人联系方式，不代他人收款结算。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 八、数据口径 ===== -->
+<section class="content" id="source">
+  <div class="container">
+    <div class="section-tag">数 据 口 径</div>
+    <h2 class="section-title">课堂口径 vs 公开可核验口径</h2>
+    <p class="section-sub">
+      本页引用的公开数字均已逐条核对。完整 19 条对照表见业务文档《乾元出海·AI 出海工作计划与方法·第二版（复训增补）》第九章。
+    </p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th style="width:170px;">项目</th><th>课堂口径</th><th>公开可核验口径（本站采用）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>TikTok Shop 全球 GMV 2025</b></td><td>约 550 亿美元</td><td><b>643 亿美元</b>、同比 +94%（第三方估算，2026 年 2 月报告）</td></tr>
+          <tr><td><b>美国站 GMV / 增速</b></td><td>154 亿美元 / +102%</td><td><b>151 亿美元 / +68%</b>；2026 上半年 118 亿美元、+103%</td></tr>
+          <tr><td><b>日本开通</b></td><td>2025 年 6 月 3 号</td><td><b>2025 年 6 月 30 日</b></td></tr>
+          <tr><td><b>已开放市场数</b></td><td>157 国 / 已开发 25 / 未开放 130+</td><td><b>2025 年 16 个，2026 年 6 月新增后约 20 个</b></td></tr>
+          <tr><td><b>亚马逊体量</b></td><td>"美区一个国家 7200 亿美元"、增速 12%</td><td><b>全球约 8300 亿美元，美国站约 4400 亿（占 53%），增速约 9%</b></td></tr>
+          <tr><td><b>淘天 Q4 增速</b></td><td>1.7%</td><td><b>官方 +1%</b>（阿里 FY26Q3 财报）</td></tr>
+          <tr><td><b>美国人均消费能力 7 倍</b></td><td>7 倍</td><td><b>人均 GDP 约 6.4 倍</b>（世界银行 2024）；汇率约 7.03</td></tr>
+          <tr><td><b>中国产业带数量</b></td><td>1500 个（自承为估算）</td><td><b>特色产业集群超 800 个、"电商+产业带"超 2000 个</b>（社科院报告）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:40px; color:#fff;">一律不得对外使用的课程数字</h3>
+    <div class="ban-list">
+      <div class="ban-item">TikTok Shop 全球 GMV <b>550 亿美元</b></div>
+      <div class="ban-item">美国站 GMV <b>154 亿美元</b>、增速 <b>102%</b></div>
+      <div class="ban-item"><b>"亚马逊美区一个国家 7200 亿美元"</b>及增速 12%</div>
+      <div class="ban-item">淘天 Q4 增速 <b>1.7%</b></div>
+      <div class="ban-item"><b>覆盖 157 国、已开发 25、未开放 130+</b></div>
+      <div class="ban-item">美国站渠道结构 <b>80% / 10% / 5~10%</b></div>
+      <div class="ban-item">欧日拉美结构 <b>90% / 5% / 5%</b></div>
+      <div class="ban-item">东南亚直播占比 <b>50%</b></div>
+      <div class="ban-item"><b>"2018 年抖音电商 100 亿"</b></div>
+      <div class="ban-item"><b>"中国有 1500 个产业带"</b></div>
+      <div class="ban-item"><b>"美国人均消费能力是中国的 7 倍"</b></div>
+      <div class="ban-item"><b>"日本 2025 年 6 月 3 号开放"</b></div>
+      <div class="ban-item">课程中的<b>单店业绩宣称</b>（单品年销、学员出单量、月利润等）</div>
+      <div class="ban-item">课堂上的<b>效率对比数字</b>（不得转述为乾元出海承诺）</div>
+    </div>
+
+    <div class="note-box" style="margin-top:26px;">
+      <h4>核对的边界</h4>
+      <ul>
+        <li>平台<b>不披露经营数据</b>，所有 GMV 均为第三方估算，不同机构之间也会有差异 —— 引用时必须写明"第三方估算"与报告时点。</li>
+        <li>核实只解决"数字对不对"，<b>不解决"该不该用"</b> —— 一个数字即使可核验，用在对外材料里是否合适，仍按本页第一至七章的口径判断。</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:36px; color:#fff;">本页素材来源</h3>
+    <ul class="src-list">
+      <li>第 1 次复训材料 5 份：出海模式与平台判断（复训第一天）、短视频素材全链路、选品方法论（第二天）、AI 智能体专场、课程结课引导（该份整篇为课程商业条款，<b>不采信</b>）。</li>
+      <li>公开数据来源：第三方 GMV 测算报告（2026 年 2 月）、各市场开通时间的公开报道、平台财报、电商官方年度数据报告、世界银行人均 GDP 指标、中国人民银行汇率公告、社科院产业带研究报告。</li>
+      <li>引用原则：所有内容以<b>"课堂上""课程口径"</b>指代来源，<b>不出现授课方名称与个人称呼</b>；第三方工具一律改写为通用类别，不点名、不报价。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 兄弟部门 -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 方法论</a>
+          <a href="global-selection.html">🎯 选品与素材</a>
+          <a href="global-shop.html">🛒 全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">乾元出海 · 选品与素材</strong> · 乾元资本集团旗下</p>
+    <p><a href="index.html">← 乾元资本集团主站</a> · <a href="global.html">出海总览</a> · <a href="global-method.html">方法论与工作计划</a> · <a href="global-shop.html">全球精选商城</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
