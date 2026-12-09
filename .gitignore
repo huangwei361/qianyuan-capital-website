@@ -35,3 +35,6 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# 多档溢出检测临时目录
+_overflow_tmp/

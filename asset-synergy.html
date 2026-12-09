@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乾元产融结合 · 产业现金流 + 资产托底 + 干净股权 · 乾元资产处理</title>
+  <meta name="description" content="乾元资本集团旗下 乾元投融资子公司 · 乾元资产处理 · 产融结合升级业务：以真实产业现金流替代纯资产杠杆，以资产托底退出，以干净股权承接资本，并写清本页公开口径与刻意不写的内容">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #90A4AE;
+      --brand-light: #B1BFC6;
+      --brand-dim: rgba(144, 164, 174, 0.15);
+    }
+
+    /* ===== 通用区块 ===== */
+    .figure { margin: 30px 0 6px; }
+    .figure-title {
+      font-size: 12.5px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 16px; text-align: center;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fig-scroll::-webkit-scrollbar { height: 6px; }
+    .fig-scroll::-webkit-scrollbar-thumb { background: rgba(144,164,174,0.45); border-radius: 3px; }
+    .figure-cap {
+      margin-top: 16px; padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.8;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+
+    .dt { margin: 26px 0 6px; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: rgba(10,37,64,0.4); }
+    .dt table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .dt th {
+      background: rgba(144,164,174,0.14); color: var(--brand-light); font-weight: 800;
+      text-align: left; padding: 12px 14px; white-space: nowrap; letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dt td {
+      padding: 11px 14px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; line-height: 1.65;
+    }
+    .dt tr:last-child td { border-bottom: none; }
+    .dt td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .dt td.num { font-family: Consolas, Menlo, monospace; color: #C9B06A; white-space: nowrap; }
+    .dt td b { color: var(--brand-light); }
+    .dt td .bad { color: #EF9A9A; font-weight: 700; }
+    .dt td .good { color: #7FD1AE; font-weight: 700; }
+    .dt td .mid { color: #E0B94A; font-weight: 700; }
+
+    .verdict { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 800; white-space: nowrap; letter-spacing: 0.5px; }
+    .v-no   { background: rgba(122,42,42,0.35);  color: #EF9A9A; border: 1px solid rgba(229,115,115,0.45); }
+    .v-mid  { background: rgba(184,134,11,0.22); color: #E0B94A; border: 1px solid rgba(184,134,11,0.45); }
+    .v-ok   { background: rgba(30,110,84,0.30);  color: #7FD1AE; border: 1px solid rgba(80,190,150,0.45); }
+
+    /* ===== 三层结构卡 ===== */
+    .layer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+    .layer {
+      padding: 20px 22px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .layer.bad { border-left-color: #E57373; }
+    .layer.good { border-left-color: #4FBF95; }
+    .layer-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .layer-t { font-size: 15px; font-weight: 800; color: #E8EEF5; line-height: 1.45; }
+    .layer-tag {
+      font-size: 10.5px; font-weight: 800; color: #D4AF37;
+      background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.45);
+      border-radius: 20px; padding: 2px 9px; letter-spacing: 0.5px;
+    }
+    .layer-k { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; margin-bottom: 10px; }
+    .layer-k li { list-style: none; padding-left: 15px; position: relative; margin-bottom: 6px; }
+    .layer-k li::before { content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .layer-k b { color: var(--brand-light); }
+    .layer-k .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+    .layer-f {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      font-size: 12px; color: var(--text-dim); line-height: 1.7;
+    }
+    .layer.bad .layer-f { color: #EF9A9A; }
+    .layer.good .layer-f { color: #7FD1AE; }
+
+    /* ===== 四利益点 ===== */
+    .benefit-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px; }
+    .benefit {
+      padding: 20px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid #7FD1AE;
+      border-radius: 10px;
+    }
+    .benefit-n { font-size: 11px; font-weight: 800; color: #7FD1AE; letter-spacing: 2px; margin-bottom: 8px; }
+    .benefit-h { font-size: 15px; font-weight: 800; color: #E8EEF5; margin-bottom: 6px; }
+    .benefit-p { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+    .benefit-p .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+    .benefit-w {
+      margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--border);
+      font-size: 11.5px; color: #E0B94A; line-height: 1.6;
+    }
+
+    /* ===== 纪律条 ===== */
+    .must {
+      margin-top: 22px; padding: 20px 24px;
+      background: rgba(212,175,55,0.07);
+      border: 1px solid var(--border); border-left: 3px solid #D4AF37; border-radius: 10px;
+    }
+    .must-h { font-size: 14.5px; font-weight: 800; color: #D4AF37; margin-bottom: 10px; letter-spacing: 0.5px; }
+    .must ul { list-style: none; padding: 0; margin: 0; }
+    .must li { font-size: 13px; color: var(--text-dim); line-height: 1.8; padding-left: 18px; position: relative; }
+    .must li::before { content: '▲'; position: absolute; left: 0; top: 0; font-size: 9px; color: #D4AF37; }
+    .must li b { color: #E8EEF5; }
+
+    /* ===== 拒绝清单 ===== */
+    .no-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .no-item {
+      padding: 20px;
+      background: rgba(122, 42, 42, 0.20);
+      border: 1px solid rgba(229, 115, 115, 0.35);
+      border-radius: 10px;
+    }
+    .no-item h4 { font-size: 14.5px; font-weight: 800; color: #EF9A9A; margin-bottom: 8px; }
+    .no-item p { font-size: 12.5px; color: var(--text-dim); line-height: 1.65; }
+    .no-item p .num { font-family: Consolas, Menlo, monospace; color: #E0B94A; }
+    .no-x { font-size: 20px; margin-bottom: 8px; }
+
+    /* ===== 边界声明 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; padding-left: 16px; position: relative; }
+    .note-box li::before { content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .note-box li b { color: var(--brand-light); }
+    .note-box li .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+
+    /* ===== 三卡 ===== */
+    .card3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .c3 {
+      padding: 22px 24px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .c3.block { border-top-color: #E57373; }
+    .c3-n { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: 2px; margin-bottom: 8px; }
+    .c3.block .c3-n { color: #EF9A9A; }
+    .c3-h { font-size: 15.5px; font-weight: 800; color: #E8EEF5; margin-bottom: 6px; }
+    .c3-p { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+    .c3-list { list-style: none; padding: 0; margin: 12px 0 0; }
+    .c3-list li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.7;
+      padding-left: 15px; position: relative; margin-bottom: 7px;
+    }
+    .c3-list li::before { content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .c3-list li b { color: var(--brand-light); }
+    .c3-list li .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+
+    /* ===== 下一步卡 ===== */
+    .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .next-card {
+      display: block; text-decoration: none;
+      padding: 22px 24px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      transition: border-color .2s, transform .2s;
+    }
+    .next-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+    .next-t { font-size: 16px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; letter-spacing: 0.5px; }
+    .next-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+    .next-a { font-size: 12px; color: var(--brand); margin-top: 12px; letter-spacing: 0.5px; }
+
+    @media (max-width: 1100px) {
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* 本页导航 11 项，比资产处理族其他页更密：窄屏单独压缩，不动共享样式 */
+    @media (max-width: 1200px) {
+      .nav-menu { gap: 9px; }
+      .nav-menu a { font-size: 11.5px; }
+      .brand { font-size: 12.5px; letter-spacing: 0.3px; }
+    }
+    @media (max-width: 1040px) {
+      .nav-menu { gap: 7px; }
+      .nav-menu a { font-size: 11px; }
+      .brand > span { max-width: 150px; }
+    }
+    @media (max-width: 900px) {
+      .fig-scroll svg { min-width: 760px; }
+      .figure::after { content: "图示可左右滑动查看完整内容"; display: block; text-align: center; font-size: 11px; color: #6E8296; margin-top: 8px; }
+      .layer-grid, .card3, .next-grid, .no-grid { grid-template-columns: 1fr; }
+      .figure { padding: 18px 12px 14px; }
+    }
+    @media (max-width: 620px) {
+      .benefit-grid { grid-template-columns: 1fr; }
+      .layer-grid, .card3, .next-grid, .no-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='#90A4AE'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>融</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">融</div>
+      <span>乾元投融资子公司 · 资产处理 · 产融结合</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#about">业务定位</a></li>
+      <li><a href="#core">三层结构</a></li>
+      <li><a href="#industry">前端产业</a></li>
+      <li><a href="#asset">中端资产</a></li>
+      <li><a href="#equity">后端股权</a></li>
+      <li><a href="#risk">两大爆点</a></li>
+      <li><a href="#form">乾元版</a></li>
+      <li><a href="#reject">拒绝清单</a></li>
+      <li><a href="#plan">当前状态</a></li>
+      <li><a href="asset-npl.html">抄底线</a></li>
+      <li><a href="asset.html" class="back-link">← 资产处理</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团 · 乾元投融资子公司 · 乾元资产处理 · 升级业务</div>
+    <h1>
+      <span class="hl">产融结合</span>
+      <span class="sm">产业现金流 + 资产托底 + 干净股权</span>
+    </h1>
+    <p class="hero-sub">
+      这条线常被讲成"<strong>用不良资产做标的，前面接一个产业，后面接股权融资</strong>"——<br>
+      听起来像一条完整的放大链路。<br>
+      但真正值钱的不是链路本身，而是<strong>这条链路上哪一段是真的</strong>：<br>
+      <strong>产业那段是真的</strong>（营收、利润、纳税都是真的），<strong>后面那段是假的</strong>（向人募资 + 承诺回报）。<br>
+      所以乾元版的形态是：<strong>产业现金流托底、资产负责退出、股权保持干净</strong>。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">3 层</div><div class="lbl">产业 / 资产 / 股权</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">4 个</div><div class="lbl">可用的利益点</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">2 个</div><div class="lbl">杠杆爆点框架</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">当前</div><div class="lbl">不可执行</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 业务定位 ===== -->
+<section class="about" id="about" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">业 务 定 位</div>
+    <h2 class="section-title">这条线在乾元资产处理里的位置</h2>
+    <p class="section-sub">
+      它是<strong>不良资产板块下的升级业务</strong>，不是第六条平行业务线。<br>
+      抄底业务线解决的是"<strong>单件资产怎么买、怎么修、怎么退</strong>"；<br>
+      不良债权解决的是"<strong>一笔收不回来的账怎么折价买、怎么变回现金</strong>"；<br>
+      而这条线要回答的是第三个问题——<strong>怎样让现金流不只依赖资产本身</strong>。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">三 条 业 务 线 · 三 个 不 同 的 问 题</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="乾元资产处理下抄底业务线、不良债权、产融结合三条业务线各自回答的问题与依赖关系">
+        <defs>
+          <marker id="arwS" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/>
+          </marker>
+          <marker id="arwS2" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="24" width="280" height="96" rx="10" fill="rgba(144,164,174,0.12)" stroke="rgba(144,164,174,0.35)"/>
+          <text x="60" y="52" fill="#B1BFC6" font-size="14" font-weight="700">不良资产抄底业务线</text>
+          <text x="60" y="76" fill="#8FA6B8" font-size="11.5">答：单件资产怎么买、怎么修、怎么退</text>
+          <text x="60" y="98" fill="#9FB3C2" font-size="11.5">依赖：折价买入 → 价值修复 → 明确退出</text>
+
+          <rect x="360" y="24" width="280" height="96" rx="10" fill="rgba(144,164,174,0.12)" stroke="rgba(144,164,174,0.35)"/>
+          <text x="380" y="52" fill="#B1BFC6" font-size="14" font-weight="700">不良债权</text>
+          <text x="380" y="76" fill="#8FA6B8" font-size="11.5">答：一笔收不回来的账怎么折价买</text>
+          <text x="380" y="98" fill="#9FB3C2" font-size="11.5">依赖：回收率算法 + 三关尽调</text>
+
+          <rect x="680" y="24" width="280" height="96" rx="10" fill="rgba(212,175,55,0.13)" stroke="rgba(212,175,55,0.5)"/>
+          <text x="700" y="52" fill="#D4AF37" font-size="14" font-weight="800">产融结合（升级业务）</text>
+          <text x="700" y="76" fill="#B9C7D3" font-size="11.5">答：现金流怎样不只依赖资产本身</text>
+          <text x="700" y="98" fill="#9FB3C2" font-size="11.5">依赖：产业段真 + 资产段真 + 股权段干净</text>
+
+          <line x1="180" y1="126" x2="180" y2="162" stroke="#90A4AE" stroke-width="1.4" marker-end="url(#arwS)"/>
+          <line x1="500" y1="126" x2="500" y2="162" stroke="#90A4AE" stroke-width="1.4" marker-end="url(#arwS)"/>
+          <line x1="820" y1="126" x2="820" y2="162" stroke="#D4AF37" stroke-width="1.6" marker-end="url(#arwS2)"/>
+
+          <rect x="40" y="168" width="620" height="108" rx="10" fill="rgba(10,37,64,0.55)" stroke="rgba(144,164,174,0.25)"/>
+          <text x="60" y="196" fill="#E8EEF5" font-size="13" font-weight="700">共同的地基：顺序不可颠倒 —— 资质 → 数据 → 资产</text>
+          <text x="60" y="220" fill="#8FA6B8" font-size="11.5">抄底与不良债权都是「先有资质与数据，再谈资产」；产融结合是这一条的延伸版本，</text>
+          <text x="60" y="240" fill="#8FA6B8" font-size="11.5">只是把「数据」这一层，换成了可以被验证的产业经营数据。</text>
+          <text x="60" y="262" fill="#7E93A4" font-size="11">三条线共用同一套硬门槛、同一套红线清单、同一套复算方法。</text>
+
+          <rect x="680" y="168" width="280" height="108" rx="10" fill="rgba(122,42,42,0.18)" stroke="rgba(229,115,115,0.4)"/>
+          <text x="700" y="196" fill="#EF9A9A" font-size="13" font-weight="800">升级在哪里</text>
+          <text x="700" y="220" fill="#B9C7D3" font-size="11.5">不是把杠杆叠得更高，而是让现金流</text>
+          <text x="700" y="240" fill="#B9C7D3" font-size="11.5">多出一条不依赖资产本身的腿。</text>
+          <text x="700" y="262" fill="#7E93A4" font-size="11">倍数不是目标，是副作用。</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">产融结合不是"抄底 + 杠杆"，而是<b>给抄底这条线补一条不依赖资产本身的现金流</b>——这正是课程第 5 课里最值得留档的那条结论</div>
+    </div>
+
+    <div class="must">
+      <div class="must-h">这 页 的 出 处 与 定 位</div>
+      <ul>
+        <li><b>出处</b>：本页的业务逻辑来自【得到大脑】2026-12-08 一节课的 5 个环节（债权与股权融资核心逻辑、产融结合实战策略、赛道实战、行业逻辑、社群与认知），<b>课程名、时间、时长与领域按原始记录照录</b>。</li>
+        <li><b>不是课程原文的转述</b>：这是<strong>乾元自己的业务页</strong>——只保留可采纳的部分，剔除不可执行的部分，并写清每一条为什么被留下、为什么被剔除。</li>
+        <li><b>不是执行方案</b>：本页<strong>无执行指引</strong>，不写交易步骤、话术、模板或清单；任何落地须由律所与合规主体另行出具方案。</li>
+        <li><b>课堂板书全部重绘</b>：原始截图含直播平台聊天窗、学员真实姓名与手机号、平台标识与其他机构的商业课件，<b>一律不上图、不转述、不公开其品牌名</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三层结构 ===== -->
+<section class="content" id="core">
+  <div class="container">
+    <div class="section-tag">三 层 结 构</div>
+    <h2 class="section-title">课程讲的那条链，和乾元要走的那条链</h2>
+    <p class="section-sub">
+      课程给的是一个完整的三层结构：<strong>前端接产业、中端做资产、后端接股权</strong>，再用产业注入对冲资产端的爆点。<br>
+      每一层乾元都做了独立判断——<strong>前两层留下，第三层留结构不留做法</strong>。
+    </p>
+
+    <div class="layer-grid">
+      <div class="layer bad">
+        <div class="layer-h"><span class="layer-t">课程版 · 三层结构</span><span class="verdict v-no">不可整条采纳</span></div>
+        <ul class="layer-k">
+          <li><b>前端 · 产业</b>：嫁接或更换，四个利益点换统一收银，<b>数据翻倍且是真数据</b>。</li>
+          <li><b>中端 · 资产</b>：不良资产折价买入，靠租金与溢价回收。</li>
+          <li><b>后端 · 资本</b>：股权融资，<span class="num">1% 占股拿 30%</span>，并与债权融资倍数相乘。</li>
+          <li><b>闭环 · 对冲</b>：产业注入，把空壳公司"从假的做成真的"；投资人中途退出时靠股权回购。</li>
+          <li><b>规模 · 杠杆</b>：<span class="num">10 倍 × 100 倍 = 无穷大</span>，课程原话的前提是"<b>不爆炸</b>"。</li>
+        </ul>
+        <div class="layer-f">🔴 问题不在方法，在<b>后端的资金来源与兑现方式</b>：向亲友募资 + 承诺固定回报 + 资金池滚动，以及"找人代持"兜底。</div>
+      </div>
+
+      <div class="layer good">
+        <div class="layer-h"><span class="layer-t">乾元版 · 三层结构</span><span class="verdict v-ok">形态成立 · 当前不可执行</span></div>
+        <ul class="layer-k">
+          <li><b>前端 · 产业</b>：真实经营、真实开票、真实纳税、<b>独立核算</b>；合并的目的是<strong>把数据做真</strong>，不是把数字做大。</li>
+          <li><b>中端 · 资产</b>：不良债权折价买入 + 抄底资产持有，<b>沿用四道硬门槛，不加杠杆</b>。</li>
+          <li><b>后端 · 股权</b>：<b>干净股权</b>——不得向亲友募资、不得承诺固定回报、不得代持；分配须全体股东一致约定并写入协议。</li>
+          <li><b>闭环 · 对冲</b>：用<b>真实产业现金流</b>替代"股权回购承诺"，这是课程没有给出、乾元自己补上的对冲方式。</li>
+          <li><b>规模 · 杠杆</b>：<b>不加杠杆</b>——自有资金 + 硬门槛 + 属地 + 可复算。</li>
+        </ul>
+        <div class="layer-f">✅ 结论：这条业务线的正确形态是「<b>产业现金流 + 资产托底 + 干净股权</b>」，而不是「向人募资 + 承诺回报 + 杠杆滚雪球」。</div>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">课 程 版 与 乾 元 版 · 五 行 对 照</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 400" role="img" aria-label="课程版三层结构与乾元版三层结构逐层对照">
+        <defs>
+          <marker id="arwL" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="40" y="24" fill="#EF9A9A" font-size="12" font-weight="800" letter-spacing="2">课 程 版</text>
+          <text x="520" y="24" fill="#7FD1AE" font-size="12" font-weight="800" letter-spacing="2">乾 元 版</text>
+
+          <rect x="40" y="36" width="420" height="60" rx="9" fill="rgba(122,42,42,0.16)" stroke="rgba(229,115,115,0.35)"/>
+          <text x="58" y="60" fill="#E8EEF5" font-size="12.5" font-weight="700">前端 · 产业</text>
+          <text x="58" y="82" fill="#B9C7D3" font-size="11.5">嫁接 / 更换，四个利益点换统一收银</text>
+          <line x1="468" y1="66" x2="502" y2="66" stroke="#D4AF37" stroke-width="1.4" marker-end="url(#arwL)"/>
+          <rect x="512" y="36" width="448" height="60" rx="9" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.45)"/>
+          <text x="530" y="60" fill="#E8EEF5" font-size="12.5" font-weight="700">前端 · 产业现金流</text>
+          <text x="530" y="82" fill="#B9C7D3" font-size="11.5">真实经营 / 独立开票纳税 / 独立核算</text>
+
+          <rect x="40" y="106" width="420" height="60" rx="9" fill="rgba(122,42,42,0.16)" stroke="rgba(229,115,115,0.35)"/>
+          <text x="58" y="130" fill="#E8EEF5" font-size="12.5" font-weight="700">中端 · 资产</text>
+          <text x="58" y="152" fill="#B9C7D3" font-size="11.5">不良资产折价买入，租金 + 溢价回收</text>
+          <line x1="468" y1="136" x2="502" y2="136" stroke="#D4AF37" stroke-width="1.4" marker-end="url(#arwL)"/>
+          <rect x="512" y="106" width="448" height="60" rx="9" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.45)"/>
+          <text x="530" y="130" fill="#E8EEF5" font-size="12.5" font-weight="700">中端 · 资产托底</text>
+          <text x="530" y="152" fill="#B9C7D3" font-size="11.5">不良债权 + 抄底资产，四道硬门槛，不加杠杆</text>
+
+          <rect x="40" y="176" width="420" height="60" rx="9" fill="rgba(122,42,42,0.16)" stroke="rgba(229,115,115,0.35)"/>
+          <text x="58" y="200" fill="#E8EEF5" font-size="12.5" font-weight="700">后端 · 资本</text>
+          <text x="58" y="222" fill="#B9C7D3" font-size="11.5">股权融资：1% 占股拿 30%，倍数相乘</text>
+          <line x1="468" y1="206" x2="502" y2="206" stroke="#D4AF37" stroke-width="1.4" marker-end="url(#arwL)"/>
+          <rect x="512" y="176" width="448" height="60" rx="9" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.45)"/>
+          <text x="530" y="200" fill="#E8EEF5" font-size="12.5" font-weight="700">后端 · 干净股权</text>
+          <text x="530" y="222" fill="#B9C7D3" font-size="11.5">不募亲友、不承诺回报、不代持；分配须写入协议</text>
+
+          <rect x="40" y="246" width="420" height="60" rx="9" fill="rgba(122,42,42,0.16)" stroke="rgba(229,115,115,0.35)"/>
+          <text x="58" y="270" fill="#E8EEF5" font-size="12.5" font-weight="700">闭环 · 对冲</text>
+          <text x="58" y="292" fill="#B9C7D3" font-size="11.5">产业注入 + 找人代持兜底 + 股权回购</text>
+          <line x1="468" y1="276" x2="502" y2="276" stroke="#D4AF37" stroke-width="1.4" marker-end="url(#arwL)"/>
+          <rect x="512" y="246" width="448" height="60" rx="9" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.45)"/>
+          <text x="530" y="270" fill="#E8EEF5" font-size="12.5" font-weight="700">闭环 · 对冲</text>
+          <text x="530" y="292" fill="#B9C7D3" font-size="11.5">真实产业现金流，替代股权回购承诺</text>
+
+          <rect x="40" y="316" width="420" height="60" rx="9" fill="rgba(122,42,42,0.16)" stroke="rgba(229,115,115,0.35)"/>
+          <text x="58" y="340" fill="#E8EEF5" font-size="12.5" font-weight="700">规模 · 杠杆</text>
+          <text x="58" y="362" fill="#B9C7D3" font-size="11.5">10 倍 × 100 倍 = 无穷大，前提是「不爆炸」</text>
+          <line x1="468" y1="346" x2="502" y2="346" stroke="#D4AF37" stroke-width="1.4" marker-end="url(#arwL)"/>
+          <rect x="512" y="316" width="448" height="60" rx="9" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.45)"/>
+          <text x="530" y="340" fill="#E8EEF5" font-size="12.5" font-weight="700">规模 · 不加杠杆</text>
+          <text x="530" y="362" fill="#B9C7D3" font-size="11.5">自有资金 + 硬门槛 + 属地 + 可复算</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">五行里改了五行——<b>但改动全部集中在"后端"和"规模"两行</b>：前端的产业逻辑基本原样保留，资产的纪律原样保留</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 前端产业 ===== -->
+<section class="content" id="industry" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">前 端 · 产 业</div>
+    <h2 class="section-title">这一层是整条链里唯一真正值钱的部分</h2>
+    <p class="section-sub">
+      课程口径：自己 10 家包子店、年营收 500 万，数据不过关；再并入 10 家同行的店（同样 500 万）→ 20 家店、营收 1000 万。<br>
+      <strong>关键不在"翻倍"，而在"是真的"</strong>——合并后的营收、利润、纳税都是真的，不是做出来的。<br>
+      这与"刷流水"有<strong>本质区别</strong>：刷流水是把数字做真，嫁接是把两笔真实的经营合成一笔。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">产 业 嫁 接 · 四 个 利 益 点 换 一 个 对 价</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="产业嫁接结构：十家店与十家同行的店合并为二十家店，乾元方给出四个利益点，合作方给出统一收银的对价">
+        <defs>
+          <marker id="arwB" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#7FD1AE"/>
+          </marker>
+          <marker id="arwR" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="34" width="250" height="96" rx="10" fill="rgba(10,37,64,0.6)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="165" y="62" fill="#E8EEF5" font-size="14" font-weight="700" text-anchor="middle">乾元方 · 10 家店</text>
+          <text x="165" y="88" fill="#C9B06A" font-size="16" font-weight="800" text-anchor="middle">年营收 500 万</text>
+          <text x="165" y="112" fill="#8FA6B8" font-size="11.5" text-anchor="middle">数据不过关 · 需要放大</text>
+
+          <rect x="710" y="34" width="250" height="96" rx="10" fill="rgba(10,37,64,0.6)" stroke="rgba(144,164,174,0.32)"/>
+          <text x="835" y="62" fill="#E8EEF5" font-size="14" font-weight="700" text-anchor="middle">同行方 · 10 家店</text>
+          <text x="835" y="88" fill="#C9B06A" font-size="16" font-weight="800" text-anchor="middle">年营收 500 万</text>
+          <text x="835" y="112" fill="#8FA6B8" font-size="11.5" text-anchor="middle">数据不过关 · 需要放大</text>
+
+          <line x1="300" y1="70" x2="430" y2="70" stroke="#7FD1AE" stroke-width="2" marker-end="url(#arwB)"/>
+          <line x1="700" y1="70" x2="570" y2="70" stroke="#D4AF37" stroke-width="2" marker-end="url(#arwR)"/>
+
+          <rect x="440" y="30" width="120" height="80" rx="10" fill="rgba(30,110,84,0.28)" stroke="rgba(80,190,150,0.6)"/>
+          <text x="500" y="58" fill="#7FD1AE" font-size="14" font-weight="800" text-anchor="middle">合并后</text>
+          <text x="500" y="80" fill="#E8EEF5" font-size="12.5" font-weight="700" text-anchor="middle">20 家店</text>
+          <text x="500" y="98" fill="#7FD1AE" font-size="12" font-weight="700" text-anchor="middle">1000 万</text>
+
+          <rect x="40" y="156" width="440" height="120" rx="10" fill="rgba(30,110,84,0.14)" stroke="rgba(80,190,150,0.4)"/>
+          <text x="60" y="182" fill="#7FD1AE" font-size="13" font-weight="800">乾元方给出 · 四个利益点</text>
+          <text x="60" y="208" fill="#B9C7D3" font-size="12">① 集采降本 —— 20 家联合采购，进货成本低于单店</text>
+          <text x="60" y="232" fill="#B9C7D3" font-size="12">② 衍生品增收 —— 咸菜、卤蛋、煎蛋、米粥等衍生品与流量</text>
+          <text x="60" y="256" fill="#B9C7D3" font-size="12">③ 账期垫资 —— 批发 7 天结算，再给合作店 5 / 7 / 15 天</text>
+
+          <rect x="520" y="156" width="440" height="120" rx="10" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.42)"/>
+          <text x="540" y="182" fill="#D4AF37" font-size="13" font-weight="800">乾元方得到 · 唯一对价</text>
+          <text x="540" y="208" fill="#B9C7D3" font-size="12">④ 补贴参股 —— 每月 1000—3000 元补贴，或掺点股份</text>
+          <text x="540" y="232" fill="#E8EEF5" font-size="12.5" font-weight="700">统一收银 · 次日到账</text>
+          <text x="540" y="256" fill="#8FA6B8" font-size="12">并配押金机制，以一两天流水为单位化解顾虑</text>
+
+          <rect x="40" y="290" width="920" height="30" rx="8" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.35)"/>
+          <text x="500" y="310" fill="#D4AF37" font-size="12" font-weight="700" text-anchor="middle">现实原型：天猫小店、京东小店 —— 给账期、给补贴、集采降本、帮做推广，该模式十年前已存在</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">四个利益点<b>都是真实的商业利益</b>——这正是它与刷流水的分界线：<b>合并后的营收、利润、纳税都是真的</b></div>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit">
+        <div class="benefit-n">利益点 ①</div>
+        <div class="benefit-h">集采降本</div>
+        <div class="benefit-p">20 家联合采购，进货成本低于单店单独进货。这是<b>真实降本</b>，不是让利。</div>
+        <div class="benefit-w">乾元现状：没有集采量，没有供应链 —— <b>这一条乾元目前给不出</b></div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-n">利益点 ②</div>
+        <div class="benefit-h">衍生品增收</div>
+        <div class="benefit-p">嫁接咸菜、卤蛋、煎蛋、大米粥等，单店做不了供应链；公司另可帮做流量、短视频、核税核账、协调临时小工。</div>
+        <div class="benefit-w">乾元现状：没有流量能力与人员 —— <b>这一条也还差得远</b></div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-n">利益点 ③</div>
+        <div class="benefit-h">账期垫资</div>
+        <div class="benefit-p">公司与蔬菜、猪肉批发商谈 7 天结算，再给合作店 <span class="num">5 / 7 / 15</span> 天结算。</div>
+        <div class="benefit-w">⚠️ 这是<b>实际垫资行为</b>，触及职业放贷边界（刑法第一百七十六条）——规模与对象必须可控</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-n">利益点 ④</div>
+        <div class="benefit-h">补贴 / 参股</div>
+        <div class="benefit-p">每月 <span class="num">1000—3000</span> 元补贴，或掺点股份、投点钱参股。</div>
+        <div class="benefit-w">⚠️ 这是<b>真实的出资行为</b>；参股意味着持股关系，<b>与乾元身份直接冲突</b></div>
+      </div>
+    </div>
+
+    <div class="must">
+      <div class="must-h">乾 元 版 · 加 三 条 纪 律 才 能 采 纳</div>
+      <ul>
+        <li><b>合并方必须独立开票、独立纳税、可提供凭证</b>——不能只是口径并表。合并后的经营必须是<b>能过审计</b>的。</li>
+        <li><b>「统一收银」意味着资金归集</b>——资金若被用于融资，属于归集他人资金，<b>须严格隔离、不得形成资金池</b>；各门店资金独立归集、独立核算、独立纳税。</li>
+        <li><b>账期垫资与补贴参股是真实的垫资与出资行为</b>——规模与对象须可控，否则可能触及<b>职业放贷</b>边界。</li>
+      </ul>
+    </div>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th>落地节奏</th><th>课程口径</th><th>乾元判断</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">时间紧（一两个月要解决问题）</td><td>用<b>优化</b></td><td>可采纳。优化是内部动作，不触碰任何红线。</td></tr>
+          <tr><td class="k">时间长、为长远规划</td><td>用<b>嫁接</b></td><td>方法论成立，但乾元当前<b>四个利益点一个都没有</b>——第一步不是找门店，是先想清楚凭什么给对方。</td></tr>
+          <tr><td class="k">产业本身越做越亏、行业整体下行</td><td><b>更换</b>：转向当前较强、通用性好的实体方向</td><td><span class="good">纯商业判断，无合规障碍</span>，可直接收进方法论。但"一个月内找到目标公司且对方一定愿意卖"是<b>课程方自述的能力，不是可依赖的机制</b>。</td></tr>
+          <tr><td class="k">选哪个产业</td><td>给了包子铺与 KTV 两个例，<b>没给选择方法</b></td><td>判据待补（见下方缺口）。<span class="mid">课程在此处是空的，乾元必须自己建。</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 中端资产 ===== -->
+<section class="content" id="asset">
+  <div class="container">
+    <div class="section-tag">中 端 · 资 产</div>
+    <h2 class="section-title">资产这一层，乾元不用重新发明</h2>
+    <p class="section-sub">
+      课程的做法是"不良资产折价买入，靠租金与溢价回收"——这与乾元已有的两条业务线<strong>是同一件事</strong>：<br>
+      <strong>不良债权</strong>解决"折价买一笔账"，<strong>抄底业务线</strong>解决"折价买一件东西"。<br>
+      所以这一层乾元<strong>不新开战场</strong>，只把已有纪律原样搬过来，并加上一条新的。
+    </p>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th>资产类型</th><th>乾元已有方法</th><th>在本业务线里的角色</th><th>纪律</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">不良债权</td>
+            <td>折价买入，靠处置能力变回现金</td>
+            <td><b>中段的底仓</b>：折价空间大、回收率可算</td>
+            <td><span class="bad">折价必须覆盖处置成本</span>；程序顺位必须走在前面</td>
+          </tr>
+          <tr>
+            <td class="k">抄底资产</td>
+            <td>好资产三问 → 买入 → 修复 → 明确退出</td>
+            <td><b>中段的收益来源</b>：租金 + 溢价</td>
+            <td>四道硬门槛 + 安全垫剩余 ≥ 30%</td>
+          </tr>
+          <tr>
+            <td class="k">租赁经营资产</td>
+            <td>乾元租赁现有能力</td>
+            <td><b>本业务线新增的一环</b>：把资产变成可运营的经营载体</td>
+            <td>年固定现金成本全表；空置期与改造期无收入但有成本</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="must">
+      <div class="must-h">资 产 这 层 · 乾 元 的 四 道 硬 门 槛（不 因 为 新 业 务 而 放 松）</div>
+      <ul>
+        <li><b>可贷额 ÷ 买价 &gt; 100% 一律不做</b>——本业务线以自有资金为主，这条更多是用来看课程那套杠杆模型的。</li>
+        <li><b>评估价 ÷ 买价 &gt; 1.5 一律不做</b>——课程第 5 课的"优质资产"页给的是 2.57—2.86，<b>越过硬门槛，本类标的一律不做</b>。</li>
+        <li><b>租售比 ≥ 6%</b>——且<b>必须按近 6 个月真实成交价算分母</b>，不按挂牌价、不按评估价。</li>
+        <li><b>安全垫剩余 ≥ 30%</b>——租金 −（利息 + 全部固定现金成本 + 折旧）。<b>只覆盖利息的安全垫等于没有安全垫。</b></li>
+      </ul>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">为 什 么 课 程 那 张 优 质 资 产 页 · 乾 元 不 能 用</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 290" role="img" aria-label="课程第5课优质资产标的页的评估价与买价倍数越过乾元1.5硬门槛，租售比按不同价格口径得出相反结论">
+        <defs>
+          <marker id="arwH" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#EF9A9A"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="40" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">课 程 口 径 · 标 的 页</text>
+
+          <rect x="40" y="40" width="290" height="104" rx="10" fill="rgba(10,37,64,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="60" y="68" fill="#E8EEF5" font-size="13" font-weight="700">价格三档</text>
+          <text x="60" y="94" fill="#8FA6B8" font-size="12">买入均价</text>
+          <text x="310" y="94" fill="#C9B06A" font-size="12.5" font-weight="700" text-anchor="end" font-family="Consolas, monospace">3500 元/㎡</text>
+          <text x="60" y="116" fill="#8FA6B8" font-size="12">二手市场价</text>
+          <text x="310" y="116" fill="#C9B06A" font-size="12.5" font-weight="700" text-anchor="end" font-family="Consolas, monospace">7000-8000</text>
+          <text x="60" y="138" fill="#8FA6B8" font-size="12">评估价格</text>
+          <text x="310" y="138" fill="#EF9A9A" font-size="12.5" font-weight="700" text-anchor="end" font-family="Consolas, monospace">9000-10000</text>
+
+          <line x1="344" y1="92" x2="384" y2="92" stroke="#EF9A9A" stroke-width="1.6" marker-end="url(#arwH)"/>
+
+          <rect x="394" y="40" width="250" height="104" rx="10" fill="rgba(122,42,42,0.18)" stroke="rgba(229,115,115,0.45)"/>
+          <text x="414" y="68" fill="#EF9A9A" font-size="13" font-weight="800">评估 ÷ 买价</text>
+          <text x="414" y="98" fill="#EF9A9A" font-size="20" font-weight="800" font-family="Consolas, monospace">2.57 — 2.86</text>
+          <text x="414" y="122" fill="#B9C7D3" font-size="11.5">硬门槛是 1.5 —— 本类标的一律不做</text>
+
+          <line x1="658" y1="92" x2="698" y2="92" stroke="#EF9A9A" stroke-width="1.6" marker-end="url(#arwH)"/>
+
+          <rect x="708" y="40" width="252" height="104" rx="10" fill="rgba(122,42,42,0.18)" stroke="rgba(229,115,115,0.45)"/>
+          <text x="728" y="68" fill="#EF9A9A" font-size="13" font-weight="800">相对真实二手价</text>
+          <text x="728" y="98" fill="#EF9A9A" font-size="20" font-weight="800" font-family="Consolas, monospace">2.0 — 2.29</text>
+          <text x="728" y="122" fill="#B9C7D3" font-size="11.5">买的是别人急于出手的折价盘</text>
+
+          <rect x="40" y="164" width="920" height="104" rx="10" fill="rgba(10,37,64,0.55)" stroke="rgba(144,164,174,0.25)"/>
+          <text x="60" y="190" fill="#E8EEF5" font-size="13" font-weight="700">租售比 7%+：换价格口径，结论正好反过来</text>
+          <text x="60" y="218" fill="#8FA6B8" font-size="12">按买价 3500 元/㎡ 算</text>
+          <text x="330" y="220" fill="#7FD1AE" font-size="15" font-weight="800" font-family="Consolas, monospace">7.0% ≥ 6% 过线</text>
+          <text x="560" y="218" fill="#8FA6B8" font-size="12">按二手市场价 7000-8000 算</text>
+          <text x="940" y="220" fill="#EF9A9A" font-size="15" font-weight="800" text-anchor="end" font-family="Consolas, monospace">3.1% — 3.6% 不过线</text>
+          <text x="60" y="246" fill="#E0B94A" font-size="12">同一份标的两套价格口径，两套结论 —— 所以乾元的租售比分母只认「近 6 个月真实成交价」</text>
+          <text x="60" y="264" fill="#7E93A4" font-size="11">另：标的页同时写「租金回报 7%+」与「12% 保底收益」两个口径，课程未说明 12% 的构成与兑现主体。</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">这不是"课程讲错了"，而是<b>课程与乾元用的是两套价格纪律</b>——乾元这一套更严，且必须更严</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 后端股权 ===== -->
+<section class="content" id="equity" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">后 端 · 股 权</div>
+    <h2 class="section-title">算式是对的，结构是不可执行的</h2>
+    <p class="section-sub">
+      课程口径（环节①）：项目本金 <span class="num">100 万</span> → 最终价值 <span class="num">1500 万</span> → 收益 <span class="num">1400 万</span> → 年收益率 <span class="num">140%</span>；<br>
+      操盘手<span class="num">只占股 1% 但拿 30% 收益</span>，其他投资人占股 99% 拿 70% 分红；若 1% 对应出资 1 万，则 1 万投入赚约 400 万。<br>
+      <strong>我们把这套算式整个算了一遍——它对得上；但它成立的前提，乾元一个都不具备。</strong>
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">百 倍 结 构 · 算 式 与 结 构 分 开 看</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 330" role="img" aria-label="股权百倍结构的算式复算结果，以及结构成立所需的三个法律动作">
+        <defs>
+          <marker id="arwE" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="40" y="24" fill="#7FD1AE" font-size="11.5" letter-spacing="2">算 式 层 · 课 程 口 径 基 本 对 得 上</text>
+
+          <rect x="40" y="36" width="286" height="80" rx="10" fill="rgba(30,110,84,0.20)" stroke="rgba(80,190,150,0.42)"/>
+          <text x="183" y="62" fill="#7FD1AE" font-size="13" font-weight="800" text-anchor="middle">累计收益率</text>
+          <text x="183" y="92" fill="#E8EEF5" font-size="20" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">1400%</text>
+          <text x="183" y="110" fill="#8FA6B8" font-size="10.5" text-anchor="middle">1400 ÷ 100；板书 140% 是单利 ÷ 10 年</text>
+
+          <rect x="356" y="36" width="286" height="80" rx="10" fill="rgba(30,110,84,0.20)" stroke="rgba(80,190,150,0.42)"/>
+          <text x="499" y="62" fill="#7FD1AE" font-size="13" font-weight="800" text-anchor="middle">操盘手 1% 占股</text>
+          <text x="499" y="92" fill="#E8EEF5" font-size="20" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">420 倍</text>
+          <text x="499" y="110" fill="#8FA6B8" font-size="10.5" text-anchor="middle">1400×30% = 420 万 ÷ 1 万出资</text>
+
+          <rect x="672" y="36" width="288" height="80" rx="10" fill="rgba(30,110,84,0.20)" stroke="rgba(80,190,150,0.42)"/>
+          <text x="816" y="62" fill="#7FD1AE" font-size="13" font-weight="800" text-anchor="middle">投资人 99% 占股</text>
+          <text x="816" y="92" fill="#E8EEF5" font-size="20" font-weight="800" text-anchor="middle" font-family="Consolas, monospace">约 10 倍</text>
+          <text x="816" y="110" fill="#8FA6B8" font-size="10.5" text-anchor="middle">1400×70% = 980 万 ÷ 99 万出资</text>
+
+          <text x="40" y="150" fill="#EF9A9A" font-size="11.5" letter-spacing="2">结 构 层 · 三 个 必 须 做 到 的 法 律 动 作</text>
+
+          <rect x="40" y="162" width="286" height="80" rx="10" fill="rgba(122,42,42,0.18)" stroke="rgba(229,115,115,0.42)"/>
+          <text x="60" y="188" fill="#EF9A9A" font-size="12.5" font-weight="800">① 分配须全体股东一致约定</text>
+          <text x="60" y="212" fill="#B9C7D3" font-size="11.5">有限责任公司默认按出资比例分配利润。</text>
+          <text x="60" y="230" fill="#B9C7D3" font-size="11.5">要 1% 拿 30%，须书面一致约定并写入协议。</text>
+
+          <rect x="356" y="162" width="286" height="80" rx="10" fill="rgba(122,42,42,0.18)" stroke="rgba(229,115,115,0.42)"/>
+          <text x="376" y="188" fill="#EF9A9A" font-size="12.5" font-weight="800">② 资金来源必须干净</text>
+          <text x="376" y="212" fill="#B9C7D3" font-size="11.5">课程示范用亲友资金与信用卡付息。</text>
+          <text x="376" y="230" fill="#B9C7D3" font-size="11.5">乾元版：自有资金 + 合规主体，不得向亲友募资。</text>
+
+          <rect x="672" y="162" width="288" height="80" rx="10" fill="rgba(122,42,42,0.18)" stroke="rgba(229,115,115,0.42)"/>
+          <text x="692" y="188" fill="#EF9A9A" font-size="12.5" font-weight="800">③ 不得多层嵌套</text>
+          <text x="692" y="212" fill="#B9C7D3" font-size="11.5">板书是"项目公司 → 投资公司 → 股东"三层壳。</text>
+          <text x="692" y="230" fill="#B9C7D3" font-size="11.5">课程自己说"建议叠加两层即可"——须自建，不转引。</text>
+
+          <rect x="40" y="258" width="920" height="52" rx="9" fill="rgba(212,175,55,0.10)" stroke="rgba(212,175,55,0.4)"/>
+          <text x="500" y="278" fill="#D4AF37" font-size="12.5" font-weight="700" text-anchor="middle">乾元判断：这不是杠杆，是分配比例的重新谈判</text>
+          <text x="500" y="298" fill="#B9C7D3" font-size="11.5" text-anchor="middle">归入「合同分配设计」储备 —— 保留结构设计的研究，不进入任何执行计划</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">算式能过，<b>前提过不了</b>——这三个法律动作，乾元今天<b>一个都做不到</b>，所以这一层只留结构、不留做法</div>
+    </div>
+
+    <div class="note-box">
+      <h4>这一层的乾元版结论</h4>
+      <ul>
+        <li><b>可保留</b>：结构设计本身——<span class="num">1% 占股拿 30%</span> 在结构合法、分配约定清晰、且不用亲友募集资金的前提下，是一个<strong>可以研究的技术动作</strong>，已归入乾元业务储备的「合同分配设计」一类。</li>
+        <li><b>不可进入执行</b>：任何形式的向亲友募集资金、承诺固定回报、资金池滚动、代持与合同代持；以及<b>用信用卡资金支付利息</b>（课程把它当"提高回报倍数"的好处来讲，没有任何提示）。</li>
+        <li><b>不接受的讨论</b>：代持在本页不存在"值不值得"的问题。<strong>代持解决的是"我没有主体"，而乾元的问题不是缺主体，是主体缺牌照、缺资金、缺能力。</strong></li>
+        <li><b>硬性约束</b>：公司主体与股权安排须由律所出具方案并经合规审查，<b>本页不提供任何执行指引</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 两大爆点 ===== -->
+<section class="content" id="risk">
+  <div class="container">
+    <div class="section-tag">两 大 爆 点</div>
+    <h2 class="section-title">这一节是课程里最有价值的风险框架</h2>
+    <p class="section-sub">
+      课程口径：整个"资产 + 杠杆"体系完全依托资产本身的<strong>租金收益</strong>与<strong>溢价增值</strong>。<br>
+      一旦租金断掉，或溢价周期从预期的 10 年拉长到 15 年，杠杆就会崩塌（课程以日本失落二三十年为例）。<br>
+      <strong>这个框架乾元可以整条搬走——而且是反向用：用来检验乾元自己的抄底业务线。</strong>
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">两 个 爆 点 · 课 程 对 策 与 乾 元 对 策</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="纯资产杠杆的两大爆点：租金断供与投资人中途退出，课程对策与乾元对策对照">
+        <defs>
+          <marker id="arwR2" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="24" width="440" height="250" rx="11" fill="rgba(122,42,42,0.14)" stroke="rgba(229,115,115,0.38)"/>
+          <text x="60" y="52" fill="#EF9A9A" font-size="14" font-weight="800">爆点 ①　租金断供</text>
+          <text x="60" y="78" fill="#B9C7D3" font-size="12">中间租金收益断掉，杠杆拉得很大、</text>
+          <text x="60" y="98" fill="#B9C7D3" font-size="12">所有人要回报要收益，付不出去就爆炸。</text>
+          <line x1="60" y1="116" x2="460" y2="116" stroke="rgba(255,255,255,0.12)"/>
+          <text x="60" y="142" fill="#8FA6B8" font-size="11.5" letter-spacing="1">课 程 对 策</text>
+          <text x="60" y="166" fill="#E8EEF5" font-size="12.5" font-weight="700">产业注入：把只装资产的空壳公司「从假的做成真的」</text>
+          <line x1="60" y1="186" x2="460" y2="186" stroke="rgba(255,255,255,0.12)"/>
+          <text x="60" y="212" fill="#7FD1AE" font-size="11.5" letter-spacing="1">乾 元 对 策</text>
+          <text x="60" y="236" fill="#E8EEF5" font-size="12.5" font-weight="700">必须有现金流不依赖资产本身</text>
+          <text x="60" y="258" fill="#9FB3C2" font-size="11.5">租金覆盖利息不算安全垫，安全垫剩余须 ≥ 30%</text>
+
+          <rect x="520" y="24" width="440" height="250" rx="11" fill="rgba(122,42,42,0.14)" stroke="rgba(229,115,115,0.38)"/>
+          <text x="540" y="52" fill="#EF9A9A" font-size="14" font-weight="800">爆点 ②　投资人中途退出</text>
+          <text x="540" y="78" fill="#B9C7D3" font-size="12">投资人在中途退出，把盘方撂在那儿，</text>
+          <text x="540" y="98" fill="#B9C7D3" font-size="12">而退出款要靠再融资才能兑付。</text>
+          <line x1="540" y1="116" x2="940" y2="116" stroke="rgba(255,255,255,0.12)"/>
+          <text x="540" y="142" fill="#8FA6B8" font-size="11.5" letter-spacing="1">课 程 对 策</text>
+          <text x="540" y="166" fill="#E8EEF5" font-size="12.5" font-weight="700">公司授信盖住所有人投的钱，退出时靠融资启动股权回购</text>
+          <line x1="540" y1="186" x2="940" y2="186" stroke="rgba(255,255,255,0.12)"/>
+          <text x="540" y="212" fill="#7FD1AE" font-size="11.5" letter-spacing="1">乾 元 对 策</text>
+          <text x="540" y="236" fill="#E8EEF5" font-size="12.5" font-weight="700">退出写死在合同里，不做回购承诺</text>
+          <text x="540" y="258" fill="#9FB3C2" font-size="11.5">回购即对赌，且兑付依赖融资窗口 —— 窗口一关即失效</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">两个爆点合起来是一句话：<b>纯资产杠杆没有第二条腿</b>——<b>乾元抄底业务线同样没有</b>，所以这条产业线才不是"加一层杠杆"，而是"补一条腿"</div>
+    </div>
+
+    <div class="must">
+      <div class="must-h">这 条 框 架 · 反 向 用 法</div>
+      <ul>
+        <li><b>问题重新表述</b>：抄底业务线是不是也只有"租金 + 溢价"这一条腿？<b>如果是，那它的安全边界就是课程的边界</b>——租金断供或退出周期拉长，同一条链会断在同一处。</li>
+        <li><b>行业事实不采信</b>：课程关于各城市资产底部、回报水平与政策底线的断言，<b>一律不转述、不引用</b>；这类判断必须由乾元用公开数据独立验证。</li>
+        <li><b>「属地原则」是本课对乾元最有现实意义的一条</b>：融资性资产必须属地配置、不能隔空操作——<b>武汉是乾元唯一现实选项</b>，它既有产业基础，又满足属地条件。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 乾元版形态 ===== -->
+<section class="content" id="form" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">乾 元 版 形 态</div>
+    <h2 class="section-title">产业现金流 + 资产托底 + 干净股权</h2>
+    <p class="section-sub">
+      这三个词不是口号，每一个都对应一条可检查的纪律。<br>
+      <strong>它和课程那条链最大的不同，是把"放大倍数"换成了"补上一条腿"</strong>——<br>
+      倍数是结果，不是目标；<b>如果资产自己会走路，倍数只是它顺手带出来的东西</b>。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">乾 元 版 闭 环 · 三 段 责 任 与 四 条 地 基</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="乾元版产融结合闭环：产业现金流段、资产托底段、干净股权段的责任分工，底下是四条地基纪律">
+        <defs>
+          <marker id="arwF" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#7FD1AE"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="34" width="270" height="120" rx="11" fill="rgba(30,110,84,0.20)" stroke="rgba(80,190,150,0.48)"/>
+          <text x="60" y="60" fill="#7FD1AE" font-size="13.5" font-weight="800">① 产业现金流</text>
+          <text x="60" y="86" fill="#B9C7D3" font-size="11.5">职责：让现金流不只依赖资产本身</text>
+          <text x="60" y="108" fill="#8FA6B8" font-size="11.5">纪律：真实经营 · 独立开票纳税</text>
+          <text x="60" y="128" fill="#8FA6B8" font-size="11.5">　　　独立核算 · 收银资金严格隔离</text>
+          <text x="60" y="146" fill="#7E93A4" font-size="10.5">口径：四个利益点换唯一对价（统一收银）</text>
+
+          <line x1="314" y1="94" x2="356" y2="94" stroke="#7FD1AE" stroke-width="1.8" marker-end="url(#arwF)"/>
+
+          <rect x="366" y="34" width="270" height="120" rx="11" fill="rgba(144,164,174,0.14)" stroke="rgba(144,164,174,0.42)"/>
+          <text x="386" y="60" fill="#B1BFC6" font-size="13.5" font-weight="800">② 资产托底</text>
+          <text x="386" y="86" fill="#B9C7D3" font-size="11.5">职责：给出可复算的退出与回收</text>
+          <text x="386" y="108" fill="#8FA6B8" font-size="11.5">纪律：四道硬门槛 · 租售比 ≥ 6%</text>
+          <text x="386" y="128" fill="#8FA6B8" font-size="11.5">　　　安全垫剩余 ≥ 30% · 不加杠杆</text>
+          <text x="386" y="146" fill="#7E93A4" font-size="10.5">口径：不良债权 + 抄底资产两条线</text>
+
+          <line x1="640" y1="94" x2="682" y2="94" stroke="#7FD1AE" stroke-width="1.8" marker-end="url(#arwF)"/>
+
+          <rect x="692" y="34" width="268" height="120" rx="11" fill="rgba(212,175,55,0.13)" stroke="rgba(212,175,55,0.45)"/>
+          <text x="712" y="60" fill="#D4AF37" font-size="13.5" font-weight="800">③ 干净股权</text>
+          <text x="712" y="86" fill="#B9C7D3" font-size="11.5">职责：让前面两段能长期存在</text>
+          <text x="712" y="108" fill="#8FA6B8" font-size="11.5">纪律：不向亲友募资 · 不承诺固定回报</text>
+          <text x="712" y="128" fill="#8FA6B8" font-size="11.5">　　　不代持 · 分配须全体股东书面约定</text>
+          <text x="712" y="146" fill="#7E93A4" font-size="10.5">口径：合同分配设计，不进执行计划</text>
+
+          <text x="40" y="186" fill="#8FA6B8" font-size="11" letter-spacing="2">四 条 地 基 · 三 段 共 用</text>
+
+          <rect x="40" y="198" width="222" height="72" rx="9" fill="rgba(10,37,64,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="151" y="226" fill="#E8EEF5" font-size="13" font-weight="700" text-anchor="middle">不加杠杆</text>
+          <text x="151" y="250" fill="#8FA6B8" font-size="11" text-anchor="middle">自有资金 · 可复算</text>
+
+          <rect x="272" y="198" width="222" height="72" rx="9" fill="rgba(10,37,64,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="383" y="226" fill="#E8EEF5" font-size="13" font-weight="700" text-anchor="middle">硬门槛</text>
+          <text x="383" y="250" fill="#8FA6B8" font-size="11" text-anchor="middle">四道 · 与资产处理全族共用</text>
+
+          <rect x="504" y="198" width="222" height="72" rx="9" fill="rgba(10,37,64,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="615" y="226" fill="#E8EEF5" font-size="13" font-weight="700" text-anchor="middle">属地</text>
+          <text x="615" y="250" fill="#8FA6B8" font-size="11" text-anchor="middle">武汉是唯一现实选项</text>
+
+          <rect x="736" y="198" width="224" height="72" rx="9" fill="rgba(10,37,64,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="848" y="226" fill="#E8EEF5" font-size="13" font-weight="700" text-anchor="middle">顺序不可颠倒</text>
+          <text x="848" y="250" fill="#8FA6B8" font-size="11" text-anchor="middle">资质 → 数据 → 资产</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">课程那条链靠<b>倍数</b>收尾，乾元这条链靠<b>纪律</b>收尾——<b>这就是升级的真实含义</b></div>
+    </div>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th>一句话</th><th>可检查的判据</th><th>不成立的样子</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">产业现金流是真的</td>
+            <td>合并后的营收、利润、<b>纳税与凭证</b>都能拿出来</td>
+            <td><span class="bad">只是口径并表、账上合并、凭证对不上</span></td>
+          </tr>
+          <tr>
+            <td class="k">资产负责退出</td>
+            <td>退出路径写进合同，<b>不依赖再融资窗口</b></td>
+            <td><span class="bad">靠"到期股权回购"兑付，而回购款来自下一轮融资</span></td>
+          </tr>
+          <tr>
+            <td class="k">股权是干净的</td>
+            <td>资金来源可穿透；分配条款全体股东签字</td>
+            <td><span class="bad">亲友资金、信用卡付息、别人代持、合同代替持股</span></td>
+          </tr>
+          <tr>
+            <td class="k">属地</td>
+            <td>产业在哪，资产与团队就在哪；不隔空操作</td>
+            <td><span class="bad">资产在西南、产业在别处、靠远程遥控</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 明确拒绝 ===== -->
+<section class="content" id="reject">
+  <div class="container">
+    <div class="section-tag">明 确 拒 绝</div>
+    <h2 class="section-title">这一层不采纳的，登记在这里</h2>
+    <p class="section-sub">
+      把不采纳的东西写清楚，和把采纳的东西写清楚，同样重要。<br>
+      <strong>下面每一条都是否定式登记</strong>——它们是课程里出现过的做法，<strong>不是乾元的做法</strong>，本页也不提供任何实现路径。
+    </p>
+
+    <div class="no-grid">
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>向亲友募资并承诺固定回报</h4>
+        <p>课程第 5 课新增的最重一条。向亲友募集资金并承诺固定年化回报（课程口径 <span class="num">15%</span>）——<b>构成非法吸收公众存款</b>；再叠加"用后端资金兑付前端本金"，即<b>集资诈骗</b>。乾元<b>不做</b>，也不讨论变通。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>资金池滚动</h4>
+        <p>用<b>同一笔募资反复购置资产</b>、残值归己——资金池 + 期限错配 + 承诺固定回报 + 新钱补旧钱，是集资诈骗的教科书结构。乾元<b>不建立任何归集他人资金的池子</b>；统一收银只做账务归集与资金隔离。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>找人代持 / 合同代替持股</h4>
+        <p>课程建议"找一个家里干净、不会被查封执行的人代持"，或以合同约定代替持股。股权代持与经商办企业直接冲突；合同代持在争议中被认定无效时，收益与风险全部回到本人。<b>乾元不采用任何形式的代持</b>。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>用信用卡资金支付利息</h4>
+        <p>课程把它当作"提高回报倍数"的好处来讲，没有任何提示。信用卡资金套现用于投资触及<b>信用卡套现 / 骗取贷款</b>，是独立于投资本身的罪名。乾元<b>不新增任何贷款</b>。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>杠杆倍数相乘</h4>
+        <p>课程结论是"用杠杆倍数乘以不良资产年化收益率"，并给出 <span class="num">10 倍 × 100 倍 = 无穷大</span>——课程自己写明前提是"<b>不爆炸</b>"。<b>这句话本身就是风险提示</b>。乾元版是<b>不加杠杆</b>。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">⛔</div>
+        <h4>把负债规模当目标</h4>
+        <p>课程口径：广州团队两年"挣 9000 多万也欠 9000 多万"（净资产约等于 0），目标是<b>欠到 3 个亿</b>；给学员的目标是"一直欠到 1 亿就够了"。<b>负债规模不是目的，资产端能不能守住才是。</b>乾元当前的第一要务是把已有的 53 万债务清掉，<b>不是把规模做大</b>。</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>三条与个人身份直接冲突的硬约束</h4>
+      <ul>
+        <li><b>5 年内不开公司</b>——上述被拒绝的做法里，多数的执行前提都是"有个公司主体"，<b>一条都做不了</b>。</li>
+        <li><b>5 年内不新增贷款</b>——课程里的多个环节要求"借"或"凑"，包括向亲友募资与用信用卡付息，<b>全部直接冲突</b>。</li>
+        <li><b>不投资高风险产品</b>——课程中的股权份额、债权份额与"保本保收益"安排，<b>都属于被动持有的高风险份额</b>，不在乾元可选范围内。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 当前状态 ===== -->
+<section class="content" id="plan" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">当 前 状 态</div>
+    <h2 class="section-title">形态成立，但今天不可执行</h2>
+    <p class="section-sub">
+      这条线现在<strong>只是一份业务储备</strong>，不进入任何 5 年内的执行计划。<br>
+      原因不是"还没准备好"，而是<strong>三张卡还没解开</strong>——<strong>主体、资金、能力，缺一不可</strong>。
+    </p>
+
+    <div class="card3">
+      <div class="c3 block">
+        <div class="c3-n">卡 ①</div>
+        <div class="c3-h">主体卡</div>
+        <div class="c3-p">这条线要落地，前提是一个能签约、能开票、能纳税、能持股的<b>经营主体</b>。</div>
+        <ul class="c3-list">
+          <li>乾元现状：<b>5 年内不开公司</b>，且受央企在职身份约束</li>
+          <li>解决方向：合规主体（持牌机构 / 合资 / 委托运营）</li>
+          <li>本页不写任何代持、借名或挂靠方案</li>
+        </ul>
+      </div>
+      <div class="c3 block">
+        <div class="c3-n">卡 ②</div>
+        <div class="c3-h">资金卡</div>
+        <div class="c3-p">产业端要给<b>账期垫资与补贴参股</b>，资产端要拿<b>折价买断款</b>——两处都要真金白银。</div>
+        <ul class="c3-list">
+          <li>乾元现状：<b>5 年内不新增贷款</b>；已有 53 万债务在清</li>
+          <li>解决方向：自有资金 + 产业端现金流的滚动，而非杠杆</li>
+          <li>明确排除：向亲友募资、资金池、信用卡付息</li>
+        </ul>
+      </div>
+      <div class="c3 block">
+        <div class="c3-n">卡 ③</div>
+        <div class="c3-h">能力卡</div>
+        <div class="c3-p">四个利益点，乾元<b>目前一个都没有</b>：没有集采量、没有供应链、没有流量能力、没有垫资能力。</div>
+        <ul class="c3-list">
+          <li>第一步不是找门店，是<b>先想清楚凭什么给对方</b></li>
+          <li>课程方"一个月内找到愿意卖的公司"是<b>自述能力，不是机制</b></li>
+          <li>选产业的判据课程没有给，<b>需要乾元自建</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="must">
+      <div class="must-h">在 三 张 卡 解 开 之 前 · 本 页 的 硬 性 声 明</div>
+      <ul>
+        <li><b>本页无执行指引</b>——不写交易步骤、话术、模板、清单与谈判要点；执行须由律所与合规主体另行出具方案。</li>
+        <li><b>本业务线不进入 5 年内的任何执行计划</b>——它进入的是乾元的业务储备与方法论储备。</li>
+        <li><b>页面内所有数字</b>要么是课程口径（已标注），要么是按课程数据的复算结果（已标注口径），<b>没有任何一个数字是乾元的收益预期</b>。</li>
+        <li><b>不构成投资建议、要约或商业承诺</b>；实际业务以正式签署的文件为准。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 边界声明 ===== -->
+<section class="content" id="boundary">
+  <div class="container">
+    <div class="section-tag">内 容 边 界</div>
+    <h2 class="section-title">这一页刻意没写什么</h2>
+
+    <div class="note-box">
+      <h4>本页公开范围</h4>
+      <ul>
+        <li>公开<strong>业务逻辑、三层结构、可采纳部分与不可采纳部分的判断理由</strong>，以及<strong>乾元对公开课程口径的复算过程与结论</strong></li>
+        <li>课程出处标注为<strong>【得到大脑】</strong>（2026-12-08，5 个环节）；<strong>不出现授课者姓名、联盟品牌名与任何个人身份信息</strong></li>
+        <li>公开的算式<strong>只使用课程自己给出的数字</strong>（10 倍、100 倍、1400 万、162 万、217 万、3500 元/㎡ 等）；<strong>凡课程未给处一律标注「课程未给」，不替课程补假设</strong></li>
+        <li><strong>不公开</strong>：真实标的与门店名称、交易对手、机构与渠道名单、任何具体协议条款与分配方案</li>
+        <li>课程中出现的<strong>收费结构与参与门槛只作风险识别样本</strong>，<strong>不构成任何报价、要约或参与邀请</strong></li>
+        <li><strong>课堂板书全部重绘，不直接上图</strong>——原始截图含直播平台聊天窗、学员真实姓名与手机号、平台标识，以及<strong>其他机构的商业课件</strong>；该套课件<strong>不转载、不复述、不公开其品牌名与方法论</strong></li>
+        <li><strong>本页无执行指引</strong>——不写具体操作步骤、话术、模板或操作清单</li>
+        <li><strong>内部资料</strong>（法规核查全文、标的清单、尽调底稿、复算工作底稿、主体与股权方案）<strong>不在此页公开</strong></li>
+        <li>本页所有内容为方向性表述，<strong>不构成投资建议、要约或商业承诺</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 接下来看 ===== -->
+<section class="content" id="next" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">接 下 来 看</div>
+    <h2 class="section-title">这条线站在哪些页面之上</h2>
+    <div class="next-grid">
+      <a href="asset-courses.html" class="next-card">
+        <div class="next-t">← 课程档案</div>
+        <div class="next-v">本页的<b>证据来源</b>：5 节课 13 个环节的逐案复算，第 5 课（12-08）五环节是这一页的直接输入。</div>
+        <div class="next-a">进入课程档案 →</div>
+      </a>
+      <a href="asset-debt.html" class="next-card">
+        <div class="next-t">乾元不良债权 →</div>
+        <div class="next-v">中段「资产托底」的具体做法：回收率算法、三关尽调、四道硬门槛。<b>本页的中段直接引用它的纪律。</b></div>
+        <div class="next-a">进入不良债权 →</div>
+      </a>
+      <a href="asset-npl.html" class="next-card">
+        <div class="next-t">抄底业务线 →</div>
+        <div class="next-v">「两大爆点」框架反向用到的那个地方：看看它是不是也只有"租金 + 溢价"这一条腿。</div>
+        <div class="next-a">进入抄底业务线 →</div>
+      </a>
+      <a href="asset-projects.html" class="next-card">
+        <div class="next-t">项目跟踪台账 →</div>
+        <div class="next-v">第 5 课里被复算的荔波项目，已作为台账第 2 号项目跟踪，<b>跨 5 环节、口径换了 5 轮</b>。</div>
+        <div class="next-a">进入项目跟踪 →</div>
+      </a>
+      <a href="credit-report.html" class="next-card">
+        <div class="next-t">征信专栏 →</div>
+        <div class="next-v">「顺序不可颠倒」的第一步：征信报告怎么读、流水能算出什么、补证据走哪几步。</div>
+        <div class="next-a">进入征信专栏 →</div>
+      </a>
+      <a href="asset.html" class="next-card">
+        <div class="next-t">乾元资产处理 →</div>
+        <div class="next-v">法拍房 / 不良债权 / 困境重组 / 融资性资产配置 / 不良资产抄底 / 产融结合——六条业务线各自的位置与边界。</div>
+        <div class="next-a">进入资产处理 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 兄弟部门 -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 方法论</a>
+          <a href="global-selection.html">🎯 选品与素材</a>
+          <a href="global-shop.html">🛒 全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="credit-report.html">🪪 征信专栏</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">产融结合</strong> · 乾元资产处理 · 乾元资本集团旗下</p>
+    <p><a href="asset.html">← 乾元资产处理</a> · <a href="asset-npl.html">不良资产抄底业务线</a> · <a href="asset-courses.html">课程档案</a> · <a href="invest.html">乾元投融资子公司</a> · <a href="index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
