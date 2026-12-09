@@ -12,6 +12,29 @@
       --brand-light: #FFE183;
       --brand-dim: rgba(255, 213, 79, 0.15);
     }
+
+    /* ===== 业务卡内的「所属子页」 ===== */
+    .card-pages {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+    .card-pages-t {
+      font-size: 10.5px; font-weight: 800; color: var(--brand);
+      letter-spacing: 1.5px; margin-bottom: 9px;
+    }
+    .card-pages-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .card-pages-list a {
+      display: inline-block; padding: 4px 11px; border-radius: 16px;
+      font-size: 12px; line-height: 1.6; text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text); transition: .2s;
+    }
+    .card-pages-list a:hover {
+      border-color: var(--brand); color: var(--brand);
+      background: rgba(255, 213, 79, 0.10);
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='#FFD54F'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>融</text></svg>">
 </head>
@@ -52,7 +75,7 @@
   <div class="container">
     <div class="section-tag">业 务 定 位</div>
     <h2 class="section-title">关于 乾元投融资规划和管理</h2>
-    <p class="section-sub"><strong>乾元投融资规划和管理</strong>是集团旗下的<strong>集团级业务集群</strong>（原乾元投资升级），<br>下设 <strong>3 大业务</strong>：<strong>投融资主业</strong>（找钱 + 用钱 + 循环）+ <strong>乾元企服</strong>（内部资金中心）+ <strong>乾元资产处理</strong>（不良资产价值重塑），<br>并已下挂 <strong>2 条具体业务线</strong>（不良资产抄底 · 助贷），<br>其中<strong>助贷业务线另配 1 个知识课子页</strong>（借款人的账本），<br>通过业务协同实现长期复利增长。</p>
+    <p class="section-sub"><strong>乾元投融资规划和管理</strong>是集团旗下的<strong>集团级业务集群</strong>（原乾元投资升级），<br>下设 <strong>3 大业务</strong>：<strong>投融资主业</strong>（找钱 + 用钱 + 循环）+ <strong>乾元企服</strong>（内部资金中心）+ <strong>乾元资产处理</strong>（不良资产价值重塑），<br>并已下挂 <strong>2 条具体业务线</strong>（不良资产抄底 · 助贷），<br>下方每个版块内直接列出<strong>属于它的页面</strong>：征信专栏 / 方案 / 宣传册归投融资主业，资产处理总览 / 抄底业务线 / 不良债权 / 产融结合归资产处理，课程档案与项目跟踪归抄底业务线，助贷知识课归助贷业务线。<br>通过业务协同实现长期复利增长。</p>
   </div>
 </section>
 
@@ -66,31 +89,67 @@
         <div class="card-icon"></div>
         <h4>📈 投 融 资 主 业</h4>
         <p>核心业务：<strong>融资</strong>（找钱）+ <strong>投资</strong>（用钱）+ <strong>两者结合的循环</strong>。<br>把外部资金引到乾元系（股权/债权/信用/众筹），再把资金配置到能产生收益的资产（战略/财务/不动产/海外），通过<strong>业绩→信用→再融资</strong>的飞轮放大。</p>
+        <div class="card-pages">
+          <div class="card-pages-t">本 大 类 下 的 页 面</div>
+          <div class="card-pages-list">
+            <a href="invest.html">📈 投融资主业</a>
+            <a href="credit-report.html">🪪 征信专栏</a>
+            <a href="invest-plan.html">📋 投融资方案</a>
+            <a href="invest-brochure.html">📰 宣传册</a>
+          </div>
+        </div>
       </div>
 <div class="card">
         <div class="card-icon"></div>
         <h4>💼 乾 元 企 服</h4>
         <p>集团<strong>内部资金中心</strong>，8 大职能模块：<br><strong>资金归集 / 投资调度 / 融资支持 / 税务福利 / 风控合规 / 战略投资 / 福利社保 / 内部审计</strong>。</p>
+        <div class="card-pages">
+          <div class="card-pages-t">本 大 类 下 的 页 面</div>
+          <div class="card-pages-list">
+            <a href="qifu.html">💼 企服主页</a>
+          </div>
+        </div>
       </div>
 <div class="card">
         <div class="card-icon"></div>
         <h4>⚖️ 乾 元 资 产 处 理</h4>
         <p><strong>不良资产</strong>价值重塑：<br><strong>法拍房</strong>（司法拍卖捡漏）/ <strong>不良债权</strong>（资管机构收购 / 催收 / 重整）/ <strong>困境企业</strong>（经营困难企业重组）。<br><strong>5 年内只学习不实操</strong>，专业门槛极高。</p>
+        <div class="card-pages">
+          <div class="card-pages-t">本 大 类 下 的 页 面</div>
+          <div class="card-pages-list">
+            <a href="asset.html">⚖️ 资产处理总览</a>
+            <a href="asset-npl.html">📐 抄底业务线</a>
+            <a href="asset-debt.html">💳 不良债权</a>
+            <a href="asset-synergy.html">🏭 产融结合</a>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="section-tag" style="margin-top: 36px;">2 条 具 体 业 务 线</div>
     <div class="card-grid cols-2">
-      <a href="asset-npl.html" class="card" style="border-color: rgba(144,164,174,0.6); background: rgba(144,164,174,0.10);">
+      <div class="card" style="border-color: rgba(144,164,174,0.6); background: rgba(144,164,174,0.10);">
         <div class="card-icon">📐</div>
-        <h4 style="color: var(--brand);">不良资产抄底业务线</h4>
+        <h4 style="color: var(--brand);"><a href="asset-npl.html">不良资产抄底业务线</a></h4>
         <p>折价买入 · 价值修复 · 明确退出<br><strong style="color: var(--brand);">方法论与纪律 →</strong></p>
-      </a>
+        <div class="card-pages">
+          <div class="card-pages-t">本 业 务 线 下 的 页 面</div>
+          <div class="card-pages-list">
+            <a href="asset-courses.html">📚 课程档案</a>
+            <a href="asset-projects.html">📍 项目跟踪</a>
+          </div>
+        </div>
+      </div>
       <div class="card" style="border-color: var(--brand); background: rgba(255,213,79,0.10);">
         <div class="card-icon">🏦</div>
         <h4><a href="loan-assist.html" style="color: var(--brand);">助贷业务线</a></h4>
         <p>模式拆解 · 监管红线 · 一笔业务怎么跑完<br><strong style="color: var(--brand);">业务线主页 →</strong></p>
-        <a href="loan-guide.html" class="card-sub-link">└ 子页 · 助贷知识课（借款人的账本）</a>
+        <div class="card-pages">
+          <div class="card-pages-t">本 业 务 线 下 的 页 面</div>
+          <div class="card-pages-list">
+            <a href="loan-guide.html">📖 助贷知识课</a>
+          </div>
+        </div>
       </div>
 
     </div>
