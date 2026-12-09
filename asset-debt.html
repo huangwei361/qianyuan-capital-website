@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乾元投融资子公司 · 资产处理 · 不良债权 · 乾元系</title>
+  <meta name="description" content="乾元资本集团旗下 乾元投融资子公司 · 资产处理 · 不良债权业务线：折价收购债权的生意内核、回收率算法、三关尽调与硬门槛">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #90A4AE;
+      --brand-light: #B1BFC6;
+      --brand-dim: rgba(144, 164, 174, 0.15);
+    }
+
+    /* ===== 门槛卡 ===== */
+    .gate-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 26px; }
+    .gate {
+      padding: 20px 22px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1.5px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .gate-h { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 6px; letter-spacing: 0.5px; }
+    .gate-v { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+    .gate-v .num { font-family: Consolas, Menlo, monospace; color: #C9B06A; }
+
+    /* ===== 不做的红线 ===== */
+    .no-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .no-item {
+      padding: 20px;
+      background: rgba(122, 42, 42, 0.20);
+      border: 1px solid rgba(229, 115, 115, 0.35);
+      border-radius: 10px;
+    }
+    .no-item h4 { font-size: 14.5px; font-weight: 800; color: #EF9A9A; margin-bottom: 8px; }
+    .no-item p { font-size: 12.5px; color: var(--text-dim); line-height: 1.6; }
+    .no-x { font-size: 22px; margin-bottom: 8px; }
+
+    /* ===== 边界声明 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85;
+      padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+
+    /* ===== 图示 ===== */
+    .figure { margin: 30px 0 6px; }
+    .figure-title {
+      font-size: 12.5px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 16px; text-align: center;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fig-scroll::-webkit-scrollbar { height: 6px; }
+    .fig-scroll::-webkit-scrollbar-thumb { background: rgba(144,164,174,0.45); border-radius: 3px; }
+    .figure-cap {
+      margin-top: 16px; padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.8;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+
+    /* ===== 表格 ===== */
+    .dt { margin: 26px 0 6px; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: rgba(10,37,64,0.4); }
+    .dt table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .dt th {
+      background: rgba(144,164,174,0.14); color: var(--brand-light); font-weight: 800;
+      text-align: left; padding: 12px 14px; white-space: nowrap; letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dt td {
+      padding: 11px 14px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; line-height: 1.65;
+    }
+    .dt tr:last-child td { border-bottom: none; }
+    .dt td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .dt td.num { font-family: Consolas, Menlo, monospace; color: #C9B06A; white-space: nowrap; }
+    .dt td b { color: var(--brand-light); }
+
+    .verdict { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 800; white-space: nowrap; letter-spacing: 0.5px; }
+    .v-no   { background: rgba(122,42,42,0.35);  color: #EF9A9A; border: 1px solid rgba(229,115,115,0.45); }
+    .v-mid  { background: rgba(184,134,11,0.22); color: #E0B94A; border: 1px solid rgba(184,134,11,0.45); }
+    .v-ok   { background: rgba(30,110,84,0.30);  color: #7FD1AE; border: 1px solid rgba(80,190,150,0.45); }
+
+    /* ===== 三关卡 ===== */
+    .gate3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .g3 {
+      padding: 22px 24px;
+      background: rgba(10,37,64,0.5);
+      border: 1.5px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .g3-n { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: 2px; margin-bottom: 8px; }
+    .g3-h { font-size: 15.5px; font-weight: 800; color: #E8EEF5; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .g3-q { font-size: 12.5px; color: var(--brand-light); margin-bottom: 12px; line-height: 1.6; }
+    .g3-list { list-style: none; padding: 0; margin: 0; }
+    .g3-list li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.7;
+      padding-left: 15px; position: relative; margin-bottom: 7px;
+    }
+    .g3-list li::before { content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+    .g3-fail {
+      margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--border);
+      font-size: 12px; color: #EF9A9A; line-height: 1.6;
+    }
+
+    /* ===== 要点条 ===== */
+    .must {
+      margin-top: 22px; padding: 20px 24px;
+      background: rgba(212,175,55,0.07);
+      border: 1px solid var(--border); border-left: 3px solid #D4AF37; border-radius: 10px;
+    }
+    .must-h { font-size: 14.5px; font-weight: 800; color: #D4AF37; margin-bottom: 10px; letter-spacing: 0.5px; }
+    .must ul { list-style: none; padding: 0; margin: 0; }
+    .must li { font-size: 13px; color: var(--text-dim); line-height: 1.8; padding-left: 18px; position: relative; }
+    .must li::before { content: '▲'; position: absolute; left: 0; top: 0; font-size: 9px; color: #D4AF37; }
+    .must li b { color: #E8EEF5; }
+
+    @media (max-width: 900px) {
+      .fig-scroll svg { min-width: 760px; }
+      .figure::after { content: "图示可左右滑动查看完整内容"; display: block; text-align: center; font-size: 11px; color: #6E8296; margin-top: 8px; }
+      .gate-grid, .gate3, .no-grid { grid-template-columns: 1fr; }
+      .figure { padding: 18px 12px 14px; }
+    }
+    @media (max-width: 620px) {
+      .gate-grid, .gate3, .no-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='#90A4AE'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>债</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark">债</div>
+      <span>乾元投融资子公司 · 资产处理 · 不良债权</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#about">业务定位</a></li>
+      <li><a href="#core">生意内核</a></li>
+      <li><a href="#source">货源结构</a></li>
+      <li><a href="#recovery">回收率</a></li>
+      <li><a href="#gate">三关尽调</a></li>
+      <li><a href="#threshold">硬门槛</a></li>
+      <li><a href="#not">不做什么</a></li>
+      <li><a href="#plan">当前状态</a></li>
+      <li><a href="asset-npl.html">抄底业务线</a></li>
+      <li><a href="asset.html" class="back-link">← 资产处理</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团 · 乾元投融资子公司 · 乾元资产处理 · 业务线</div>
+    <h1>
+      <span class="hl">不良债权收购</span>
+      <span class="sm">折价买债权 · 算清回收率 · 走对程序</span>
+    </h1>
+    <p class="hero-sub">这是乾元资产处理下面的第二条业务线。<br>
+      它常被讲成"<strong>用资产化解债务</strong>"，但那只是说法；<br>
+      真正的生意内核是<strong>折价买下一笔债权，然后靠自己的处置能力把它变回现金</strong>——<br>
+      折价空间只是入口，<strong>回收率算不算得清、程序走在第几顺位</strong>，才决定这笔生意成不成。</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">66.7%</div><div class="lbl">毛收益率</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">20.8%</div><div class="lbl">2 年单利年化</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">3 关</div><div class="lbl">尽调递进</div></div>
+      <div class="hero-stat"><div class="num" style="color: #90A4AE;">当前</div><div class="lbl">不可执行</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 业务定位 ===== -->
+<section class="about" id="about" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">业 务 定 位</div>
+    <h2 class="section-title">这条线到底在做什么</h2>
+    <p class="section-sub">
+      不良债权属于<strong>乾元资产处理</strong>，与法拍房、困境重组、融资性资产配置同属一个体系。<br>
+      它和抄底业务线最大的不同是：<strong>你买的不是一件东西，是一笔"别人收不回来的账"</strong>。<br>
+      买的时候按折价谈，卖的时候按回收率谈——<strong>中间那条差，就是全部利润</strong>。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">核 心 算 式 · 从 面 值 到 回 款</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 300" role="img" aria-label="债权折价收购核心算式：100万面值折价60万买入，扣25%处置成本后净回款85万，净利25万">
+        <defs>
+          <marker id="arwd" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/>
+          </marker>
+          <marker id="arwg" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="40" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">五 步 推 演 · 每 一 步 都 有 一 个 分 母</text>
+
+          <rect x="40" y="44" width="170" height="82" rx="10" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="125" y="76" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">债权面值</text>
+          <text x="125" y="104" fill="#C9B06A" font-size="20" font-weight="800" text-anchor="middle">100 万</text>
+
+          <line x1="214" y1="85" x2="242" y2="85" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arwd)"/>
+          <text x="228" y="74" fill="#8FA6B8" font-size="10" text-anchor="middle">折价买入</text>
+
+          <rect x="246" y="44" width="170" height="82" rx="10" fill="rgba(144,164,174,0.13)" stroke="#90A4AE"/>
+          <text x="331" y="76" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">买断价（成本）</text>
+          <text x="331" y="104" fill="#C9B06A" font-size="20" font-weight="800" text-anchor="middle">60 万</text>
+
+          <line x1="420" y1="85" x2="448" y2="85" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arwd)"/>
+          <text x="434" y="74" fill="#8FA6B8" font-size="10" text-anchor="middle">扣处置成本</text>
+
+          <rect x="452" y="44" width="170" height="82" rx="10" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="537" y="70" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">净回款</text>
+          <text x="537" y="98" fill="#C9B06A" font-size="20" font-weight="800" text-anchor="middle">85 万</text>
+          <text x="537" y="118" fill="#7E93A4" font-size="10" text-anchor="middle">= 100 − 15</text>
+
+          <line x1="626" y1="85" x2="654" y2="85" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arwd)"/>
+          <text x="640" y="74" fill="#8FA6B8" font-size="10" text-anchor="middle">减成本</text>
+
+          <rect x="658" y="44" width="150" height="82" rx="10" fill="rgba(212,175,55,0.13)" stroke="#D4AF37" stroke-width="1.6"/>
+          <text x="733" y="76" fill="#D4AF37" font-size="15" font-weight="800" text-anchor="middle">净利</text>
+          <text x="733" y="104" fill="#D4AF37" font-size="20" font-weight="800" text-anchor="middle">25 万</text>
+
+          <rect x="822" y="44" width="140" height="82" rx="10" fill="rgba(30,110,84,0.28)" stroke="rgba(80,190,150,0.5)"/>
+          <text x="892" y="70" fill="#7FD1AE" font-size="13" font-weight="800" text-anchor="middle">毛收益率</text>
+          <text x="892" y="96" fill="#7FD1AE" font-size="20" font-weight="800" text-anchor="middle">66.7%</text>
+          <text x="892" y="116" fill="#9FB3C2" font-size="10" text-anchor="middle">(100−60)÷60</text>
+
+          <text x="40" y="164" fill="#8FA6B8" font-size="11" letter-spacing="2">三 个 分 母 · 不 同 意 义 · 不 能 混 用</text>
+
+          <rect x="40" y="180" width="300" height="96" rx="10" fill="rgba(10,37,64,0.55)" stroke="rgba(144,164,174,0.28)"/>
+          <text x="60" y="208" fill="#B1BFC6" font-size="13" font-weight="800">对成本 60 万</text>
+          <text x="60" y="238" fill="#C9B06A" font-size="19" font-weight="800">25 ÷ 60 = 41.7%</text>
+          <text x="60" y="262" fill="#7E93A4" font-size="11.5">衡量"这笔生意赚不赚"，必须用这个分母</text>
+
+          <rect x="356" y="180" width="300" height="96" rx="10" fill="rgba(10,37,64,0.55)" stroke="rgba(144,164,174,0.28)"/>
+          <text x="376" y="208" fill="#B1BFC6" font-size="13" font-weight="800">对面值 100 万</text>
+          <text x="376" y="238" fill="#C9B06A" font-size="19" font-weight="800">25 ÷ 100 = 25%</text>
+          <text x="376" y="262" fill="#7E93A4" font-size="11.5">衡量"这笔债权最终回收回多少"</text>
+
+          <rect x="672" y="180" width="290" height="96" rx="10" fill="rgba(212,175,55,0.09)" stroke="rgba(212,175,55,0.35)"/>
+          <text x="692" y="208" fill="#D4AF37" font-size="13" font-weight="800">净占用资金（不是收益）</text>
+          <text x="692" y="238" fill="#C9B06A" font-size="19" font-weight="800">60 − 15 = 45 万</text>
+          <text x="692" y="262" fill="#9FB3C2" font-size="11.5">占面值 45%，这是成本口径，不是收益率</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">这条链上<b>只有 100 / 60 / 25% 来自课程口径</b>；处置周期 2 年是乾元复算时的情景假设，<b>课程从未给过</b>。任何把 45% 说成"净收益率"的表述，都是把成本口径当成了收益口径。</div>
+    </div>
+
+    <div class="must">
+      <div class="must-h">三 个 必 要 条 件 · 课 程 一 个 都 没 讲</div>
+      <ul>
+        <li><b>债权必须可执行</b>——债务人名下要有可执行财产。否则 60 万买到的只是一张废纸。</li>
+        <li><b>折价必须能覆盖处置成本</b>——税费、佣金、欠费、腾退，粗算会吃掉折价空间的三分之一上下。这一条直接决定"折价率"是不是真的。</li>
+        <li><b>处置期的现金流必须能覆盖利息</b>——收不回来的那几个月，是这条线最容易断裂的地方。</li>
+      </ul>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">本 线 在 集 团 中 的 位 置</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 140" role="img" aria-label="不良债权业务线在乾元资本集团中的层级位置">
+        <defs>
+          <marker id="arwd0" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="50" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">集 团</text>
+          <text x="300" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">业 务 集 群</text>
+          <text x="580" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">子 公 司</text>
+          <text x="810" y="26" fill="#D4AF37" font-size="11" letter-spacing="2">业 务 线</text>
+
+          <rect x="40" y="40" width="210" height="62" rx="9" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
+          <text x="145" y="78" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">乾元资本集团</text>
+
+          <rect x="290" y="40" width="240" height="62" rx="9" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.18)"/>
+          <text x="410" y="78" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">乾元投融资子公司</text>
+
+          <rect x="570" y="40" width="190" height="62" rx="9" fill="rgba(144,164,174,0.14)" stroke="#90A4AE"/>
+          <text x="665" y="78" fill="#E8EEF5" font-size="15" font-weight="700" text-anchor="middle">乾元资产处理</text>
+
+          <rect x="800" y="40" width="180" height="62" rx="9" fill="rgba(212,175,55,0.15)" stroke="#D4AF37" stroke-width="1.6"/>
+          <text x="890" y="78" fill="#D4AF37" font-size="15" font-weight="800" text-anchor="middle">不良债权</text>
+
+          <line x1="256" y1="71" x2="282" y2="71" stroke="#D4AF37" stroke-width="1.8" marker-end="url(#arwd0)"/>
+          <line x1="536" y1="71" x2="562" y2="71" stroke="#D4AF37" stroke-width="1.8" marker-end="url(#arwd0)"/>
+          <line x1="766" y1="71" x2="792" y2="71" stroke="#D4AF37" stroke-width="1.8" marker-end="url(#arwd0)"/>
+        </g>
+      </svg></div>
+      <div class="figure-cap">从集团到业务线的四级承接：<b>集团 → 投融资集群 → 资产处理子公司 → 不良债权业务线</b>；本页只讲最下面一层。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 生意内核 ===== -->
+<section class="content" id="core">
+  <div class="container">
+    <div class="section-tag">生 意 内 核</div>
+    <h2 class="section-title">你买的不是一件东西，是"分配程序里的一个顺位"</h2>
+    <p class="section-sub">
+      抄底业务线买的是房子——房子有评估价、有租售比、有杠杆空间，算得清。<br>
+      不良债权买的是<strong>一笔别人收不回来的账</strong>。它没有"市场价"，只有<strong>回收率</strong>；<br>
+      而回收率不是一个数，是<strong>四个变量相乘</strong>的结果。
+    </p>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th style="width: 130px;">变量</th><th style="width: 30%;">它是什么</th><th>问错会怎样</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">折价率</td>
+            <td>买断价 ÷ 债权面值。越低越安全，但低到一定程度通常意味着有坑。</td>
+            <td>把<b>买断价 ÷ 面值</b>当成收益率——这是全站最常被混淆的一个分母。</td>
+          </tr>
+          <tr>
+            <td class="k">受偿率</td>
+            <td>程序走完后，实际能分到手的钱 ÷ 面值。程序内标的与程序外普通债权完全是两个口径。</td>
+            <td>未受理当已受理报价；把普通受偿权和带担保物的优先受偿权<b>混同报价</b>。</td>
+          </tr>
+          <tr>
+            <td class="k">处置成本</td>
+            <td>税费、佣金、欠费、腾退、诉讼费与时间成本。粗算在折价空间的三分之一上下。</td>
+            <td>用"折价空间"直接当利润，<b>不列成本项</b>。</td>
+          </tr>
+          <tr>
+            <td class="k">处置周期</td>
+            <td>从付款到收回现金的时间。它不改变总额，只改变年化。</td>
+            <td>把<b>总额收益率</b>当成年化收益率报出去——差的是时间，差得很远。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">折 价 到 净 收 益 的 完 整 链 路</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 220" role="img" aria-label="从折价率到净收益的完整链路：折价率、受偿率、处置成本、处置周期四个变量相乘">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="40" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">四 个 变 量 · 必 须 按 顺 序 乘 起 来</text>
+
+          <rect x="40" y="48" width="200" height="92" rx="10" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="140" y="78" fill="#E8EEF5" font-size="14.5" font-weight="700" text-anchor="middle">① 折价率</text>
+          <text x="140" y="104" fill="#C9B06A" font-size="18" font-weight="800" text-anchor="middle">买断价 ÷ 面值</text>
+          <text x="140" y="126" fill="#7E93A4" font-size="11" text-anchor="middle">议价能力 · 是不是真便宜</text>
+
+          <text x="252" y="98" fill="#90A4AE" font-size="20" font-weight="800">×</text>
+
+          <rect x="278" y="48" width="200" height="92" rx="10" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="378" y="78" fill="#E8EEF5" font-size="14.5" font-weight="700" text-anchor="middle">② 受偿率</text>
+          <text x="378" y="104" fill="#C9B06A" font-size="18" font-weight="800" text-anchor="middle">到手 ÷ 面值</text>
+          <text x="378" y="126" fill="#7E93A4" font-size="11" text-anchor="middle">程序顺位 · 池子多大</text>
+
+          <text x="490" y="98" fill="#90A4AE" font-size="20" font-weight="800">×</text>
+
+          <rect x="516" y="48" width="200" height="92" rx="10" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="616" y="78" fill="#E8EEF5" font-size="14.5" font-weight="700" text-anchor="middle">③ 处置成本</text>
+          <text x="616" y="104" fill="#C9B06A" font-size="18" font-weight="800" text-anchor="middle">− 成本 ÷ 面值</text>
+          <text x="616" y="126" fill="#7E93A4" font-size="11" text-anchor="middle">税费 佣金 欠费 腾退</text>
+
+          <text x="728" y="98" fill="#90A4AE" font-size="20" font-weight="800">×</text>
+
+          <rect x="754" y="48" width="206" height="92" rx="10" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="857" y="78" fill="#E8EEF5" font-size="14.5" font-weight="700" text-anchor="middle">④ 处置周期</text>
+          <text x="857" y="104" fill="#C9B06A" font-size="18" font-weight="800" text-anchor="middle">÷ 年数</text>
+          <text x="857" y="126" fill="#7E93A4" font-size="11" text-anchor="middle">总额 → 年化</text>
+
+          <line x1="500" y1="160" x2="500" y2="176" stroke="#D4AF37" stroke-width="1.8"/>
+
+          <rect x="250" y="176" width="500" height="32" rx="8" fill="rgba(212,175,55,0.13)" stroke="#D4AF37" stroke-width="1.4"/>
+          <text x="500" y="198" fill="#D4AF37" font-size="14" font-weight="800" text-anchor="middle">= 净收益率 · 再按"对成本 / 对面值"两个分母分别表述</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">四个变量<b>少一个，结论就不可执行</b>。这也是为什么课程里"倒腾多少资产就能消掉多少债务"这句话，<b>只在折价率与周转率都稳定时才成立</b>——线性关系一遇波动就断裂。</div>
+    </div>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th style="width: 130px;">对比项</th><th style="width: 32%;">抄底业务线（房产）</th><th>不良债权</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">买的是什么</td>
+            <td>一件实物，有评估价、有租约、有产权</td>
+            <td>一个<b>受偿顺位</b>，物是别人的，程序是法院和管理人的</td>
+          </tr>
+          <tr>
+            <td class="k">怎么定价</td>
+            <td>评估价、租售比、贷购比</td>
+            <td>折价率 × 受偿率 ×（1 − 成本率）× 周期折年</td>
+          </tr>
+          <tr>
+            <td class="k">风险主要在哪</td>
+            <td>买贵了、修不动、卖不掉</td>
+            <td>顺位错了、池子没了、钱收不回来</td>
+          </tr>
+          <tr>
+            <td class="k">能不能加杠杆</td>
+            <td>能，但乾元的硬门槛是不加</td>
+            <td>一般不能——<b>债权本身不可二次抵押</b>，资金只能靠自有</td>
+          </tr>
+          <tr>
+            <td class="k">退出方式</td>
+            <td>修复后转售</td>
+            <td>现金清收、诉讼、执行、重组、资产处置</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 货源结构 ===== -->
+<section class="content" id="source" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">货 源 结 构</div>
+    <h2 class="section-title">债权类货源从哪来，以及为什么必须有"批量"</h2>
+    <p class="section-sub">
+      乾元资产处理的货源是分层的：法拍、机构包、平台库存、困境资产四类。<br>
+      债权主要来自<b>银行与资管机构的不良资产包</b>——单户、批量、整包三种形态，<b>形态决定了成本结构</b>。
+    </p>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th style="width: 150px;">货源</th><th style="width: 26%;">对应品类</th><th style="width: 22%;">乾元的门槛</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">银行与资管机构不良资产包</td>
+            <td>债权、收益权</td>
+            <td>过六道漏斗 ＋ <b>债务人现金流核查</b></td>
+            <td>本业务线的主要货源。竞争激烈，折价空间通常不如法拍。</td>
+          </tr>
+          <tr>
+            <td class="k">司法拍卖流拍二拍标的</td>
+            <td>房子、商铺、写字楼、公寓</td>
+            <td>过六道漏斗 ＋ 产权债务尽调</td>
+            <td>与抄底业务线共用货源，但处置逻辑不同——这里买的是<b>受偿顺位</b>。</td>
+          </tr>
+          <tr>
+            <td class="k">拍卖平台错价库存</td>
+            <td>设备、原材料、库存品</td>
+            <td>品类判断 ＋ 仓储物流 ＋ 买家渠道</td>
+            <td>与债权关系不大，属另一条处置路径。</td>
+          </tr>
+          <tr>
+            <td class="k">困境企业资产处置</td>
+            <td>厂区、设备、存货</td>
+            <td>过六道漏斗 ＋ 重组能力</td>
+            <td>与困境重组业务线重叠。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">三 种 形 态 · 三 种 成 本 结 构</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 250" role="img" aria-label="债权货源的三种形态：单户、批量、整包，及各自的成本结构差异">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <text x="40" y="26" fill="#8FA6B8" font-size="11" letter-spacing="2">形 态 决 定 成 本 · 成 本 决 定 能 不 能 规 模 化</text>
+
+          <rect x="40" y="48" width="295" height="176" rx="11" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="60" y="80" fill="#E8EEF5" font-size="16" font-weight="800">单户收购</text>
+          <text x="60" y="108" fill="#7E93A4" font-size="12.5">一笔一笔谈，定价可以压得很低</text>
+          <line x1="60" y1="122" x2="315" y2="122" stroke="rgba(144,164,174,0.2)"/>
+          <text x="60" y="148" fill="#B1BFC6" font-size="12.5">优势 · 单笔折价最深、风险最集中</text>
+          <text x="60" y="176" fill="#EF9A9A" font-size="12.5">代价 · 单笔成本摊不开</text>
+          <text x="60" y="200" fill="#EF9A9A" font-size="12.5">　　　一次只能投一笔，产能受限</text>
+
+          <rect x="352" y="48" width="295" height="176" rx="11" fill="rgba(212,175,55,0.11)" stroke="#D4AF37" stroke-width="1.5"/>
+          <text x="372" y="80" fill="#D4AF37" font-size="16" font-weight="800">批量收购</text>
+          <text x="372" y="108" fill="#9FB3C2" font-size="12.5">同类同区域打包，定价按池子算</text>
+          <line x1="372" y1="122" x2="627" y2="122" stroke="rgba(212,175,55,0.25)"/>
+          <text x="372" y="148" fill="#B1BFC6" font-size="12.5">优势 · 成本可摊薄，可复制</text>
+          <text x="372" y="176" fill="#E0B94A" font-size="12.5">代价 · 单价折价空间被摊薄</text>
+          <text x="372" y="200" fill="#E0B94A" font-size="12.5">　　　要求尽调能力可批量复制</text>
+
+          <rect x="664" y="48" width="296" height="176" rx="11" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="684" y="80" fill="#E8EEF5" font-size="16" font-weight="800">整包收购</text>
+          <text x="684" y="108" fill="#7E93A4" font-size="12.5">成批打包买入，靠资金与渠道分发出清</text>
+          <line x1="684" y1="122" x2="940" y2="122" stroke="rgba(144,164,174,0.2)"/>
+          <text x="684" y="148" fill="#B1BFC6" font-size="12.5">优势 · 规模效应明显</text>
+          <text x="684" y="176" fill="#EF9A9A" font-size="12.5">代价 · 要接得住整包才敢接</text>
+          <text x="684" y="200" fill="#EF9A9A" font-size="12.5">　　　对资金盘与处置能力要求最高</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">乾元当前<b>不具备任何一种形态的规模化条件</b>——没有机构渠道、没有处置团队、没有可动用的资金盘。<b>这是"方法论成立、当前不可执行"的现实依据</b>，不是保守。</div>
+    </div>
+
+    <div class="must">
+      <div class="must-h">批 量 才 有 意 义 · 线 性 关 系 的 两 个 前 提</div>
+      <ul>
+        <li><b>折价率稳定</b>——同一批债务人、同一类抵押物，拿到手的折价水平不忽高忽低。不稳定，"倒腾多少资产消多少债"就不成立。</li>
+        <li><b>周转率稳定</b>——收一笔到收现金的时间可控。不稳定，同样的钱一年能转几轮完全不同。</li>
+        <li>这两条都要求<b>同区域、同类型、可复制的货源结构</b>，而不是逐笔个案地捡漏。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 回收率 ===== -->
+<section class="content" id="recovery">
+  <div class="container">
+    <div class="section-tag">回 收 率</div>
+    <h2 class="section-title">折价有两种：一种该让利，一种该放弃</h2>
+    <p class="section-sub">
+      破产资产的折价里，有相当一部分是<strong>程序性的机制折损</strong>，不是资产本身的瑕疵。<br>
+      机制折损应当让利、应当认；<strong>但如果折价来自"池子被人拿走了"，那就是该放弃的标的</strong>。<br>
+      <strong>把这两种折价拆开，是这条线最重要的一个判断。</strong>
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">折 价 定 性 · 三 种 成 因 · 三 种 處 置</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 320" role="img" aria-label="折价定性决策：机制性折损应让利、资产瑕疵应调整报价、池子被人拿走应放弃">
+        <defs>
+          <marker id="arwf" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="330" y="20" width="340" height="52" rx="10" fill="rgba(144,164,174,0.14)" stroke="#90A4AE" stroke-width="1.5"/>
+          <text x="500" y="42" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">折价出现了 · 先问：折价从哪来</text>
+          <text x="500" y="62" fill="#9FB3C2" font-size="12" text-anchor="middle">不是先问"折价够不够深"</text>
+
+          <line x1="500" y1="72" x2="500" y2="90" stroke="#90A4AE" stroke-width="1.8"/>
+          <line x1="180" y1="90" x2="820" y2="90" stroke="#90A4AE" stroke-width="1.8"/>
+          <line x1="180" y1="90" x2="180" y2="108" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arwf)"/>
+          <line x1="500" y1="90" x2="500" y2="108" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arwf)"/>
+          <line x1="820" y1="90" x2="820" y2="108" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arwf)"/>
+
+          <rect x="40" y="112" width="280" height="188" rx="11" fill="rgba(30,110,84,0.22)" stroke="rgba(80,190,150,0.5)"/>
+          <text x="60" y="142" fill="#7FD1AE" font-size="15.5" font-weight="800">① 机制性折损</text>
+          <text x="60" y="166" fill="#B1BFC6" font-size="12">破产费用第 0 顺位且已锁定</text>
+          <text x="60" y="188" fill="#B1BFC6" font-size="12">管理人不愿垫诉讼费追复杂债权</text>
+          <text x="60" y="210" fill="#B1BFC6" font-size="12">允许无底价拍卖（400 万市价 1 分起）</text>
+          <line x1="60" y1="226" x2="300" y2="226" stroke="rgba(80,190,150,0.25)"/>
+          <text x="60" y="250" fill="#7FD1AE" font-size="12.5" font-weight="800">处置 · 按机制让利定价</text>
+          <text x="60" y="274" fill="#9FB3C2" font-size="12">这是行业常态，不是捡漏机会</text>
+
+          <rect x="360" y="112" width="280" height="188" rx="11" fill="rgba(184,134,11,0.18)" stroke="rgba(184,134,11,0.5)"/>
+          <text x="380" y="142" fill="#E0B94A" font-size="15.5" font-weight="800">② 资产瑕疵</text>
+          <text x="380" y="166" fill="#B1BFC6" font-size="12">评估虚高、产权不清</text>
+          <text x="380" y="188" fill="#B1BFC6" font-size="12">腾退难、欠费多、权属有争议</text>
+          <text x="380" y="210" fill="#B1BFC6" font-size="12">查封顺位与优先权负担未查清</text>
+          <line x1="380" y1="226" x2="620" y2="226" stroke="rgba(184,134,11,0.25)"/>
+          <text x="380" y="250" fill="#E0B94A" font-size="12.5" font-weight="800">处置 · 调报价、重算回收率</text>
+          <text x="380" y="274" fill="#9FB3C2" font-size="12">把成本项列全，再谈折价够不够</text>
+
+          <rect x="680" y="112" width="280" height="188" rx="11" fill="rgba(122,42,42,0.24)" stroke="rgba(229,115,115,0.5)"/>
+          <text x="700" y="142" fill="#EF9A9A" font-size="15.5" font-weight="800">③ 池子被人拿走</text>
+          <text x="700" y="166" fill="#B1BFC6" font-size="12">股东与公司账目混同</text>
+          <text x="700" y="188" fill="#B1BFC6" font-size="12">抽逃出资、违法清算</text>
+          <text x="700" y="210" fill="#B1BFC6" font-size="12">个别清偿或个别抵消已经发生</text>
+          <line x1="700" y1="226" x2="940" y2="226" stroke="rgba(229,115,115,0.25)"/>
+          <text x="700" y="250" fill="#EF9A9A" font-size="12.5" font-weight="800">处置 · 该放弃</text>
+          <text x="700" y="274" fill="#9FB3C2" font-size="12">池子已经变小，折价是给早了</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">课堂实案：某市场资产 2 亿、负债 1 亿本可全覆盖，<b>管理人一次个别清偿加个别抵消，把 2 亿直接抵掉，1 亿债权归零</b>。<b>查股东、查关联公司，是在查我们自己的回收率</b>——不是查道德，是查还剩多少钱可分。</div>
+    </div>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th style="width: 110px;">口径</th><th style="width: 40%;">算式</th><th>结果与说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">毛收益率</td>
+            <td class="num">(100 − 60) ÷ 60</td>
+            <td><b>66.7%</b>。这是<b>折价空间</b>，不是收益——它假设债权能全额受偿且零成本。</td>
+          </tr>
+          <tr>
+            <td class="k">处置成本</td>
+            <td class="num">60 × 25% = 15 万</td>
+            <td>税费 ＋ 佣金 ＋ 欠费 ＋ 腾退。<b>课程未给此数，是乾元复算的粗算假设。</b></td>
+          </tr>
+          <tr>
+            <td class="k">净回款</td>
+            <td class="num">100 − 15 = 85 万</td>
+            <td>假设债权能<b>全额受偿</b>。受偿率一旦低于 100%，这一项要按比例重算。</td>
+          </tr>
+          <tr>
+            <td class="k">净利</td>
+            <td class="num">85 − 60 = 25 万</td>
+            <td>这条链上<b>最关键的一个数</b>，也是此前被跳过的一环。</td>
+          </tr>
+          <tr>
+            <td class="k">对成本</td>
+            <td class="num">25 ÷ 60</td>
+            <td><b>41.7%</b>。衡量"这笔生意赚不赚"，必须用这个分母。</td>
+          </tr>
+          <tr>
+            <td class="k">对面值</td>
+            <td class="num">25 ÷ 100</td>
+            <td><b>25%</b>。衡量"这笔债权最终收回多少"。</td>
+          </tr>
+          <tr>
+            <td class="k">净占用资金</td>
+            <td class="num">60 − 15 = 45 万</td>
+            <td><b>占面值 45%</b>——这是<b>成本口径</b>，不是收益率。把它写成"净收益 45%"是最常见的一次分母偷换。</td>
+          </tr>
+          <tr>
+            <td class="k">2 年年化</td>
+            <td class="num">25 ÷ 60 ÷ 2</td>
+            <td><b>单利约 20.8%</b>（复利约 19.0%）。<b>周期 2 年是乾元设定的情景假设，课程从未给过处置周期。</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="must">
+      <div class="must-h">下 行 情 景 · 处 置 成 本 改 按 面 值 计</div>
+      <ul>
+        <li>如果 25% 的处置成本是按<b>面值 100 万</b>计（25 万），而不是按成本 60 万计：净回款 75 万、净利 15 万、对成本 25%、<b>2 年单利年化降到约 12.5%</b>。</li>
+        <li>再叠加<b>受偿率不足</b>——程序内标的一旦顺位靠后，实收远低于面值，上面所有数字都要等比例下调。</li>
+        <li>结论：<b>这条线的收益对三个假设同时敏感</b>——成本率怎么算、受偿率多少、周期多长。任何只给一个"年化 X%"的说法，都是缺了三个前提。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三关尽调 ===== -->
+<section class="content" id="gate" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">三 关 尽 调</div>
+    <h2 class="section-title">先验真伪，再验程序，最后验主体</h2>
+    <p class="section-sub">
+      债权类标的与房产类标的共用同一条尽调链，但<b>落点完全不同</b>：<br>
+      房产线的核心是"买贵没、修不修得动"；<b>债权线的核心是"我买的是第几顺位、池子还剩多少"</b>。<br>
+      <strong>三关过不了的标的，不进入报价环节。</strong>
+    </p>
+
+    <div class="gate3">
+      <div class="g3">
+        <div class="g3-n">关 一</div>
+        <div class="g3-h">挂牌与披露核验</div>
+        <div class="g3-q">回答：这是不是真拍卖、真处置？</div>
+        <ul class="g3-list">
+          <li>租售比 &gt; 30% 即为引流价（用同小区近 6 个月真实成交价反算）</li>
+          <li>起拍价 18888 这类"仪式感尾数"是平台模板</li>
+          <li>"银行拿出来"不等于真实处置：<b>无拍卖公告、标的清单、保证金缴款凭证、竞拍号，即不认</b></li>
+        </ul>
+        <div class="g3-fail">不通过处置：直接否，不再往下看</div>
+      </div>
+      <div class="g3">
+        <div class="g3-n">关 二</div>
+        <div class="g3-h">程序性核查（六问）</div>
+        <div class="g3-q">回答：它进了什么程序、我买的是第几顺位？</div>
+        <ul class="g3-list">
+          <li>是否已裁定受理破产——<b>未受理＝普通债权，已受理＝进入分配程序</b>，报价口径完全不同</li>
+          <li>受理时间点倒推 1 年与 6 个月：无偿转让、异常交易、提前清偿可撤销，个别清偿可追回</li>
+          <li>是否已发生个别清偿或个别抵消——能打穿本可全覆盖的分配方案</li>
+          <li>管理人是否已接管财产、印章、账簿</li>
+          <li>是否有查封、轮候查封、优先权负担——<b>决定是普通受偿权还是优先受偿权</b></li>
+          <li>股东与关联公司是否存在混同、抽逃、违法清算</li>
+        </ul>
+        <div class="g3-fail">不通过处置：否决，或改按「非程序内普通债权」重新定价</div>
+      </div>
+      <div class="g3">
+        <div class="g3-n">关 三</div>
+        <div class="g3-h">主体责任与池子核查</div>
+        <div class="g3-q">回答：池子还剩多少、风险落在谁身上？</div>
+        <ul class="g3-list">
+          <li>标的还有没有持续经营能力——决定按"活的"还是"只能清的"定价</li>
+          <li>是否触发破产法第 2 条红线</li>
+          <li>出资是否实缴到位、有无抽逃历史</li>
+          <li>家企账目是否分账清晰、凭证是否完整——<b>混同风险高，人格否认主张就不成立</b></li>
+          <li>对外担保与连带签字是否全部掌握</li>
+          <li><b>反向核查</b>：是否存在以逃债为目的的资产转移</li>
+        </ul>
+        <div class="g3-fail">不通过处置：调整报价 / 附条件成交 / 否决；发现逃债转移立即终止并上报</div>
+      </div>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">三 关 递 进 与 顺 位 判 定</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 250" role="img" aria-label="三关尽调流程与顺位判定路径">
+        <defs>
+          <marker id="arws" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#90A4AE"/>
+          </marker>
+          <marker id="arws2" markerWidth="9" markerHeight="9" refX="7.5" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#D4AF37"/>
+          </marker>
+        </defs>
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="46" width="240" height="76" rx="10" fill="rgba(144,164,174,0.13)" stroke="#90A4AE" stroke-width="1.5"/>
+          <text x="160" y="76" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">关一 · 挂牌与披露</text>
+          <text x="160" y="100" fill="#9FB3C2" font-size="12" text-anchor="middle">卖的是不是真的</text>
+
+          <line x1="284" y1="84" x2="316" y2="84" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arws)"/>
+
+          <rect x="320" y="46" width="240" height="76" rx="10" fill="rgba(144,164,174,0.13)" stroke="#90A4AE" stroke-width="1.5"/>
+          <text x="440" y="76" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">关二 · 程序性核查</text>
+          <text x="440" y="100" fill="#9FB3C2" font-size="12" text-anchor="middle">进了程序之后怎么走</text>
+
+          <line x1="564" y1="84" x2="596" y2="84" stroke="#90A4AE" stroke-width="1.8" marker-end="url(#arws)"/>
+
+          <rect x="600" y="46" width="240" height="76" rx="10" fill="rgba(144,164,174,0.13)" stroke="#90A4AE" stroke-width="1.5"/>
+          <text x="720" y="76" fill="#E8EEF5" font-size="15" font-weight="800" text-anchor="middle">关三 · 主体与池子</text>
+          <text x="720" y="100" fill="#9FB3C2" font-size="12" text-anchor="middle">池子里还剩多少</text>
+
+          <line x1="840" y1="84" x2="872" y2="84" stroke="#D4AF37" stroke-width="1.8" marker-end="url(#arws2)"/>
+
+          <rect x="876" y="46" width="84" height="76" rx="10" fill="rgba(212,175,55,0.13)" stroke="#D4AF37" stroke-width="1.6"/>
+          <text x="918" y="76" fill="#D4AF37" font-size="14" font-weight="800" text-anchor="middle">报价</text>
+          <text x="918" y="100" fill="#C9B06A" font-size="11.5" text-anchor="middle">才到这里</text>
+
+          <text x="40" y="164" fill="#8FA6B8" font-size="11" letter-spacing="2">关 二 的 顺 位 判 定 · 两种 权 利 不 是 同 一 个 资 产</text>
+
+          <rect x="40" y="180" width="440" height="56" rx="10" fill="rgba(15,45,77,0.6)" stroke="rgba(144,164,174,0.3)"/>
+          <text x="60" y="204" fill="#E8EEF5" font-size="13.5" font-weight="800">未裁定受理破产</text>
+          <text x="60" y="224" fill="#7E93A4" font-size="12">按普通债权定价 · 走诉讼与执行路径</text>
+
+          <rect x="500" y="180" width="460" height="56" rx="10" fill="rgba(212,175,55,0.11)" stroke="rgba(184,134,11,0.5)"/>
+          <text x="520" y="204" fill="#E0B94A" font-size="13.5" font-weight="800">已裁定受理破产</text>
+          <text x="520" y="224" fill="#9FB3C2" font-size="12">进入分配程序 · 按受偿顺位定价 · 别除权只就担保物优先</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap"><b>跳过关一去谈价格＝被假法拍收割；跳过关二去谈顺位＝不知道自己买的第几顺位；跳过关三去谈报价＝不知道池子有多大。</b>三条不是流程洁癖，是报价口径的前置条件。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 硬门槛 ===== -->
+<section class="content" id="threshold">
+  <div class="container">
+    <div class="section-tag">硬 门 槛</div>
+    <h2 class="section-title">不满足这些条件，再便宜也不买</h2>
+    <p class="section-sub">
+      下面是乾元资产处理全线的四道硬门槛，<strong>债权线同样适用</strong>——因为它们限制的是"买贵"和"算不清"。<br>
+      此外债权线另有<strong>三个必要条件</strong>，过不了同样不做。
+    </p>
+
+    <div class="gate-grid">
+      <div class="gate">
+        <div class="gate-h">① 可贷额 ÷ 买价 &gt; 100%</div>
+        <div class="gate-v">一律不做。债权本身不可二次抵押，这条线基本不涉及；但同一逻辑下，<span class="num">任何"额度大于标的"的方案都要警惕</span>。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">② 评估价 ÷ 买价 &gt; 1.5</div>
+        <div class="gate-v">一律不做。债权线不用评估价，<span class="num">但"折扣率极深、必有问题"的资产包同样适用</span>——折价率超过某个深度后，买到的往往不是便宜，是风险。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">③ 安全垫剩余 ≥ 30%</div>
+        <div class="gate-v">安全垫 = 租金 −（利息 ＋ 全部固定现金成本 ＋ 折旧）。<span class="num">债权线的对应式是：折价空间 − 处置成本 ≥ 剩余成本的 30%</span>。</div>
+      </div>
+      <div class="gate">
+        <div class="gate-h">④ 到手价逐项列表，不准拍脑袋</div>
+        <div class="gate-v">法拍到手价 = 成交价 − 税费 − 佣金 − 欠费 − 腾退成本。<span class="num">债权线同理：买断价 + 全部处置成本 + 资金占用成本 ＝ 到手成本</span>。</div>
+      </div>
+    </div>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th style="width: 170px;">债权线专属条件</th><th style="width: 36%;">具体要求</th><th>不满足的后果</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">债权可执行</td>
+            <td>债务人名下有可执行财产，且该财产未被其他优先权全部覆盖</td>
+            <td>买到的只是一张<b>废纸</b>——回收率为零</td>
+          </tr>
+          <tr>
+            <td class="k">折价覆盖处置成本</td>
+            <td>折价空间 ≥ 处置成本 × 1.3（安全垫 ≥ 30%）</td>
+            <td>吃掉全部利润，甚至本金收不回</td>
+          </tr>
+          <tr>
+            <td class="k">现金流覆盖利息</td>
+            <td>处置期的租金或经营收益能覆盖利息</td>
+            <td>中途断裂，<b>被动变卖</b>——在最差的时点卖最差的东西</td>
+          </tr>
+          <tr>
+            <td class="k">折价率与周转率稳定</td>
+            <td>同区域、同类型、可复制的货源结构</td>
+            <td>"倒腾多少资产消多少债"的线性关系断裂，规模化不成立</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="must">
+      <div class="must-h">资 金 盘 节 奏 · 入 场 时 点 早 于 资 金 盘</div>
+      <ul>
+        <li>课程方在课堂上自述：<b>同一批项目的门槛会随周期上行</b>——从几十万到上百万再到更高。<b>这意味着入场时点必须早于资金盘，而不是等资金准备好了再找货。</b></li>
+        <li>乾元的结论：<b>资金盘节奏表要在启动前 12 个月开始评估</b>，且必须用"自有可动用现金"定，不做杠杆化包装。</li>
+        <li>在此之前，乾元的角色只能是<b>顾问与研究</b>，不是出资方。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 不做什么 ===== -->
+<section class="content" id="not" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">我 们 不 做 的 事</div>
+    <h2 class="section-title">这一条线上，有八件事我们不碰</h2>
+    <p class="section-sub">
+      不良资产的钱，通常来自不干净的动作。<strong>我们把红线写在前面，比写在后面更省事。</strong>
+    </p>
+
+    <div class="no-grid">
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做资金方</h4>
+        <p>不拆借、不配资、不替人垫资、不做明股实债。<b>不赚"介绍费"和"好处费"。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做代持与挂名</h4>
+        <p>不代持股权、不代签空白文件、不借名持股。<b>这是个人身份红线，不是一笔生意要不要做的问题。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做虚假流水与虚假交易</h4>
+        <p>不配合刷营收、不做虚假贸易、不配合"账做两套"。<b>这类动作在刑法上是独立罪名。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做协助转移财产</h4>
+        <p>不帮债务人转移资产、不配合个别清偿、不做隐匿。<b>发现此类要求立即终止并上报。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做个人连带担保</h4>
+        <p>不以个人名义接受让与担保、不做保证代偿。<b>一次签字可能就是家庭资产的边界。</b></p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不碰程序外的口头承诺</h4>
+        <p>不接受"银行不抽贷""平台兜底"这类<b>口头承诺</b>。书面兜底与口头兜底，回收率完全不同。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不做异地上车</h4>
+        <p>落地城市应为<b>武汉本地或已有人脉的城市</b>。异地项目需要本地关系与本地处置，代价远高于折价空间。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">🚫</div>
+        <h4>不在资质上造假</h4>
+        <p>不伪造社保与公积金记录、不买"老板"身份、不配合变更到个人名下。<b>顺序可以学，执行方式一条不能碰。</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 当前状态与规划 ===== -->
+<section class="content" id="plan">
+  <div class="container">
+    <div class="section-tag">当 前 状 态 与 规 划</div>
+    <h2 class="section-title">方法论成立，但今天不能执行</h2>
+    <p class="section-sub">
+      这一页讲的是<strong>生意逻辑</strong>，不是执行方案。<br>
+      <strong>方法论可以现在建，执行必须等一个合规主体。</strong>
+    </p>
+
+    <div class="dt">
+      <table>
+        <thead>
+          <tr><th style="width: 150px;">约束</th><th style="width: 34%;">具体内容</th><th>对这条线的影响</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">主体资格</td>
+            <td>以公司名义实施尽调与受托处置，不涉及任何以个人名义代持、代签、借名或垫资的安排</td>
+            <td>这条线<b>必须有一个合规主体</b>才能启动；个人身份直接出局</td>
+          </tr>
+          <tr>
+            <td class="k">资金约束</td>
+            <td>5 年清债期内不新增贷款、不做杠杆化包装；资金盘按自有可动用现金定</td>
+            <td>单户模式可行、批量与整包模式<b>不可行</b>——规模化本身要资金</td>
+          </tr>
+          <tr>
+            <td class="k">能力缺口</td>
+            <td>无机构货源渠道、无专业处置团队、无律所与诉讼资源</td>
+            <td>折价买得到，但<b>收不回来</b>——处置能力才是这条线的核心</td>
+          </tr>
+          <tr>
+            <td class="k">当前可做的</td>
+            <td>方法论沉淀、货源渠道建立、处置与诉讼资源对接、案例逐案复算</td>
+            <td><b>研究、顾问与受托咨询</b>是唯一合规且有积累的角色</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="figure">
+      <div class="figure-title">三 阶 段 推 进 · 学 习 期 不 等 于 不 动</div>
+      <div class="fig-scroll"><svg viewBox="0 0 1000 220" role="img" aria-label="不良债权业务线三阶段推进：学习期、试水期、规模化">
+        <g font-family="Microsoft YaHei, PingFang SC, sans-serif">
+          <rect x="40" y="46" width="290" height="120" rx="11" fill="rgba(144,164,174,0.12)" stroke="rgba(144,164,174,0.35)"/>
+          <text x="60" y="80" fill="#B1BFC6" font-size="13" font-weight="800" letter-spacing="1">阶 段 一</text>
+          <text x="60" y="110" fill="#E8EEF5" font-size="17" font-weight="800">方法论与研究期</text>
+          <text x="60" y="138" fill="#7E93A4" font-size="12.5">货源渠道 · 处置资源 · 案例复算</text>
+          <text x="60" y="156" fill="#7E93A4" font-size="12.5">角色：顾问 / 受托咨询</text>
+
+          <rect x="355" y="46" width="290" height="120" rx="11" fill="rgba(212,175,55,0.11)" stroke="rgba(184,134,11,0.5)"/>
+          <text x="375" y="80" fill="#D4AF37" font-size="13" font-weight="800" letter-spacing="1">阶 段 二</text>
+          <text x="375" y="110" fill="#E8EEF5" font-size="17" font-weight="800">有主体后小规模试水</text>
+          <text x="375" y="138" fill="#9FB3C2" font-size="12.5">自有资金 · 单户 · 小额 · 不加杠杆</text>
+          <text x="375" y="156" fill="#9FB3C2" font-size="12.5">前提：合规主体与处置能力就位</text>
+
+          <rect x="670" y="46" width="290" height="120" rx="11" fill="rgba(30,110,84,0.2)" stroke="rgba(80,190,150,0.5)"/>
+          <text x="690" y="80" fill="#7FD1AE" font-size="13" font-weight="800" letter-spacing="1">阶 段 三</text>
+          <text x="690" y="110" fill="#E8EEF5" font-size="17" font-weight="800">规模化</text>
+          <text x="690" y="138" fill="#9FB3C2" font-size="12.5">批量货源 · 团队化处置 · 周期可复制</text>
+          <text x="690" y="156" fill="#9FB3C2" font-size="12.5">前提：折价率与周转率已被验证稳定</text>
+
+          <text x="500" y="196" fill="#7E93A4" font-size="12" text-anchor="middle">三个阶段的分界不是时间，是"能不能做到"——阶段一和阶段二之间隔着的不是钱，是主体</text>
+        </g>
+      </svg></div>
+      <div class="figure-cap">这条线的节奏<b>不由市场决定，由合规进度决定</b>。在主体就位之前，任何"先干起来再说"的想法，本身就是最大的风险。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 边界声明 ===== -->
+<section class="content" id="boundary" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">内 容 边 界</div>
+    <h2 class="section-title">这一页刻意没写什么</h2>
+
+    <div class="note-box">
+      <h4>本页公开范围</h4>
+      <ul>
+        <li>公开<strong>生意内核、算式与分母口径、三关尽调动作、硬门槛与红线</strong>，以及<strong>乾元对公开课程口径的复算过程与结论</strong></li>
+        <li>公开的算式<strong>只使用课程自己给出的数字</strong>（100 万面值、60 万买断价）；处置成本 25% 与处置周期 2 年<strong>是乾元复算时的假设值，页面已逐处标注</strong></li>
+        <li>课程出处标注为<strong>【得到大脑】</strong>；<strong>不出现授课者姓名、联盟品牌名与任何个人身份信息</strong></li>
+        <li><strong>不公开</strong>：真实标的名称、交易对手、机构与渠道名单、融资结构细节、任何具体协议条款</li>
+        <li>课程中出现的<strong>收费结构与参与门槛只作风险识别样本</strong>，<strong>不构成任何报价、要约或参与邀请</strong></li>
+        <li>本页<strong>不提供执行指引</strong>——不写具体交易步骤、话术、模板或操作清单；执行须由律所与合规主体另行出具方案</li>
+        <li><strong>内部资料</strong>（法规核查全文、标的清单、尽调底稿、执行方案、复算工作底稿）<strong>不在此页公开</strong></li>
+        <li>本页所有内容为方向性表述，<strong>不构成投资建议、要约或商业承诺</strong></li>
+        <li>实际业务以正式签署的文件为准；本页所述门槛为内部标准，<strong>可随市场与监管变化调整</strong></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 兄弟部门 -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 方法论</a>
+          <a href="global-selection.html">🎯 选品与素材</a>
+          <a href="global-shop.html">🛒 全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="credit-report.html">🪪 征信专栏</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">不良债权业务线</strong> · 乾元资产处理 · 乾元资本集团旗下</p>
+    <p><a href="asset.html">← 乾元资产处理</a> · <a href="asset-npl.html">不良资产抄底业务线</a> · <a href="invest.html">乾元投融资子公司</a> · <a href="index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
