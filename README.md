@@ -17,6 +17,9 @@ website/
 ├── quant.html              # 乾元量化总览
 ├── quant-trading.html      # 交易事业部
 ├── quant-rd.html           # 研发事业部
+├── quant-courses.html      # └ 课程中心（课程类型 → 课程集 → 单节课次）
+├── quant-course-salon-01.html # └ 《实战沙龙》第 1 节详解（策略轮动与底层逻辑解析）
+├── quant-course-salon-02.html # └ 《实战沙龙》第 2 节详解（涨停家数风格切换）
 ├── invest.html             # 乾元投资
 ├── rental.html             # 乾元租赁
 ├── asset.html              # 乾元资产处理
@@ -28,6 +31,7 @@ website/
 ├── _sub.css                # 子站共享样式
 ├── quant-trading.css       # 量化交易子站独立样式
 ├── quant-rd.css            # 量化研发子站独立样式
+├── quant-courses.css       # 量化课程栏目独立样式
 ├── main.js                 # 主站交互
 │
 ├── _gen.py                 # 7 个标准子站批量生成脚本

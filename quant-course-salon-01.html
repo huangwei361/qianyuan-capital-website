@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《实战沙龙》第 1 节 · 策略轮动与底层逻辑解析</title>
+  <meta name="description" content="乾元量化课程中心 · 人工智能量化因子类 ·《实战沙龙》第 1 节详解：策略持续上涨的本质是因子；四个策略的因子拆解与适用行情；策略轮动的两大前提与落地方法。">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>战</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#cats">人工智能量化因子类</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#salon">《实战沙龙》</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">第 1 节</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html" class="brand">
+      <div class="brand-mark">战</div>
+      <span>实战沙龙 · 第 1 节</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">本课定位</a></li>
+      <li><a href="#factor">因子拆解</a></li>
+      <li><a href="#rotate">策略轮动</a></li>
+      <li><a href="#replay">课堂实录</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">人工智能量化因子类 · 《实战沙龙》· 第 1 节</div>
+    <h1>
+      <span class="hl">策略轮动与底层逻辑解析</span>
+      <span class="sm">明言堂量化策略深度进阶专场会 · 第 1 讲（开幕课）</span>
+    </h1>
+    <p class="hero-sub">
+      这一节要解决一个反常识的问题：<strong>为什么有的策略能连续创新高，有的策略一进场就回撤？</strong><br>
+      答案不在曲线，在<strong>因子</strong>。因子决定策略的"脾气秉性"，也决定它<strong>在哪一类行情里能开、哪一类行情里必须停</strong>。<br>
+      由此引出本套课的主线：<strong>策略轮动</strong>与<strong>策略组合</strong>——以及它们成立的两个前提。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">授课时间</div><div class="iv">2026-12-10 10:28</div></div>
+      <div class="info-cell"><div class="ik">课程时长</div><div class="iv">29 分钟</div></div>
+      <div class="info-cell"><div class="ik">课程领域</div><div class="iv">量化投资 / 策略配置</div></div>
+      <div class="info-cell"><div class="ik">课程集位置</div><div class="iv">系列 8 节 · 第 1 节</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 一 · 本课定位 ===== -->
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">本 课 定 位</div>
+    <h2 class="section-title">开幕课：从"看表象"到"看底层逻辑"</h2>
+    <p class="sec-lead">
+      本节的核心议题是：<strong>策略涨跌的表象背后是因子，因子决定策略的"脾气秉性"与适用行情</strong>；<br>
+      由此引出解决"选不到立马上涨的策略、吃不到鱼身、一策到底"三大痛点的两条路径——<strong>策略轮动</strong>与<strong>策略组合</strong>，<br>
+      并给出轮动的两大前提：<strong>熟知策略风格（找低相关高互补的配对）</strong>与<strong>充分感知市场（多维度给市场定性、定量）</strong>。
+    </p>
+
+    <div class="sys-flow">
+      <div class="sys-cell">
+        <div class="sys-lv">议题一 · 什么是本质</div>
+        <div class="sys-name">策略持续上涨 = 因子在起作用</div>
+        <div class="sys-desc">不停在"它抓到了强势股、持仓好"这类表象追问，要穿透到<strong>它靠什么因子抓到、又靠什么完成交易</strong>。</div>
+        <div class="sys-ex">对应下文：四个策略的因子逐个拆开</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">议题二 · 为什么做</div>
+        <div class="sys-name">两条路径：轮动 + 组合</div>
+        <div class="sys-desc">本节主讲<strong>策略轮动</strong>；<strong>策略组合</strong>留待后续课次。<br>轮动的三个目的：规避单边风险、捕捉动态机会、提升资金效率。</div>
+        <div class="sys-ex">对应下文：为什么要做策略轮动</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">议题三 · 怎么做</div>
+        <div class="sys-name">轮动的两个前提</div>
+        <div class="sys-desc">前提一：熟知策略风格，找到<strong>低相关高互补</strong>的配对；<br>前提二：充分感知市场，从定性走向<strong>定量</strong>。</div>
+        <div class="sys-ex">对应下文：轮动两大前提 + 落地开胃菜</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">课程体系：本套课共 8 节</h3>
+    <p class="sec-lead" style="margin-bottom: 16px;">每交易日下午 4 点直播，配套资料为《策略底层逻辑与实战因子精编》。</p>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>课次</th>
+            <th>本节主题</th>
+            <th>要点</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="is-live">
+            <td class="lt-no">第 1 节</td>
+            <td class="lt-title">策略轮动与底层逻辑解析</td>
+            <td>策略上涨的本质是因子；四个策略因子拆解；轮动两大前提</td>
+            <td><span class="lt-state live">本页</span></td>
+          </tr>
+          <tr><td class="lt-no">第 2 节</td><td class="lt-title">策略为王</td><td>用一攻一防两个策略落地轮动，以涨停家数做切换依据</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 3 节</td><td class="lt-title">千里马也需遇伯乐</td><td>识别策略的风格、脾气与适用范围</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 4 节</td><td class="lt-title">策略如何见招拆招</td><td>应对行情换挡期，策略与行情节奏对齐</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 5 节</td><td class="lt-title">时势造英雄</td><td>策略顺行情而为</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 6 节</td><td class="lt-title">随时而物，策尽其用</td><td>因时制宜地选用策略</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 7 节</td><td class="lt-title">择策如择兵——投资中的攻守道</td><td>低相关高互补的攻守配对</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 8 节</td><td class="lt-title">两大绝招解锁投资密码</td><td>策略轮动与策略组合的完整落地</td><td><span class="lt-state plan">待入库</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">开课现场征集的三大痛点</h3>
+    <p class="sec-lead" style="margin-bottom: 16px;">讲师在直播中逐条抛出，请学员回复数字对号入座——能回复全 3 条的，至少是真正去实战过的。</p>
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">😤</div>
+        <h4>痛点 1 · 选不到"立马上涨"的策略</h4>
+        <p>买进去曲线就震荡攀升、不断打新高的策略——现实中往往<strong>买不到</strong>：等到你看到它涨得好，机会已经过去一半。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">🎣</div>
+        <h4>痛点 2 · 吃不到"鱼身子"</h4>
+        <p>选到好策略也拿不住：<strong>无法从鱼头吃到鱼尾</strong>，进场时机错、持有节奏错，出现"过程对、结果错"的错配。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">🔁</div>
+        <h4>痛点 3 · 一策到底 / 频繁换策</h4>
+        <p>一个策略一直不换，阶段性赚钱，但风格急剧转向时亏钱；另一极端是<strong>把策略当股票炒</strong>，结果"左右挨耳光"。</p>
+      </div>
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 本节课程目标</div>
+      <p>
+        帮助学员从<strong>"看表象"</strong>（信号好、曲线新高就买）转向<strong>"看底层逻辑"</strong>（当前市场是什么样、这个策略接下来能不能赚钱）；<br>
+        讲师的判断是：个人投资者没有条条框框的束缚，有路径、有认知、有工具落地，<strong>超越市面上顶级基金经理是大概率的</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二 · 因子拆解 ===== -->
+<section class="content" id="factor" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">知 识 精 讲 · 上 半 场</div>
+    <h2 class="section-title">策略持续上涨的本质，是因子</h2>
+    <p class="sec-lead">
+      现象：四合五量优选、资金先锋、蓝星登峰等策略曲线不断向上、不断打新高；双头斩道前期不断向上、近期出现停滞；<br>
+      强板裂风、尾盘监控、潜能启示等近期震荡回撤。<br>
+      讲师的追问链是：<strong>为什么四合五量优选能持续上涨？</strong> → "因为它抓到了强势股、持仓好"？ → <strong>这只是表象</strong>。<br>
+      真正要问的是：<strong>它靠什么抓到强势个股、并完成好的交易？</strong> 核心答案是——<strong>因子</strong>。
+    </p>
+
+    <div class="quote-box">
+      <b>"把'因子'两个字印在脑海里。"</b>
+      <span class="qs">看策略不能只看曲线好坏就买——那是回到人工炒股"追涨杀跌"的老路：只知其苦，不知其因。</span>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">四个策略的因子逐个拆开</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">每个策略的"脾气"都能被还原成具体因子；因子不变，适用行情就不变。</p>
+
+    <div class="dna-grid">
+      <div class="dna-card low">
+        <div class="dna-top">
+          <div class="dna-name">四合五量优选</div>
+          <span class="dna-role low">低吸 / 低位反转</span>
+        </div>
+        <div class="dna-line"><b>因子构成：</b>四维合一（资金强度、资金持续性、资金经常性动作等四个方向）＋ 动量小于 20%。</div>
+        <div class="dna-line"><b>本质：</b>低位反转、弱转强。捕捉"低位启动、低位反转、趋势反转、资金进场、从不可操作区间进入可操作区间"的机会。</div>
+        <div class="dna-line"><b>行情对应：</b>7 月中旬市场回落（课程记录 4258 点一带回落，另有 6 月 22 日最高 4175 点的记录），跌至阶段性低点 3741.1 点——属弱转强拐点，策略提前转强后快速上行；9 月份左右出现第二个快速上行节点；3 月底 4 月初一波快速上行，3 月 20 日打出最低 3794.68 点，之后创出 4280 点。</div>
+        <div class="dna-fit"><b>适用：</b>市场从高位回落、个股被错杀超跌、底部震荡孕育机会的阶段。<b>关键结论：每一波市场快速下跌之后，反而是它的起涨阶段。</b></div>
+      </div>
+
+      <div class="dna-card other">
+        <div class="dna-top">
+          <div class="dna-name">双头斩道</div>
+          <span class="dna-role other">双高牛散 + 主力资金</span>
+        </div>
+        <div class="dna-line"><b>因子构成：</b>主力资金 ＋ 双高牛散（牛散盈利占比大于 60%、年化收益大于 30% 为实力牛散）。</div>
+        <div class="dna-line"><b>本质：</b>捕捉主力资金与"牛散"加持下的个股弹性机会，发力点<strong>绑定财报季</strong>——牛散建仓、新进、增持、连续增持的动向被第一时间捕获。</div>
+        <div class="dna-line"><b>行情对应：</b>3、4 月份年报和一季报档口快速上行；7、8 月半年报后又一波快速上行。</div>
+        <div class="dna-fit"><b>适用：</b>财报披露密集期。<b>特征：</b>不做情绪博弈，做的是"聪明钱在财报季的建仓痕迹"。</div>
+      </div>
+
+      <div class="dna-card attack">
+        <div class="dna-top">
+          <div class="dna-name">强板裂风</div>
+          <span class="dna-role attack">进攻 · 抓涨停</span>
+        </div>
+        <div class="dna-line"><b>因子构成：</b>主力资金抓涨停，做短平快。</div>
+        <div class="dna-line"><b>本质：</b>涨停板在行情情绪高昂时最多，此时跟随主力资金抢板表现最好。</div>
+        <div class="dna-line"><b>回撤归因：</b>9 月下旬、10 月中下旬市场"泥沙俱下"、情绪全面转冷、涨停家数变少、溢价机会消失（没有量板、没有溢价、没人接盘），此时再做强板裂风就不合适——这正是它 10 月份以来停滞、回撤的原因。等市场磨底后再度上行，它可能再迎"春天"。</div>
+        <div class="dna-fit"><b>适用：</b>情绪上行期、情绪好的时候用。<b>禁用：</b>情绪不好时不能用。（现场让学员回复 1/2 作答，确认方向）</div>
+      </div>
+
+      <div class="dna-card attack">
+        <div class="dna-top">
+          <div class="dna-name">尾盘监控</div>
+          <span class="dna-role attack">时点因子 · 尾盘买入</span>
+        </div>
+        <div class="dna-line"><b>因子构成：</b>买入时间 2:40，尾盘买入。</div>
+        <div class="dna-line"><b>设计初衷：</b>已规避一天 4 小时交易时间中的 3 小时 40 分钟，只承担隔夜跳空风险。</div>
+        <div class="dna-line"><b>暴露的问题：</b>10 月中下旬市场泥沙俱下后，尾盘买入次日直接跳空低开、大阴线、缺口，没有溢价——<strong>只盯尾盘买不够用</strong>，这一块要在后续课程补上。</div>
+        <div class="dna-fit"><b>教学价值：</b>这是一个<strong>反例</strong>——它说明"规避了日内大部分时间"并不等于"因子有效"，<strong>时点因子必须有溢出来源</strong>。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">策略如孩子：每个策略的 DNA 与适用场景</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">每个策略有不同的脾气秉性，反映在走势上就是不同的走势结构与节奏——这就是策略的"DNA"。</p>
+
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>策略</th>
+            <th>底层因子（DNA）</th>
+            <th>性格</th>
+            <th>该用的时候</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-title">强板裂风</td>
+            <td>主力资金抓涨停</td>
+            <td>进攻</td>
+            <td>行情好、涨停板多的时候</td>
+          </tr>
+          <tr>
+            <td class="lt-title">双头斩道</td>
+            <td>双路资金（含双高牛散）加持下的个股弹性机会</td>
+            <td>事件驱动</td>
+            <td>求稳、做财报期波段</td>
+          </tr>
+          <tr>
+            <td class="lt-title">四合五量优选</td>
+            <td>低吸、低位布局，多维共振下的四合一资金低位进场</td>
+            <td>防守 / 逆势</td>
+            <td>市场持续下跌或处在关键临界节点</td>
+          </tr>
+          <tr>
+            <td class="lt-title">资金先锋</td>
+            <td>捕捉资金空转多时的波段机会</td>
+            <td>进攻 / 抢启动</td>
+            <td>行情反转初期抓启动</td>
+          </tr>
+          <tr>
+            <td class="lt-title">筹算金融</td>
+            <td>偏基本面：PE 小于 1、市净率 0.6 甚至破净、市净率区间 0.6～5.4、成交额大于 1 亿、毛利率 1.2～67%、策略精选保持</td>
+            <td>防守</td>
+            <td>市场防御属性、缺"盾"的时候</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote-box" style="margin-top: 24px;">
+      <b>"春耕夏种秋收冬藏。"</b>
+      万事万物相通，策略要讲究适配——在正确的时间让策略发光发热，不适合时不要"强扭的瓜不甜"；逆势而为一无所获。<br>
+      秋收之后要落袋为安、做好冬藏，青黄不接时有备无患。
+      <span class="qs">本节的落地逻辑：适配的本质是"什么时候开这个策略"，而不是"这个策略好不好"。</span>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">市场案例：创业板指数的一轮完整"换挡"</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">用指数走势演示"策略什么时候必须停"——这是本节最硬的一段市场证据。</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">阶段一 · 4 月 — 9/10 月</div>
+        <div class="tl-title">表现强势</div>
+        <div class="tl-desc">成交量等尚可，<strong>此时抓涨停、追强势策略是对的</strong>。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">阶段二 · 自 4258 点向下</div>
+        <div class="tl-title">4258 点向下过程分几段</div>
+        <div class="tl-desc">其中一段资金半进半离、科技反弹，<strong>很多投资者追进科技</strong>，却遭遇科技股灾式下跌。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">阶段三 · 3994/3995 平台</div>
+        <div class="tl-title">平台震荡 → 3800 左右企稳</div>
+        <div class="tl-desc">很多人预期再度突破 4258 点，但市场<strong>急转直下</strong>：出现多杀多、情绪冰点、加速赶底。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">阶段四 · 情绪冰点</div>
+        <div class="tl-title">打出 3455.04 点</div>
+        <div class="tl-desc">成交量萎缩、行情震荡、资金信心不足、交易热情下降——<strong>此阶段再做打涨停就是逆势</strong>，此时该用低吸类策略。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三 · 为什么要做策略轮动 ===== -->
+<section class="content" id="rotate">
+  <div class="container">
+    <div class="section-tag">知 识 精 讲 · 下 半 场</div>
+    <h2 class="section-title">为什么要做策略轮动</h2>
+    <p class="sec-lead">
+      讲师的原话是：应对复杂市场要"有章法"，本章法就是<strong>策略轮动 ＋ 策略组合</strong>（组合留待后续课次），本节先讲轮动。
+    </p>
+
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">🛡</div>
+        <h4>目的一 · 规避单边风险</h4>
+        <p>市场成长属性时可以做科技类、短平快的进攻型策略；市场防御属性时若<strong>只有矛没有盾</strong>必然做不好，此时应做防御类、红利资产、偏基本面策略。轮动可规避单边风险，尤其规避<strong>单策略回撤风险</strong>。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">🎯</div>
+        <h4>目的二 · 捕捉动态机会</h4>
+        <p>策略武器库越丰富，越要挖掘每个策略的风格与优势；当前策略不适配当前市场风格，就<strong>换成适配的</strong>——顺势而为，方为正道。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">⚡</div>
+        <h4>目的三 · 提升资金效率</h4>
+        <p>不同行情用适配策略，最终<strong>提升资金使用效率</strong>：同样一笔钱，在对的时候放在对的地方，曲线才会接近线性。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">外部佐证：行情变了，策略就必须变</h3>
+    <div class="quote-box">
+      <b>案例一 · 宁波幻方</b>：2024 年 10 月行情之后宣布退出中性策略、不再推广——因为<strong>行情变了，中性策略反而拖累组合业绩</strong>。<br>
+      <b>案例二 · 优秀基金经理</b>：靠跟随轮动拿第一——一季度配 AI 数据、二季度配白酒啤酒，配置思路围绕行业轮动；<br>
+      而轮动依据来自技术面研究、技术指标、成交行情、行业数据等，即<strong>需要一个"抓手/锚/信号源"来指导操作</strong>。
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 反面教训：等不及进场 = 飞蛾扑火</div>
+      <p>
+        强板裂风表现好的时候，有人一直看着不敢进，等不及进去了就"飞蛾扑火"，进场后市场风云突变，实打实亏钱。<br>
+        正确做法是<strong>实时查策略、按信号切换</strong>，而不是凭"我感觉、我以为、我想"。<br>
+        <strong>对比印证：</strong>筹算金融（偏基本面、跟机构研报、防御型）在 9 月 16 日至 12 月从 740 回落到 610（回撤段），而同期另一段从 300 多来到 400 多；5 月至 9 月筹算金融处于下跌状态、近期转为上行——<strong>这种"节奏差"正是轮动的空间</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四 · 轮动两大前提 ===== -->
+<section class="content" id="premise" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">轮 动 的 两 大 前 提</div>
+    <h2 class="section-title">前提一：找"低相关高互补"的配对</h2>
+    <p class="sec-lead">
+      低相关高互补 ＝ <strong>关联度不大，且确实互补</strong>：一个涨一个跌、一个进攻一个防守。<br>
+      讲师的比喻是<strong>两口子过日子</strong>：两个都强硬，日子没法过；两个都懒，日子也没法过；<strong>一强一柔、一勤一懒</strong>才美满。
+    </p>
+
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>配对角色</th>
+            <th>策略</th>
+            <th>因子与性格</th>
+            <th>生效区间</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-title">进攻</td>
+            <td class="lt-title">强板裂风</td>
+            <td>抓涨停，情绪亢奋、涨停多时用</td>
+            <td>情绪上行段</td>
+          </tr>
+          <tr>
+            <td class="lt-title">防守</td>
+            <td class="lt-title">筹算金融</td>
+            <td>偏基本面：PE 小于 1、市净率 0.6 甚至破净、市净率区间 0.6～5.4、成交额大于 1 亿、毛利率 1.2～67%、策略精选保持</td>
+            <td>防御属性段</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote-box" style="margin-top: 22px;">
+      <b>节奏演示：</b>第一段执行强板裂风 → 第二段执行筹算金融 → 第三段再强板裂风 → 第四段再筹算金融。<br>
+      <strong>每段都取该策略"发光发热"的阶段，账户曲线就接近线性增长。</strong>
+    </div>
+
+    <h2 class="section-title" style="margin-top: 36px;">前提二：充分感知市场</h2>
+    <p class="sec-lead">
+      需要回答四个问题：<strong>市场强弱</strong>、<strong>是否值得操作</strong>、<strong>机会集中在哪些领域</strong>、<strong>性价比高不高</strong>。<br>
+      讲师强调：这不是全部维度，后续课程还会补充，<strong>一节课两节课学不完</strong>。其中最关键的一条是——<strong>要从定性走向定量</strong>。
+    </p>
+
+    <div class="dim-grid">
+      <div class="dim-card">
+        <div class="dn">维度 01</div>
+        <h5>大小盘 / 风格</h5>
+        <p>做大盘还是做小盘，谁的位置更占优；博大盘修复还是小盘修复。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">维度 02</div>
+        <h5>收盘价 / 位置</h5>
+        <p>技术分析派关注的位置高低，用于判断当前处在什么阶段。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">维度 03</div>
+        <h5>估值分位</h5>
+        <p>价值派关注，代表安全边际：低估有机会、高估（历史高分位）风险大；是否被错杀、是否有后期估值修复。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">维度 04</div>
+        <h5>涨停家数</h5>
+        <p>量化情绪温度：市场水活不活、赚钱性强不强。<strong>要从定性走向定量</strong>——基于三四十年历史数据给出"多少家算多、多少家算少"与赚钱效率的对应答案。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">维度 05</div>
+        <h5>市场宽度</h5>
+        <p>讲师的最新研究成果：赚钱效应好的含义是<strong>站上均线</strong>（后续课程详讲）。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">落地开胃菜：用涨停家数做攻防切换</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      下一节课将用最简单的"一攻一防"两个策略（强板裂风 ＋ 筹算金融）做配对并落地：<br>
+      通过<strong>市场涨停家数、多日日均涨停家数</strong>判断市场温度（从热转冷还是从冷转热），把握临界点之下的切换机会。
+    </p>
+    <div class="key-box">
+      <div class="kb-title">🚩 本节直接给出的答案</div>
+      <p>
+        强板裂风在 <strong>10 月底、12 月 3 号前后</strong>市场泥沙俱下时就该切换，之后执行筹算金融，<strong>在节点做精准切换</strong>。<br>
+        切换依据不是感觉，而是<strong>定量的量化数据给出的精准切换点</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 五 · 案例与长期主义 ===== -->
+<section class="content" id="case">
+  <div class="container">
+    <div class="section-tag">课 堂 案 例 与 结 论</div>
+    <h2 class="section-title">学员案例与"长期主义的真相"</h2>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="ct">案例一 · 按行情切换策略的学员</div>
+        <p>根据行情切换策略：去年执行某策略，11 月用了一个多月出现亏钱（因为不匹配）；今年元旦起改为另一策略并追加资金，半年盈利 7 万多。</p>
+        <div class="caveat">讲师课堂转述的学员案例，非乾元资本业绩，也不构成任何收益预期。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">案例二 · 精准切换到机构类策略的学员</div>
+        <p>精准切换到机构类策略，近半年盈利 8 万多，不再患得患失。</p>
+        <div class="caveat">讲师课堂转述的学员案例，非乾元资本业绩，也不构成任何收益预期。</div>
+      </div>
+    </div>
+
+    <div class="quote-box" style="margin-top: 22px;">
+      <b>结论：</b>持续学习、做到策略适配，就能<strong>扬长避短、取长补短</strong>，把曲线做到接近线性增长——<strong>"睡觉都能睡踏实"</strong>。
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">长期主义的真实含义</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      有人一个股票或策略一直拿着不动，想"一条线吃一年"，但股市从来没有、未来也不会有。<br>
+      想象中的长期主义是线性增长；<strong>现实中的长期主义要扛过小坑、震荡、大风大浪、阴雨雷雨天气</strong>——实际的长期主义是<strong>扛过风风雨雨</strong>。
+    </p>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 本节收束</div>
+      <p>
+        <strong>一招鲜吃不了鲜</strong>；结果是类似，过程千差万别。把两个高阶策略<strong>扬长避短、各取最优秀阶段</strong>，最终曲线接近线性增长，才是完美。<br>
+        本套课的目的是帮大家<strong>少走弯路、少踩坑，把曲线做到平滑向上</strong>；股市最大的风险一直在，要尽量规避投资路上的陷阱和泥潭。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 六 · 课堂实录 ===== -->
+<section class="content" id="replay" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">课 堂 实 录</div>
+    <h2 class="section-title">29 分钟逐段拆解</h2>
+    <p class="sec-lead" style="margin-bottom: 8px;">按原始时间轴还原这节课的推进顺序——每一段讲了什么、对应本节哪一块。</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">00:00:00</div>
+        <div class="tl-title">开场与课程体系介绍</div>
+        <div class="tl-desc">主讲老师致欢迎辞，说明本课是"明言堂量化策略深度进阶专场会"开幕课，面向使用量化策略时"水土不服"的投资者；介绍 8 节系列课程的主题脉络与每日下午 4 点直播安排，并预告配套资料《策略底层逻辑与实战因子精编》将在课程结尾以口令形式发放。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:03:17</div>
+        <div class="tl-title">三大痛点征集与互动</div>
+        <div class="tl-desc">逐条抛出痛点：选不到立马上涨的策略（回复 1）、吃不到鱼身子/节奏错配（回复 2）、一个策略一直不换导致风格转向时亏钱（回复 3）；肯定回复 123 的学员至少去实战了。随后请学员在公屏打出自己执行的策略（低吸类、资金先锋、双头斩道、强板裂风等），指出每个策略都是"宝贝疙瘩"，关键是让它发光发热。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:07:15</div>
+        <div class="tl-title">从现象到本质：为什么高阶策略能持续上涨</div>
+        <div class="tl-desc">列举四合五量优选、资金先锋、蓝星登峰不断新高，双头斩道近期停滞但前期向上；提出"明明白白赚钱"，否定"抓到强势股、持仓好"的表象解释，引出核心答案——<strong>因子</strong>，强调不能再回到追涨杀跌、只看表象的老路。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:09:06</div>
+        <div class="tl-title">四合五量优选因子拆解与行情节点对应</div>
+        <div class="tl-desc">讲解四合五量优选＝四维合一（资金强度、资金持续性等）＋动量小于 20%，做低位反转、弱转强；逐一对应 7 月中旬、9 月、3 月底 4 月初的上涨节点，说明它属于低吸类，专吃市场快速下跌后的起涨段与底部震荡孕育的机会。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:10:24</div>
+        <div class="tl-title">双头斩道因子拆解：财报季与双高牛散</div>
+        <div class="tl-desc">说明双头斩道捕捉主力资金＋双高牛散（盈利占比大于 60%、年化收益大于 30%），发力点在财报季（牛散建仓、新进、增持、连续增持被网站第一时间捕获），对应 3、4 月年报一季报档口与 7、8 月半年报后的两波快速上行。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:11:32</div>
+        <div class="tl-title">强板裂风、尾盘监控的回撤归因与现场作答</div>
+        <div class="tl-desc">分析强板裂风（主力资金抓涨停）在 10 月中下旬泥沙俱下、情绪转冷、涨停家数减少、溢价消失后出现停滞回撤；尾盘监控 2:40 买入虽规避 3 小时 40 分钟，但次日跳空低开大阴线无溢价。现场提问"强板裂风情绪好时用还是不好时用"，请学员回复 1 或 2。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:15:16</div>
+        <div class="tl-title">长期主义的真相与轮动/组合两条路径</div>
+        <div class="tl-desc">指出"一条线吃一年"不存在，现实长期主义要扛过小坑、震荡、风雨；提出应对复杂市场的章法：<strong>策略轮动＋策略组合</strong>（组合留待后续课程），本课先讲轮动。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:16:37</div>
+        <div class="tl-title">策略轮动的三大目的</div>
+        <div class="tl-desc">规避单边风险（成长属性做进攻、防御属性做防御/红利/基本面）、捕捉动态机会（策略武器库丰富，换适配当前风格的策略）、提升资金效率；请想实现的学员回复 333。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:17:34</div>
+        <div class="tl-title">策略如孩子：各策略 DNA 与适用场景总结</div>
+        <div class="tl-desc">用"孩子脾气秉性"比喻各策略走势结构与节奏：强板裂风抓涨停、双头斩道双路资金弹性、四合五量优选低吸低位布局、资金先锋抓资金空转多波段；给出使用场景（涨停多→强板裂风；求稳/财报期→双头斩道；持续下跌或关键节点→低吸类）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:18:42</div>
+        <div class="tl-title">春耕夏种秋收冬藏与幻方案例</div>
+        <div class="tl-desc">以农时类比策略适配，强调逆势而为一无所获、强扭的瓜不甜；举宁波幻方 2024 年 10 月后退出中性策略为例，说明行情变了策略必须变；再举优秀基金经理靠行业轮动（一季度 AI 数据、二季度白酒啤酒）拿第一，指出轮动需要一个"抓手/锚/信号源"。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:20:03</div>
+        <div class="tl-title">反面教训与实时切换的价值</div>
+        <div class="tl-desc">讲强板裂风"一直看不敢进、等不及进去就飞蛾扑火"的亏钱路径；对比筹算金融在 9 月 16 日至 12 月从 740 回落到 610、而同期另一段从 300 多到 400 多的节奏差，说明实时调换策略可规避单策略风险；请想学实时切换的学员回复 666。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:22:09</div>
+        <div class="tl-title">轮动前提一：低相关高互补的配对</div>
+        <div class="tl-desc">讲解选策略要熟知风格，找低相关高互补（关联度不大且互补，一攻一防），用两口子过日子打比方；拆解筹算金融因子（PE 小于 1、市净率 0.6 甚至破净、市净率区间 0.6～5.4、成交额大于 1 亿、毛利率 1.2～67%、策略精选保持），确认其防御属性；演示强板裂风与筹算金融交替执行、各取发光段的曲线效果。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:24:19</div>
+        <div class="tl-title">轮动前提二：多维度感知市场</div>
+        <div class="tl-desc">提出感知市场的维度：大小盘风格、收盘价位置、估值分位（安全边际、错杀与估值修复）、涨停家数（情绪温度，要从定性到定量，基于三四十年历史数据给答案）、市场宽度（站上均线即赚钱效应好，称最新研究成果）；强调这不是全部维度，一节课学不完，请想学好的学员回复 7。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:25:57</div>
+        <div class="tl-title">开胃菜预告：用涨停家数做攻防切换</div>
+        <div class="tl-desc">预告下节课用最简单的"一攻一防"（强板裂风＋筹算金融）落地：通过市场涨停家数、多日日均涨停家数判断温度由热转冷或由冷转热，把握临界点下的切换；直接给出答案——强板裂风在 10 月底、12 月 3 号前后泥沙俱下时就该切换，之后执行筹算金融，靠定量数据而非感觉做精准切换；请认为轮动有价值的学员回复 8。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 七 · 边界声明 ===== -->
+<section class="content" id="boundary">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box">
+      <div class="kb-title">⚠ 阅读前请知悉</div>
+      <p>
+        本页是对<strong>公开课程内容的整理与讲解</strong>，用于内部研究与教学，<strong>不构成投资建议、收益承诺或任何操作指令</strong>。<br>
+        本页属于<strong>财源滚滚课程序列第 9 门《实战沙龙》</strong>（系列 8 节），其前 8 门为前置递进课程；<br>
+        页面中出现的策略名、点位、指标阈值、涨跌描述均<strong>照录课程原始内容</strong>，用来说明"因子如何决定策略脾气"这一逻辑；<br>
+        <strong>讲师姓名、所属机构与学员身份不公开</strong>；案例中的收益数字为讲师课堂转述，<strong>不代表乾元资本业绩</strong>；<br>
+        文中提到的"下一节课"内容尚未入库，本页<strong>不代表</strong>后续课次的结论与口径。
+      </p>
+    </div>
+
+    <div class="lesson-nav three">
+      <a href="quant-course-salon-02.html">
+        <div class="lnk">下一节</div>
+        <div class="lnt">第 2 节 · 策略轮动实战：涨停家数风格切换 →</div>
+      </a>
+      <a href="quant-courses.html">
+        <div class="lnk">返回</div>
+        <div class="lnt">课程中心 · 人工智能量化因子类 →</div>
+      </a>
+      <a href="quant-courses.html#salon">
+        <div class="lnk">课程集</div>
+        <div class="lnt">《实战沙龙》8 节课次清单 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 兄弟页 ===== -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-trading.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">交易事业部</div></a>
+      <a href="quant-rd.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">研发事业部</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">《实战沙龙》第 1 节 · 策略轮动与底层逻辑解析</strong></p>
+    <p><a href="quant-courses.html">← 课程中心</a> · <a href="quant.html">乾元量化总览</a> · <a href="quant-rd.html">研发事业部</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《实战沙龙》第 2 节 · 策略轮动实战：涨停家数风格切换</title>
+  <meta name="description" content="乾元量化课程中心 · 人工智能量化因子类 ·《实战沙龙》第 2 节详解：策略是固定风格的产物；52 日平均涨停家数 ≥71 家且连续 10 日的轮动阈值标准；两次切换的收益与回撤验证。">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>战</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#cats">人工智能量化因子类</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#salon">《实战沙龙》</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">第 2 节</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html" class="brand">
+      <div class="brand-mark">战</div>
+      <span>实战沙龙 · 第 2 节</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">本课定位</a></li>
+      <li><a href="#standard">轮动标准</a></li>
+      <li><a href="#verify">实战验证</a></li>
+      <li><a href="#replay">课堂实录</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">人工智能量化因子类 · 《实战沙龙》· 第 2 节</div>
+    <h1>
+      <span class="hl">策略轮动实战：涨停家数风格切换</span>
+      <span class="sm">量化核心之「策略为王」 · 第 2 讲</span>
+    </h1>
+    <p class="hero-sub">
+      上一节讲清了<strong>为什么轮动</strong>，这一节给出<strong>怎么切</strong>：<br>
+      把"市场短线情绪"变成一个可测量的数字——<strong>过去 52 个交易日涨停家数的日平均，与 71 家比较，并连续 10 个交易日确认</strong>，<br>
+      高于阈值就切进攻型策略、低于阈值就切防守型策略，<strong>永远在两者之间循环</strong>。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">授课时间</div><div class="iv">2026-12-10 11:10</div></div>
+      <div class="info-cell"><div class="ik">课程时长</div><div class="iv">26 分钟</div></div>
+      <div class="info-cell"><div class="ik">课程领域</div><div class="iv">量化投资 / 策略轮动实战</div></div>
+      <div class="info-cell"><div class="ik">课程集位置</div><div class="iv">系列 8 节 · 第 2 节</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 一 · 本课定位 ===== -->
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">本 课 定 位</div>
+    <h2 class="section-title">从"为什么轮动"到"按什么标准切"</h2>
+    <p class="sec-lead">
+      本课围绕"量化核心之<strong>策略为王</strong>"展开：阐明<strong>量化策略是固定风格的选股与交易机制</strong>，<br>
+      同一行情下策略表现分化，根源在于<strong>风格与行情是否适配</strong>；<br>
+      核心方法是<strong>拆解策略因子识别风格</strong>，再以"<strong>52 日平均涨停家数 ≥ 71 家且连续 10 日</strong>"为阈值，<br>
+      在<strong>抢板裂风</strong>与<strong>筹算擒龙</strong>之间轮动，实现<strong>收益提升与回撤降低</strong>。
+    </p>
+
+    <div class="sys-flow">
+      <div class="sys-cell">
+        <div class="sys-lv">论点一 · 分化根源</div>
+        <div class="sys-name">策略 = 固定风格的机制</div>
+        <div class="sys-desc">按固定好的因子选股、按固定好的模型买卖分仓，<strong>每个策略都自带一种风格</strong>。行情不变则表现稳定，行情一变就分化。</div>
+        <div class="sys-ex">对应下文：策略分化的根源</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">论点二 · 案例</div>
+        <div class="sys-name">双头震荡策略的风格识别</div>
+        <div class="sys-desc">以累计收益近 800%、年化 100% 以上的好策略为例，拆出它的核心因子（<strong>双路资金 + 搓揉线</strong>），解释它<strong>为什么空仓</strong>。</div>
+        <div class="sys-ex">对应下文：双头震荡案例拆解</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">论点三 · 方法</div>
+        <div class="sys-name">涨停家数轮动标准</div>
+        <div class="sys-desc">把市场情绪量化为一个阈值：<strong>52 日平均涨停家数 × 71 家 × 连续 10 日</strong>，构成可执行、可回测、反复验证的切换标准。</div>
+        <div class="sys-ex">对应下文：核心方法与两次实战验证</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">本课在 8 节体系中的位置</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>课次</th>
+            <th>本节主题</th>
+            <th>要点</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-no">第 1 节</td>
+            <td class="lt-title"><a href="quant-course-salon-01.html">策略轮动与底层逻辑解析</a></td>
+            <td>策略上涨的本质是因子；四个策略因子拆解；轮动两大前提</td>
+            <td><span class="lt-state live">已入库</span></td>
+          </tr>
+          <tr class="is-live">
+            <td class="lt-no">第 2 节</td>
+            <td class="lt-title">策略轮动实战：涨停家数风格切换</td>
+            <td>策略是固定风格的产物；52 日平均涨停家数 ≥71 家且连续 10 日的轮动阈值；两次切换的收益与回撤验证</td>
+            <td><span class="lt-state live">本页</span></td>
+          </tr>
+          <tr><td class="lt-no">第 3 节</td><td class="lt-title">千里马也需遇伯乐</td><td>识别策略的风格、脾气与适用范围</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 4 节</td><td class="lt-title">策略如何见招拆招</td><td>应对行情换挡期，策略与行情节奏对齐</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 5 节</td><td class="lt-title">时势造英雄</td><td>策略顺行情而为</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 6 节</td><td class="lt-title">随时而物，策尽其用</td><td>因时制宜地选用策略</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 7 节</td><td class="lt-title">择策如择兵——投资中的攻守道</td><td>低相关高互补的攻守配对</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 8 节</td><td class="lt-title">两大绝招解锁投资密码</td><td>策略轮动与策略组合的完整落地</td><td><span class="lt-state plan">待入库</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 本课最重要的交付：一个可复用的参数</div>
+      <p>
+        本课要记住的不是观点，而是<strong>一个能直接拿去用的切换标准</strong>（老师现场要求学员截图记录参数）：<br>
+        <strong>连续 10 个交易日满足"过去 52 个交易日涨停家数的日平均 ≥ 71 家"→ 切换到抢板裂风；<br>
+        连续 10 个交易日满足"日平均 ≤ 71 家"→ 切换到筹算擒龙。永远在这两个策略之间循环。</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二 · 策略分化的根源 ===== -->
+<section class="content" id="root" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">知 识 精 讲 · 上 半 场</div>
+    <h2 class="section-title">策略分化的根源：策略是"固定风格"的产物</h2>
+    <p class="sec-lead">
+      量化策略本身是一种<strong>固定风格的选股、买卖、分仓的交易机制</strong>——按固定好的策略因子选股，按固定好的交易模型买卖和分仓，<br>
+      因此<strong>每个策略都自带一种风格</strong>。策略榜单提供涨停型、稳健机构型、龙头资金型、激进型、稳健型等多种风格，<br>
+      目的就是让投资者<strong>在不同行情下选对风格</strong>：规避短期下跌、吃到上涨。
+    </p>
+
+    <div class="quote-box">
+      <b>"一买就跌、一卖就涨"的真相：</b>不是策略跟人对着干，而是投资者<strong>在策略里追涨杀跌、不做深度了解</strong>。<br>
+      任何策略拉长周期看都是震荡向上的好策略，但短期会因<strong>风格与行情不匹配</strong>而回撤。<br>
+      <span class="qs">策略可以换，但不能频繁换、不能凭感觉换——要有标准地动。</span>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">机构也在轮动：环境变了，原策略就不适配</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      2024 年行情由熊转牛后，头部量化公司把<strong>中性策略、量化对冲策略停下来</strong>，专注<strong>量化多头策略</strong>——市场环境变了，原策略不再适配。<br>
+      做策略不能一成不变，但"动"<strong>不是固定周期</strong>（不像春夏秋冬），而是随大资金性质变化。
+    </p>
+
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>时间段</th>
+            <th>市场主线（原课梳理）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">2025 年 1—3 月</td><td>半导体</td></tr>
+          <tr><td class="lt-title">2025 年 4—6 月</td><td>有色金属与银行</td></tr>
+          <tr><td class="lt-title">2025 年 7—9 月</td><td>固态电池与 CPU</td></tr>
+          <tr><td class="lt-title">2025 年年末</td><td>商业航天（航天动力、中国卫星等翻数倍）</td></tr>
+          <tr><td class="lt-title">2026 年初</td><td>周期股大涨而指数调整</td></tr>
+          <tr><td class="lt-title">2026 年年中</td><td>CPO 随外围缓和反弹</td></tr>
+          <tr><td class="lt-title">此后</td><td>科技反弹与银行走强</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 从"盯盘"到"会盯盘"再到"盯好盘"</div>
+      <p>
+        <strong>盯盘</strong>是看指数涨跌；<strong>会盯盘</strong>是知道要看什么；<strong>盯好盘</strong>是<strong>看涨跌背后的核心数据</strong>是否变化——<br>
+        市场情绪、估值分位、市场宽度等参数。切换的依据来自这些数据，而不是感觉。本节先教第一个：<strong>涨停家数</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三 · 案例拆解 ===== -->
+<section class="content" id="case-study">
+  <div class="container">
+    <div class="section-tag">案 例 拆 解</div>
+    <h2 class="section-title">双头震荡策略：为什么它现在空仓</h2>
+
+    <div class="info-grid" style="margin-top: 6px;">
+      <div class="info-cell"><div class="ik">累计收益</div><div class="iv">近 800%</div></div>
+      <div class="info-cell"><div class="ik">年化收益</div><div class="iv">100% 以上</div></div>
+      <div class="info-cell"><div class="ik">最大回撤</div><div class="iv">21.66%</div></div>
+      <div class="info-cell"><div class="ik">胜率 / 盈亏比</div><div class="iv">约 52% / 2.2</div></div>
+    </div>
+
+    <p class="sec-lead" style="margin-top: 18px;">
+      <strong>中长期看优势随周期拉长愈发明显，是典型的好策略。</strong>但它从 10 月至今一直横盘（空仓），而同期大盘一路下跌——<br>
+      横盘本身不亏钱看似不错，<strong>关键是要弄清它为什么空仓、为什么横盘</strong>；若行情涨起来它仍横盘，就说明出了别的问题。<br>
+      历史上它也曾出现<strong>长达数月（约 8 月至次年 2 月）的横盘下跌</strong>，最大回撤 20% 多——<strong>好策略也有波折</strong>。
+    </p>
+
+    <div class="dna-grid">
+      <div class="dna-card other">
+        <div class="dna-top">
+          <div class="dna-name">因子构成</div>
+          <span class="dna-role other">双路资金 + 搓揉线</span>
+        </div>
+        <div class="dna-line"><b>资金面：</b>跟踪"双路资金"——<strong>主力资金 ＋ 机构资金</strong>合力，属于<strong>稳健型风格</strong>，因此曲线稳健、回撤较小（近一年最大回撤约 14%，长期约 25%）。</div>
+        <div class="dna-line"><b>形态面：</b>选股要求主力与机构<strong>双路资金合力做多</strong>，并且出现<strong>搓揉线</strong>的 K 线形态。</div>
+        <div class="dna-fit"><b>推论：</b>它的强弱不取决于大盘强弱，而取决于<strong>主力与机构愿不愿意试盘</strong>。</div>
+      </div>
+
+      <div class="dna-card low">
+        <div class="dna-top">
+          <div class="dna-name">搓揉线的机理</div>
+          <span class="dna-role low">试盘 → 洗盘</span>
+        </div>
+        <div class="dna-line"><b>第一根（试盘）：</b>带<strong>长上影线</strong>的 K 线，<strong>冲高回落</strong>。</div>
+        <div class="dna-line"><b>第二根（洗盘）：</b>带<strong>长下影线</strong>的 K 线，<strong>探底回升</strong>。两根 K 线合并近似<strong>十字星</strong>。</div>
+        <div class="dna-line"><b>时点规律：</b>主力试盘通常发生在<strong>大盘跌下来、将要向上反攻的转折时刻</strong>，<strong>不会在大盘涨高后试盘</strong>。</div>
+        <div class="dna-fit"><b>这就是它"认行情"的方式</b>：等转折，不追强势。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">曲线与指数同维度对比：三次验证同一个规律</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      把策略曲线与指数放在同一时间维度对比，会发现：<br>
+      <strong>指数跌下来往上反转的阶段，正是该策略表现最优秀的阶段</strong>（老师原话："屡试不爽：转折它强、转折它强、转折它强"）；<br>
+      而指数<strong>连续阳线上攻时</strong>（如跨年 17 连阳），主力不大试盘，该策略反而<strong>均线走得慢、机会少</strong>。
+    </p>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 结论</div>
+      <p>
+        评判策略<strong>不能看指数强不强</strong>，而要<strong>拆解其核心因子与风格</strong>——<br>
+        这一条与第 1 节"策略持续上涨的本质是因子"完全接得上：<strong>因子决定策略的脾气，行情决定因子有没有用武之地。</strong>
+      </p>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">当下为什么空仓：政策外力打断了自发的节奏</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      近期底部反转是<strong>政策外力驱动</strong>（国常会增量政策、房贷与增量政策、定位股市、浓墨重彩强调政策利好；10 月 27 日的上涨即为政策因素），<br>
+      <strong>主力直接两天补涨</strong>，很少有股票走出搓揉线，所以策略抓不到标的。<br>
+      待<strong>政策淡化、市场回归正常炒作节奏</strong>，主力与机构仍会回到"试盘—洗盘"的节奏，策略后边仍会选到股票。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 四 · 轮动三步法与互补性 ===== -->
+<section class="content" id="framework" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">轮 动 操 作 框 架</div>
+    <h2 class="section-title">三步法：熟知策略 → 熟知市场 → 按标准匹配</h2>
+
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">🔍</div>
+        <h4>第一步 · 熟知策略</h4>
+        <p>对每个策略的<strong>核心因子、风格脾性、适配行情类型</strong>滚瓜烂熟。这是第 1 节和本节前半段做的事。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">📉</div>
+        <h4>第二步 · 熟知市场</h4>
+        <p>判断当下是<strong>反转行情</strong>、<strong>情绪高</strong>还是<strong>情绪低</strong>——这就是第 1 节说的"充分感知市场"，本节开始做量化。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">🔄</div>
+        <h4>第三步 · 按标准匹配</h4>
+        <p>用<strong>可测量的划分标准</strong>把策略与市场匹配起来，而不是凭感觉换。本节给出的标准就是<strong>涨停家数阈值</strong>。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">互补性原理：两个策略必须低相关、风格截然不同</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      用于轮动的两个策略必须是<strong>低相关性、风格截然不同</strong>的。<strong>同质策略之间轮动没有意义</strong>——两个都做波动，换来换去还是同一种风险。
+    </p>
+
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>对比项</th>
+            <th>抢板裂风</th>
+            <th>筹算擒龙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">资金来源</td><td>主力资金</td><td>机构资金 / 精选研报值</td></tr>
+          <tr><td class="lt-title">选股逻辑</td><td>做涨停</td><td>低估值稳健，PE 小于 1、机构关注</td></tr>
+          <tr><td class="lt-title">持股周期</td><td>短</td><td>长</td></tr>
+          <tr><td class="lt-title">赚的是什么</td><td>做波动</td><td>做价值</td></tr>
+          <tr><td class="lt-title">风格定性</td><td>进攻型</td><td>防守型</td></tr>
+          <tr><td class="lt-title">曲线关系</td><td colspan="2">同维度对比经常出现"它跌它涨、它涨它跌"，天然互补</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote-box" style="margin-top: 22px;">
+      <b>捕鱼类比（第 1 节回顾）：</b>鱼多的时候用网，鱼少的时候用竿，大鱼用叉，冬天用笼——<br>
+      <strong>不同的方法对应不同的市场环境</strong>。上节课讲的是"两类策略取长补短可组合出更平滑、不断新高的曲线"，本节讲的是"什么时候用哪一个"。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 五 · 核心方法：涨停家数轮动标准 ===== -->
+<section class="content" id="standard">
+  <div class="container">
+    <div class="section-tag">核 心 方 法</div>
+    <h2 class="section-title">涨停家数轮动标准（本课重点）</h2>
+
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>判定条件</th>
+            <th>市场含义</th>
+            <th>切换动作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-title">连续 10 个交易日，过去 52 个交易日涨停股票数量的<strong>日平均 ≥ 71 家</strong></td>
+            <td>市场短线情绪偏热、赚钱效应较强</td>
+            <td class="lt-title">切换到 <strong>抢板裂风</strong></td>
+          </tr>
+          <tr>
+            <td class="lt-title">连续 10 个交易日，过去 52 个交易日涨停股票数量的<strong>日平均 ≤ 71 家</strong></td>
+            <td>短线情绪降温、投机氛围减弱</td>
+            <td class="lt-title">切换到 <strong>筹算擒龙</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sec-lead" style="margin-top: 18px;">
+      <strong>永远在这两个策略之间循环。</strong>这套标准的可执行方式很具体：<br>
+      <strong>① 提取过去 52 个交易日每日的涨停家数并求平均；② 再连续统计 10 个交易日，与 71 家比较；③ 连续 10 天触发，才做切换。</strong>
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">参数设计四原则</h3>
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">📐</div>
+        <h4>科学支撑</h4>
+        <p>必须有<strong>坚实的科学数据和公认的原理</strong>支撑，不能拍脑袋。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">🧮</div>
+        <h4>可测量与可操作</h4>
+        <p>能算出来、能照着做：<strong>提取过去 52 个交易日每日涨停家数求平均，再连续统计 10 个交易日与 71 家比较</strong>。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">⚖️</div>
+        <h4>风险匹配</h4>
+        <p>数值<strong>严格程度要与所控风险水平匹配</strong>——阈值越松，误判代价越大。</p>
+      </div>
+    </div>
+    <p class="sec-lead" style="margin-top: 14px;">此外还要兼顾<strong>共识性</strong>：在科学证据、技术可行性、市场因素之间取得平衡。</p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">参数由来一：为什么用 52 日平均</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      <strong>单日涨停家数波动极大，无法直接产生价值</strong>。原课举的数据：
+    </p>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr><th>日期</th><th>单日涨停家数</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">2026 年 10 月 3 日</td><td>52 家</td><td rowspan="2">单日数据忽高忽低</td></tr>
+          <tr><td class="lt-title">2026 年 10 月 4 日</td><td>119 家</td></tr>
+          <tr><td class="lt-title">2026 年 10 月 5 日</td><td>85 家</td><td>三日区间 52 → 119 → 85</td></tr>
+          <tr><td class="lt-title">2026 年 11 月 20 日</td><td>30 家</td><td rowspan="2">另一组同样剧烈波动</td></tr>
+          <tr><td class="lt-title">2026 年 11 月 23 日</td><td>150 家</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-lead" style="margin-top: 16px;">
+      取 <strong>52 日平均</strong>后，数据变得<strong>平滑并呈现趋势</strong>：原课示例为 <strong>60、61、61、60、60、61、60</strong>，
+      先从 60 家左右<strong>降到 50 多家</strong>，又<strong>升到 70 多家</strong>——<strong>近似线性变化，才能持续做交易</strong>。<br>
+      52 个交易日是<strong>大数据寻优找到的、能界定趋势转折点的窗口</strong>，可过滤消息与情绪造成的短期异常波动（"倒春寒""秋老虎"）。
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">参数由来二：为什么是 71 家</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      71 家是划定<strong>情绪强弱的分水岭</strong>，<strong>不是凭感觉定的</strong>（不能拍脑袋说"90 家好、70 家差"），<br>
+      而是对<strong>过去多年历史数据做大量统计分析、计算每日涨停家数的百分位</strong>得到的<strong>统计学阈值</strong>——<br>
+      涨停家数超过该数值，即市场处于强势状态。
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">参数由来三：为什么连续 10 天</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      连续 10 天是策略中的<strong>"确认机制"</strong>，用于<strong>进一步确认情绪的持续性、避免虚假信号</strong>。<br>
+      A 股常有<strong>"一日游"行情、单日涨停突增或短暂脉冲</strong>，即便做了均值平滑仍会有波动；<br>
+      要求<strong>连续 10 天触发信号才切换</strong>，可使切换更平稳。
+    </p>
+
+    <div class="quote-box">
+      <b>"倒春寒 / 秋老虎"类比：</b>判断春天来了看<strong>河冰融化、鸭子下水</strong>（春江水暖鸭先知），后来用<strong>温度计测气温</strong>；<br>
+      但春天偶尔有几天倒春寒降到零度以下，<strong>并不影响春天已来的事实</strong>。<br>
+      同理，<strong>不能今天涨停超 70 家就用抢板裂风、明天低于 70 家就换回去</strong>——切换太频繁就无法持股、打乱操作节奏。<br>
+      该算法经<strong>成百万、成千万次回测调优</strong>，专门解决倒春寒、秋老虎问题。
+      <span class="qs">这也是"参数四原则"里风险匹配原则的现实来源。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 六 · 实战验证 ===== -->
+<section class="content" id="verify" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">实 战 验 证</div>
+    <h2 class="section-title">两次切换的收益对比</h2>
+    <p class="sec-lead">标准好不好，不看一次做对，要看<strong>按标准反复切换是否长期有效</strong>。以下是原课给出的两段完整数据。</p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 20px 0 10px;">第一次切换 · 升温 → 抢板裂风</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr><th>环节</th><th>数据</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">区间</td><td>2025 年 12 月 25 日 — 2026 年 1 月 9 日</td></tr>
+          <tr><td class="lt-title">52 日平均涨停家数</td><td>71、72、72、73、72、73、74、75、75、75、76（连续 10 个交易日全部超过 71 家 → 情绪升温）</td></tr>
+          <tr><td class="lt-title">切换动作</td><td>2026 年 1 月 9 日<strong>收盘后</strong>切换至抢板裂风</td></tr>
+          <tr><td class="lt-title">收益变化</td><td>2026 年 1 月 12 日左右约 <strong>234</strong> → 10 月 23 日左右约 <strong>692</strong>，八九个月涨约 <strong>1.5 倍</strong></td></tr>
+          <tr><td class="lt-title">对应行情</td><td>2026 年 1—10 月市场氛围较好（阶段下跌后反弹新高，未出现明显情绪回落）→ <strong>切换做对</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 10px;">第二次切换 · 降温 → 筹算擒龙</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr><th>环节</th><th>数据</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">区间</td><td>2026 年 10 月 9 日 — 10 月 22 日</td></tr>
+          <tr><td class="lt-title">52 日平均涨停家数</td><td>77、76、69、68、67、66、65、64 并继续下降；10 月 8 日还是 <strong>71.04</strong>，此后<strong>连续 10 个交易日低于 71</strong> → 市场明显降温、冷清低迷</td></tr>
+          <tr><td class="lt-title">切换动作</td><td>继续用抢板裂风要小心抓不到机会，<strong>切换至筹算擒龙</strong></td></tr>
+          <tr><td class="lt-title">收益对比（10 月 23 日 — 12 月 8 日）</td><td><strong>筹算擒龙 328 → 464</strong>；同期<strong>抢板裂风 662 → 610</strong></td></tr>
+          <tr><td class="lt-title">结论</td><td>既享受了<strong>筹算擒龙的逆势上涨</strong>，又<strong>规避了抢板裂风的回撤</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 10px;">胜率层面的佐证：适配与不适配的差别</h3>
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">✅</div>
+        <h4>适配时 · 筹算擒龙</h4>
+        <p>闭环执行 <strong>5 只股票、4 只盈利</strong>，胜率 <strong>80%</strong>。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">❌</div>
+        <h4>不适配时 · 抢板裂风</h4>
+        <p>闭环执行 <strong>8 只股票、仅 2 只盈利</strong>，胜率 <strong>25%</strong>。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">📌</div>
+        <h4>拉长周期的真相</h4>
+        <p>两者胜率可能都在 50% 以上，但<strong>缩短周期后阶段差距天差地别</strong>——本质是<strong>适配与不适配</strong>的问题。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 10px;">轮动组合的整体效果</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      后台数据显示：<strong>每一次按核心数据变化切换策略</strong>（曲线上<strong>每个圆点即一次切换点</strong>），最终轮动策略：
+    </p>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr><th>策略</th><th>收益</th><th>最大回撤</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">筹算擒龙</td><td>400 多</td><td>50% 多</td></tr>
+          <tr><td class="lt-title">抢板裂风</td><td>600 多</td><td>16.7%</td></tr>
+          <tr class="is-live"><td class="lt-title">轮动策略（组合）</td><td><strong>1300 多</strong></td><td><strong>12.25%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-lead" style="margin-top: 16px;">
+      即<strong>收益率最高、回撤最小、曲线最平滑，收益翻两到三倍</strong>。老师强调：<strong>这不是靠一两次做对</strong>，<br>
+      而是靠<strong>长期按标准、按阈值反复切换，经 n 次检验依然有效，才称得上"标准"</strong>。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 七 · 课程定位与后续 ===== -->
+<section class="content" id="next">
+  <div class="container">
+    <div class="section-tag">课 程 定 位 与 后 续</div>
+    <h2 class="section-title">涨停家数只是"开胃菜"</h2>
+    <p class="sec-lead">
+      本课的涨停家数轮动只是轮动课程的<strong>"开胃菜"</strong>，后续还有<strong>估值分位、市场宽度分位、收盘价分位</strong>等轮动方法（<strong>"大餐"</strong>），<br>
+      收益提升与回撤降低会更明显。第 3 讲将带来新的轮动实战案例。
+    </p>
+
+    <div class="quote-box">
+      <b>四季类比：</b>春有成长、万物生长；夏有价值、稳定回报；秋有周期、丰收兑现；冬有防御、饱满过冬。<br>
+      但<strong>轮动不是固定时间点切换</strong>，而是<strong>提取行情背后的核心数据来驱动</strong>。<br>
+      学会轮动的价值：<strong>规避单边风险、捕捉动态机会、提升资金效率</strong>。
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">📌 本节复核记录（入库第 3 步产出）</div>
+      <p>
+        ① <strong>策略名跨节不一致（待确认）</strong>：第 1 节原课称"<strong>强板裂风</strong>""<strong>筹算金融</strong>"，本节原课称"<strong>抢板裂风</strong>""<strong>筹算擒龙</strong>"。<br>
+        本页<strong>照录本节原文</strong>，第 1 节页<strong>照录第 1 节原文</strong>，<strong>未强行统一</strong>——是否为同一策略改名，需以后续课次或原始讲义确认。<br>
+        ② <strong>阈值边界值表述</strong>：原课标准中 71 家在两侧均出现（≥ 71 家切抢板裂风、≤ 71 家切筹算擒龙），实战示例以 <strong>71.04</strong> 为分界；<br>
+        恰好等于 71 家时的严格归属，原课未单独说明，<strong>此处按原文照录并标注</strong>。<br>
+        ③ 其余数字（累计收益近 800%、年化 100% 以上、最大回撤 21.66%、胜率约 52%、盈亏比 2.2、52 日均值序列、收益与回撤数据）已与原课逐条核对一致。<br>
+        ④ <strong>平台归属</strong>：本课程集对应财源滚滚课程序列<strong>第 9 门《实战沙龙》</strong>（系列 8 节），其前 8 门为前置递进课程；<br>
+        平台目录中第 7 门为<strong>《深度进阶-名研堂》(7节)</strong>，属<strong>另一套课程</strong>，与本系列不冲突，两处均照录未合并。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 八 · 课堂实录 ===== -->
+<section class="content" id="replay" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">课 堂 实 录</div>
+    <h2 class="section-title">26 分钟逐段拆解</h2>
+    <p class="sec-lead" style="margin-bottom: 8px;">按原始时间轴还原这一节的推进顺序。</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">00:00:14</div>
+        <div class="tl-title">开场与课程定位</div>
+        <div class="tl-desc">老师自我介绍并点明本课为"量化核心之策略为王"第二课，承接上节课的策略轮动与策略组合概念，承诺给出"学会即可上手挑策略"的实战案例，并介绍学习激励（年度市场轮动窗口周期图谱、进阶蜕变策略全套使用秘籍、完成全部 8 节课的终极奖励）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:00:26</div>
+        <div class="tl-title">现象导入：同一行情下策略表现分化</div>
+        <div class="tl-desc">提出核心疑问：同样涨跌行情下，拉长周期各策略都跑赢指数，但缩短周期后有的策略不断新高、有的出现回撤；投资者总想选到上涨的、规避回撤的。由此引出"策略是固定风格机制"的解释框架。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:02:19</div>
+        <div class="tl-title">痛点共鸣：一买就跌、一卖就涨</div>
+        <div class="tl-desc">转述用户反馈"一做策略就回调、一不做就反弹"，类比选股时"一买就跌、一卖就涨"，指出问题不在策略而在追涨杀跌、缺乏深度了解；强调策略可换但不可频繁换、不可凭感觉换，要有标准。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:03:41</div>
+        <div class="tl-title">机构轮动案例与市场切换节奏</div>
+        <div class="tl-desc">以 2024 年熊转牛后头部量化公司停掉中性/对冲策略、转向量化多头为例，说明机构也随环境轮动；梳理 2025 年至今的快速切换（1—3 月半导体、4—6 月有色金属与银行、7—9 月固态电池与 CPU、年末商业航天、年初周期股大涨而指数调整、年中 CPO 随外围缓和反弹、随后科技反弹与银行走强）；强调切换不是固定周期，而是随大资金流向，需盯住指数背后的核心数据。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:05:51</div>
+        <div class="tl-title">从盯盘到盯好盘</div>
+        <div class="tl-desc">提出"盯盘—会盯盘—盯好盘"的进阶：盯好盘不是看指数涨跌，而是看涨跌背后核心数据（市场情绪、估值分位、市场宽度等参数）是否变化，预告后续课程将逐一教授。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:06:53</div>
+        <div class="tl-title">案例引入：双头震荡策略的参数与曲线</div>
+        <div class="tl-desc">展示双头震荡策略：累计收益近 800%、年化 100% 以上、最大回撤 21.66%、胜率约 52%、盈亏比 2.2；长周期优势明显，但 10 月至今横盘（空仓），历史上曾数月横盘下跌、最大回撤 20% 多。提出关键问题：它为什么空仓、为什么横盘？</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:08:08</div>
+        <div class="tl-title">因子拆解与搓揉线机理</div>
+        <div class="tl-desc">拆解该策略因子：主力资金+机构资金双路合力、稳健风格，选股要求出现搓揉线——前一根长上影线（试盘、冲高回落）、后一根长下影线（洗盘、探底回升），合并近似十字星；主力只在大盘跌下来将反攻的转折时试盘，不会在涨高后试盘。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:09:20</div>
+        <div class="tl-title">曲线与指数同维度对比</div>
+        <div class="tl-desc">将策略曲线与指数同维度对比：指数跌下来往上反转的阶段，正是该策略表现最优秀的阶段（多次验证）；而指数连续阳线上攻（如跨年 17 连阳）时主力不试盘，策略均线走得慢、机会少。得出结论：评判策略要看核心因子与风格，而非指数强弱。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:10:15</div>
+        <div class="tl-title">当下空仓原因：政策外力打断自发节奏</div>
+        <div class="tl-desc">解释近期底部反转由政策外力（国常会增量政策、房贷与增量政策、定位股市、浓墨重彩强调政策利好）驱动，10 月 27 日上涨即为政策因素，主力直接两天补涨，少有股票走出搓揉线；待政策淡化、市场回归正常炒作节奏，主力与机构仍会回到试盘—洗盘节奏。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:11:19</div>
+        <div class="tl-title">上节课回顾：低相关高互补策略组合</div>
+        <div class="tl-desc">回顾上节课的抢板裂风（主力做涨停）与筹算擒龙（稳健）属低相关性高互补策略，取长补短可组合出更平滑、不断新高的曲线；以捕鱼类比：鱼多用网、鱼少用竿、大鱼用叉、冬天用笼，不同方法对应不同市场环境。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:12:05</div>
+        <div class="tl-title">轮动三步法与涨停家数标准登场</div>
+        <div class="tl-desc">给出轮动框架：熟知策略（核心因子、风格脾性、适配行情）→熟知市场（反转/情绪高/情绪低）→按标准匹配。随后直接给出本课第一个轮动方法——按市场涨停数量变化选择策略，并请学员截图记录参数。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:12:40</div>
+        <div class="tl-title">标准原文与设计原则</div>
+        <div class="tl-desc">完整给出标准：连续 10 个交易日满足过去 52 个交易日涨停股票数量日平均 ≥71 家→切换抢板裂风；连续 10 个交易日 ≤71 家→切换筹算擒龙。讲解参数设计四原则：科学数据与公认原理支撑、可测量性与可操作性、风险评估匹配、共识性。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:15:43</div>
+        <div class="tl-title">参数由来之一：为什么用 52 日平均</div>
+        <div class="tl-desc">用 2026 年 10 月 3 日 52 家、10 月 4 日 119 家、10 月 5 日 85 家，11 月 20 日 30 家、11 月 23 日 150 家等数据说明单日波动过大无法产生价值；取 52 日平均后数据平滑成趋势（60、61、61、60、60、61、60，先降后升），近似线性才可持续交易；52 日为大数据的寻优结果，能界定趋势转折点并过滤短期噪音（倒春寒、秋老虎）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:16:49</div>
+        <div class="tl-title">参数由来之二：为什么是 71 家</div>
+        <div class="tl-desc">71 家是情绪强弱分水岭，来自对过去多年历史数据的大量统计分析、计算每日涨停家数百分位得到的统计学阈值，而非凭感觉设定（不能拍脑袋说 90 家好、70 家差）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:17:18</div>
+        <div class="tl-title">参数由来之三：为什么连续 10 天</div>
+        <div class="tl-desc">连续 10 天是策略的确认机制，用于确认情绪持续性、避免虚假信号；A 股常有"一日游"、单日涨停突增或短暂脉冲，即便均值平滑后仍有波动，连续 10 天触发才切换可使切换更平稳。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:17:50</div>
+        <div class="tl-title">两策略风格对比与曲线互补验证</div>
+        <div class="tl-desc">对比抢板裂风（主力资金做涨停、持股周期短、做波动）与筹算擒龙（低估值稳健、PE 小于 1、精选研报值、机构关注、持股周期长、做价值），从因子基因上即不同；再把两条曲线放同一时间维度对比，可见"它跌它涨、它涨它跌"的截然不同走势，验证互补性；强调关键难点：如何做到在该用它的位置用它、不该用的位置不用。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:19:20</div>
+        <div class="tl-title">实战验证一：升温切换抢板裂风</div>
+        <div class="tl-desc">列出 2025 年 12 月 25 日至 2026 年 1 月 9 日的 52 日平均涨停家数 71、72、72、73、72、73、74、75、75、75、76，连续 10 日超 71 家，2026 年 1 月 9 日收盘后切换抢板裂风；1 月 12 日左右收益约 234，10 月 23 日左右约 692，八九个月涨约 1.5 倍，对应 2026 年 1—10 月市场氛围较好。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:20:55</div>
+        <div class="tl-title">实战验证二：降温切换筹算擒龙</div>
+        <div class="tl-desc">列出 2026 年 10 月 9 日至 10 月 22 日的 52 日平均涨停家数 77、76、69、68、67、66、65、64 持续下降，10 月 8 日尚为 71.04，此后连续 10 日低于 71，市场明显降温；10 月 23 日至 12 月 8 日筹算擒龙从 328 涨到 464，同期抢板裂风从 662 回落到 610，既吃到上涨又规避回撤。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:22:10</div>
+        <div class="tl-title">胜率佐证与"标准"的含义</div>
+        <div class="tl-desc">筹算擒龙适配时闭环执行 5 只、4 只盈利（胜率 80%），抢板裂风不适配时闭环执行 8 只、2 只盈利（胜率 25%）；强调一次做对是运气，三次、五次、百次都做对才叫标准，好标准要能长期践行、经 n 次检验依然有效。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:22:49</div>
+        <div class="tl-title">轮动组合的整体绩效</div>
+        <div class="tl-desc">展示后台数据：曲线上每个圆点即一次切换点，筹算擒龙 400 多、抢板裂风 600 多，轮动策略收益 1300 多；最大回撤筹算擒龙 50% 多、抢板裂风 16.7%，轮动策略仅 12.25%，收益最高、回撤最小、曲线最平滑，收益翻两到三倍；再次强调这是靠多次按标准切换而非一两次做对。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:23:44</div>
+        <div class="tl-title">标准复述与四季类比</div>
+        <div class="tl-desc">复述固定方法：过去 52 个交易日日平均涨停家数与 71 对比、连续 10 个交易日计算，高于 71 进抢板裂风、低于 71 切筹算擒龙，永远在两策略间循环；以四季轮换作类比（春成长、夏价值、秋周期、冬防御），但强调轮动不是固定时间点，而是由行情背后核心数据驱动；学会轮动可规避单边风险、捕捉动态机会、提升资金效率。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:24:31</div>
+        <div class="tl-title">课程定位与后续预告</div>
+        <div class="tl-desc">说明涨停家数轮动只是"开胃菜"，后续还有估值分位、市场宽度分位、收盘价分位等"大餐"，收益提升与回撤降低会更明显；预告第三节课"千里马也需要一搏"将带来新的轮动实战案例。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:25:00</div>
+        <div class="tl-title">调查问卷与资料领取</div>
+        <div class="tl-desc">邀请学员下播前填写调查问卷（目前操作什么策略、策略轮动波段操作的价值、策略亏损的主要原因、轮动方法是否学会、轮动是否重要等），以便后续课程针对性安排内容。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 九 · 边界声明 ===== -->
+<section class="content" id="boundary">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box">
+      <div class="kb-title">⚠ 阅读前请知悉</div>
+      <p>
+        本页是对<strong>公开课程内容的整理与讲解</strong>，用于内部研究与教学，<strong>不构成投资建议、收益承诺或任何操作指令</strong>。<br>
+        本页属于<strong>财源滚滚课程序列第 9 门《实战沙龙》</strong>（系列 8 节），其前 8 门为前置递进课程；<br>
+        页面中的策略名、阈值参数、点位与收益回撤数据均<strong>照录课程原始内容</strong>，用于说明"因子风格如何转化为可执行的轮动标准"这一逻辑；<br>
+        <strong>讲师姓名、所属机构与学员身份不公开</strong>；页面出现的收益与胜率数字为<strong>课程后台数据的课堂转述</strong>，<strong>不代表乾元资本业绩</strong>；<br>
+        本页参数标准<strong>未经本机构独立回测验证</strong>，实际使用前须自行以完整历史数据复核；<br>
+        文中提到的"第 3 讲"内容尚未入库，本页<strong>不代表</strong>后续课次的结论与口径。
+      </p>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="quant-course-salon-01.html">
+        <div class="lnk">上一节</div>
+        <div class="lnt">← 第 1 节 · 策略轮动与底层逻辑解析</div>
+      </a>
+      <a href="quant-courses.html#salon">
+        <div class="lnk">课程集</div>
+        <div class="lnt">《实战沙龙》8 节课次清单 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 兄弟页 ===== -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-trading.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">交易事业部</div></a>
+      <a href="quant-rd.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">研发事业部</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">《实战沙龙》第 2 节 · 策略轮动实战：涨停家数风格切换</strong></p>
+    <p><a href="quant-course-salon-01.html">← 第 1 节</a> · <a href="quant-courses.html">课程中心</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>

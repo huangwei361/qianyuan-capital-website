@@ -1,0 +1,634 @@
+/* ===== 乾元量化 · 课程中心（栏目页 + 单节课次页） ===== */
+/* 依赖 _sub.css 的变量与基础类，本文件只补课程专栏特有组件 */
+
+.cr-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.cr-tag.gold { color: var(--brand); background: var(--brand-dim); border: 1px solid var(--border); }
+.cr-tag.blue { color: #4FC3F7; background: rgba(79, 195, 247, 0.15); border: 1px solid rgba(79, 195, 247, 0.35); }
+.cr-tag.green { color: #00E676; background: rgba(0, 230, 118, 0.12); border: 1px solid rgba(0, 230, 118, 0.32); }
+.cr-tag.grey { color: var(--text-dim); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); }
+
+/* ===== 一 · 三级结构（课程类型 → 课程集 → 单节课次） ===== */
+.sys-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 26px;
+}
+.sys-cell {
+  padding: 22px 22px 20px;
+  background: linear-gradient(135deg, rgba(15, 45, 77, 0.55) 0%, rgba(10, 37, 64, 0.35) 100%);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  position: relative;
+  transition: 0.2s;
+}
+.sys-cell:hover { transform: translateY(-3px); border-color: var(--brand); }
+.sys-lv {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+.sys-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.sys-desc {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.sys-ex {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .sys-flow { grid-template-columns: 1fr; }
+}
+
+/* ===== 二 · 课程类型（分类）卡 ===== */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 26px;
+}
+.cat-card {
+  padding: 26px 26px 22px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(10, 37, 64, 0.4) 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.32);
+  border-radius: 14px;
+  transition: 0.2s;
+}
+.cat-card:hover { border-color: var(--brand); }
+.cat-card.empty {
+  background: rgba(10, 37, 64, 0.3);
+  border-style: dashed;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.cat-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.cat-icon {
+  font-size: 34px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.cat-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.cat-en {
+  font-size: 10.5px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.35);
+}
+.cat-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.cat-sets {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.cat-set-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+.cat-set-row:last-child { margin-bottom: 0; }
+.cat-set-row a {
+  color: var(--brand);
+  font-weight: 700;
+}
+.cat-set-row a:hover { color: var(--brand-light); }
+.cat-count {
+  font-size: 11px;
+  color: var(--text-dim);
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 10px;
+  padding: 2px 9px;
+}
+@media (max-width: 900px) {
+  .cat-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== 三 · 课程集大卡 ===== */
+.set-card {
+  padding: 30px 28px;
+  background: linear-gradient(135deg, rgba(79, 195, 247, 0.10) 0%, rgba(212, 175, 55, 0.06) 100%);
+  border: 1.5px solid rgba(79, 195, 247, 0.35);
+  border-radius: 16px;
+  transition: 0.2s;
+}
+.set-card:hover { border-color: rgba(79, 195, 247, 0.6); }
+.set-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.set-mark {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4FC3F7 0%, #81D4FA 100%);
+  color: #0A2540;
+  font-weight: 800;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: serif;
+}
+.set-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 2px;
+}
+.set-sub {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.set-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+.set-meta .m {
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+.set-meta .m .k {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.set-meta .m .v {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand);
+}
+.set-lead {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+.set-lead strong { color: var(--brand-light); }
+@media (max-width: 900px) {
+  .set-meta { grid-template-columns: 1fr 1fr; }
+  .set-title { font-size: 22px; }
+}
+
+/* ===== 四 · 课次清单表 ===== */
+.table-scroll {
+  overflow-x: auto;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+.lesson-table th {
+  background: rgba(10, 37, 64, 0.9);
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.lesson-table td {
+  padding: 13px 16px;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+  line-height: 1.7;
+}
+.lesson-table tr:last-child td { border-bottom: none; }
+.lesson-table tbody tr:hover { background: rgba(212, 175, 55, 0.05); }
+.lesson-table tr.is-live { background: rgba(212, 175, 55, 0.07); }
+.lt-no {
+  font-family: 'Consolas', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.lt-title {
+  color: var(--text);
+  font-weight: 700;
+}
+.lt-title a { color: var(--text); }
+.lt-title a:hover { color: var(--brand-light); }
+.lt-state {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 10px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.lt-state.live { color: #00E676; background: rgba(0, 230, 118, 0.13); border: 1px solid rgba(0, 230, 118, 0.3); }
+.lt-state.plan { color: var(--text-dim); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); }
+
+/* ===== 五 · 课堂实录时间轴 ===== */
+.timeline {
+  margin-top: 24px;
+  border-left: 2px solid rgba(212, 175, 55, 0.3);
+  padding-left: 22px;
+}
+.tl-item {
+  position: relative;
+  padding: 0 0 22px 4px;
+}
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: '';
+  position: absolute;
+  left: -29px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.14);
+}
+.tl-time {
+  font-family: 'Consolas', monospace;
+  font-size: 12px;
+  color: var(--brand);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.tl-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.tl-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+.tl-desc strong { color: rgba(255, 255, 255, 0.9); }
+@media (max-width: 900px) {
+  .timeline { padding-left: 16px; }
+  .tl-item::before { left: -23px; }
+}
+
+/* ===== 六 · 重点提炼框 ===== */
+.key-box {
+  margin-top: 22px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.13) 0%, rgba(212, 175, 55, 0.03) 100%);
+  border-left: 3px solid var(--brand);
+  border-radius: 8px;
+}
+.key-box .kb-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brand);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+.key-box p {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.85;
+}
+.key-box p + p { margin-top: 8px; }
+.key-box strong { color: var(--gold-light); }
+
+/* ===== 七 · 策略 DNA 卡片 ===== */
+.dna-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+.dna-card {
+  padding: 22px 22px 20px;
+  background: rgba(15, 45, 77, 0.45);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  transition: 0.2s;
+}
+.dna-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.dna-card.attack { border-left: 3px solid #FF6B6B; }
+.dna-card.defend { border-left: 3px solid #4FC3F7; }
+.dna-card.low { border-left: 3px solid #00E676; }
+.dna-card.other { border-left: 3px solid #FFD54F; }
+.dna-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.dna-name {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+}
+.dna-role {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 10px;
+}
+.dna-role.attack { color: #FF6B6B; background: rgba(255, 107, 107, 0.14); }
+.dna-role.defend { color: #4FC3F7; background: rgba(79, 195, 247, 0.14); }
+.dna-role.low { color: #00E676; background: rgba(0, 230, 118, 0.12); }
+.dna-role.other { color: #FFD54F; background: rgba(255, 213, 79, 0.14); }
+.dna-line {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+.dna-line b { color: rgba(255, 255, 255, 0.92); font-weight: 700; }
+.dna-fit {
+  margin-top: 10px;
+  padding: 9px 12px;
+  background: rgba(0, 0, 0, 0.24);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+.dna-fit b { color: var(--brand); }
+@media (max-width: 900px) {
+  .dna-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== 八 · 目的 / 维度 三栏卡 ===== */
+.purpose-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+.purpose-card {
+  padding: 22px 20px;
+  background: rgba(10, 37, 64, 0.5);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+.purpose-card .pi {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.purpose-card h4 {
+  font-size: 16px;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+.purpose-card p {
+  font-size: 12.5px;
+  color: var(--text-dim);
+  line-height: 1.75;
+}
+.dim-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+.dim-card {
+  padding: 16px 14px;
+  background: rgba(15, 45, 77, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.dim-card .dn {
+  font-size: 10.5px;
+  color: var(--brand);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.dim-card h5 {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+.dim-card p {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .purpose-grid { grid-template-columns: 1fr; }
+  .dim-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== 九 · 案例卡 ===== */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+.case-card {
+  padding: 22px 22px;
+  background: rgba(10, 37, 64, 0.5);
+  border: 1.5px solid rgba(255, 213, 79, 0.28);
+  border-radius: 12px;
+}
+.case-card .ct {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 9px;
+}
+.case-card p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.85;
+}
+.case-card .caveat {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+@media (max-width: 900px) {
+  .case-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== 十 · 入库机制 5 步 ===== */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 24px;
+}
+.process-cell {
+  padding: 18px 14px;
+  background: rgba(10, 37, 64, 0.5);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  text-align: center;
+}
+.process-cell .pnum {
+  font-family: 'Consolas', monospace;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+.process-cell .pname {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.process-cell .pdesc {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  line-height: 1.65;
+}
+@media (max-width: 900px) {
+  .process-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== 十一 · 课程信息卡（课次页头部） ===== */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+.info-cell {
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+}
+.info-cell .ik {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+.info-cell .iv {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+@media (max-width: 900px) {
+  .info-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== 十二 · 引用 / 比喻 ===== */
+.quote-box {
+  margin-top: 20px;
+  padding: 18px 22px;
+  background: rgba(79, 195, 247, 0.07);
+  border-left: 3px solid #4FC3F7;
+  border-radius: 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.9;
+}
+.quote-box b { color: #81D4FA; }
+.quote-box .qs {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ===== 十三 · 课次页 · 章节标题条 ===== */
+.sec-lead {
+  font-size: 15px;
+  color: var(--text-dim);
+  line-height: 1.9;
+  max-width: 860px;
+  margin-bottom: 6px;
+}
+.sec-lead strong { color: var(--brand-light); }
+.hl-gold { color: var(--gold-light); }
+.hl-blue { color: #81D4FA; }
+
+/* ===== 十四 · 相邻课次导航 ===== */
+.lesson-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.lesson-nav.three { grid-template-columns: repeat(3, 1fr); }
+.lesson-nav a {
+  display: block;
+  padding: 16px 18px;
+  background: rgba(15, 45, 77, 0.45);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  transition: 0.2s;
+}
+.lesson-nav a:hover { border-color: var(--brand); background: rgba(212, 175, 55, 0.08); }
+.lesson-nav .lnk {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.lesson-nav .lnt {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+.lesson-nav a:hover .lnt { color: var(--brand-light); }
+@media (max-width: 900px) {
+  .lesson-nav, .lesson-nav.three { grid-template-columns: 1fr; }
+}
+
+/* ===== 十五 · 面包屑增强 ===== */
+.breadcrumb .bc-cur { font-weight: 700; }
