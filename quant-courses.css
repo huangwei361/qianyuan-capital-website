@@ -605,6 +605,7 @@
   margin-top: 20px;
 }
 .lesson-nav.three { grid-template-columns: repeat(3, 1fr); }
+.lesson-nav.four { grid-template-columns: repeat(4, 1fr); }
 .lesson-nav a {
   display: block;
   padding: 16px 18px;
@@ -627,7 +628,7 @@
 }
 .lesson-nav a:hover .lnt { color: var(--brand-light); }
 @media (max-width: 900px) {
-  .lesson-nav, .lesson-nav.three { grid-template-columns: 1fr; }
+  .lesson-nav, .lesson-nav.three, .lesson-nav.four { grid-template-columns: 1fr; }
 }
 
 /* ===== 十五 · 面包屑增强 ===== */

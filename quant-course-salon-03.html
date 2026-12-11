@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《实战沙龙》第 3 节 · 基于收盘价分位的策略轮动与风格切换</title>
+  <meta name="description" content="乾元量化课程中心 · 人工智能量化因子类 ·《实战沙龙》第 3 节详解：收盘价分位的定义与计算；三条 9 日确认轮动规则（做小盘/做大票/做进攻）；2026 年 4 月、9 月、11 月三个实盘案例验证。">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>战</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#cats">人工智能量化因子类</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#salon">《实战沙龙》</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">第 3 节</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html" class="brand">
+      <div class="brand-mark">战</div>
+      <span>实战沙龙 · 第 3 节</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">本课定位</a></li>
+      <li><a href="#standard">轮动规则</a></li>
+      <li><a href="#cases">实盘验证</a></li>
+      <li><a href="#replay">课堂实录</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">人工智能量化因子类 · 《实战沙龙》· 第 3 节</div>
+    <h1>
+      <span class="hl">基于收盘价分位的策略轮动与风格切换</span>
+      <span class="sm">量化策略深度进阶系列 · 第 3 讲「千里马也需遇伯乐」</span>
+    </h1>
+    <p class="hero-sub">
+      前两节把"为什么要轮动"讲清楚了，这一节<strong>换更底层的信号</strong>：<br>
+      用<strong>大小盘指数收盘价分位</strong>（当前收盘价在过去 6 年区间里处于什么位置）作为客观信号，<br>
+      在<strong>量能掘金（小盘）</strong>、<strong>金坛映月（大盘）</strong>、<strong>抢板裂风（进攻）</strong>三个低相关高互补策略间轮动——<br>
+      <strong>替代凭涨跌感觉换策略</strong>，避免踏空与两头挨打。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">授课时间</div><div class="iv">2026-12-10 22:00</div></div>
+      <div class="info-cell"><div class="ik">课程时长</div><div class="iv">48 分钟</div></div>
+      <div class="info-cell"><div class="ik">课程领域</div><div class="iv">量化投资 / 策略轮动</div></div>
+      <div class="info-cell"><div class="ik">课程集位置</div><div class="iv">系列 8 节 · 第 3 节</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 一 · 本课定位 ===== -->
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">本 课 定 位</div>
+    <h2 class="section-title">从"看情绪"到"看位置"：轮动进入深水区</h2>
+    <p class="sec-lead">
+      本课是"量化策略深度进阶"系列的<strong>第三节</strong>：前两节分别是<strong>打开新世界大门</strong>与<strong>策略为王</strong>（开胃菜：看市场水温、涨停家数、赚钱效应），<br>
+      本节正式进入<strong>策略切换与轮动的深水区</strong>，用<strong>收盘价分位</strong>这一更底层、更客观的信号来决定<strong>当下该执行哪条策略</strong>。
+    </p>
+
+    <div class="sys-flow">
+      <div class="sys-cell">
+        <div class="sys-lv">议题一 · 为什么必须轮动</div>
+        <div class="sys-name">因时而动是普遍规律</div>
+        <div class="sys-desc">从<strong>美林时钟</strong>到<strong>康波周期</strong>，再到 A 股的降息放水路径——市场风格一直在换；<br>用但斌与私募大 V 的翻车做反例，说明<strong>信仰不能替代风控</strong>。</div>
+        <div class="sys-ex">对应下文：轮动必要性与反例警示</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">议题二 · 靠什么轮动</div>
+        <div class="sys-name">三步走方法论</div>
+        <div class="sys-desc"><strong>① 吃透策略逻辑</strong>（建立低相关高互补储备库）→ <strong>② 研判市场周期</strong>（看风格拐点与赚钱效应切换）→ <strong>③ 信号联动落地</strong>（执行匹配策略）。</div>
+        <div class="sys-ex">对应下文：三步走框架 + 三个策略的因子拆解</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">议题三 · 用什么信号</div>
+        <div class="sys-name">收盘价分位 + 三条规则</div>
+        <div class="sys-desc">收盘价分位回答"现在处于<strong>高位还是低位</strong>"；<br><strong>连续 9 个交易日</strong>满足条件才切换，做小盘 / 做大票 / 做进攻。</div>
+        <div class="sys-ex">对应下文：分位定义计算 + 三条规则 + 三个实盘案例</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">本课在 8 节体系中的位置</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>课次</th>
+            <th>本节主题</th>
+            <th>要点</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-no">第 1 节</td>
+            <td class="lt-title"><a href="quant-course-salon-01.html">策略轮动与底层逻辑解析</a></td>
+            <td>策略上涨的本质是因子；四个策略因子拆解；轮动两大前提</td>
+            <td><span class="lt-state live">已入库</span></td>
+          </tr>
+          <tr>
+            <td class="lt-no">第 2 节</td>
+            <td class="lt-title"><a href="quant-course-salon-02.html">策略轮动实战：涨停家数风格切换</a></td>
+            <td>52 日平均涨停家数 ≥71 家且连续 10 日的轮动阈值；两次切换验证</td>
+            <td><span class="lt-state live">已入库</span></td>
+          </tr>
+          <tr class="is-live">
+            <td class="lt-no">第 3 节</td>
+            <td class="lt-title">基于收盘价分位的策略轮动与风格切换</td>
+            <td>轮动必要性与三步走框架；收盘价分位定义与计算；三条 9 日确认规则；2026 年 4/9/11 三个实盘案例</td>
+            <td><span class="lt-state live">本页</span></td>
+          </tr>
+          <tr><td class="lt-no">第 4 节</td><td class="lt-title">策略如何见招拆招</td><td>行情换挡期，策略与行情节奏如何对齐</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 5 节</td><td class="lt-title">时势造英雄</td><td>策略顺行情而为</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 6 节</td><td class="lt-title">随时而物，策尽其用</td><td>因时制宜地选用策略</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 7 节</td><td class="lt-title">择策如择兵——投资中的攻守道</td><td>低相关高互补的攻守配对</td><td><span class="lt-state plan">待入库</span></td></tr>
+          <tr><td class="lt-no">第 8 节</td><td class="lt-title">两大绝招解锁投资密码</td><td>策略轮动与策略组合的完整落地</td><td><span class="lt-state plan">待入库</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 本课的第一条纪律</div>
+      <p>
+        老师反复强调：<strong>"有标准、有规矩才能落地"</strong>。<br>
+        换策略的依据必须是<strong>客观环境发出的信号</strong>，而不是"我感觉、我以为、我想、我觉得"。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二 · 轮动必要性与反例 ===== -->
+<section class="content" id="why" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">知 识 精 讲 · 上 半 场</div>
+    <h2 class="section-title">为什么必须轮动：因时而动是普遍规律</h2>
+
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>美林时钟四阶段</th>
+            <th>复苏</th>
+            <th>过热</th>
+            <th>滞涨</th>
+            <th>衰退</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-title">对应配置</td>
+            <td>现金</td>
+            <td>债券</td>
+            <td>股票</td>
+            <td>商品</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sec-lead" style="margin-top: 16px;">
+      <strong>康波周期五轮技术浪潮</strong>：纺织 → 钢铁铁路 → 电气重化工 → 汽车电子计算机 → 信息革命 / AI 算力存储半导体。<br>
+      轮动理念从宏观到市场风格无处不在——<strong>A 股同样"太阳底下没有新鲜事"</strong>。
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 28px 0 6px;">A 股的周期路径：降息放水 → 弱转强 → 繁荣 → 滞涨 → 衰退拐点</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      <strong>降息</strong>（衰退期放水）→ <strong>弱转强</strong>（复苏期配科技、电子、汽车、可选消费）→ <strong>繁荣期通胀过高、收紧流动性加息</strong>→ <strong>滞涨</strong>→ <strong>衰退拐点</strong>。<br>
+      A 股每一轮行情都有潜在机会，<strong>关键是把握周期位置</strong>。
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 28px 0 6px;">反例警示：把信仰当成了风控</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>案例</th>
+            <th>经过</th>
+            <th>结果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-title">但斌 · 东方港湾</td>
+            <td>早年靠重仓白酒消费（"时间的玫瑰"）成名；23、24 年重仓 AI 龙头连续拿下百亿私募冠军；<br>2026 年 5 月 14 日 4258 点科技一波流抱团，6 月中下旬 4200 点、4175 点左右抱团瓦解，<strong>未做配置切换</strong></td>
+            <td>四个月净值从 1 块跌到 <strong>6 毛 7</strong>；年内收益从一度逼近 20% 回撤至 <strong>-31.29%</strong></td>
+          </tr>
+          <tr>
+            <td class="lt-title">某私募大 V</td>
+            <td>6 月年内收益 <strong>257%</strong></td>
+            <td>4 个月后跌至 <strong>-8%</strong></td>
+          </tr>
+          <tr>
+            <td class="lt-title">公募换基金经理</td>
+            <td>从消费赛道切向科技赛道</td>
+            <td><strong>两头挨打</strong>（与散户追涨换策略同理）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 本课的结论</div>
+      <p>
+        <strong>"风口上的赢法和风停时的活法，是两套完全不同的能力。"</strong><br>
+        <strong>信仰本身没有错，错的是把信仰当成了风控。</strong><br>
+        散户拿一个策略时看到另一个策略表现好就追进去，结果<strong>坚守的没吃到红利、切过去的追了涨</strong>——与公募换基金经理是同一个错误。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三 · 三步走方法论 ===== -->
+<section class="content" id="framework">
+  <div class="container">
+    <div class="section-tag">方 法 论</div>
+    <h2 class="section-title">三步走：从吃透策略到信号联动落地</h2>
+
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">🔬</div>
+        <h4>第一步 · 吃透策略逻辑</h4>
+        <p>深度掌握各策略的<strong>风格特征、波动特征</strong>，建立<strong>低相关、高互补</strong>的策略储备库——<strong>不能同涨同跌</strong>。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">📉</div>
+        <h4>第二步 · 研判市场周期</h4>
+        <p>不看<strong>点位涨跌红绿</strong>的表象，而看<strong>市场风格拐点、趋势强弱、赚钱效应切换节点</strong>，明晰行情环境的阶段性转变。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">🔁</div>
+        <h4>第三步 · 信号联动落地</h4>
+        <p>不同行情阶段执行<strong>与拐点信号匹配的策略</strong>——如同<strong>春耕夏作秋收冬藏、冬穿厚衣夏着薄衫</strong>。</p>
+      </div>
+    </div>
+
+    <div class="quote-box" style="margin-top: 22px;">
+      <b>课堂互动原话：</b>这里的"<strong>市场节奏</strong>"绝不是红绿涨跌，而是要从<strong>源头、从起点深挖的深层信号</strong>。<br>
+      有了规矩和标准，换策略就不再靠"我感觉、我以为"，而是<strong>客观环境变了、信号发出就坚定执行</strong>。
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四 · 策略因子拆解 ===== -->
+<section class="content" id="factors" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">因 子 拆 解</div>
+    <h2 class="section-title">谁是小盘、谁是大盘：从因子看策略脾气</h2>
+    <p class="sec-lead">
+      老师用<strong>课堂小测验</strong>的方式讲这一段：<strong>遮住策略名称</strong>，只给因子，让人判断哪个是小盘、哪个是大盘。<br>
+      结论是：<strong>"从因子角度分析策略的脾气秉性"才是核心关键</strong>——看到市盈率 ≤10 和换手率由小到大，就该判断出是大盘策略，<strong>而不是被策略名称迷惑</strong>。
+    </p>
+
+    <div class="dna-grid">
+      <div class="dna-card low">
+        <div class="dna-top">
+          <div class="dna-name">量能掘金</div>
+          <span class="dna-role low">小盘 · 进取型</span>
+        </div>
+        <div class="dna-line"><b>基本面因子：</b>限定市值 <strong>0～160 亿</strong>——<strong>160 亿以下连中盘都不算</strong>，属中小市值。</div>
+        <div class="dna-line"><b>风格：</b><strong>进取型</strong>，主力资金抓涨停。</div>
+        <div class="dna-fit"><b>对应规则：</b>中证 1000 分位更低且低于沪深 300 时执行。<b>定位：</b>捕捉弹性极强的短线爆发机会。</div>
+      </div>
+
+      <div class="dna-card defend">
+        <div class="dna-top">
+          <div class="dna-name">金坛映月</div>
+          <span class="dna-role defend">大盘 · 防守型</span>
+        </div>
+        <div class="dna-line"><b>因子一：</b><strong>市盈率 ≤ 10</strong>——A 股中能满足的典型是<strong>银行、券商、港口、公用事业、保险、中石油</strong>等，说明市场给它的<strong>成长预期不足但非常稳健</strong>。</div>
+        <div class="dna-line"><b>因子二：</b>交易模型按<strong>换手率由小到大</strong>优先买入——<strong>大盘股换手率天然偏小</strong>，因此实际买到的多是大盘股。</div>
+        <div class="dna-fit"><b>对应规则：</b>沪深 300 分位更低且低于中证 1000 时执行。<b>定位：</b>防守端，受益于银行、红利、消费、蓝筹绩优股的抗风险属性。</div>
+      </div>
+
+      <div class="dna-card attack">
+        <div class="dna-top">
+          <div class="dna-name">抢板裂风</div>
+          <span class="dna-role attack">进攻 · 短平快</span>
+        </div>
+        <div class="dna-line"><b>因子：</b>借<strong>主力资金合力</strong>博弈短线情绪机会，抓涨停、短平快。</div>
+        <div class="dna-line"><b>风格：</b>进攻型，与量能掘金形成低相关高互补。</div>
+        <div class="dna-fit"><b>对应规则：</b>两个指数分位<strong>均 &gt; 66%</strong> 时执行。<b>定位：</b>市场火爆或阶段性火爆时，跟主力资金激进博弈。</div>
+      </div>
+
+      <div class="dna-card other">
+        <div class="dna-top">
+          <div class="dna-name">三者的互补关系</div>
+          <span class="dna-role other">低相关 · 高互补</span>
+        </div>
+        <div class="dna-line"><b>走势验证：</b><strong>金坛映月上行时另两条一震荡一下跌</strong>；随后<strong>量能掘金上行时另两条一跌一震</strong>；金坛映月再度上行——<strong>节奏交替</strong>。</div>
+        <div class="dna-line"><b>结论：</b>三者具备低相关高互补特征，<strong>构成一个可轮动的策略储备库</strong>。</div>
+        <div class="dna-fit"><b>为什么要看两个指数：</b>只看上证指数<strong>分不清是普涨还是二八分化</strong>——需叠加大盘与小盘的走势对比。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">金坛映月持仓验证：因子推断与实际持仓对得上</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>持仓（照录）</th>
+            <th>市值</th>
+            <th>调仓方向</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">上港集团</td><td>1300 多亿</td><td rowspan="9">种植业、林业、港口、航运、电力、银行、保险</td></tr>
+          <tr><td class="lt-title">天津港</td><td>—</td></tr>
+          <tr><td class="lt-title">沪农商行</td><td>943 亿</td></tr>
+          <tr><td class="lt-title">粤电力</td><td>266 亿</td></tr>
+          <tr><td class="lt-title">燕东微</td><td>697 亿</td></tr>
+          <tr><td class="lt-title">江苏银行</td><td>—</td></tr>
+          <tr><td class="lt-title">重庆银行</td><td>—</td></tr>
+          <tr><td class="lt-title">光大银行</td><td>—</td></tr>
+          <tr><td class="lt-title">中国人寿</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">为什么用沪深 300 与中证 1000 这两个指数</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>指数代码</th>
+            <th>指数</th>
+            <th>在课程中的角色</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-no">000300</td><td class="lt-title">沪深 300</td><td><strong>大盘代表</strong>（上证 50 属于极端大盘）</td></tr>
+          <tr><td class="lt-no">852</td><td class="lt-title">中证 1000</td><td><strong>小盘代表</strong>（中证 2000 为微盘）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-lead" style="margin-top: 16px;">
+      A 股存在大小票<strong>轮番修复的"归一"规律</strong>：<strong>小票弹性足但杀得也狠，权重搭台后小票唱戏</strong>。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 五 · 收盘价分位 ===== -->
+<section class="content" id="percentile">
+  <div class="container">
+    <div class="section-tag">核 心 概 念</div>
+    <h2 class="section-title">收盘价分位：现在到底在高位还是低位</h2>
+    <p class="sec-lead">
+      <strong>收盘价分位</strong>指当前收盘价在历史区间（本课取<strong>近 6 年，覆盖牛、熊、猴市完整周期</strong>）中所处的<strong>相对位置</strong>，<br>
+      回答的是"<strong>现在是高位还是低位</strong>"，<strong>而不是绝对点位的高低</strong>——<br>
+      例如 1 万点若长期在 8000～12000 点之间波动，那它就处于<strong>约 50% 分位的中轴</strong>。
+    </p>
+
+    <div class="formula-box">
+      <div class="formula-line">
+        收盘价分位 <span class="op">=</span>
+        当日收盘价在近 6 年收盘价升序序列中的排名 <span class="op">÷</span>
+        近 6 年总交易日数 <span class="op">×</span> <span class="num">100%</span>
+      </div>
+      <div class="formula-result">一年约 250 个交易日，6 年约 1500 个交易日</div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">计算三步法</h3>
+    <div class="process-grid">
+      <div class="process-cell">
+        <div class="pnum">01</div>
+        <div class="pname">导出数据</div>
+        <div class="pdesc">导出近 6 年沪深 300 与中证 1000 指数的<strong>每日收盘价</strong>数据</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">02</div>
+        <div class="pname">升序排序</div>
+        <div class="pdesc">将全部收盘价<strong>从小到大排序</strong>，形成一条完整的分位刻度尺</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">03</div>
+        <div class="pname">求分位</div>
+        <div class="pdesc">找到当日最新收盘价在序列中的<strong>排名</strong>，用<strong>排名 ÷ 总交易日数</strong>，即得分位点</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">十个数示例：当天 1000 点落在什么分位</h3>
+    <p class="sec-lead" style="margin-bottom: 14px;">
+      取 10 个收盘点位：991、993、<strong>1000（今日）</strong>、1001、1002、1030、1120、1300、1500……<br>
+      今日 1000 在这 10 个数中<strong>排第 3</strong>，则<strong>分位 = 3 ÷ 10 = 30%</strong>；若排第 5 则 50%，排第 10 则 100%（区间最高）。
+    </p>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>序列位置</th>
+            <th>1</th>
+            <th>2</th>
+            <th>3（今日）</th>
+            <th>4</th>
+            <th>5</th>
+            <th>…</th>
+            <th>10（最高）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-title">收盘点位</td>
+            <td>991</td>
+            <td>993</td>
+            <td><strong>1000</strong></td>
+            <td>1001</td>
+            <td>1002</td>
+            <td>…</td>
+            <td>1500</td>
+          </tr>
+          <tr>
+            <td class="lt-title">对应分位</td>
+            <td>10%</td>
+            <td>20%</td>
+            <td><strong>30%</strong></td>
+            <td>40%</td>
+            <td>50%</td>
+            <td>…</td>
+            <td>100%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-lead" style="margin-top: 16px;">
+      课堂举例中的实际点位：沪深 300 当日 <strong>4016.95</strong>、昨日 <strong>3995.85</strong>、前日 <strong>4013.84</strong>。<br>
+      老师特别提醒<strong>不要有畏难情绪</strong>——数据量大不等于难，"<strong>从 1 写到 1 万谁都会</strong>"；团队已导出近 6 年收盘价分位数据表，<strong>可联系产品顾问领取</strong>。
+    </p>
+  </div>
+</section>
+
+<!-- ===== 六 · 三条轮动规则 ===== -->
+<section class="content" id="standard" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">信 号 联 动 落 地</div>
+    <h2 class="section-title">三条轮动规则：连续 9 个交易日确认才动手</h2>
+
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>规则</th>
+            <th>判定条件（连续 9 个交易日同时满足）</th>
+            <th>市场含义</th>
+            <th>执行策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-title">规则一 · 做小盘</td>
+            <td>中证 1000 收盘价 6 年分位 <strong>≤ 66%</strong>，且中证 1000 分位 <strong>&lt; 沪深 300 分位</strong></td>
+            <td>小票被错杀或位置更占优</td>
+            <td class="lt-title"><strong>量能掘金</strong><br>（捕捉弹性极强的短线爆发机会）</td>
+          </tr>
+          <tr>
+            <td class="lt-title">规则二 · 做大票</td>
+            <td>沪深 300 收盘价 6 年分位 <strong>≤ 66%</strong>，且沪深 300 分位 <strong>&lt; 中证 1000 分位</strong></td>
+            <td>大票位置更占优</td>
+            <td class="lt-title"><strong>金坛映月</strong><br>（防守端，受益于银行红利蓝筹）</td>
+          </tr>
+          <tr>
+            <td class="lt-title">规则三 · 做进攻</td>
+            <td>两个指数分位<strong>均 &gt; 66%</strong></td>
+            <td>市场火爆或阶段性火爆，不再纠结大小盘</td>
+            <td class="lt-title"><strong>抢板裂风</strong><br>（跟主力资金激进博弈短线情绪）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote-box" style="margin-top: 22px;">
+      <b>记忆口诀：</b><strong>小票占优做小票，大票占优做大票，双高火爆抢涨停。</strong>
+      <span class="qs">老师让学员截图保存该规则逻辑图。</span>
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 两条必须记住的执行条件</div>
+      <p>
+        ① <strong>三条规则都要求"连续 9 个交易日"确认</strong>——这是<strong>过滤单日噪声、保证信号精准</strong>的核心条件。<br>
+        ② <strong>数据每日随点位变化，判断也要每日更新</strong>——<strong>不变就等于赌市场风格延续，而市场唯一不变的就是一直在变</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 七 · 实盘案例验证 ===== -->
+<section class="content" id="cases">
+  <div class="container">
+    <div class="section-tag">实 盘 案 例 验 证</div>
+    <h2 class="section-title">2026 年三段行情：4 月做进攻、9 月做大票、11 月做小盘</h2>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 20px 0 10px;">案例一 · 2026 年 4 月 · 做进攻</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr><th>环节</th><th>数据与判断</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">行情背景</td><td>3 月底 4 月初市场下杀，投资者普遍恐慌</td></tr>
+          <tr><td class="lt-title">信号</td><td>4 月 8 日、9 日起<strong>连续 9 个交易日</strong>中证 1000 与沪深 300 收盘价分位<strong>均在 66% 以上</strong> → 市场情绪高亢</td></tr>
+          <tr><td class="lt-title">动作</td><td>4 月 21 日切换<strong>抢板裂风</strong></td></tr>
+          <tr><td class="lt-title">结果</td><td>抢板裂风从 <strong>390 涨到 723</strong>（翻了一倍）；同期若持有金坛映月，则从 <strong>806 回撤到 683</strong></td></tr>
+          <tr><td class="lt-title">要点</td><td><strong>不是策略不好，而是阶段不适配</strong>——不适配阶段应回避</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 10px;">案例二 · 2026 年 9 月 · 做大票</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr><th>环节</th><th>数据与判断</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">信号</td><td>9 月 1 日至 9 月 11 日，沪深 300 收盘价分位<strong>跌破 66%</strong>，且<strong>连续 9 个交易日低于中证 1000 分位</strong> → 大盘股性价比更高</td></tr>
+          <tr><td class="lt-title">动作</td><td>切换<strong>金坛映月</strong>（防守端）</td></tr>
+          <tr><td class="lt-title">行情背景</td><td>此后市场快速下行，至 10 月 26、27 日"大奇迹日"前</td></tr>
+          <tr><td class="lt-title">结果</td><td>金坛映月作为防守端仍上行：<strong>683 → 792</strong>，受益于<strong>银行、红利、消费、蓝筹绩优股</strong>的抗风险属性；若仍滞留小票则出现回撤</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 10px;">案例三 · 2026 年 11 月 25 日 · 做小盘</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr><th>环节</th><th>数据与判断</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="lt-title">行情背景</td><td>10 月 26、27 日"大奇迹日"后，<strong>小票快涨快跌</strong></td></tr>
+          <tr><td class="lt-title">信号</td><td>11 月 25 日中证 1000 收盘价 6 年分位<strong>杀到 10% 几的极低位置</strong>；沪深 300 相对抗跌、<strong>杀得不够</strong>；连续 9 天中证 1000 分位 <strong>&lt; 66% 且 &lt; 沪深 300</strong> → 小盘占优</td></tr>
+          <tr><td class="lt-title">动作</td><td><strong>次日切换量能掘金</strong></td></tr>
+          <tr><td class="lt-title">结果</td><td>从 <strong>900 多涨到 1100 多</strong>；同期若强行做抢板裂风，<strong>基本没怎么跌但效率明显偏低</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box">
+      <div class="kb-title">🚩 轮动的双重收益</div>
+      <p>
+        <strong>收益率大幅提高</strong> + <strong>回撤期、前置期减少使曲线更平滑</strong>——老师用 <strong>1+1+1 &gt; 3</strong> 概括这个效果。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 八 · 真轮动与伪轮动 ===== -->
+<section class="content" id="barriers" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">行 业 门 槛</div>
+    <h2 class="section-title">真轮动与伪轮动的三重壁垒</h2>
+    <p class="sec-lead">
+      <strong>策略轮动是技术活，不是组合活</strong>——行业内很多是<strong>伪轮动</strong>（随意换策略）。
+    </p>
+
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">🧱</div>
+        <h4>壁垒一 · 筛选壁垒</h4>
+        <p>策略必须<strong>低相关、高互补</strong>——<strong>不是随便几个策略都能轮动</strong>，凑不出互补的策略组合，轮动就无从谈起。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">🎯</div>
+        <h4>壁垒二 · 精准度壁垒</h4>
+        <p><strong>比猜准行情更难的是信号发出</strong>——风格识别与切换的时点精度，决定了轮动是加分还是减分。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">⏱</div>
+        <h4>壁垒三 · 延迟交易问题</h4>
+        <p>信号出现到实际成交之间<strong>存在延迟</strong>，因此才需要<strong>严谨科学的轮动标准</strong>，做到<strong>以势定策、实时轮动</strong>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 九 · 课堂实录 ===== -->
+<section class="content" id="replay">
+  <div class="container">
+    <div class="section-tag">课 堂 实 录</div>
+    <h2 class="section-title">48 分钟逐段拆解</h2>
+    <p class="sec-lead" style="margin-bottom: 8px;">按原始时间轴还原这一节的推进顺序。</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">00:00:16</div>
+        <div class="tl-title">开场与课程定位</div>
+        <div class="tl-desc">说明本课为量化策略深度进阶系列第三节"千里马也需遇伯乐"；前两节分别是打开新世界大门和策略为王（开胃菜：看市场水温、涨停家数、赚钱效应），本节进入策略切换与轮动的深水区。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:01:54</div>
+        <div class="tl-title">三重听课好礼与课程预告</div>
+        <div class="tl-desc">介绍完成第 3 到第 6 节课程可领取进阶蜕变礼——策略全套使用秘籍蓝宝书，内容覆盖 MACD、涨停家数、收盘价分位、估值分位、市场宽度等，目标是教会学员平滑地从一种策略切换到另一种策略，避免踏空和被套。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:03:07</div>
+        <div class="tl-title">学员基础摸底</div>
+        <div class="tl-desc">询问前两节课是否都学过（学过的回复 1、落课的回复 2），据此决定今天讲课的深度与快慢；确认大多数学员已学完后，决定在原有基础上讲更高维的轮动方法。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:03:45</div>
+        <div class="tl-title">轮动理念：从美林时钟到康波周期</div>
+        <div class="tl-desc">以老农春种夏作秋收冬藏类比投资，讲美林时钟四阶段（复苏、过热、滞涨、衰退）下现金、债券、股票、商品的配置，以及康波周期五轮技术浪潮（纺织、钢铁铁路、电气重化工、汽车电子计算机、信息革命 / AI 算力存储半导体），说明轮动理念从宏观到市场风格无处不在。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:05:23</div>
+        <div class="tl-title">A 股周期与降息放水路径</div>
+        <div class="tl-desc">梳理降息（衰退期放水）→弱转强（复苏期配科技、电子、汽车、可选消费）→繁荣期通胀过高收紧流动性加息→滞涨→衰退拐点的循环，强调 A 股每一轮行情都有潜在机会，关键是把握周期位置。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:05:59</div>
+        <div class="tl-title">反例警示：但斌与私募大 V 的翻车</div>
+        <div class="tl-desc">讲 2026 年 5 月 14 日 4258 点科技一波流抱团，6 月中下旬 4200 点、4175 点左右抱团瓦解；但斌豪赌 AI 四个月净值从 1 块跌到 6 毛 7，年内收益从逼近 20% 回撤至 -31.29%；另有私募大 V 从 6 月年内收益 257% 跌到 -8%。点明"风口上的赢法和风停时的活法是两套完全不同的能力"，信仰不能替代风控。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:08:40</div>
+        <div class="tl-title">公募换仓与散户追涨的同构性</div>
+        <div class="tl-desc">讲公募换基金经理后从消费赛道转向科技赛道导致两头挨打，类比散户拿一个策略时看到另一个策略表现好就追进去，结果坚守的没吃到红利、切过去的追了涨。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:09:42</div>
+        <div class="tl-title">互动：轮动重要吗</div>
+        <div class="tl-desc">让认为策略切换重要的学员回复数字 3，强调这里的"市场节奏"绝不是红绿涨跌，而是要从源头、从起点深挖的深层信号。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:10:24</div>
+        <div class="tl-title">上节课回顾：情绪定攻守</div>
+        <div class="tl-desc">回顾上节课根据市场情绪判断策略——情绪好做主力资金抓涨停等进攻型策略，情绪低迷做基本面稳健型策略，以两个官方互补策略演示轮动标准与逻辑，实现效率加倍、1+1&gt;2。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:11:45</div>
+        <div class="tl-title">"有标准才能落地"</div>
+        <div class="tl-desc">引用学员坚持记笔记的反馈，强调有了规矩和标准，换策略就不再靠"我感觉、我以为"，而是客观环境变了、信号发出就坚定执行。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:12:18</div>
+        <div class="tl-title">本课主题引入：收盘价分位定策略</div>
+        <div class="tl-desc">宣布今天继续升维，用大小盘指数收盘价分位的动态变化选择策略，站在更底层视角看市场。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:13:36</div>
+        <div class="tl-title">三步走框架讲解</div>
+        <div class="tl-desc">第一步吃透策略逻辑、建立低相关高互补储备库；第二步研判市场周期，看风格拐点、趋势强弱、赚钱效应切换节点而非单日涨跌；第三步信号联动落地，不同行情阶段执行匹配策略。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:15:52</div>
+        <div class="tl-title">课堂小测验：谁是小盘股</div>
+        <div class="tl-desc">遮住策略名称，给出两个策略的因子：量能掘金市值 0～160 亿；金坛映月市盈率小于 10、买入换手率由小到大。让学员判断哪个是小盘股（左 1 右 2），大多数学员答对。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:17:12</div>
+        <div class="tl-title">因子拆解验证大盘属性</div>
+        <div class="tl-desc">讲解市盈率 ≤10 对应银行、券商、港口、公用事业、保险、中石油等稳健低预期标的；展示金坛映月持仓上港集团、天津港、沪农商行、粤电力、燕东微、中国人寿等千亿级市值个股，并用换手率由小到大的交易模型二次验证其大盘属性。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:19:37</div>
+        <div class="tl-title">三策略低相关高互补确认</div>
+        <div class="tl-desc">指出量能掘金为进取型抓涨停，与金坛映月形成低相关高互补；从走势图看三者交替上行。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:20:20</div>
+        <div class="tl-title">研判周期：为何要看沪深 300 与中证 1000</div>
+        <div class="tl-desc">指出只看上证指数分不清普涨还是二八分化，需看 000300 沪深 300（大盘代表，上证 50 是极端）与 852 中证 1000（小盘，中证 2000 为微盘）；A 股存在大小票轮番修复的"归一"规律，小票弹性足但杀得也狠，权重搭台后小票唱戏。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:22:35</div>
+        <div class="tl-title">轮动规则图（要求截图保存）</div>
+        <div class="tl-desc">给出轮动规则图：连续 9 个交易日中证 1000 收盘价 6 年分位 ≤66% 且小于沪深 300 → 做量能掘金；沪深 300 分位 ≤66% 且小于中证 1000 → 做金坛映月；两者均 &gt; 66% → 做抢板裂风。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:24:47</div>
+        <div class="tl-title">收盘价分位的计算方法</div>
+        <div class="tl-desc">以沪深 300 当日 4016.95、昨日 3995.85、前日 4013.84 为例，讲三步：导出近 6 年每日收盘价 → 从小到大排序 → 当日收盘价排名除以总交易日数；用 10 个数示例（今日 1000 排第 3 即 30% 分位）；说明 6 年约 1500 个交易日数据量大但方法不难，数据表可联系产品顾问领取。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:29:05</div>
+        <div class="tl-title">案例一：4 月连续 9 日双高做抢板裂风</div>
+        <div class="tl-desc">指出 4 月 8 日起连续 9 个交易日两者分位均超 66%，市场情绪高亢，4 月 21 日应切换抢板裂风，随后从 390 涨到 723 翻倍；同期金坛映月从 806 回撤到 683，说明不适配阶段应回避。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:31:37</div>
+        <div class="tl-title">数据每日更新与案例二：9 月做大票</div>
+        <div class="tl-desc">强调点位变则分位变，判断需每日更新；9 月 1 日至 11 日沪深 300 分位跌破 66% 且连续 9 日低于中证 1000，应切换金坛映月做防守，该策略从 683 上行至 792，受益于银行、红利、消费蓝筹抗风险；若滞留小票则回撤。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:33:33</div>
+        <div class="tl-title">案例三：11 月 25 日小票极低分位做小盘</div>
+        <div class="tl-desc">10 月 26、27 日大奇迹日后小票快涨快跌，至 11 月 25 日中证 1000 六年分位杀到 10% 几的极低位置，沪深 300 相对抗跌、杀得不够，连续 9 天中证 1000 分位小于 66% 且小于沪深 300，次日切换量能掘金，从 900 多涨到 1100 多；同期做抢板裂风效率明显偏低。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:45:21</div>
+        <div class="tl-title">轮动价值总结与真伪轮动之辨</div>
+        <div class="tl-desc">总结轮动带来收益率提高与曲线平滑、回撤降低，实现 1+1+1&gt;3；强调策略轮动是技术活不是组合活，行业里很多是伪轮动，存在低相关高互补筛选壁垒、风格识别切换精准度壁垒和信号延迟交易问题，因此才需要严谨科学的轮动标准，做到以势定策、实时轮动。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:46:39</div>
+        <div class="tl-title">调查问卷与下节预告</div>
+        <div class="tl-desc">收集学员在策略轮动上的卡点（执行了什么策略、是否理解其价值、策略阶段性停滞或回撤的原因、是否学会本课轮动方法），填写后截图发给产品顾问可领取收盘价分位数据表；下节课主题为"行情换的策略如何见招拆招"。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 十 · 重点速览 ===== -->
+<section class="content" id="keypoints" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">重 点 速 览</div>
+    <h2 class="section-title">三条考点</h2>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="ct">考点一 · 因子定策略秉性</div>
+        <p>
+          看到<strong>市盈率 ≤10 + 换手率由小到大</strong>，应判断为<strong>大盘策略</strong>（金坛映月）；<br>
+          看到<strong>市值 0～160 亿</strong>，判断为<strong>小盘策略</strong>（量能掘金）。<br>
+          考法：给出因子，判断策略属性。
+        </p>
+        <div class="caveat">出处 00:16:15 · 核心是从因子反推策略脾气，而不是被策略名称迷惑。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">考点二 · 三条轮动规则</div>
+        <p>
+          <strong>连续 9 个交易日</strong>：中证 1000 分位 ≤66% 且 &lt; 沪深 300 → <strong>量能掘金</strong>；<br>
+          沪深 300 分位 ≤66% 且 &lt; 中证 1000 → <strong>金坛映月</strong>；<br>
+          两者均 &gt; 66% → <strong>抢板裂风</strong>。<br>
+          口诀：<strong>小票占优做小票，大票占优做大票，双高火爆抢涨停。</strong>
+        </p>
+        <div class="caveat">出处 00:22:52 · 9 日确认是过滤单日噪声的核心条件。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">考点三 · 收盘价分位计算三步法</div>
+        <p>
+          <strong>导数据 → 升序排序 → 当日排名 ÷ 总交易日数。</strong><br>
+          十个数示例：今日排第 3 即 <strong>30% 分位</strong>；排第 5 即 50%，排第 10 即 100%。
+        </p>
+        <div class="caveat">出处 00:24:47 · 近 6 年约 1500 个交易日；分位看相对位置，不看绝对点位。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">补充 · 轮动的价值</div>
+        <p>
+          双重收益：<strong>收益率大幅提高</strong> + <strong>回撤期与前置期减少、曲线更平滑</strong>，即老师所说的 <strong>1+1+1 &gt; 3</strong>；<br>
+          但前提是过得了<strong>三重壁垒</strong>：低相关高互补的筛选壁垒、风格识别与切换的精准度壁垒、延迟交易问题。
+        </p>
+        <div class="caveat">出处 00:45:21 · 轮动是技术活，不是组合活；业内大量"伪轮动"。</div>
+      </div>
+    </div>
+
+    <div class="key-box" style="margin-top: 24px;">
+      <div class="kb-title">📌 本节复核记录（入库第 3 步产出）</div>
+      <p>
+        ① <strong>策略名跨节不一致（持续待确认）</strong>：第 1 节原课称"<strong>强板裂风 / 筹算金融</strong>"，第 2 节称"<strong>抢板裂风 / 筹算擒龙</strong>"，本节称"<strong>抢板裂风 / 量能掘金 / 金坛映月</strong>"。<br>
+        各页<strong>一律照录本节原文</strong>、<strong>未强行统一</strong>；是否为同一策略改名，需以后续课次或原始讲义确认。<br>
+        ② <strong>"金坛裂风"命名存疑（照录）</strong>：原课在讲三条规则时使用"<strong>金坛裂风轮动规则</strong>"这一标题，页面内同时出现<strong>金坛映月</strong>与<strong>抢板裂风</strong>两个策略；此处按原文照录，不做合并或改写。<br>
+        ③ <strong>第 2 节回顾处的策略名</strong>：原课回顾上节时提到"<strong>强板裂风和筹算型</strong>两个官方互补策略"，与第 2 节正文的"抢板裂风 / 筹算擒龙"措辞不同，已照录。<br>
+        ④ <strong>其余数字</strong>（6 年分位、66% 阈值、9 日确认、4016.95 / 3995.85 / 4013.84、390→723、806→683、683→792、900 多→1100 多、-31.29%、257%、6 毛 7）已与原课逐条核对一致。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 十一 · 边界声明 ===== -->
+<section class="content" id="boundary">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box">
+      <div class="kb-title">⚠ 阅读前请知悉</div>
+      <p>
+        本页是对<strong>公开课程内容的整理与讲解</strong>，用于内部研究与教学，<strong>不构成投资建议、收益承诺或任何操作指令</strong>。<br>
+        本页属于<strong>财源滚滚课程序列第 9 门《实战沙龙》</strong>（系列 8 节），其前 8 门为前置递进课程；<br>
+        页面中的策略名、阈值参数、点位与收益回撤数据均<strong>照录课程原始内容</strong>，用于说明"因子风格如何转化为可执行的轮动标准"这一逻辑；<br>
+        <strong>讲师姓名、所属机构与学员身份不公开</strong>；页面出现的收益与胜率数字为<strong>课程数据的课堂转述</strong>，<strong>不代表乾元资本业绩</strong>；<br>
+        本页参数标准<strong>未经本机构独立回测验证</strong>，实际使用前须自行以完整历史数据复核；<br>
+        文中提到的"下节课"内容尚未入库，本页<strong>不代表</strong>后续课次的结论与口径。
+      </p>
+    </div>
+
+    <div class="lesson-nav four">
+      <a href="quant-course-salon-02.html">
+        <div class="lnk">上一节</div>
+        <div class="lnt">← 第 2 节 · 涨停家数风格切换</div>
+      </a>
+      <a href="quant-courses.html">
+        <div class="lnk">返回</div>
+        <div class="lnt">课程中心 · 人工智能量化因子类 →</div>
+      </a>
+      <a href="quant-courses.html#salon">
+        <div class="lnk">课程集</div>
+        <div class="lnt">《实战沙龙》8 节课次清单 →</div>
+      </a>
+      <a href="quant-course-salon-01.html">
+        <div class="lnk">回到第 1 节</div>
+        <div class="lnt">策略轮动与底层逻辑解析 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 兄弟页 ===== -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-trading.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">交易事业部</div></a>
+      <a href="quant-rd.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">研发事业部</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">《实战沙龙》第 3 节 · 基于收盘价分位的策略轮动与风格切换</strong></p>
+    <p><a href="quant-course-salon-02.html">← 第 2 节</a> · <a href="quant-courses.html">课程中心</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
