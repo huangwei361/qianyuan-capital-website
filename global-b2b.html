@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B 端外贸与询盘 · 乾元出海 · 乾元系</title>
+  <meta name="description" content="乾元出海 B 端批发外贸方法底稿：C 端与 B 端两种生意模型对比、B 端四大经营特征、4S 选品法与增量市场原则、供应链四条选择标准、店铺与详情页方法、6 张主图与标题公式、流量三来源与投流即测市场、询盘四步回复法与 AI 买家背调、AI 工具链与三条硬约束、筹备期落地方式与红线">
+  <meta name="keywords" content="乾元出海,阿里国际站,B端外贸,外贸选品,4S选品法,询盘回复,RFQ报价,供应链管理,跨境贸易,乾元资本">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #4FC3F7;
+      --brand-light: #81D4FA;
+      --brand-dim: rgba(79, 195, 247, 0.15);
+      --warn: #EF9A9A;
+      --accent: #FFB74D;
+      --accent-light: #FFD180;
+      --accent-dim: rgba(255, 183, 77, 0.14);
+    }
+
+    /* ===== 图形图示 ===== */
+    .figure {
+      margin: 30px 0 6px;
+      padding: 26px 24px 20px;
+      background: rgba(10, 37, 64, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .figure-title {
+      font-size: 12.5px; font-weight: 800; color: var(--accent);
+      letter-spacing: 2px; margin-bottom: 18px;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .fig-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .fig-scroll::-webkit-scrollbar { height: 6px; }
+    .fig-scroll::-webkit-scrollbar-thumb { background: rgba(255, 183, 77, 0.45); border-radius: 3px; }
+    .figure-cap {
+      margin-top: 16px; padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-dim); text-align: center;
+      letter-spacing: 0.5px; line-height: 1.75;
+    }
+    .figure-cap b { color: var(--accent-light); font-weight: 700; }
+
+    /* ===== 口径提示框 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(79, 195, 247, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85;
+      padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .note-box b { color: var(--brand-light); }
+    .note-box.amber {
+      background: var(--accent-dim);
+      border-color: rgba(255, 183, 77, 0.26);
+    }
+    .note-box.amber h4 { color: var(--accent); }
+    .note-box.amber li::before { color: var(--accent); }
+    .note-box.amber b { color: var(--accent-light); }
+
+    /* ===== 通用表格 ===== */
+    .tbl {
+      width: 100%; border-collapse: collapse; margin-top: 20px;
+      font-size: 13px; line-height: 1.7;
+    }
+    .tbl th {
+      background: rgba(79, 195, 247, 0.1); color: var(--brand-light);
+      font-weight: 700; text-align: left; padding: 11px 13px;
+      border-bottom: 2px solid rgba(79, 195, 247, 0.3); white-space: nowrap;
+    }
+    .tbl td {
+      padding: 11px 13px; border-bottom: 1px solid var(--border);
+      color: var(--text-dim); vertical-align: top;
+    }
+    .tbl tr:hover td { background: rgba(255, 255, 255, 0.03); }
+    .tbl td b, .tbl td strong { color: var(--brand-light); }
+    .tbl td .amber { color: var(--accent-light); }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 4px; }
+    .tbl-wrap::-webkit-scrollbar { height: 6px; }
+    .tbl-wrap::-webkit-scrollbar-thumb { background: rgba(129, 212, 250, 0.45); border-radius: 3px; }
+
+    /* ===== 卡片网格 ===== */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .card {
+      padding: 20px 22px; border-radius: 12px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+    }
+    .card.amber { border-top-color: var(--accent); }
+    .card-num {
+      font-size: 12px; font-weight: 800; color: var(--brand);
+      letter-spacing: 1.5px; margin-bottom: 8px;
+    }
+    .card.amber .card-num { color: var(--accent); }
+    .card h4 { font-size: 15px; color: #fff; margin-bottom: 8px; font-weight: 700; }
+    .card p { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; }
+    .card p b { color: var(--brand-light); }
+    .card.amber p b { color: var(--accent-light); }
+    .card ol, .card ul { margin: 8px 0 0; padding-left: 18px; }
+    .card ol li, .card ul li { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; }
+    .card ol li b, .card ul li b { color: var(--brand-light); }
+    .card.amber ol li b, .card.amber ul li b { color: var(--accent-light); }
+
+    /* ===== 四大特征 ===== */
+    .feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
+    .feat {
+      padding: 20px 18px; border-radius: 12px;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+    }
+    .feat .f-n { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 1.2px; }
+    .feat h5 { font-size: 14.5px; color: #fff; margin: 7px 0 9px; font-weight: 700; line-height: 1.45; }
+    .feat p { font-size: 12px; color: var(--text-dim); line-height: 1.8; }
+    .feat p b { color: var(--accent-light); }
+
+    /* ===== 步骤条 ===== */
+    .step-flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+    .step {
+      padding: 18px 16px; border-radius: 12px; position: relative;
+      background: rgba(10, 37, 64, 0.5);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+    }
+    .step .sp-n { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+    .step h5 { font-size: 13.5px; color: #fff; margin: 6px 0 8px; font-weight: 700; }
+    .step p { font-size: 11.5px; color: var(--text-dim); line-height: 1.75; }
+    .step p b { color: var(--accent-light); }
+    .step .sp-arrow {
+      position: absolute; right: -13px; top: 50%; transform: translateY(-50%);
+      color: var(--accent); font-size: 15px; font-weight: 800; z-index: 2;
+    }
+    .step:last-child .sp-arrow { display: none; }
+
+    /* ===== 红线 ===== */
+    .no-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+    .no-item {
+      padding: 20px 22px; border-radius: 12px;
+      background: rgba(239, 154, 154, 0.05);
+      border: 1px solid rgba(239, 154, 154, 0.22);
+    }
+    .no-x { font-size: 20px; margin-bottom: 8px; }
+    .no-item h4 { font-size: 14.5px; color: #fff; margin-bottom: 8px; font-weight: 700; }
+    .no-item p { font-size: 12.5px; color: var(--text-dim); line-height: 1.85; }
+    .no-item p b { color: var(--warn); }
+
+    /* ===== 禁用清单 ===== */
+    .ban-list { margin-top: 18px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 20px; }
+    .ban-item {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.8;
+      padding-left: 22px; position: relative;
+    }
+    .ban-item::before {
+      content: '✕'; position: absolute; left: 0; top: 0;
+      color: var(--warn); font-weight: 800;
+    }
+    .ban-item b { color: var(--warn); }
+
+    /* ===== 归属标签 ===== */
+    .own-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 800;
+      padding: 3px 9px; border-radius: 4px; letter-spacing: 1px;
+      background: var(--accent-dim); color: var(--accent-light);
+      border: 1px solid rgba(255, 183, 77, 0.3);
+    }
+    .cls-tag {
+      display: inline-block; font-size: 10.5px; font-weight: 800;
+      padding: 3px 9px; border-radius: 4px; letter-spacing: 1px;
+      background: var(--brand-dim); color: var(--brand-light);
+      border: 1px solid rgba(79, 195, 247, 0.3);
+    }
+
+    /* ===== 来源 ===== */
+    .src-list { margin-top: 16px; list-style: none; padding: 0; }
+    .src-list li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.9;
+      padding-left: 18px; position: relative;
+    }
+    .src-list li::before {
+      content: '·'; position: absolute; left: 0; color: var(--accent); font-weight: 800;
+    }
+    .src-list b { color: var(--accent-light); }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 1100px) {
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .feat-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-flow { grid-template-columns: repeat(2, 1fr); }
+      .step .sp-arrow { display: none; }
+    }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3, .no-grid, .ban-list, .feat-grid, .step-flow { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%234FC3F7'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>出</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="global.html" class="brand">
+      <div class="brand-mark">出</div>
+      <span>乾元出海 · 乾元系</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#model">模式</a></li>
+      <li><a href="#selection">选品</a></li>
+      <li><a href="#supply">供应链</a></li>
+      <li><a href="#traffic">流量</a></li>
+      <li><a href="#inquiry">询盘</a></li>
+      <li><a href="#redline">红线</a></li>
+      <li><a href="global.html" class="back-link">← 出海总览</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="index.html">乾元资本集团</a>
+    <span class="bc-sep">›</span>
+    <a href="global.html">乾元出海</a>
+    <span class="bc-sep">›</span>
+    <span class="bc-cur">B 端外贸</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团旗下 · 乾元出海 · B 端外贸方向</div>
+    <h1>
+      <span class="hl">B 端外贸</span>
+      <span class="sm">海外批发商 · 询盘成交 · 供应链与履约 —— 另一种生意，不是换个平台</span>
+    </h1>
+    <p class="hero-sub">
+      本页是乾元出海业务线的<strong>B 端批发外贸方法底稿</strong>。<br>
+      客户是海外经销商与采购商，成交靠询盘与报价，不是靠内容与投流。<br>
+      <strong>当前处于规划研究期：不注册主体、不开店、不备货、不投放、不对外接单。</strong>
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color:#FFB74D;">4</div><div class="lbl">B 端经营特征</div></div>
+      <div class="hero-stat"><div class="num" style="color:#FFB74D;">4S</div><div class="lbl">选品四维判断</div></div>
+      <div class="hero-stat"><div class="num" style="color:#FFB74D;">3</div><div class="lbl">流量来源</div></div>
+      <div class="hero-stat"><div class="num" style="color:#FFB74D;">18</div><div class="lbl">逐条核对的数据口径</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 口径说明 ===== -->
+<section class="content" id="position">
+  <div class="container">
+    <div class="section-tag">口 径 说 明</div>
+    <h2 class="section-title">课程归课程讲，我们归我们的判断</h2>
+    <p class="section-sub">
+      本页内容整理自第三方培训课程的转述稿。课程讲的是"B 端外贸这件事怎么做"，<b>乾元出海当前处在规划研究期</b>。
+      课程里有相当一部分做法属于<b>不可采纳</b>，本页把它<b>反过来写成红线</b>，不转述为做法。
+    </p>
+    <div class="note-box">
+      <h4>四条必读的口径</h4>
+      <ul>
+        <li>本页所有订单、成交额、增长类数字，都是<b>课堂上的历史个案</b>或<b>公开可核验数据</b>，不是乾元出海的预期收益，也不构成任何形式的收益承诺。</li>
+        <li>凡<b>课堂口径</b>与<b>公开可核验口径</b>不一致的地方，本页分别标注、<b>不做合并</b>；公开口径与课堂口径冲突时<b>以公开口径为准</b>。</li>
+        <li>平台对商家的确定性商机承诺、服务费减免、政府补贴额度等，一律标注<b>平台招商口径</b>，<b>不作为事实引用</b>，且须以当年度官方规则与申报文件为准。</li>
+        <li>课程中的商业条款、授课方与个人称呼、工具报价、学员业绩<b>一律不转载</b>；具体第三方工具一律改写为通用类别，不点名、不报价。</li>
+      </ul>
+    </div>
+    <div class="note-box amber">
+      <h4>本页用两个标签区分来源</h4>
+      <ul>
+        <li><span class="cls-tag">课堂口径</span> —— 来自课程转述稿的经验值与规则说法，<b>未经公开来源核实</b>，只作方法参考。</li>
+        <li><span class="own-tag">乾元判断</span> —— 乾元出海自己的业务结论、边界与红线，<b>这一栏才代表我们的立场</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 一、两种生意模型 ===== -->
+<section class="content" id="model" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">模 型 定 位</div>
+    <h2 class="section-title">C 端与 B 端：两种生意，不是一个平台的两种玩法</h2>
+    <p class="section-sub">
+      这是本册最重要的一张图。两条线的<b>资金模型、客户决策链、平台机制、能力栈全不相同</b> ——
+      混着讲，业务判断会整体错位。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">两 种 生 意 模 型 对 比</div>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 500" role="img" aria-label="C 端内容电商与 B 端批发外贸两种生意模型的链路与资金模型对比">
+          <defs>
+            <marker id="ar1" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="rgba(255,255,255,.5)"/>
+            </marker>
+            <marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+              <path d="M0,0 L9,4.5 L0,9 Z" fill="#FFB74D"/>
+            </marker>
+          </defs>
+
+          <!-- 左栏标题 -->
+          <rect x="20" y="14" width="466" height="36" rx="8" fill="rgba(79,195,247,.16)" stroke="#4FC3F7" stroke-width="1.6"/>
+          <text x="253" y="38" font-size="16.5" font-weight="800" fill="#ffffff" text-anchor="middle">C 端 · 内容电商（零售）</text>
+          <text x="253" y="76" font-size="12.5" fill="rgba(255,255,255,.62)" text-anchor="middle">核心机制：流量 —— 先有曝光，才有成交</text>
+
+          <!-- 右栏标题 -->
+          <rect x="514" y="14" width="466" height="36" rx="8" fill="rgba(255,183,77,.16)" stroke="#FFB74D" stroke-width="1.6"/>
+          <text x="747" y="38" font-size="16.5" font-weight="800" fill="#ffffff" text-anchor="middle">B 端 · 批发外贸（批发）</text>
+          <text x="747" y="76" font-size="12.5" fill="rgba(255,255,255,.62)" text-anchor="middle">核心机制：商机 —— 先有询盘，才有成交</text>
+
+          <!-- 左栏流程 -->
+          <rect x="20" y="98" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="253" y="126" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">① 国内工厂 · 选品定款</text>
+          <line x1="253" y1="142" x2="253" y2="154" stroke="rgba(255,255,255,.5)" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+          <rect x="20" y="156" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="253" y="184" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">② 备货发海外仓 · 自己压货</text>
+          <line x1="253" y1="200" x2="253" y2="212" stroke="rgba(255,255,255,.5)" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+          <rect x="20" y="214" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="253" y="242" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">③ 短视频内容种草</text>
+          <line x1="253" y1="258" x2="253" y2="270" stroke="rgba(255,255,255,.5)" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+          <rect x="20" y="272" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="253" y="300" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">④ 付费投流放大曝光</text>
+          <line x1="253" y1="316" x2="253" y2="328" stroke="rgba(255,255,255,.5)" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+          <rect x="20" y="330" width="466" height="44" rx="8" fill="rgba(79,195,247,.14)" stroke="rgba(79,195,247,.4)"/>
+          <text x="253" y="358" font-size="13" fill="#ffffff" text-anchor="middle">⑤ 海外个人消费者下单</text>
+
+          <!-- 右栏流程 -->
+          <rect x="514" y="98" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="747" y="126" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">① 海外批发商发起询盘 / 发布需求</text>
+          <line x1="747" y1="142" x2="747" y2="154" stroke="#FFB74D" stroke-width="1.6" marker-end="url(#ar2)"/>
+
+          <rect x="514" y="156" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="747" y="184" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">② 我方回应询盘 · 买家背景背调</text>
+          <line x1="747" y1="200" x2="747" y2="212" stroke="#FFB74D" stroke-width="1.6" marker-end="url(#ar2)"/>
+
+          <rect x="514" y="214" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="747" y="242" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">③ 给出两套以上报价方案</text>
+          <line x1="747" y1="258" x2="747" y2="270" stroke="#FFB74D" stroke-width="1.6" marker-end="url(#ar2)"/>
+
+          <rect x="514" y="272" width="466" height="44" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.14)"/>
+          <text x="747" y="300" font-size="13" fill="rgba(255,255,255,.88)" text-anchor="middle">④ 谈判确认型号 · 数量 · 包装</text>
+          <line x1="747" y1="316" x2="747" y2="328" stroke="#FFB74D" stroke-width="1.6" marker-end="url(#ar2)"/>
+
+          <rect x="514" y="330" width="466" height="44" rx="8" fill="rgba(255,183,77,.16)" stroke="rgba(255,183,77,.45)"/>
+          <text x="747" y="358" font-size="13" fill="#ffffff" text-anchor="middle">⑤ 按订单向工厂进货 · 买家承担运费</text>
+
+          <!-- 底部对比面板 -->
+          <rect x="20" y="392" width="466" height="94" rx="10" fill="rgba(79,195,247,.08)" stroke="rgba(79,195,247,.28)"/>
+          <text x="40" y="416" font-size="12.5" fill="rgba(255,255,255,.85)">资金模型：<tspan fill="#81D4FA" font-weight="700">自己出钱压货 → 卖出后回款</tspan></text>
+          <text x="40" y="440" font-size="12.5" fill="rgba(255,255,255,.85)">库存风险：<tspan fill="#81D4FA" font-weight="700">滞销与断货两头都要扛</tspan></text>
+          <text x="40" y="464" font-size="12.5" fill="rgba(255,255,255,.85)">关键能力：<tspan fill="#81D4FA" font-weight="700">选品 · 素材 · 投流</tspan></text>
+
+          <rect x="514" y="392" width="466" height="94" rx="10" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.3)"/>
+          <text x="534" y="416" font-size="12.5" fill="rgba(255,255,255,.85)">资金模型：<tspan fill="#FFD180" font-weight="700">买家先付款 → 托管 → 再进货发货</tspan></text>
+          <text x="534" y="440" font-size="12.5" fill="rgba(255,255,255,.85)">库存风险：<tspan fill="#FFD180" font-weight="700">零库存，代价是履约与交期压力</tspan></text>
+          <text x="534" y="464" font-size="12.5" fill="rgba(255,255,255,.85)">关键能力：<tspan fill="#FFD180" font-weight="700">供应链 · 背调 · 谈单 · 履约</tspan></text>
+        </svg>
+      </div>
+      <div class="figure-cap">
+        <b>乾元判断</b>：C 端的第一性问题是"没人看到"，B 端的第一性问题是"没人来问" —— 所以打法不能互相复制。
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>维度</th><th>C 端内容电商</th><th>B 端批发外贸</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>客户</b></td><td>海外个人消费者</td><td class="amber">海外经销商 / 批发商 / 采购商</td></tr>
+          <tr><td><b>成交路径</b></td><td>内容种草 → 投流 → 下单</td><td class="amber">询盘 → 背调 → 报价 → 谈判 → 订单</td></tr>
+          <tr><td><b>资金模型</b></td><td>自备库存、卖出后回款</td><td class="amber">先收款后进货、零库存</td></tr>
+          <tr><td><b>库存</b></td><td>备货压海外仓</td><td class="amber">零库存；发货周期 30~60 天</td></tr>
+          <tr><td><b>物流费</b></td><td>卖家承担</td><td class="amber">买家承担（货价与运费分两段收）</td></tr>
+          <tr><td><b>平台核心机制</b></td><td>流量机制（内容 / 投流）</td><td class="amber">商机机制（询盘 / RFQ）</td></tr>
+          <tr><td><b>关键能力</b></td><td>选品 + 素材 + 投流</td><td class="amber">供应链 + 背调 + 谈单 + 履约</td></tr>
+          <tr><td><b>复购属性</b></td><td>低（冲动消费）</td><td class="amber">高（长期生意、信誉生意）</td></tr>
+          <tr><td><b>首单难度</b></td><td>低（低客单、低决策）</td><td class="amber">高（长决策链、要样品与背调）</td></tr>
+          <tr><td><b>对新手友好度</b></td><td>相对高（单人可跑）</td><td class="amber">相对低（依赖供应链与履约能力）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box amber" style="margin-top:26px;">
+      <h4>乾元判断：四条对出海业务线的含义</h4>
+      <ul>
+        <li><b>两条线要分开立项、分开算账、分开配人</b>。混着讲会把 B 端的"先收款后发货"当成 C 端的"自备库存等成交"。</li>
+        <li><b>B 端对供应链的依赖高于 C 端</b>。C 端做不好多是素材与投流问题；B 端做不好多数是供应链与履约问题 —— 而这两样都不是 AI 能替代的。</li>
+        <li><b>B 端的复购属性更适合"生意"而非"爆款"</b>。若走 B 端，第一年考核的应该是<b>链路跑通与客户沉淀</b>，不是单月成交额。</li>
+        <li><b>B 端在筹备期可研究的东西比 C 端更多</b>：供应链地图、产业带分布、品类与客户画像都可先行调研，不必注册店铺就能积累认知。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二、B 端四大经营特征 ===== -->
+<section class="content" id="feature">
+  <div class="container">
+    <div class="section-tag">经 营 特 征</div>
+    <h2 class="section-title">B 端的四个决定性特征</h2>
+    <p class="section-sub">
+      这四条决定了 B 端的算账方式、毛利结构与风险形态。<b>其中涉及平台具体规则的，已按官方口径修正</b>，详见本页数据口径一节。
+    </p>
+
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="f-n">特 征 0 1</div>
+        <h5>资金模型：先收款后进货</h5>
+        <p>买家先付款进入平台<b>托管账户</b>，卖家按合同发货并提交单据，买家确认收货（或妥投周期届满）后放款。<br><b>不占用自有资金压库存</b> —— 这是资金占用结构的差异，不是现金流上的魔术。</p>
+      </div>
+      <div class="feat">
+        <div class="f-n">特 征 0 2</div>
+        <h5>物流费由买家承担</h5>
+        <p>收的钱分<b>货品价格</b>与<b>物流费用</b>两段。报价时必须分列，不能把运费含进货价 —— 否则利润与投诉都会出问题。</p>
+      </div>
+      <div class="feat">
+        <div class="f-n">特 征 0 3</div>
+        <h5>零库存与 30~60 天发货</h5>
+        <p>不知道客户要多少件、是否定制包装，<b>无法备货</b>。B 端没有滞销库存风险，但有<b>履约与交期风险</b> —— 这比库存减值更难挽回。</p>
+      </div>
+      <div class="feat">
+        <div class="f-n">特 征 0 4</div>
+        <h5>长期生意：信誉与复购</h5>
+        <p>必须做复购，要拿到客户的通讯方式做长期触达。<b>第一批客户是资产，不是流水。</b>只追成交额、不沉淀客户名单，这条线的价值会打折。</p>
+      </div>
+    </div>
+
+    <div class="note-box amber" style="margin-top:26px;">
+      <h4>为什么物流费无法标准化 —— 四个原因</h4>
+      <ul>
+        <li>不知道买多少件（数量影响运费档位）</li>
+        <li>是否定制包装（规格会变，体积与重量都变）</li>
+        <li>目的国在哪（不同国家的清关与末端成本差异大）</li>
+        <li>海运、陆运还是空运（时效与成本直接对立）</li>
+      </ul>
+      <p style="margin-top:12px; font-size:12.5px; color:var(--text-dim); line-height:1.85;">
+        所以流程必然是：<b>先与买家确认收货信息与包装要求 → 再找货代询价 → 单独报运费</b>。这一步无法跳过，也无法自动化到"填个表就出价"。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三、选品 ===== -->
+<section class="content" id="selection" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">选 品</div>
+    <h2 class="section-title">B 端选品：4S 判断 + 增量市场窗口</h2>
+    <p class="section-sub">
+      C 端选品看的是"这个品会不会爆"，B 端选品看的是"这个品能不能<b>稳定供货</b>"。
+      两者都重要，但 B 端的第一门槛是供应链。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">4S 选 品 法 与 增 量 市 场 原 则</div>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 400" role="img" aria-label="4S 选品法四个判断维度与增量市场时间窗口">
+          <!-- 左：4S -->
+          <text x="310" y="30" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">4S 选品法 · 四维判断</text>
+
+          <rect x="20" y="48" width="280" height="100" rx="10" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.34)"/>
+          <text x="40" y="78" font-size="19" font-weight="800" fill="#FFB74D">S1</text>
+          <text x="84" y="78" font-size="14.5" font-weight="700" fill="#ffffff">看需求</text>
+          <text x="40" y="104" font-size="12" fill="rgba(255,255,255,.7)">这个品在海外的需求量有多高</text>
+          <text x="40" y="128" font-size="12" fill="#FFD180">数据来自海关与海外平台后台</text>
+
+          <rect x="310" y="48" width="280" height="100" rx="10" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.34)"/>
+          <text x="330" y="78" font-size="19" font-weight="800" fill="#FFB74D">S2</text>
+          <text x="374" y="78" font-size="14.5" font-weight="700" fill="#ffffff">看竞争</text>
+          <text x="330" y="104" font-size="12" fill="rgba(255,255,255,.7)">在平台上的竞争强度，是否已打成红海</text>
+          <text x="330" y="128" font-size="12" fill="#FFD180">竞争强 → 新手不碰</text>
+
+          <rect x="20" y="162" width="280" height="100" rx="10" fill="rgba(255,183,77,.16)" stroke="rgba(255,183,77,.55)"/>
+          <text x="40" y="192" font-size="19" font-weight="800" fill="#FFB74D">S3</text>
+          <text x="84" y="192" font-size="14.5" font-weight="700" fill="#ffffff">看工具（供应链）</text>
+          <text x="40" y="218" font-size="12" fill="rgba(255,255,255,.7)">能否找到长期稳定供货的供应链</text>
+          <text x="40" y="242" font-size="12" fill="#FFD180">这是 B 端的第一道门槛</text>
+
+          <rect x="310" y="162" width="280" height="100" rx="10" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.34)"/>
+          <text x="330" y="192" font-size="19" font-weight="800" fill="#FFB74D">S4</text>
+          <text x="374" y="192" font-size="14.5" font-weight="700" fill="#ffffff">看自己</text>
+          <text x="330" y="218" font-size="12" fill="rgba(255,255,255,.7)">能否掌握、能否做出差异化</text>
+          <text x="330" y="242" font-size="12" fill="#FFD180">同行打价格战，你不靠降价也有优势</text>
+
+          <rect x="20" y="276" width="570" height="46" rx="9" fill="rgba(79,195,247,.12)" stroke="rgba(79,195,247,.34)"/>
+          <text x="305" y="296" font-size="12.5" fill="rgba(255,255,255,.9)" text-anchor="middle">门槛：四维<tspan fill="#81D4FA" font-weight="700">至少满足两维</tspan></text>
+          <text x="305" y="314" font-size="12.5" fill="rgba(255,255,255,.9)" text-anchor="middle"><tspan fill="#81D4FA" font-weight="700">AI 只给数据，选择由人做</tspan></text>
+
+          <!-- 右：增量市场 -->
+          <rect x="620" y="48" width="360" height="274" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)"/>
+          <text x="800" y="30" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">增量市场原则</text>
+          <line x1="668" y1="86" x2="668" y2="272" stroke="rgba(255,183,77,.5)" stroke-width="2"/>
+
+          <circle cx="668" cy="106" r="7" fill="#FFB74D"/>
+          <text x="690" y="102" font-size="13.5" font-weight="700" fill="#FFD180">2 年以内 · 最快的窗口</text>
+          <text x="690" y="124" font-size="12" fill="rgba(255,255,255,.66)">勤快者能吃到的短期红利</text>
+
+          <circle cx="668" cy="188" r="7" fill="#FFB74D"/>
+          <text x="690" y="184" font-size="13.5" font-weight="700" fill="#FFD180">3 年以内 · 常规增量区间</text>
+          <text x="690" y="206" font-size="12" fill="rgba(255,255,255,.66)">本册选品的主区间</text>
+
+          <circle cx="668" cy="262" r="7" fill="rgba(255,255,255,.3)"/>
+          <text x="690" y="258" font-size="13.5" font-weight="700" fill="rgba(255,255,255,.62)">成熟品类 · 不做</text>
+          <text x="690" y="280" font-size="12" fill="rgba(255,255,255,.5)">没有信息差，跟做必被挤</text>
+
+          <text x="800" y="358" font-size="12.5" fill="rgba(255,255,255,.72)" text-anchor="middle">要看的不是国内数据，是<tspan fill="#FFD180" font-weight="700">海外数据</tspan></text>
+        </svg>
+      </div>
+      <div class="figure-cap">
+        <b>课堂口径</b>：四维门槛、增量窗口年限、机会场景清单来自培训转述稿；后台真实数据选品（各行业商家数量 · 平均月 GMV · 热卖产品排名前十）属经验方法，均已按"课堂口径"处理。
+      </div>
+    </div>
+
+    <h3 style="font-size:19px; margin-top:36px; color:#fff;">机会场景清单 —— 候选，不是推荐</h3>
+    <p style="font-size:13px; color:var(--text-dim); line-height:1.9; margin-top:10px;">
+      课堂上列举了以下方向。<b>每一项都要过 4S 与增量市场两道筛</b> —— "课堂上说最热"不等于"适合我们"。
+    </p>
+    <div class="grid-3">
+      <div class="card amber">
+        <div class="card-num">AI 芯 片</div>
+        <p>课堂称为第一大热门、不愁卖，<b>唯一门槛是供应链</b>；武汉光谷有产业聚集。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">垂 直 工 业 品</div>
+        <p>高频板、关键基础元器件、储能系统、电力保障与配电、通风散热；<b>必须懂产品，不懂别选</b>。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">机 械 类</div>
+        <p>运费由买家承担，不用卖家考虑；一带一路基建带火轨道与葫芦链条机；欧美澳机械化高 → 小农机、小挖机。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">家 居 类</div>
+        <p>放弃传统老家具；做智能家居、全屋定制、一站式方案；<b>按气候细分</b>（隔热、保温是真实需求差）。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">园 林 工 具</div>
+        <p>海外居住形态差异带来需求差异 —— 带花园的独栋占比高，割草等工具是刚需。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">汽 摩 配</div>
+        <p>课堂称为签约最多赛道；海外油车保有量大、车龄长，面临维修换代。细分：外观件、引擎件、轮毂、悬挂、车灯、内饰。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">珠 宝 定 制</div>
+        <p>水晶手串、莫桑石钻戒、定制首饰、宠物定制项链 —— 定制化是天然的高溢价位。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">运 动 娱 乐</div>
+        <p>轻量化露营登山、水上运动与垂钓渔具、智能出行、居家普拉提设备。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">美 容 健 康</div>
+        <p>海外消费者对中国美妆品牌认可度有限 → <b>不做自有品牌，做贴牌与白牌代加工</b>，接海外博主自创品牌代工单。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">情 绪 解 压 类</div>
+        <p>年轻人需要情绪出口；捏捏乐、潮玩类出口数据好 —— 但门槛低、同质化快。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">包 装 印 刷</div>
+        <p>门槛低、易接大单，但需勤快多上链接；<b>万物皆可包</b>。</p>
+      </div>
+      <div class="card amber">
+        <div class="card-num">品 质 潮 流 服 饰</div>
+        <p>男装、劳保服好做；女装退货率高、很卷；审美与材质是关键 —— <b>女装退货率是 B 端的隐性成本</b>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四、供应链 ===== -->
+<section class="content" id="supply">
+  <div class="container">
+    <div class="section-tag">供 应 链</div>
+    <h2 class="section-title">价格不是第一位：四条选择标准</h2>
+    <p class="section-sub">
+      B 端试错的代价是<b>交期与信誉</b>，一旦供应商稳定性出问题，损失不可逆 —— 而库存卖不掉只是减值。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">标 准 0 1</div>
+        <h4>愿意配合</h4>
+        <p>随时发一个型号过去，<b>都愿意给报价</b>。配合度决定沟通成本，也决定你能不能快速试品。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">标 准 0 2</div>
+        <h4>有售后保障</h4>
+        <p>放到国外有没有质保、出问题能不能兜底、能不能退货 —— <b>这一条直接对应海外买家的下单决策</b>。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">标 准 0 3</div>
+        <h4>长期稳定供货</h4>
+        <p>不能第一批给高质量、第二批为多赚利润给次质量。<b>批次一致性是 B 端最容易翻车的地方</b>。</p>
+      </div>
+      <div class="card">
+        <div class="card-num">标 准 0 4</div>
+        <h4>有技术情怀的中型工厂</h4>
+        <p>有技术能力帮客户解决故障与安装问题 —— 能做技术支持的工厂，才撑得起长期关系。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:26px;">
+      <div class="card amber">
+        <div class="card-num">找 供 应 商 的 四 个 渠 道</div>
+        <ul>
+          <li><b>1688</b> —— 搜产品后点"找工厂"，平台认证可作信任背书</li>
+          <li><b>线下汽配城</b> —— 经销商价格优势不大，但<b>一只两只也发货</b></li>
+          <li><b>逛展会</b> —— 看商机、拓人脉</li>
+          <li><b>短视频</b> —— 把"我做什么、需要什么产品"打出去，让工厂主动找来</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <div class="card-num">供 应 链 三 途 径 与 顺 序</div>
+        <ol>
+          <li><b>1688 找工厂</b> —— 有认证、有背书，最快</li>
+          <li><b>让平台客户经理向 1688 商家发统一邮件</b>，说明所需产品需求</li>
+          <li><b>线下产业带考察</b> —— <b>新手不要第一步就去</b>：没单子只能看热闹、不知道聊什么；应前两步并行，等有订单、对产品有认知后再去</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="note-box amber" style="margin-top:26px;">
+      <h4>跟工厂怎么聊：两个杠杆</h4>
+      <ul>
+        <li><b>光画大饼会被判定为外贸小白</b> —— 说"一个月拿货几十万几百万"，对方会判断你不切实际。</li>
+        <li><b>杠杆一 · 产品价值</b>：把行业数据发给工厂，说明为什么选这个品、这个品在海外的前景。</li>
+        <li><b>杠杆二 · 平台价值</b>：讲清贸易保障订单机制 —— 买家付款进入托管账户、卖家按合同发货、合同写明发货时限且逾期会提醒处罚、发货物流面单必须与订单地址吻合否则处罚、平台协助催单与跟踪物流。</li>
+        <li><b>心法</b>：有平台做担保、有数据做支撑，从被动求人变成工厂主动合作。</li>
+      </ul>
+      <p style="margin-top:12px; font-size:12.5px; color:var(--text-dim); line-height:1.85;">
+        <b>一处修正</b>：贸易保障是<b>托管</b>机制，不是"客户付款后卖家可立刻提现"。跟工厂讲平台价值时按托管口径讲 —— <b>讲错机制的信任成本更高</b>，而且会在履约环节暴露。
+      </p>
+    </div>
+
+    <div class="note-box" style="margin-top:20px;">
+      <h4>小客户补位：汽配城逻辑</h4>
+      <ul>
+        <li>大工厂起订量几百几千只，小客户要不了那么多，就需要<b>汽配城与经销商补位</b>。</li>
+        <li><b>各类供应链都要有</b>：大厂给大单的稳定性，渠道商给小单的灵活性。</li>
+        <li><b>乾元判断</b>：如果走 B 端，<b>供应链结构本身就是资产</b> —— 需要同时规划"主力工厂 + 补位渠道"两层，而不是只找一家便宜工厂。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 五、店铺与详情页 ===== -->
+<section class="content" id="store" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">店 铺 与 详 情 页</div>
+    <h2 class="section-title">详情页就是销售员</h2>
+    <p class="section-sub">
+      海外客户来不了工厂 —— <b>他看不到工厂，只能看到详情页</b>。详情页要回答三个问题，缺一个就少一层信任。
+    </p>
+
+    <div class="step-flow">
+      <div class="step">
+        <div class="sp-n">问 壹</div>
+        <h5>你到底卖什么品</h5>
+        <p>品类要<b>一眼可辨</b>。贸易商就如实说贸易商，工厂就如实说工厂 —— <b>身份说清楚是加分项，不是减分项</b>。</p>
+      </div>
+      <div class="step">
+        <div class="sp-n">问 贰</div>
+        <h5>你为什么可靠</h5>
+        <p>你是贸易商还是工厂？有没有质保？出了问题谁兜底？<b>这是海外采购决策的核心问题</b>。</p>
+        <div class="sp-arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="sp-n">问 叁</div>
+        <h5>为什么购买</h5>
+        <p>你能提供什么服务？门到门服务、工厂直连对接、样品寄送、响应时效 —— <b>这些是能兑现的承诺</b>。</p>
+        <div class="sp-arrow">→</div>
+      </div>
+      <div class="step">
+        <div class="sp-n">原 则</div>
+        <h5>同行有的也要有</h5>
+        <p>同行有的我们也要有，同行没有的我们还要有，尽量表现全面。<b>但真实是前提</b> —— 补位靠真能力，不靠假素材。</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:26px;">
+      <div class="card amber">
+        <div class="card-num">6 张 主 图 的 顺 序</div>
+        <ul>
+          <li>第一张：<b>品类齐全</b> —— 建立"你啥都有、卖得全"的印象</li>
+          <li>第二、三张：<b>主卖品特写</b></li>
+          <li>第四张：<b>实力展示</b></li>
+          <li>第五、六张：<b>公司与仓库实拍</b>（真实素材）</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <div class="card-num">C 端 与 B 端 首 图 逻 辑 的 差 别</div>
+        <p>C 端首图要"<b>一眼看懂卖什么</b>"，因为消费者只关心自己要买的那一件。<br><br>
+        B 端海外贸易商看到"杂而全"的第一反应是"<b>你啥都有、卖得全</b>"，他们考虑的是<b>能否一站式采购</b> —— 他们不想频繁更换供应商。</p>
+      </div>
+    </div>
+
+    <div class="note-box amber" style="margin-top:26px;">
+      <h4>标题公式与店铺装修</h4>
+      <ul>
+        <li><b>标题公式</b>（以汽配为例）：型号 + 产品核心词 + 适配车型 + 卖点 + 常用词。每个行业有各自公式；公式交给 AI，一次生成几十条标准化英文标题供挑选。</li>
+        <li><b>店铺装修</b>：借鉴优秀同行的<b>思路与方案</b>，不是照抄截图；把同行店铺链接交给 AI 学习其装修方案，结合公司与产品信息输出设计方案（哪里放什么、什么字体、什么颜色），不满意继续对话重生成。</li>
+        <li><b>口径提醒</b>：这类公式是<b>课堂口径的检索优化经验</b>，不是平台官方规则，<b>不得表述为"平台的标题规范"</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 六、流量 ===== -->
+<section class="content" id="traffic">
+  <div class="container">
+    <div class="section-tag">流 量</div>
+    <h2 class="section-title">三个来源，投流的核心价值是测市场</h2>
+    <p class="section-sub">
+      B 端的"流量"不是让人刷到，而是<b>让对的人来问</b>。付费投流在 B 端首先是<b>测量工具</b>，其次才是放大器。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">流 量 三 来 源 与 投 流 判 读</div>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 352" role="img" aria-label="B 端流量的三个来源与投流后的四种观测结果判读矩阵">
+          <!-- 左：三个来源 -->
+          <rect x="20" y="40" width="560" height="300" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.13)"/>
+          <text x="300" y="28" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">流量三个来源</text>
+
+          <rect x="40" y="60" width="520" height="54" rx="8" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.3)"/>
+          <text x="60" y="84" font-size="13.5" font-weight="700" fill="#FFD180">免费流量 · 基础运营</text>
+          <text x="60" y="104" font-size="12" fill="rgba(255,255,255,.68)">持续上新 · 产品质量分 · 打造自带流量的优爆品</text>
+
+          <rect x="40" y="124" width="520" height="54" rx="8" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.3)"/>
+          <text x="60" y="148" font-size="13.5" font-weight="700" fill="#FFD180">免费流量 · RFQ 报价</text>
+          <text x="60" y="168" font-size="12" fill="rgba(255,255,255,.68)">相当于国内投标报价 · <tspan fill="#FFD180" font-weight="700">基础报价权益 20 条/月</tspan> · 只报高质量需求</text>
+
+          <rect x="40" y="188" width="520" height="54" rx="8" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.3)"/>
+          <text x="60" y="212" font-size="13.5" font-weight="700" fill="#FFD180">免费流量 · 橱窗</text>
+          <text x="60" y="232" font-size="12" fill="rgba(255,255,255,.68)">橱窗产品享有<tspan fill="#FFD180" font-weight="700">搜索加权与优先展示</tspan> · 前期放主卖品</text>
+
+          <rect x="40" y="252" width="520" height="54" rx="8" fill="rgba(79,195,247,.1)" stroke="rgba(79,195,247,.3)"/>
+          <text x="60" y="276" font-size="13.5" font-weight="700" fill="#81D4FA">平台活动 与 精准推广（付费投流）</text>
+          <text x="60" y="296" font-size="12" fill="rgba(255,255,255,.68)">时机：全链路已熟悉、每天几个询盘不满足时再投</text>
+
+          <text x="300" y="330" font-size="12.5" fill="rgba(255,255,255,.72)" text-anchor="middle">新店节奏：<tspan fill="#81D4FA" font-weight="700">15 天新手扶持 → 90 天里程碑 → 180 天阶段</tspan></text>
+
+          <!-- 右：投流判读 -->
+          <rect x="606" y="40" width="374" height="300" rx="10" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.13)"/>
+          <text x="793" y="28" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">投流 = 测市场 + 测品</text>
+
+          <text x="626" y="72" font-size="11.5" fill="rgba(255,255,255,.5)">观 测 结 果</text>
+          <text x="812" y="72" font-size="11.5" fill="rgba(255,255,255,.5)">判 读</text>
+
+          <rect x="626" y="82" width="334" height="46" rx="7" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)"/>
+          <text x="642" y="110" font-size="12.5" fill="rgba(255,255,255,.85)">各国家询盘分布</text>
+          <text x="812" y="110" font-size="12.5" fill="#FFD180" font-weight="700">你的市场在哪</text>
+
+          <rect x="626" y="136" width="334" height="46" rx="7" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.1)"/>
+          <text x="642" y="164" font-size="12.5" fill="rgba(255,255,255,.85)">有曝光 · 没点击</text>
+          <text x="812" y="164" font-size="12.5" fill="#FFD180" font-weight="700">无效品</text>
+
+          <rect x="626" y="190" width="334" height="46" rx="7" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.3)"/>
+          <text x="642" y="218" font-size="12.5" fill="rgba(255,255,255,.9)">有曝光 · 有点击 · 有询盘</text>
+          <text x="812" y="218" font-size="12.5" fill="#FFD180" font-weight="700">好品</text>
+
+          <rect x="626" y="244" width="334" height="46" rx="7" fill="rgba(79,195,247,.1)" stroke="rgba(79,195,247,.3)"/>
+          <text x="642" y="272" font-size="12.5" fill="rgba(255,255,255,.9)">后续动作</text>
+          <text x="812" y="272" font-size="12.5" fill="#81D4FA" font-weight="700">删无效品 · 集中预算</text>
+
+          <text x="793" y="318" font-size="12.5" fill="rgba(255,255,255,.72)" text-anchor="middle">投流不是买流量，是<tspan fill="#FFD180" font-weight="700">买信息</tspan></text>
+        </svg>
+      </div>
+      <div class="figure-cap">
+        <b>课堂口径</b>：基础运营的操作细节（每天上新条数、产品质量分档位与曝光差）属经验值，未经公开来源核实；<b>RFQ 基础报价权益 20 条/月</b>与<b>新手商家成长三阶段</b>按官方规则与官方计划口径写。
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:26px;">
+      <h4>两处按官方口径做的修正</h4>
+      <ul>
+        <li>课堂称"客户发布需求需花费 20 美金" —— <b>官方规则中没有这一项目</b>，删除该数字。</li>
+        <li>课堂称"橱窗曝光是非橱窗的 70 倍" —— <b>未找到可核验来源</b>，改为定性表述"享有搜索加权与优先展示"。</li>
+        <li>课堂称"新店前三个月是流量扶持期" —— 官方口径是 <b>15 天新手流量扶持 + 90 天成长里程碑 + 180 天阶段</b>，按官方三阶段写；<b>"前期不要乱投流"这条经验建议保留</b>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 七、询盘接待 ===== -->
+<section class="content" id="inquiry" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">询 盘 接 待</div>
+    <h2 class="section-title">快准狠：四步回复法 + AI 买家背调</h2>
+    <p class="section-sub">
+      B 端成交的第一道关卡不是流量，是<b>响应速度与回复质量</b>。客户不是只给你一家发询盘，犹豫的那一下就决定了归属。
+    </p>
+
+    <div class="figure">
+      <div class="figure-title">询 盘 四 步 回 复 法 与 AI 背 调</div>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 340" role="img" aria-label="询盘四步回复法与 AI 买家背景调查">
+          <rect x="18" y="46" width="226" height="158" rx="10" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.32)"/>
+          <text x="38" y="78" font-size="20" font-weight="800" fill="#FFB74D">①</text>
+          <text x="76" y="78" font-size="14.5" font-weight="700" fill="#ffffff">打招呼 · 自我介绍</text>
+          <text x="38" y="110" font-size="12" fill="rgba(255,255,255,.72)">我是谁</text>
+          <text x="38" y="132" font-size="12" fill="rgba(255,255,255,.72)">我们公司做什么</text>
+          <text x="38" y="154" font-size="12" fill="rgba(255,255,255,.72)">希望提供什么帮助</text>
+          <text x="38" y="182" font-size="11.5" fill="#FFD180">让买家知道你懂行</text>
+
+          <rect x="264" y="46" width="226" height="158" rx="10" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.32)"/>
+          <text x="284" y="78" font-size="20" font-weight="800" fill="#FFB74D">②</text>
+          <text x="322" y="78" font-size="14.5" font-weight="700" fill="#ffffff">确定需求</text>
+          <text x="284" y="110" font-size="12" fill="rgba(255,255,255,.72)">要什么型号</text>
+          <text x="284" y="132" font-size="12" fill="rgba(255,255,255,.72)">多少数量</text>
+          <text x="284" y="154" font-size="12" fill="rgba(255,255,255,.72)">什么材质</text>
+          <text x="284" y="182" font-size="11.5" fill="#FFD180">主动抛钩子，别等买家问</text>
+
+          <rect x="510" y="46" width="226" height="158" rx="10" fill="rgba(255,183,77,.16)" stroke="rgba(255,183,77,.5)"/>
+          <text x="530" y="78" font-size="20" font-weight="800" fill="#FFB74D">③</text>
+          <text x="568" y="78" font-size="14.5" font-weight="700" fill="#ffffff">两套以上报价</text>
+          <text x="530" y="110" font-size="12" fill="rgba(255,255,255,.78)">不同型号 / 不同材质</text>
+          <text x="530" y="132" font-size="12" fill="rgba(255,255,255,.78)">各自说明材质与质保</text>
+          <text x="530" y="160" font-size="11.5" fill="#FFD180">给选择，是回复率的关键</text>
+
+          <rect x="756" y="46" width="226" height="158" rx="10" fill="rgba(255,183,77,.1)" stroke="rgba(255,183,77,.32)"/>
+          <text x="776" y="78" font-size="20" font-weight="800" fill="#FFB74D">④</text>
+          <text x="814" y="78" font-size="14.5" font-weight="700" fill="#ffffff">杀手锏：实拍</text>
+          <text x="776" y="110" font-size="12" fill="rgba(255,255,255,.72)">产品实拍图或实拍视频</text>
+          <text x="776" y="132" font-size="12" fill="rgba(255,255,255,.72)">没有就向工厂要</text>
+          <text x="776" y="154" font-size="12" fill="rgba(255,255,255,.72)">都要不到先文字说明并约时间</text>
+          <text x="776" y="182" font-size="11.5" fill="#FFD180">真实素材，不做处理</text>
+
+          <rect x="18" y="226" width="964" height="94" rx="10" fill="rgba(79,195,247,.08)" stroke="rgba(79,195,247,.28)"/>
+          <text x="38" y="256" font-size="14" font-weight="700" fill="#81D4FA">AI 买家背调</text>
+          <text x="38" y="280" font-size="12.5" fill="rgba(255,255,255,.78)">把买家资料页交给 AI，输出：身份画像 · 采购意向强弱 · 公司还是个人买家 · 采购行为 · 跟进话术与谈单策略</text>
+          <text x="38" y="304" font-size="12.5" fill="rgba(255,255,255,.78)">过去一次背调要 <tspan fill="#81D4FA" font-weight="700">30~60 分钟</tspan>翻墙扒社媒，现在几分钟 —— 但<tspan fill="#FFB74D" font-weight="700">输出是推断，不是事实核验</tspan>，不能直接作为报价与承诺依据</text>
+        </svg>
+      </div>
+      <div class="figure-cap">
+        <b>课堂口径</b>：四步法与"1 小时内回复"来自培训转述稿，属经验值。<b>乾元判断</b>：四步法的底层是"<b>给选择</b>" —— 一步到位给单一报价，等于替客户做了决策，客户没有选择就不回复。
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:26px;">
+      <div class="card amber">
+        <div class="card-num">响 应 时 效</div>
+        <ul>
+          <li>每个询盘<b>1 小时内回复，越短越好</b> —— 客户犹豫的那一下就决定了归属。</li>
+          <li>睡觉吃饭断网时，靠平台后台的自动接待功能兜底，<b>提升基础回复率</b>。</li>
+          <li><b>语言</b>：平台卖家工作台自带双向翻译，收到消息译成中文，输入中文自动译成目标国语言。</li>
+        </ul>
+      </div>
+      <div class="card amber">
+        <div class="card-num">"已 读 不 回" 的 诊 断 思 路</div>
+        <p>课堂上有一个案例：聊了一个月、细节全确认，客户突然不理 —— AI 调取聊天记录，把"客户为什么不动了"从<b>主观猜测</b>变成<b>可检验的假设</b>（当地外汇储备不足、担心付款后收不到货），再据此生成共情话术争取一次沟通机会。</p>
+        <p style="margin-top:8px;"><b>这一段的价值是方法，不是那个案例的数字。</b>方法可迁移，个案数字不引用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 八、AI 工具链 ===== -->
+<section class="content" id="ai">
+  <div class="container">
+    <div class="section-tag">AI 工 具 链</div>
+    <h2 class="section-title">全流程工具链与三条硬约束</h2>
+    <p class="section-sub">
+      B 端的 AI 用法比 C 端更"贴业务" —— 因为 B 端每一个环节都有明确的判断对象：<b>哪个 RFQ 该报、这个买家值不值得跟、这个品该不该继续</b>。
+    </p>
+
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>环节</th><th>AI 能做什么</th><th>人的责任</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>选品调研</b></td><td>接入海关数据 + 平台后台 + 海外数据，输出需求、价格、起订量、跨平台供应链分析、出口资质提示</td><td><b>选择由人做</b></td></tr>
+          <tr><td><b>客户开发</b></td><td>从报关清关数据整理出公司名、国家、邮箱、联系人、业务简介</td><td>判断是否值得跟进</td></tr>
+          <tr><td><b>开发信</b></td><td>结合客户偏好 + 公司信息 + 产品信息生成模板并翻译核对</td><td>核对准确性</td></tr>
+          <tr><td><b>RFQ 巡检</b></td><td>定时巡检后台、筛出匹配需求、按质量排序</td><td><b>决定报哪一个</b></td></tr>
+          <tr><td><b>RFQ 报价</b></td><td>生成报价标题与买家留言</td><td><b>单价必须人工填写</b></td></tr>
+          <tr><td><b>关键词</b></td><td>每天检索流量高且持续上升的词入库供生成标题调用；按趋势预测未来仍会火的词</td><td>决定何时布局</td></tr>
+          <tr><td><b>每日复盘</b></td><td>定时推送昨日询盘数、已报价项、意向高低、客户卡点、次日动作与跟进话术</td><td>执行跟进</td></tr>
+          <tr><td><b>AI 作图与发品</b></td><td>从货源链接生成主图 / 场景图 / 材质图 / 细节图 / 包装图 → 发布到后台草稿箱 → 加标识</td><td>核对与修改</td></tr>
+          <tr><td><b>客户背调</b></td><td>一键输出身份画像、采购行为、采购兴趣、跟进话术与谈单策略</td><td>决策</td></tr>
+          <tr><td><b>智能体团队</b></td><td>RFQ 转化、词库管理、产品运营、销售等智能体组队接力完成复杂任务</td><td>定义任务与验收</td></tr>
+          <tr><td><b>自动化任务</b></td><td>预设规则定时执行（每天找需求、每周开发指定类型客户、每周一出一周经营数据）</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box amber" style="margin-top:26px;">
+      <h4>三条硬约束 —— 这三句是整张表里最值钱的部分</h4>
+      <ul>
+        <li><b>RFQ 单价必须人工填</b> —— AI 不知道你的底价，不告知就会报出赔本价。</li>
+        <li><b>选择由人做</b> —— AI 给数据，"卖这个绝对赚钱"它不会说；决策的责任在人。</li>
+        <li><b>AI 的输出必须核对</b> —— 背调、翻译、标题、商品图都要人工过一遍。</li>
+      </ul>
+      <p style="margin-top:12px; font-size:12.5px; color:var(--text-dim); line-height:1.85;">
+        <b>心法</b>：繁琐复杂的活交给 AI（研究同行、生成图片素材、捞数据、分析），人负责决策活（跟进客户、谈价格）。
+        <b>两种老板的一天</b>：传统老板事必躬亲、忙不完；新一代老板<b>每天建计划、分配任务、审核结果</b>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 九、筹备期落地 ===== -->
+<section class="content" id="plan" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">筹 备 期 落 地</div>
+    <h2 class="section-title">规划研究期内做什么、什么都不做</h2>
+    <p class="section-sub">
+      乾元出海当前处在<b>规划研究期</b>。本页的所有方法，都要落到<b>不需要注册店铺就能做</b>的准备工作上。
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">现 在 做（规 划 研 究 期 内）</div>
+        <ol>
+          <li><b>建 B 端供应链地图</b> —— 按候选品类梳理主力工厂与补位渠道，记录起订量、交期、售后能力</li>
+          <li><b>建 B 端选品筛选表</b> —— 4S 四维打分 + 增量市场判断 + 后台三数</li>
+          <li><b>建询盘回复话术库</b> —— 四步回复法标准模板 + 两方案报价结构 + 材质与质保说明口径</li>
+          <li><b>建数据口径底稿</b> —— 本页数据一节，随公开数据更新滚动维护</li>
+          <li><b>建供应链话术与背调规范</b> —— 跟工厂的两个杠杆、AI 背调核对清单</li>
+          <li><b>做产业带与区域口径调研</b> —— 只用官方可核验数据，不用课堂口径</li>
+        </ol>
+      </div>
+      <div class="card amber">
+        <div class="card-num">主 体 落 地 后 才 执 行（只 登 记，不 指 导）</div>
+        <p>开店、发品、RFQ 报价、接单、发货、收款、平台后台操作、付费投流 —— 这些都属于<b>主体落地后适用</b>的动作。</p>
+        <p style="margin-top:10px;">乾元出海当前只做<b>规则登记与流程预置</b>，不写成可执行指引，<b>不指导任何人代操作</b>。</p>
+        <p style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);"><b>一条纪律</b>：课程归课程讲，我方业务判断归我方业务判断，两栏分开不混同。</p>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:26px;">
+      <h4>属地口径：为什么武汉是 B 端的现实起点</h4>
+      <ul>
+        <li><b>2025 年武汉进出口 4548.5 亿元、同比 +12.7%，占全省 54.5%</b>（科技日报）；其中出口 2968.5 亿元、+13.2%。</li>
+        <li><b>2025 年湖北进出口 8340.1 亿元，居全国第 12 位、增速全国第 3、中部第一</b>；出口 5818.6 亿元、+19.6%（湖北省人民政府网）。</li>
+        <li><b>2025 年上半年湖北跨境电商进出口 600 亿元、同比增长 4 倍</b>（湖北日报）—— 全省口径，<b>不是汽配单一品类口径</b>。</li>
+        <li><b>武汉汽配零部件企业年产值突破 1100 亿元</b>（武汉市商务局）—— 这才是产业带规模的官方口径。</li>
+        <li><b>阿里国际站湖北区域截至 2025 年 9 月线上累计出口 28 亿元</b>（平台区域公开数据）。</li>
+      </ul>
+      <p style="margin-top:12px; font-size:12.5px; color:var(--text-dim); line-height:1.85;">
+        <b>乾元判断</b>：B 端是<b>属地生意</b> —— 货源、工厂、物流、客户关系都长在本地。乾元的现实起点只能是武汉，<b>这既是约束，也是优势</b>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 十、红线 ===== -->
+<section class="content" id="redline">
+  <div class="container">
+    <div class="section-tag">风 险 与 红 线</div>
+    <h2 class="section-title">课堂把「假素材」当常规做法 —— 我们把它反过来写成红线</h2>
+    <p class="section-sub">
+      这是本批素材里<b>最重要的发现</b>。课堂在实操环节讲了几条做法，并把它们当作常规打法 ——
+      <b>这类做法随时可能被平台或客户戳破，损失的不是一张图，是整个店铺的信用</b>，而 B 端的信用是复购的地基。
+    </p>
+
+    <div class="no-grid">
+      <div class="no-item">
+        <div class="no-x">✕</div>
+        <h4>不伪造公司合影与形象</h4>
+        <p>课堂做法是在详情页放<b>并非自己真实具备的公司合影</b>。<br>
+        <b>乾元红线</b>：不伪造公司规模与形象。真实素材不足时，<b>宁可信息少，也不能造</b>。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">✕</div>
+        <h4>不伪造资质证书</h4>
+        <p>课堂做法是在详情页放<b>并非自己真实持有的资质证书</b>。<br>
+        <b>乾元红线</b>：不伪造资质证书。真实做法是<b>如实说明资质状态</b>，或用门到门服务、工厂直连等真实可提供的能力做替代说明。</p>
+      </div>
+      <div class="no-item">
+        <div class="no-x">✕</div>
+        <h4>不伪造参展事实</h4>
+        <p>课堂做法是把<b>展会摊位名处理成自己公司名</b>。<br>
+        <b>乾元红线</b>：不伪造参展事实。没去过就不写，没参展就不放图。</p>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:24px;">
+      <h4>乾元出海自己的红线（B 端新增三条，延续此前全部）</h4>
+      <ul>
+        <li><b>规划研究期不经营</b>：不注册主体、不开店、不备货、不投放、不对外接单、不做代理招商。</li>
+        <li><b>不承诺收益</b>：站内所有订单、成交额、增长类数字一律标注为课堂历史个案。</li>
+        <li><b>不转载课程商业条款</b>：不出现报价、权益包、赠品、领取机制、授课方与个人称呼、学员业绩。</li>
+        <li><b>不做资金方</b>：不参与资金撮合与资金流转安排。</li>
+        <li><b>不碰平台与版权灰区</b>：不做流量刷取，不虚报经营数据，不搬运规避审核，不做仿牌侵权。</li>
+        <li><b>不做个人化引流</b>：不留个人联系方式，不代他人收款结算。</li>
+        <li><b>【新增】不伪造资质与经历</b>：不伪造公司合影、证书、参展事实、产能与年发货量。</li>
+        <li><b>【新增】不把平台招商口径当事实引用</b>：平台对商家的确定性商机承诺、服务费减免、补贴额度，一律标注"平台招商口径"，且以当年度官方规则与申报文件为准。</li>
+        <li><b>【新增】不代报价、不代收款</b>：B 端涉及客户资金与底价，筹备期不介入任何代报价、代收款、代发货操作。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 数据口径 ===== -->
+<section class="content" id="data" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">数 据 口 径</div>
+    <h2 class="section-title">逐条核对：哪些能用，哪些不能用</h2>
+    <p class="section-sub">
+      本批素材共 18 组可核数字，<b>逐条与公开来源对照</b>。
+      课堂口径与公开口径<b>分列不合并</b>，冲突时<b>以公开口径为准</b>。
+    </p>
+
+    <h3 style="font-size:17px; margin-top:28px; color:#fff;">一、宏观与区域口径（公开可核验，可直接引用）</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>项目</th><th>公开可核验口径</th><th>来源</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>进出口连续增长</b></td><td>2025 年货物贸易进出口 45.47 万亿元、+3.8%，<b>连续第九年保持增长</b></td><td>海关总署（2026-01-14）</td></tr>
+          <tr><td><b>外贸经营主体</b></td><td>有进出口记录的经营主体<b>超 78 万家</b></td><td>海关总署 2025 年全年发布会</td></tr>
+          <tr><td><b>贸易伙伴国</b></td><td>与 <b>240 多个</b>国家和地区有贸易往来</td><td>海关总署（2025）</td></tr>
+          <tr><td><b>跨境电商出口</b></td><td>2025 年跨境电商出口 <b>2.27 万亿元、+5.4%</b>；进出口 2.84 万亿元、+4.8%</td><td>海关总署统计（2026-06-16）</td></tr>
+          <tr><td><b>湖北进出口</b></td><td>8340.1 亿元，<b>全国第 12 位</b>、增速全国第 3、中部第一；出口 5818.6 亿元、+19.6%</td><td>湖北省人民政府网（2026-01-23）</td></tr>
+          <tr><td><b>武汉进出口</b></td><td><b>4548.5 亿元、+12.7%、占全省 54.5%</b>；出口 2968.5 亿元、+13.2%</td><td>科技日报（2026-01-21）</td></tr>
+          <tr><td><b>湖北跨境电商</b></td><td>2025 上半年进出口 600 亿元、<b>同比增长 4 倍</b>（全省口径）</td><td>湖北日报</td></tr>
+          <tr><td><b>武汉汽配产业</b></td><td>汽配零部件企业年产值<b>突破 1100 亿元</b></td><td>武汉市商务局（2026-07-28）</td></tr>
+          <tr><td><b>平台在鄂数据</b></td><td>阿里国际站湖北区域截至 2025 年 9 月线上累计出口 <b>28 亿元</b></td><td>平台区域公开数据</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:17px; margin-top:32px; color:#fff;">二、平台规则类（按官方口径，阈值以当年度规则与后台显示为准）</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>项目</th><th>官方口径</th><th>课堂口径的处理</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>RFQ 报价权益</b></td><td>基础报价权益 <b>20 条/月</b>（公司维度发放、月底清零）</td><td class="amber">一致，采用；<b>额外的付费加油包属服务产品，不作为普惠承诺</b></td></tr>
+          <tr><td><b>每条需求报价家数</b></td><td>买家侧规则与第三方解读口径一致为最多 10 家</td><td class="amber">注明为平台规则惯例，以实时规则为准</td></tr>
+          <tr><td><b>贸易保障与放款</b></td><td><b>Escrow 托管</b>：买家付款进入托管账户 → 卖家发货并提交单据 → 买家确认收货（或妥投周期届满）后放款</td><td class="amber">课堂的"<b>卖家当天可提现</b>"与托管逻辑矛盾，<b>不采用</b></td></tr>
+          <tr><td><b>新手商家成长</b></td><td><b>15 天新手流量扶持</b>（完成 5 项任务触发）→ <b>90 天三块里程碑</b>（获 10 个商机 / 获 1 笔订单 / 累计交易 1 万美元）→ 180 天阶段</td><td class="amber">课堂的"<b>三个月无条件扶持</b>"不成立，按官方三阶段写</td></tr>
+          <tr><td><b>违规处罚</b></td><td>扣分制，违规 365 天有效，<b>7 个自然日</b>申诉期，达阈值可限制发布 / 搜索 / 活动直至关闭账号</td><td class="amber">课堂的"<b>2/4/6 分、累计 48 分关店</b>"仅对应知识产权场景，关店阈值未获官方证实，<b>不引用具体分档</b></td></tr>
+          <tr><td><b>橱窗展示</b></td><td>定性：橱窗产品享有搜索加权与优先展示</td><td class="amber">课堂的"<b>70 倍曝光</b>"未找到可核验来源，<b>删除数字</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:17px; margin-top:32px; color:#fff;">三、一律不得对外使用的课程数字</h3>
+    <div class="ban-list">
+      <div class="ban-item">跨境电商出口 <b>"1.6 万亿元 / +12.4%"</b></div>
+      <div class="ban-item">新兴市场对华货物增速 <b>"20% 以上"</b>（全国口径不支持）</div>
+      <div class="ban-item">湖北出口 <b>"全国第九"</b>（实为进出口第 12、出口第 11）</div>
+      <div class="ban-item">湖北进出口 <b>"4000 多亿元"</b>（实为 8340.1 亿元）</div>
+      <div class="ban-item">外贸业务员底薪 <b>"9000 至 1 万多"</b>（底薪与月综合混用）</div>
+      <div class="ban-item">RFQ <b>"发布需求花费 20 美金"</b>（无此官方项目）</div>
+      <div class="ban-item">违规扣分 <b>"2/4/6 分、累计 48 分关店"</b></div>
+      <div class="ban-item">贸易保障 <b>"卖家当天可提现"</b>（与托管逻辑矛盾）</div>
+      <div class="ban-item">橱窗曝光 <b>"70 倍"</b>（无来源）</div>
+      <div class="ban-item"><b>"B 端采购 85% 线上化"</b>（未找到可核验来源）</div>
+      <div class="ban-item">武汉汽配产业带 <b>"首破 300 亿、成交指数增 4 倍"</b></div>
+      <div class="ban-item"><b>"中西部产品价格低 30% 多"</b>（未找到公开依据）</div>
+      <div class="ban-item"><b>"政府补贴平台年费 50%"</b>（未找到公开政策条款）</div>
+      <div class="ban-item"><b>"249 个贸易伙伴国"</b>（海关口径为 240 多个）</div>
+      <div class="ban-item">课堂中的<b>个人业绩宣称</b>（首月连开三单、意向单、美元成交、单店矩阵等）</div>
+      <div class="ban-item">平台招商承诺类数字（首单占比、保效计划、确定性商机条数等）</div>
+    </div>
+
+    <div class="note-box" style="margin-top:26px;">
+      <h4>核对的边界</h4>
+      <ul>
+        <li>本表只覆盖<b>可公开核验</b>的数字口径，<b>不代表穷尽</b>；课堂中还有大量未标注来源的经验值（如产品质量分档位、每天上新条数、询盘 1 小时回复等），这些<b>保留但一律标注"课堂口径"</b>，不表述为平台规则或行业标准。</li>
+        <li>平台规则存在<b>登录后后台内容</b>，且规则会更新 —— 凡涉阈值、权益数量、处罚分档，一律注明"<b>以平台当年度规则与后台显示为准</b>"。</li>
+        <li>核实只解决"数字对不对"，<b>不解决"该不该用"</b> —— 一个数字即使可核验，用在对外材料里是否合适，仍按本页第一至十章的口径判断。</li>
+      </ul>
+    </div>
+
+    <h3 style="font-size:17px; margin-top:32px; color:#fff;">本页素材来源与引用原则</h3>
+    <ul class="src-list">
+      <li>本批素材 5 份：外贸赛道分析与阿里国际站运营详解（46 min）、AI 赋能外贸：从选品、供应链到智能发品与流量运营实战（59 min）、外贸新手选品策略与热门赛道解析（26 min）、零基础外贸创业实战（18 min）、AI 赋能外贸实战：从客户开发到业务复盘的全流程自动化（11 min）。</li>
+      <li>公开数据来源：海关总署（进出口、主体数、跨境电商统计）、中国政府网、武汉海关、湖北省人民政府网、湖北日报、科技日报、武汉市商务局、平台官方规则页与官方成长计划页、阿里官方贸易保障说明页、阿里巴巴集团知识产权保护规则页、招聘平台岗位样本。</li>
+      <li>引用原则：所有内容以<b>"课堂上""课程口径"</b>指代来源，<b>不出现授课方名称与个人称呼</b>；第三方工具一律改写为通用类别，不点名、不报价；平台招商承诺一律标注<b>平台招商口径</b>，不作为事实引用。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 兄弟部门 -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 方法论</a>
+          <a href="global-selection.html">🎯 选品与素材</a>
+          <a href="global-b2b.html">📦 B 端外贸</a>
+          <a href="global-shop.html">🛒 全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">乾元出海 · B 端外贸</strong> · 乾元资本集团旗下</p>
+    <p><a href="index.html">← 乾元资本集团主站</a> · <a href="global.html">出海总览</a> · <a href="global-method.html">方法论与工作计划</a> · <a href="global-selection.html">选品与素材</a> · <a href="global-shop.html">全球精选商城</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
