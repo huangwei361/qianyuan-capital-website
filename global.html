@@ -73,6 +73,51 @@
     }
     .notice b { color: var(--brand-light); }
 
+    /* ===== 两条业务线 ===== */
+    .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 26px; }
+    .track {
+      padding: 24px 26px; border-radius: 14px;
+      background: rgba(10, 37, 64, 0.45);
+      border: 1px solid var(--border);
+    }
+    .track-c { border-top: 3px solid #4FC3F7; }
+    .track-b { border-top: 3px solid #FFB74D; }
+    .track-badge {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+      padding: 4px 12px; border-radius: 10px; margin-bottom: 10px;
+    }
+    .track-c .track-badge { color: #81D4FA; background: rgba(79,195,247,.16); border: 1px solid rgba(79,195,247,.4); }
+    .track-b .track-badge { color: #FFD180; background: rgba(255,183,77,.16); border: 1px solid rgba(255,183,77,.4); }
+    .track-src { font-size: 11.5px; color: rgba(255,255,255,.45); margin-bottom: 14px; }
+    .track h3 { font-size: 17px; color: #fff; font-weight: 800; margin-bottom: 14px; }
+    .track-rows { border-top: 1px solid var(--border); }
+    .track-row {
+      display: flex; gap: 12px; padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      font-size: 12.5px; line-height: 1.75;
+    }
+    .track-row .k { flex: 0 0 76px; color: rgba(255,255,255,.45); }
+    .track-row .v { flex: 1; color: rgba(255,255,255,.78); }
+    .track-c .track-row .v b { color: #81D4FA; }
+    .track-b .track-row .v b { color: #FFD180; }
+    .track-main { margin-top: 14px; font-size: 12.5px; color: rgba(255,255,255,.72); line-height: 1.8; }
+    .track-main b { color: #fff; }
+    .track-pages { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .track-pages a {
+      font-size: 12px; padding: 6px 12px; border-radius: 6px;
+      text-decoration: none; font-weight: 600;
+    }
+    .track-c .track-pages a { color: #81D4FA; background: rgba(79,195,247,.12); border: 1px solid rgba(79,195,247,.3); }
+    .track-b .track-pages a { color: #FFD180; background: rgba(255,183,77,.12); border: 1px solid rgba(255,183,77,.3); }
+    .track-pages a:hover { background: rgba(255,255,255,.1); }
+    .track-split {
+      margin-top: 22px; padding: 18px 24px; border-radius: 12px;
+      border-left: 3px solid var(--brand); background: rgba(79,195,247,.07);
+      font-size: 13px; line-height: 1.9; color: rgba(255,255,255,.78);
+    }
+    .track-split b { color: #81D4FA; }
+    @media (max-width: 860px) { .track-grid { grid-template-columns: 1fr; } }
+
     /* ===== 三部曲概览 ===== */
     .trio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 28px; }
     .trio {
@@ -168,6 +213,7 @@
     </a>
     <ul class="nav-menu">
       <li><a href="#position">业务定位</a></li>
+      <li><a href="#tracks">两条线</a></li>
       <li><a href="#method">方法论</a></li>
       <li><a href="#country">选国家</a></li>
       <li><a href="#plan">筹备期计划</a></li>
@@ -258,6 +304,65 @@
   </div>
 </section>
 
+<!-- ===== 两条业务线 ===== -->
+<section class="content" id="tracks">
+  <div class="container">
+    <div class="section-tag">业 务 线 分 工</div>
+    <h2 class="section-title">TikTok 做 C 端，阿里国际站做 B 端</h2>
+    <p class="section-sub">
+      乾元出海目前只有<strong>两条</strong>业务线在研究，各自对应一套课程材料、一套方法论、一册业务文档 ——
+      <strong>分册成篇，不混写</strong>。<br>
+      <strong>两者不是"一个平台的两种玩法"，是两种生意</strong>：客户不同、成交路径不同、资金模型不同。
+    </p>
+
+    <div class="track-grid">
+      <div class="track track-c">
+        <div class="track-badge">C 端 · 内容电商</div>
+        <div class="track-src">课程来源：《TikTok 出海实战课》第一课 + 第 1 次复训</div>
+        <h3>面向海外个人消费者</h3>
+        <div class="track-rows">
+          <div class="track-row"><div class="k">客户</div><div class="v">海外<b>个人消费者</b></div></div>
+          <div class="track-row"><div class="k">成交路径</div><div class="v">内容种草 → 投流 → 下单</div></div>
+          <div class="track-row"><div class="k">资金模型</div><div class="v">自备库存、卖出后回款</div></div>
+          <div class="track-row"><div class="k">平台机制</div><div class="v">流量机制（内容 / 投流）</div></div>
+          <div class="track-row"><div class="k">关键能力</div><div class="v">选品 · 素材 · 投流</div></div>
+          <div class="track-row"><div class="k">复购属性</div><div class="v">低（冲动消费）</div></div>
+        </div>
+        <div class="track-main">方法论主线：<b>TK 三部曲</b> —— 选国家 · 选产品 · 选打法</div>
+        <div class="track-pages">
+          <a href="global-method.html">🧭 C 端方法论与工作计划</a>
+          <a href="global-selection.html">🎯 C 端选品与素材</a>
+        </div>
+      </div>
+
+      <div class="track track-b">
+        <div class="track-badge">B 端 · 批发外贸</div>
+        <div class="track-src">课程来源：2026-12-10 武汉阿里巴巴中心培训 5 份材料</div>
+        <h3>面向海外经销商与采购商</h3>
+        <div class="track-rows">
+          <div class="track-row"><div class="k">客户</div><div class="v">海外<b>经销商 / 批发商 / 采购商</b></div></div>
+          <div class="track-row"><div class="k">成交路径</div><div class="v">询盘 → 背调 → 报价 → 谈判 → 订单</div></div>
+          <div class="track-row"><div class="k">资金模型</div><div class="v">先收款后进货、零库存</div></div>
+          <div class="track-row"><div class="k">平台机制</div><div class="v">商机机制（询盘 / RFQ）</div></div>
+          <div class="track-row"><div class="k">关键能力</div><div class="v">供应链 · 背调 · 谈单 · 履约</div></div>
+          <div class="track-row"><div class="k">复购属性</div><div class="v">高（长期生意、信誉生意）</div></div>
+        </div>
+        <div class="track-main">方法论主线：<b>4S 选品 + 供应链 + 询盘四步回复</b></div>
+        <div class="track-pages">
+          <a href="global-b2b.html">📦 B 端外贸与询盘</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="track-split">
+      <b>为什么必须分册：</b>
+      ① <b>资金模型不同</b> —— 混着讲会把 B 端的"先收款后发货"当成 C 端的"自备库存等成交"，业务判断会整体错位；
+      ② <b>平台机制不同</b> —— C 端的第一性问题是"没人看到"，B 端的第一性问题是"没人来问"，打法不能互相复制；
+      ③ <b>能力栈不同</b> —— C 端做不好多是素材与投流问题，B 端做不好多数是供应链与履约问题，而这恰恰是 AI 替代不了的。
+    </div>
+  </div>
+</section>
+
 <!-- ===== 方法论 ===== -->
 <section class="content" id="method">
   <div class="container">
@@ -265,7 +370,8 @@
     <h2 class="section-title">TK 三部曲：顺序不能换</h2>
     <p class="section-sub">
       做事的底层逻辑是<strong>"低买高卖"</strong> —— 赚中间的差价。<br>
-      把国内的产品与供应链，卖到比我国更发达的国家，并选在该国当下<strong>高速增长且商业模式已验证</strong>的平台。
+      把国内的产品与供应链，卖到比我国更发达的国家，并选在该国当下<strong>高速增长且商业模式已验证</strong>的平台。<br>
+      <span style="font-size:12.5px; color:rgba(255,255,255,.5);">以下方法论、选国家与筹备期计划三节，均属 <b style="color:#4FC3F7;">C 端 · 内容电商</b>线；B 端线的方法论见 <a href="global-b2b.html">B 端外贸与询盘 →</a></span>
     </p>
 
     <div class="trio-grid">
