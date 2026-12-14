@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《实战沙龙》第 4 节 · 行情换挡策略如何见招拆招与策略轮动</title>
+  <meta name="description" content="乾元量化课程中心 · 人工智能量化因子类 ·《实战沙龙》第 4 节详解：行情换挡期的关键点位与策略适配矩阵；尾盘裂风的适用与失效区间；选得准、拿得住、轮得动三件套；66% 阈值与连续 9 日确认的轮动标准；三个实盘案例与五步落地流程。">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>战</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#cats">人工智能量化因子类</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#salon">《实战沙龙》</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">第 4 节</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html" class="brand">
+      <div class="brand-mark">战</div>
+      <span>实战沙龙 · 第 4 节</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">本课定位</a></li>
+      <li><a href="#standard">轮动标准</a></li>
+      <li><a href="#cases">实盘验证</a></li>
+      <li><a href="#replay">课堂实录</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">人工智能量化因子类 · 《实战沙龙》· 第 4 节</div>
+    <h1>
+      <span class="hl">行情换挡策略如何见招拆招与策略轮动</span>
+      <span class="sm">量化策略深度进阶系列 · 第 4 讲「做伯乐：见招拆招」</span>
+    </h1>
+    <p class="hero-sub">
+      上一节把"用什么信号换策略"讲透了，这一节补上另一半：<strong>先看行情处在什么位置，再看哪条策略该上</strong>。<br>
+      日线是箱体盘整、30 分钟是"下上下"，讲师给的关注位是 <strong>3610 / 3600 支撑、3700 上看</strong>；<br>
+      策略侧把<strong>尾盘裂风（尾盘型）</strong>、<strong>金蝉映月（大盘权重）</strong>、<strong>量能掘金（小盘）</strong>、<strong>强板裂风（进攻）</strong>的适用与失效区间讲透，<br>
+      最后落到一句总纲：<strong>选得准、拿得住、轮得动</strong>。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">授课时间</div><div class="iv">2026-12-13 18:07 / 12-14 12:46</div></div>
+      <div class="info-cell"><div class="ik">课程时长</div><div class="iv">28 分钟 + 38 分钟（两版记录）</div></div>
+      <div class="info-cell"><div class="ik">课程领域</div><div class="iv">量化投资 / 策略轮动与资产配置</div></div>
+      <div class="info-cell"><div class="ik">课程集位置</div><div class="iv">系列 8 节 · 第 4 节</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 一 · 本课定位 ===== -->
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">本 课 定 位</div>
+    <h2 class="section-title">先认位置，再选策略：轮动从"信号"走向"落地"</h2>
+    <p class="sec-lead">
+      本课是"量化策略深度进阶"系列的<strong>第四节</strong>。第 3 节给出了<strong>收盘价分位 + 连续 9 日确认</strong>的切换标准，<br>
+      本节把这条标准放回<strong>真实行情</strong>里跑一遍：市场现在是什么位置？哪条策略此刻适配、哪条此刻必须停手？<br>
+      讲师给出的框架是——<strong>行情由弱势转入平势</strong>，策略上要"<strong>见招拆招</strong>"；而支撑"见招拆招"的，是"<strong>选得准、拿得住、轮得动</strong>"这一整套体系。
+    </p>
+
+    <div class="sys-flow">
+      <div class="sys-cell">
+        <div class="sys-lv">议题一 · 行情在哪</div>
+        <div class="sys-name">换挡期：箱体震荡中的弱转平</div>
+        <div class="sys-desc">日线是<strong>大奇迹日之后的箱体盘整</strong>，30 分钟是"<strong>下上下</strong>"；<br>前段快速上冲后做<strong>换手</strong>，讲师的预期是换手后向上脱离，目标位约 <strong>3700</strong>；<br>下方关注 <strong>3613 / 3610</strong>，省事可看 <strong>3600</strong>。</div>
+        <div class="sys-ex">对应下文：行情判断与关键点位</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">议题二 · 策略怎么选</div>
+        <div class="sys-name">四条策略的适用与失效</div>
+        <div class="sys-desc"><strong>尾盘裂风</strong>赚隔夜次日溢价、<strong>金蝉映月</strong>做大盘权重、<strong>量能掘金</strong>做小盘、<strong>强板裂风</strong>做情绪进攻；<br>每条策略都有"春天"，也都有<strong>明确的不适配区间</strong>——极端跳空缺口向下时，尾盘买入直接负反馈。</div>
+        <div class="sys-ex">对应下文：策略适配矩阵</div>
+      </div>
+      <div class="sys-cell">
+        <div class="sys-lv">议题三 · 凭什么轮</div>
+        <div class="sys-name">四大误区 → 破局三件套</div>
+        <div class="sys-desc"><strong>选得准、拿得住</strong>靠持仓纪律，<strong>轮得动</strong>靠市况识别与轮动规则；<br>讲师的判断是——最大的风险<strong>不是波动回撤，而是不适配的风险</strong>。</div>
+        <div class="sys-ex">对应下文：认知升级与轮动标准</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">本课在 8 节体系中的位置</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>课次</th>
+            <th>本节主题</th>
+            <th>要点</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-no">第 1 节</td>
+            <td class="lt-title"><a href="quant-course-salon-01.html">策略轮动与底层逻辑解析</a></td>
+            <td>为什么策略会持续上涨 —— 本质是因子；四个策略的因子拆解；轮动的两大前提</td>
+            <td><span class="lt-state live">已入库</span></td>
+          </tr>
+          <tr>
+            <td class="lt-no">第 2 节</td>
+            <td class="lt-title"><a href="quant-course-salon-02.html">策略轮动实战：涨停家数风格切换</a></td>
+            <td>52 日平均涨停家数 ≥71 家且连续 10 日的轮动阈值；两次切换验证</td>
+            <td><span class="lt-state live">已入库</span></td>
+          </tr>
+          <tr>
+            <td class="lt-no">第 3 节</td>
+            <td class="lt-title"><a href="quant-course-salon-03.html">基于收盘价分位的策略轮动与风格切换</a></td>
+            <td>收盘价分位定义与计算；连续 9 个交易日确认的三条轮动规则；三个实盘案例</td>
+            <td><span class="lt-state live">已入库</span></td>
+          </tr>
+          <tr class="is-live">
+            <td class="lt-no">第 4 节</td>
+            <td class="lt-title">行情换挡策略如何见招拆招与策略轮动</td>
+            <td>换挡期关键点位；尾盘裂风等四条策略的适配矩阵；四大误区与破局三件套；66% 阈值 + 连续 9 日的落地流程</td>
+            <td><span class="lt-state live">已入库</span></td>
+          </tr>
+          <tr>
+            <td class="lt-no">第 5 节</td>
+            <td class="lt-title">时势才能造英雄</td>
+            <td>策略顺行情而为：行情给出路，策略只管跟上</td>
+            <td><span class="lt-state plan">待入库</span></td>
+          </tr>
+          <tr>
+            <td class="lt-no">第 6 节</td>
+            <td class="lt-title">随时而物，策尽其用</td>
+            <td>策略的因时制宜：什么时候该用哪一类策略</td>
+            <td><span class="lt-state plan">待入库</span></td>
+          </tr>
+          <tr>
+            <td class="lt-no">第 7 节</td>
+            <td class="lt-title">择策如择兵 —— 投资中的攻守道</td>
+            <td>攻守之道：低相关高互补的策略配对</td>
+            <td><span class="lt-state plan">待入库</span></td>
+          </tr>
+          <tr>
+            <td class="lt-no">第 8 节</td>
+            <td class="lt-title">两大绝招解锁投资密码</td>
+            <td>策略轮动与策略组合两大绝招的完整落地</td>
+            <td><span class="lt-state plan">待入库</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box" style="margin-top: 22px;">
+      <div class="kb-title">📎 本节素材口径说明（两版记录）</div>
+      <p>
+        本次入库的<strong>第 4 节共有三份课程文件</strong>，实为<strong>同一节课的两次记录</strong>，不是三节课：<br>
+        ① <strong>12-13 版</strong>（12 月 13 日 18:07，<strong>28 分钟</strong>）——结构化总结 + 配套<strong>课堂原文实录</strong>，是本节最完整的一手记录；<br>
+        ② <strong>12-14 版</strong>（12 月 14 日 12:46，<strong>38 分钟</strong>）——同题<strong>第二次授课记录</strong>，补充了"尾盘裂风适配性"与"连续 9 个交易日确认"两处要点；<br>
+        ③ <strong>12-13 版配套实录</strong>——纯口播原文，内容与①同源，未重复收录。<br>
+        两版<strong>主题一致、互为补充</strong>，个别表述与数字存在差异（详见本页末尾复核记录），本页<strong>一律照录并标注来源版本</strong>，不做合并改写。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 二 · 行情判断 ===== -->
+<section class="content" id="market" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">知 识 精 讲 · 上 半 场</div>
+    <h2 class="section-title">行情换挡期长什么样：箱体震荡中的"弱转平"</h2>
+    <p class="sec-lead">
+      讲师给这一节定的题是"<strong>行情换挡策略如何见招拆招</strong>"。所谓换挡，就是<strong>行情由之前的弱势，开始转入平势</strong>——不是反转，也不是继续单边下跌。<br>
+      策略上的含义是：<strong>不能再一套策略打天下</strong>，得按当下这一段行情的节奏来挑策略。
+    </p>
+
+    <div class="key-box" style="margin-bottom: 22px;">
+      <div class="kb-title">⚠ 以下点位为课堂口径</div>
+      <p>
+        本节所有点位、目标位与形态判断，<strong>均为课程当日讲师的个人研判</strong>，属课堂口径，<strong>不是机构观点，也不是客观既成事实</strong>；<br>
+        时效性极强（记录于 2026 年 12 月 13—14 日），<strong>本页不做事后验证</strong>，仅用于说明"如何用位置感判断该不该换挡"。
+      </p>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 26px 0 12px;">结构判断：日线箱体、30 分钟"下上下"</h3>
+    <div class="dim-grid">
+      <div class="dim-card">
+        <div class="dn">日线级别</div>
+        <h5>箱体盘整震荡</h5>
+        <p>大奇迹日之后进入<strong>箱体的盘整、箱体的震荡</strong>，不是新低的单边下跌，也不是突破上攻。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">30 分钟级别</div>
+        <h5>"下上下"结构</h5>
+        <p>看长做短视角下是"<strong>下上下</strong>"：<strong>大奇迹日是第一段的快速上冲</strong>，随后做了一次<strong>换手</strong>。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">讲师预期</div>
+        <h5>换手后向上脱离</h5>
+        <p>换手之后的预期是<strong>向上脱离</strong>，目标位约 <strong>3700</strong>；讲师原话是"先边走边看，边给大家学习讲解"。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">市场性质</div>
+        <h5>弱势 → 平势</h5>
+        <p>行情其实是在<strong>换挡</strong>：之前的弱势，到当下<strong>至少开始转入一个平势</strong>——平势不等于强势，需要策略跟得上。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">关键点位清单（照录课堂口径）</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>层级</th>
+            <th>点位 / 数字</th>
+            <th>课堂含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-no">下跌区间</td>
+            <td class="lt-title">4258 → 3455</td>
+            <td>讲师判断：<strong>这一段下跌至少会支撑一段时间的反弹</strong>；3455 是 11 月 25—26 日打出的低点</td>
+          </tr>
+          <tr>
+            <td class="lt-no">重点支撑</td>
+            <td class="lt-title">3613 / 3610</td>
+            <td>当下重点关注的支撑位；讲师的简化说法是"<strong>你就看 3610 就可以了</strong>"</td>
+          </tr>
+          <tr>
+            <td class="lt-no">整数关口</td>
+            <td class="lt-title">3600 上方</td>
+            <td>"想省事那就看 <strong>3600 上方</strong>"——用来判断箱体有没有被跌破</td>
+          </tr>
+          <tr>
+            <td class="lt-no">当日三价</td>
+            <td class="lt-title">最低 3604.43 / 开盘 3616 / 收盘 3629</td>
+            <td>课堂当日实际读数，用来说明"<strong>下方就是 3610</strong>"这个支撑位是怎么来的</td>
+          </tr>
+          <tr>
+            <td class="lt-no">上方目标</td>
+            <td class="lt-title">3700 附近</td>
+            <td>换手脱离的预期目标位；讲师的建议是"<strong>3700 附近获利了结</strong>"</td>
+          </tr>
+          <tr>
+            <td class="lt-no">历史参照</td>
+            <td class="lt-title">3794 → 4258</td>
+            <td>三、四月份的上涨区间，用来说明尾盘买入策略在<strong>连续高开</strong>环境下的高效性</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box" style="margin-top: 22px;">
+      <div class="kb-title">🔎 箱体判断的逻辑链</div>
+      <p>
+        <strong>这个位置没被打破</strong> → 磨底换手之后的脱离预期成立 → 方向是<strong>向上脱离 3700</strong>；<br>
+        反之若<strong>跌破 3600 / 3610</strong>，箱体下沿失守，讲师给的"换手后向上"的推演前提就不成立，<br>
+        此时策略上要回到<strong>见招拆招</strong>：不预设方向，只按当下的分位与情绪信号决定该用哪条策略。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 三 · 策略适配 ===== -->
+<section class="content" id="strategy">
+  <div class="container">
+    <div class="section-tag">知 识 精 讲 · 下 半 场</div>
+    <h2 class="section-title">见招拆招：四条策略各自的"春天"与"死地"</h2>
+    <p class="sec-lead">
+      讲师用了一个很形象的框架：策略是<strong>千里马</strong>，投资者要做的是<strong>伯乐</strong>——但千里马能不能日行千里，<strong>取决于挑的天气对不对</strong>。<br>
+      本节逐条拆了四条策略的<strong>机制、适用行情与失效区间</strong>，其中<strong>尾盘裂风</strong>讲得最细（它是本节新增的内容）。
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 28px 0 6px;">尾盘裂风：只赚隔夜溢价，代价是承担跳空风险</h3>
+    <div class="dna-grid">
+      <div class="dna-card attack">
+        <div class="dna-top">
+          <div class="dna-name">尾盘裂风</div>
+          <div class="dna-role attack">尾盘型 · 进攻</div>
+        </div>
+        <div class="dna-line"><b>机制：</b><strong>14:40（下午 2:40）买入</strong>，一天 4 小时交易时间里<strong>规避掉前 3 小时 40 分钟</strong>的波动，只在<strong>尾盘接近临收盘的 20 分钟</strong>建仓。</div>
+        <div class="dna-line"><b>收益来源：</b>不承受日内波动，<strong>只承担隔夜、次日溢价</strong>——盘面上体现为"我尾盘买完，次日高开"。</div>
+        <div class="dna-line"><b>适用：</b>跳空高开 / 连续高开 / 17 连阳 / 三四月份 3794→4258 这类上涨行情，尾盘买入 = 正反馈、快速上行。</div>
+        <div class="dna-fit"><b>一句话判断标准：</b>尾盘买入、<strong>次日是否给溢价</strong>。没有溢价或直接负反馈，就不要执行。</div>
+      </div>
+
+      <div class="dna-card defend">
+        <div class="dna-top">
+          <div class="dna-name">金蝉映月</div>
+          <div class="dna-role defend">大盘 · 防守</div>
+        </div>
+        <div class="dna-line"><b>覆盖方向：</b><strong>保险、石油、银行、港口、公用事业、电力</strong>等大盘权重板块。</div>
+        <div class="dna-line"><b>逆势表现：</b>9 月 24 日低点至 11 月 25—26 日高点期间，<strong>尾盘裂风向下时它逆流而上</strong>——市场连续跳空缺口向下，它打出阶段高点。</div>
+        <div class="dna-line"><b>底层原因：</b>那种"天气"适合需要<strong>维稳、托举指数</strong>的权重股"出去应战"。</div>
+        <div class="dna-fit"><b>适配阶段：</b><strong>上涨末期</strong>、<strong>开始下跌时</strong>、<strong>下跌中段</strong>。</div>
+      </div>
+
+      <div class="dna-card low">
+        <div class="dna-top">
+          <div class="dna-name">量能掘金</div>
+          <div class="dna-role low">小盘 · 进攻</div>
+        </div>
+        <div class="dna-line"><b>覆盖方向：</b>本节口径为 <strong>180 亿以下小盘股</strong>（第 3 节原课口径为市值 0～160 亿，两处有差异，见复核记录）。</div>
+        <div class="dna-line"><b>切换条件：</b>中证 1000 分位 ≤66% 且低于沪深 300 分位 → 做小盘。</div>
+        <div class="dna-line"><b>实战表现：</b>11 月 26 日切换后<strong>大赚小亏</strong>，课程当日仍能拿到涨停板。</div>
+        <div class="dna-fit"><b>适配阶段：</b><strong>小盘被杀到极低分位</strong>、大盘相对抗跌时。</div>
+      </div>
+
+      <div class="dna-card other">
+        <div class="dna-top">
+          <div class="dna-name">强板裂风</div>
+          <div class="dna-role other">情绪 · 进攻</div>
+        </div>
+        <div class="dna-line"><b>机制：</b>情绪高昂时<strong>跟随主力资金抢板</strong>，专做短线情绪推动的机会。</div>
+        <div class="dna-line"><b>切换条件：</b>沪深 300 与中证 1000 <strong>双双处于高位</strong>（鸡犬升天）→ 不再分大小盘。</div>
+        <div class="dna-line"><b>实战表现：</b>4 月 21 日前后双高位切入，随后快速上行大涨。</div>
+        <div class="dna-fit"><b>适配阶段：</b><strong>双高位、情绪高昂</strong>；此时纠结大小盘属于效率低下。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 6px;">尾盘裂风的三个场景：高效、失效、震荡</h3>
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="ct">场景一 · 高效</div>
+        <p>
+          上涨行情中次日期望溢价高：<strong>尾盘 14:40 买入</strong>，规避当天波动，次日还给溢价——<br>
+          典型参照：<strong>17 连阳</strong>时连续次日高开；<strong>三、四月份 3794 → 4258</strong> 阶段；<br>
+          讲师的结论：这就是一个<strong>正反馈</strong>，能看到快速上行。
+        </p>
+        <div class="caveat">照录 12-13 版与 12-14 版一致口径。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">场景二 · 失效</div>
+        <p>
+          <strong>9 月 20 号以后</strong>（课堂口径为 9 月 22 / 23 号起）出现<strong>连续的跳空缺口向下、低开、泥沙俱下</strong>：<br>
+          全市场每天 <strong>5000 多只个股下跌</strong>，操作难度极大；<br>
+          尾盘买入 → 睡一觉起来次日低开 → <strong>直接负反馈，甚至 8% 就止损</strong>——<strong>这一阶段策略不成立、不适配</strong>。
+        </p>
+        <div class="caveat">这是本节最重要的风险提示：极端跳空缺口向下时，尾盘策略应停止执行。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">场景三 · 震荡</div>
+        <p>
+          讲师的原话是：<strong>"除了极端的跳空缺口向下以外，其他的都是它的春天。"</strong><br>
+          10 月市场从 9 月底第一波杀下来后进入<strong>震荡</strong>（甚至震荡向下），只要不是单边股灾式下跌，<br>
+          尾盘裂风<strong>能够稳住并稳步向上</strong>——哪怕指数还没上行，它已经开始上行；<br>
+          <strong>11 月 25 号以后</strong>，它还<strong>率先于市场企稳</strong>，随后做一个上扬。
+        </p>
+        <div class="caveat">"震荡也能用"是本节对第 1 节那个反例的正面回应。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">行情阶段 × 策略适配矩阵</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>行情阶段</th>
+            <th>市场特征</th>
+            <th>该用 / 该停</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-no">上涨初期</td>
+            <td>市场开始出现企稳与企稳反弹，<strong>不会出现快速跳空缺口向下</strong></td>
+            <td class="lt-title">尾盘裂风</td>
+          </tr>
+          <tr>
+            <td class="lt-no">上涨末期</td>
+            <td>开始出现下跌迹象，权重股开始承担维稳任务</td>
+            <td class="lt-title">金蝉映月</td>
+          </tr>
+          <tr>
+            <td class="lt-no">下跌中段</td>
+            <td>连续跳空缺口向下、泥沙俱下，<strong>小票杀得更凶</strong></td>
+            <td class="lt-title">金蝉映月</td>
+          </tr>
+          <tr>
+            <td class="lt-no">双高位</td>
+            <td>沪深 300 与中证 1000 <strong>双双冲至高位</strong>，鸡犬升天</td>
+            <td class="lt-title">强板裂风（不分大小盘，跟情绪做短线）</td>
+          </tr>
+          <tr>
+            <td class="lt-no">小盘极低分位</td>
+            <td>中证 1000 分位杀到极低位置，<strong>小票杀得比大盘更狠</strong></td>
+            <td class="lt-title">量能掘金</td>
+          </tr>
+          <tr>
+            <td class="lt-no">极端跳空向下</td>
+            <td>连续缺口向下、5000 多只个股下跌、次日直接负反馈</td>
+            <td class="lt-title">尾盘裂风（停手）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四 · 认知升级 ===== -->
+<section class="content" id="mindset" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">认 知 升 级</div>
+    <h2 class="section-title">四大误区与破局三件套：缺的不是策略，是体系</h2>
+    <p class="sec-lead">
+      讲师的判断很直接：<strong>"你不缺策略，缺的是选得准、拿得住、轮得动的一套体系。"</strong><br>
+      他把投资者的卡点拆成四个常见误区，再指出每个误区背后真正缺的那块拼图。
+    </p>
+
+    <div class="dim-grid">
+      <div class="dim-card">
+        <div class="dn">误区 01</div>
+        <h5>策略选择误区</h5>
+        <p><strong>看曲线涨跌选策略，追策略的涨</strong>——把做个股"追涨杀跌"的习惯搬到策略上：看到策略新高就追、看到涨停就追。<br>课堂举例：<strong>8 月追红福列板、9 月追龙虎破阵、10 月追龙虎争锋、11 月追同频狙击</strong>；每个月都有向上的策略，<strong>关键在节奏而非追逐</strong>。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">误区 02</div>
+        <h5>市况识别误区</h5>
+        <p><strong>只看市场红绿涨跌的表面表现</strong>，看不懂背后深层次的变动。<br>讲师的对照说法：定性肉眼判断"高不高"并不可靠，<strong>必须看分位数据</strong>。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">误区 03</div>
+        <h5>风险认知误区</h5>
+        <p><strong>只盯收益不盯风险</strong>。讲师的原话：<strong>最大的风险不是策略本身的波动回撤，而是不适配的风险</strong>——策略与市场状态不匹配，才是真正会伤到账户的那一种。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">误区 04</div>
+        <h5>策略使用误区</h5>
+        <p><strong>单一策略依赖，缺乏轮动思维</strong>。单一策略会遭遇因子衰退、拥挤交易等序列风险，<br>且部分策略波动率、流动性、杠杆要求高，<strong>长期单押会放大风险</strong>。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">破局三件套</h3>
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <div class="pi">01</div>
+        <h4>选得准</h4>
+        <p>按<strong>市场状态</strong>选择适配策略，而不是按哪条曲线最近涨得好。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">02</div>
+        <h4>拿得住</h4>
+        <p>靠<strong>持仓纪律</strong>——在策略自己的"发光段"里不动摇、不提前跑。</p>
+      </div>
+      <div class="purpose-card">
+        <div class="pi">03</div>
+        <h4>轮得动</h4>
+        <p>靠<strong>市况识别与轮动规则</strong>——这是本节重点，也是多数人真正卡住的那一环。</p>
+      </div>
+    </div>
+
+    <div class="quote-box" style="margin-top: 24px;">
+      <p><b>理论支撑 · 市场先生</b>：本杰明·格雷厄姆（巴菲特的老师，被誉为"证券分析之父""华尔街教父"）在《聪明的投资者》中提出——市场是一个<strong>情绪不稳定的合伙人</strong>，在"短命的乐观"与"不合理的悲观"之间<strong>永远摆动</strong>。</p>
+      <p>这种摆动<strong>直接导致风格轮动</strong>，为策略调整创造了机会：<strong>抓得住就是红利的享受者，抓不住就会陷入"一买就套、一卖就飞"的死循环</strong>。</p>
+      <div class="qs">—— 讲师课堂引述，本页照录</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 五 · 轮动标准 ===== -->
+<section class="content" id="standard">
+  <div class="container">
+    <div class="section-tag">轮 动 标 准</div>
+    <h2 class="section-title">三档阈值 + 连续 9 日确认：把"感觉"变成"标准"</h2>
+    <p class="sec-lead">
+      本节的轮动标准与<strong>第 3 节完全一致</strong>，本节把它放在真实行情里复用了三遍，并补上了两处关键说明：<br>
+      ① <strong>为什么不用上证指数</strong>；② <strong>信号必须连续 9 个交易日确认</strong>（12-14 版明确强调），不能只看一天。
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 26px 0 12px;">为什么换掉上证指数</h3>
+    <div class="dim-grid">
+      <div class="dim-card">
+        <div class="dn">上证指数</div>
+        <h5>常失真</h5>
+        <p><strong>很多时候是失真的</strong>——只看它，看不懂市场到底在炒什么。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">深成指</div>
+        <h5>稍好</h5>
+        <p>比上证指数<strong>好一点</strong>，但仍不足以刻画大小盘风格。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">创业板指</div>
+        <h5>波动极大</h5>
+        <p><strong>波动非常大</strong>，而且<strong>被权重绑架</strong>，不能作为轮动锚。</p>
+      </div>
+      <div class="dim-card">
+        <div class="dn">替代方案</div>
+        <h5>中证 1000 + 沪深 300</h5>
+        <p>改用<strong>典型小盘指数</strong>与<strong>典型大盘指数</strong>的收盘价 6 年分位点构建体系。</p>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">三档切换信号（66% 阈值）</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <thead>
+          <tr>
+            <th>档位</th>
+            <th>触发条件（照录）</th>
+            <th>对应策略</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lt-no">小盘档</td>
+            <td class="lt-title">中证 1000 收盘价 6 年分位 ≤ 66%（中低分位），<strong>且低于沪深 300 分位</strong></td>
+            <td>量能掘金（做 180 亿以下小盘股）</td>
+          </tr>
+          <tr>
+            <td class="lt-no">大盘档</td>
+            <td class="lt-title">沪深 300 收盘价 6 年分位 ≤ 66%，<strong>且低于中证 1000 分位</strong></td>
+            <td>金蝉映月（保险、石油、银行、港口、公用事业、电力等权重方向）</td>
+          </tr>
+          <tr>
+            <td class="lt-no">情绪档</td>
+            <td class="lt-title">两者<strong>同处高位（双高位）</strong>，不再区分大小盘</td>
+            <td>强板裂风（跟主力资金博弈短线情绪机会）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="key-box" style="margin-top: 20px;">
+      <div class="kb-title">⏱ 确认条件：连续 9 个交易日</div>
+      <p>
+        12-14 版明确要求：<strong>信号需过滤杂波噪音，连续 9 个交易日满足条件才切换，不能只看一天。</strong><br>
+        这与第 3 节的口径<strong>完全一致</strong>（第 3 节已明确"连续 9 个交易日"），本节属<strong>跨节一致的交叉印证</strong>；<br>
+        12-13 版课堂实录中未单独强调这一条，<strong>照录差异</strong>，以 12-14 版与第 3 节的一致口径为准。
+      </p>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">分位点怎么算 + 数据纪律</h3>
+    <div class="process-grid">
+      <div class="process-cell">
+        <div class="pnum">01</div>
+        <div class="pname">导数据</div>
+        <div class="pdesc">取近 <strong>6 年</strong>的中证 1000 / 沪深 300 收盘价数据。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">02</div>
+        <div class="pname">升序排序</div>
+        <div class="pdesc">把 6 年的数据<strong>从小到大排序</strong>。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">03</div>
+        <div class="pname">位次 ÷ 总量</div>
+        <div class="pdesc">看今日收盘价在 6 年中的<strong>排名位次</strong>，<strong>位次 ÷ 总数据量 = 分位值</strong>，即得当前处于高位还是低位。</div>
+      </div>
+    </div>
+
+    <div class="key-box" style="margin-top: 20px;">
+      <div class="kb-title">📏 数据纪律：一个都不能少</div>
+      <p>
+        讲师的原话是"<strong>这些数据一个都不能少，一个都不能乱</strong>"。缺统计、统错，都会导致：<br>
+        <strong>参数变化 → 结果变化 → 轮动点变化</strong>，切换错一次就是"<strong>一个天一个地</strong>"。<br>
+        也就是说，<strong>分位不是近似估算，而是必须逐日完整累加的连续序列</strong>——今天统计明天不统计，最终分位就是错的。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 六 · 筛选壁垒 ===== -->
+<section class="content" id="barriers" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">行 业 门 槛</div>
+    <h2 class="section-title">低相关高互补：轮动标准是怎么被造出来的</h2>
+    <p class="sec-lead">
+      本节第一次把<strong>"标准是怎么来的"</strong>讲透——它不是天上掉下来的经验规则，而是经过严密量化工程与大数据回测定制出来的产物。
+    </p>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="ct">壁垒一 · 相关性门槛</div>
+        <p>
+          子策略之间必须<strong>低相关、高互补</strong>——不能同涨同跌，要走势节奏错位、互相补位。<br>
+          <strong>行业平均相关系数约 0.6～0.8</strong>；本课口径要求<strong>相关系数 ≤ 0.3</strong>。<br>
+          讲师的比喻：<strong>国标只是最低标准</strong>——踩着国标线的产品"质保期内很好，质保期外很快就坏"；<strong>高于国标的才是良心企业</strong>。
+        </p>
+        <div class="caveat">12-14 版智能总结此处转写为"≤ 1"，与课堂原文矛盾，详见复核记录 ⑥。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">壁垒二 · 人才门槛</div>
+        <p>
+          轮动模型的研发需要同时具备<strong>宏观研究、因子工程、智能建模</strong>三类能力；<br>
+          讲师称行业内<strong>同时具备这三类能力的人才不足 5%</strong>。<br>
+          结论很直接：<strong>普通投资者不必自行研发，借力即可</strong>。
+        </p>
+        <div class="caveat">12-13 版原文另提"从零研发需半年到十个月"。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">壁垒三 · 时间门槛</div>
+        <p>
+          讲师提示：这套标准是"<strong>站在巨人肩膀上</strong>"的成果；<br>
+          自己从头研究要花<strong>半年到十个月</strong>，而"<strong>10 个月可能一波行情结束了</strong>"，<br>
+          半年也未必研究得透。
+        </p>
+        <div class="caveat">"借力"的另一层理由：时间窗口等不及你从零做一遍。</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">标准生产流程（六步）</h3>
+    <div class="process-grid">
+      <div class="process-cell">
+        <div class="pnum">01</div>
+        <div class="pname">大数据归因找因子</div>
+        <div class="pdesc">从历史大数据中归因，找出因子的<strong>底层逻辑</strong>。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">02</div>
+        <div class="pname">找配对子</div>
+        <div class="pdesc">找到<strong>低相关、高互补</strong>的策略配对。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">03</div>
+        <div class="pname">参数调优</div>
+        <div class="pdesc">阈值参数调优 + <strong>敏感性测试</strong>。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">04</div>
+        <div class="pname">生成标准</div>
+        <div class="pdesc">产出可执行的<strong>轮动标准</strong>。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">05</div>
+        <div class="pname">信号确认与防噪</div>
+        <div class="pdesc">老规则要有效，同时建立<strong>防噪机制</strong>过滤假信号。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">06</div>
+        <div class="pname">动态监测迭代</div>
+        <div class="pdesc">持续迭代，保持标准的<strong>"保鲜度"</strong>。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 七 · 实盘案例 ===== -->
+<section class="content" id="cases">
+  <div class="container">
+    <div class="section-tag">实 盘 案 例 验 证</div>
+    <h2 class="section-title">三段行情：4 月做进攻、9 月做大票、11 月做小盘</h2>
+    <p class="sec-lead">
+      与第 3 节相同的三段案例，在本节被<strong>用"人味儿"重讲了一遍</strong>——除了结果，还讲了<strong>当时难在哪、为什么很多人做不到</strong>。
+    </p>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 20px 0 10px;">案例一 · 2026 年 4 月 21 日前后 · 做进攻</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <tbody>
+          <tr>
+            <td class="lt-no">市场表象</td>
+            <td class="lt-title">上证指数高位盘整</td>
+            <td>当时市场热议 <strong>M 头 / 多重顶</strong>，肉眼判断"这么高"——但这属于<strong>定性</strong>，不可靠。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">真实位置</td>
+            <td class="lt-title">沪深 300 与中证 1000 叠加双双冲至双高位</td>
+            <td>把两条指数<strong>叠加走势</strong>看，才是"背后有多高"的答案。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">标准动作</td>
+            <td class="lt-title">不分大小盘，做强板裂风</td>
+            <td>此时纠结做大票还是小票<strong>效率低下</strong>，直接跟情绪做短线。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">结果</td>
+            <td class="lt-title">快速上行，随后大涨</td>
+            <td>12-13 版课堂实录原话："你去做强板裂风就是一个快速的上行，流动之后就是一个大涨。"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 10px;">案例二 · 2026 年 9 月中旬（课堂实录记为 9 月 14 日） · 做大票</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <tbody>
+          <tr>
+            <td class="lt-no">触发</td>
+            <td class="lt-title">市场脱离顶部，上攻 4000 点受阻</td>
+            <td>沪深 300 <strong>位置更低、率先示弱</strong>——"它就会率先走强"。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">标准动作</td>
+            <td class="lt-title">300 分位 ≤ 66% 且低于中证 1000 → 切金蝉映月</td>
+            <td>讲师的强调：这是<strong>按标准体系走、数据说话</strong>，而不是凭经验。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">结果</td>
+            <td class="lt-title">9 月至 11 月 26 日，市场泥沙俱下、连续跳空缺口向下，金蝉映月却逆流而上打出阶段高点</td>
+            <td>印证了"做大盘性价比更优"——大票维稳托举，小票杀得凶。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">人性关</td>
+            <td class="lt-title">"卖一个还在涨的，买一个还在跌的"</td>
+            <td>9 月之前执行的是<strong>强板裂风</strong>，且正处主升段、风头正盛；课堂现场调查"舍不舍得切换"，结果<strong>一半一半</strong>。讲师的处理是：<strong>不舍得不是大家的错，是生而为人</strong>，但进入轮动的世界，<strong>有了科学的标准，就要执行科学的纪律</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 10px;">案例三 · 2026 年 11 月 25—26 日 · 做小盘</h3>
+    <div class="table-scroll">
+      <table class="lesson-table">
+        <tbody>
+          <tr>
+            <td class="lt-no">触发</td>
+            <td class="lt-title">市场打出 3455 点低点，27 日为大起跌日（"大奇迹日"）</td>
+            <td>中证 1000 与沪深 300 分位<strong>都低于 66%</strong>，但<strong>小票杀得更凶、分位更低</strong>。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">标准动作</td>
+            <td class="lt-title">切量能掘金（做小盘）</td>
+            <td>难点：当时中证 1000 <strong>并无底分型、底背离等任何见底信号</strong>——<strong>纯靠数据执行</strong>，而不是等技术信号。</td>
+          </tr>
+          <tr>
+            <td class="lt-no">结果</td>
+            <td class="lt-title">量能掘金大赚小亏、节奏可圈可点，课程当日仍能拿到涨停板</td>
+            <td>同时<strong>规避了金蝉映月在 11 月 26 日小高点之后的回撤</strong>——微小波动也能在严谨标准下转化为超额收益。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">轮动的复利效果：1+1+1 &gt; 3</h3>
+    <div class="key-box">
+      <div class="kb-title">📈 课堂数据（讲师课堂转述，非本机构业绩）</div>
+      <p>
+        讲师的口径是：<strong>1000 策略、700 策略、500 策略</strong>取长补短后，<strong>收益率更高、曲线更平滑、回撤更低</strong>——<br>
+        <strong>单策略最大回撤分别为 35%、20%、17%，轮动后回撤降至 15%</strong>；<strong>同样两年时间，收益率达到 2100%</strong>。<br>
+        另有一例"实战半年盈利 7 万多"，属<strong>课堂转述的学员个案</strong>。<br>
+        讲师的强调点是<strong>量变到质变</strong>："一次成功是毛毛雨，两次、三次验证之后效果与威力才发挥出来"——之后<strong>复制成功经验、做复利</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 八 · 落地流程 ===== -->
+<section class="content" id="execution" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">操 作 流 程</div>
+    <h2 class="section-title">五步落地：把标准变成动作</h2>
+    <p class="sec-lead">
+      讲师的原话是"<strong>这个方法论大家也可以去截个图</strong>"。五步<strong>循环往复</strong>，下次信号出现再重复一遍。
+    </p>
+
+    <div class="process-grid">
+      <div class="process-cell">
+        <div class="pnum">01</div>
+        <div class="pname">深度学习、熟知各策略</div>
+        <div class="pdesc"><strong>综合评判</strong>每一条策略——先知道它的脾气、适用区间和风险，才谈得上用。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">02</div>
+        <div class="pname">盯盘提取核心数据</div>
+        <div class="pdesc">提取<strong>指数背后的核心数据并批量处理</strong>，依据标准、参数、阈值与信号机制，<strong>发现切换信号</strong>。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">03</div>
+        <div class="pname">停止原策略</div>
+        <div class="pdesc">发现切换信号后先<strong>停止原策略</strong>——讲师特别提醒：<strong>手动停止后，程序化不会自动卖出</strong>。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">04</div>
+        <div class="pname">手动卖出原持仓</div>
+        <div class="pdesc"><strong>手速要快</strong>——否则新策略绑定了却<strong>没有资金可以买入</strong>，这一步需要手动调仓。</div>
+      </div>
+      <div class="process-cell">
+        <div class="pnum">05</div>
+        <div class="pname">绑定并运行新策略</div>
+        <div class="pdesc">新策略开始执行，<strong>循环往复</strong>；下一次切换信号出现，再重复这一整套动作。</div>
+      </div>
+    </div>
+
+    <div class="key-box" style="margin-top: 22px;">
+      <div class="kb-title">📌 两点实务提示</div>
+      <p>
+        ① <strong>仓位与额度的现实约束</strong>：期间涉及策略订阅，部分策略<strong>满额时需要等待</strong>——换挡的时点往往和额度不匹配，这是纪律之外的操作摩擦。<br>
+        ② <strong>先打基础，再谈捷径</strong>：讲师明确表示后续课程可能介绍更简便的方法，<strong>但前提是先把基础学扎实</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 九 · 课堂实录 ===== -->
+<section class="content" id="replay">
+  <div class="container">
+    <div class="section-tag">课 堂 实 录</div>
+    <h2 class="section-title">38 分钟逐段拆解（12-14 版）</h2>
+    <p class="sec-lead">
+      下面按 12-14 版（38 分钟）的课堂实录逐段整理；<strong>12-13 版（28 分钟）</strong>的原文实录与本次记录同源，<strong>不再重复收录</strong>。
+    </p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">00:00:00</div>
+        <div class="tl-title">千里马与天气（12-13 版开场）</div>
+        <div class="tl-desc">以"千里马日行千里也要看天气"作比：市场泥沙俱下时（11 月 25—26 日跌至 3455 点、27 日大起跌日），要挑<strong>与天气适配的强壮马匹</strong>才能穿越暴风雨；随后展示 9 月 24 日至 11 月 26 日金蝉映月逆势打出高点的走势，说明尾盘裂风向下时它向上。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:00:20</div>
+        <div class="tl-title">开场与课程定位</div>
+        <div class="tl-desc">回顾上节课"千里马遇伯乐"，说明本课为第 4 节"行情判断策略如何见招拆招"；介绍配套的策略全套使用秘籍，目标是帮助学员平滑切换策略、避免踏空与被套。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:01:35</div>
+        <div class="tl-title">课前互动与补课提醒</div>
+        <div class="tl-desc">统计连续 3 天听课的学员名单（已隐藏保护隐私），询问前 3 节课是否听完，提醒落课学员周末补课，强调"万丈高楼平地起"，进入策略切换深水区后基础很重要。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:02:33</div>
+        <div class="tl-title">行情结构与关键点位推演</div>
+        <div class="tl-desc">讲师分析日线为箱体震荡、30 分钟为"下上下"结构，预期换手后向上脱离至 3700 点；给出 4258 到 3455 的下跌至少支撑一段反弹，关注支撑 3613/3610（开盘 3616、收盘 3629），省事看 3600，上方 3700；判断行情由弱势转入平势。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:03:56</div>
+        <div class="tl-title">尾盘裂风策略的适用场景</div>
+        <div class="tl-desc">根据课前问卷引出尾盘裂风：14:40 买入、规避日内波动、只赚隔夜溢价。用 17 连阳、三四月份高开案例说明上涨行情中的高效性；用 9 月 20 号后跳空向下、泥沙俱下案例说明失效与 8% 止损风险；结论是除极端跳空向下外都是其"春天"，震荡（哪怕震荡向下）中仍能稳步向上。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:07:17</div>
+        <div class="tl-title">尾盘裂风的适配判断（考点）</div>
+        <div class="tl-desc">判断标准是"<strong>尾盘买入后次日是否给溢价</strong>"：无溢价或负反馈即停止执行；只要市场有震荡（哪怕震荡向下）但非天天股灾式下跌，配合高精尖因子，策略就有效。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:10:00</div>
+        <div class="tl-title">金蝉映月与策略适配</div>
+        <div class="tl-desc">展示 9 月 24 号到 11 月 25/26 号金蝉映月逆势走高，解释其做保险、石油、银行、港口、公用事业、电力等大盘股，在市场跳空向下时承担维稳托举使命；回顾上涨初期/中期/末段、下跌初期/中段/末期的适配框架。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:11:37</div>
+        <div class="tl-title">学员卡点追问与四大误区</div>
+        <div class="tl-desc">追问学员做不好的原因——是行情、节奏迷失还是持仓迷失，指出很多人像做个股一样追策略涨（8 月红福列板、9 月龙虎破阵、10 月龙虎争锋、11 月同频狙击），引出四大误区：策略选择、市况识别、风险认知（最大风险是不适配）、策略使用（单一依赖缺轮动）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:13:28</div>
+        <div class="tl-title">破局三件套与体系概念</div>
+        <div class="tl-desc">提出缺的是"选得准、拿得住、轮得动"的体系，前两者靠纪律、第三者靠市况识别与轮动规则；强调课程内容背后是二三十年沉淀、金融模型与产研团队的数据经验。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:15:13</div>
+        <div class="tl-title">最大风险是不适配的风险（考点）</div>
+        <div class="tl-desc">讲师的判断：不是波动回撤风险，而是<strong>策略与市况不匹配的风险</strong>；单盯收益不盯风险，是风险认知误区的根子。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:15:44</div>
+        <div class="tl-title">格雷厄姆"市场先生"理论</div>
+        <div class="tl-desc">介绍《聪明的投资者》中的"市场先生"：情绪不稳定的合伙人，在短命的乐观与不合理的悲观之间永远摆动，摆动导致风格轮动、为策略调整创造机会；抓住是红利享受者，抓不住则陷入一买就套、一卖就飞的死循环。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:16:47</div>
+        <div class="tl-title">上节课回顾：低相关高互补</div>
+        <div class="tl-desc">回顾上节课用大盘/小盘收盘价分位构建体系雏形，强调子策略不要同涨同跌，而要低相关高互补：小盘配小盘策略、大盘配大盘策略，情绪高昂时用强板裂风等进攻策略。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:19:29</div>
+        <div class="tl-title">轮动解决什么问题</div>
+        <div class="tl-desc">单一策略表现差异由因子决定、长期使用有失效与拥挤风险、不同因子在不同风格下抓机会能力不同、长期单一策略放大波动率流动性与杠杆风险；轮动通过划分市场状态选适配策略，减少大幅回撤并选取当下最有效因子。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:20:34</div>
+        <div class="tl-title">轮动标准与阈值信号</div>
+        <div class="tl-desc">以中证 1000 和沪深 300 收盘价 6 年分位点为标准：中证 1000 ≤ 66% 且低于沪深 300 → 切 180 亿以下小盘；沪深 300 ≤ 66% 且低于中证 1000 → 做金蝉映月；双高位则不分大小盘、跟情绪做短线。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:21:08</div>
+        <div class="tl-title">连续 9 个交易日确认（考点）</div>
+        <div class="tl-desc">信号需连续 <strong>9 个交易日</strong>满足条件才切换，不能只看一天，须过滤杂波噪音，否则参数变、轮动点错、结果"一个天一个地"。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:21:44</div>
+        <div class="tl-title">分位点计算方法与数据纪律</div>
+        <div class="tl-desc">分位点算法：取近 6 年数据从小到大排序，今日收盘价排名位次除以总数据量；强调数据必须完整连续，缺一天或统错一天会导致参数变、结果变、轮动点变。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:23:52</div>
+        <div class="tl-title">研发壁垒与借力说明</div>
+        <div class="tl-desc">标准形成需大数据回测、找因子底层逻辑、配对子、参数调优、敏感性测试、信号确认与防噪、动态监测等流程；同时具备实战、编程、金融工程能力的人才几乎不存在，学员所学是团队分工后的速成成果，要正确借力。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:26:40</div>
+        <div class="tl-title">实战案例：双高位与 9 月切换</div>
+        <div class="tl-desc">以 4 月 21 号上证高位盘整但 300 与 1000 双双冲顶为例，说明双高位时不分大小盘、跟情绪做短线强攻；再讲沪深 300 位置更低率先示弱，按标准应切大盘、做长周期。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:29:05</div>
+        <div class="tl-title">心理关卡：舍不舍得卖</div>
+        <div class="tl-desc">现场调查 9 月切向大盘时强板裂风仍在上涨、是否舍得卖出（结果各半），指出不舍得是人性（贪嗔痴慢疑）不是错，但有了科学标准就要执行科学纪律，验证后才会舍得，最终做到<strong>心中无走势、只有客观</strong>。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:31:31</div>
+        <div class="tl-title">实战案例：11 月 26 号切向小盘</div>
+        <div class="tl-desc">当时两者都低于 66% 但小票更低，按标准应切小盘；当时中证 1000 无底分型、无底背离，但执行标准后小盘策略在 11 月 26 号后机会出现、大赚小亏甚至拿涨停，同时金蝉映月在 11 月 26 号高点后停滞，轮动规避了小回撤。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:33:41</div>
+        <div class="tl-title">轮动执行流程总结</div>
+        <div class="tl-desc">总结操作步骤：深度学习策略 → 提取指数核心数据批量处理、设定标准参数阈值 → 信号触发后停止原策略 → 手动卖出原持仓 → 手动绑定新策略 → 循环往复；并展示 1000/700/500 策略取长补短后的回撤与收益效果。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">00:36:29</div>
+        <div class="tl-title">课程收尾与下节预告</div>
+        <div class="tl-desc">预告下节课主题，提醒周末补课、看回放或与助教沟通，强调完成 3～6 节课的训练，避免好策略踏空；最后祝周末愉快。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 十 · 重点速览 ===== -->
+<section class="content" id="keypoints" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">重 点 速 览</div>
+    <h2 class="section-title">四条考点</h2>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <div class="ct">考点一 · 尾盘裂风的适配判断</div>
+        <p>
+          <strong>14:40 买入、规避日内 3 小时 40 分钟波动、只赚隔夜次日溢价。</strong><br>
+          除<strong>极端跳空缺口向下</strong>（泥沙俱下、股灾式下跌、次日直接负反馈、8% 止损）外都是它的"春天"；<br>
+          检验标准只有一句：<strong>尾盘买入后，次日是否给溢价。</strong>
+        </p>
+        <div class="caveat">出处 00:07:17 · 这一条正面回答了第 1 节提出的"尾盘策略反例"。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">考点二 · 最大风险是不适配的风险</div>
+        <p>
+          不是策略本身的波动回撤，而是<strong>策略与市场状态不匹配</strong>的风险；<br>
+          四大误区（追策略涨、看表面涨跌、只盯收益、单一依赖）对应的解药是<strong>破局三件套</strong>：<br>
+          <strong>选得准、拿得住</strong>靠纪律，<strong>轮得动</strong>靠市况识别与轮动规则。
+        </p>
+        <div class="caveat">出处 00:15:13 · "心中无走势，没有所谓的盈亏，只有客观。"</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">考点三 · 66% 阈值 + 连续 9 日</div>
+        <p>
+          <strong>连续 9 个交易日</strong>确认：中证 1000 分位 ≤66% 且 &lt; 沪深 300 → <strong>量能掘金</strong>；<br>
+          沪深 300 分位 ≤66% 且 &lt; 中证 1000 → <strong>金蝉映月</strong>；<br>
+          两者均高 → <strong>强板裂风</strong>。<br>
+          分位值 = 今日收盘价在近 6 年数据中的排名位次 ÷ 总数据量；<strong>数据一个都不能少</strong>。
+        </p>
+        <div class="caveat">出处 00:20:34 / 00:21:08 · 与第 3 节口径完全一致。</div>
+      </div>
+      <div class="case-card">
+        <div class="ct">考点四 · 落地五步</div>
+        <p>
+          ① 深度学习熟知策略 → ② 盯盘提取核心数据批量处理、按标准参数阈值发现切换信号 → ③ <strong>停止原策略</strong> → ④ <strong>手动快速卖出</strong>（否则新策略无资金买入）→ ⑤ 绑定并运行新策略，循环往复。
+        </p>
+        <div class="caveat">出处 00:33:41 · 关键提醒：手动停止后程序化不会自动卖出。</div>
+      </div>
+    </div>
+
+    <div class="key-box" style="margin-top: 24px;">
+      <div class="kb-title">📌 本节复核记录（入库第 3 步产出）</div>
+      <p>
+        ① <strong>本节有两版课程记录</strong>：12-13 版（28 分钟，含配套原文实录）与 12-14 版（38 分钟）为<strong>同一节课的两次授课记录</strong>，主题一致、互为补充；两版差异见 ②～⑤，本页<strong>一律照录并标注来源版本</strong>。<br>
+        ② <strong>策略名跨节不一致（持续待确认）</strong>：第 1 节称"<strong>强板裂风 / 筹算金融 / 尾盘监控</strong>"，第 2 节称"<strong>抢板裂风 / 筹算擒龙</strong>"，第 3 节称"<strong>抢板裂风 / 量能掘金 / 金坛映月</strong>"，本节称"<strong>强板裂风 / 量能掘金 / 金蝉映月 / 尾盘裂风</strong>"。各页<strong>一律照录本节原文、未强行统一</strong>。<br>
+        ③ <strong>疑似同一策略的两种叫法（照录标注）</strong>：① 第 3 节的"<strong>金坛映月</strong>"与本节的"<strong>金蝉映月</strong>"，二者的因子特征（大盘权重、市盈率低）一致，疑似同一策略改名；② 第 1 节的"<strong>尾盘监控</strong>"（2:40 买入、规避 3 小时 40 分钟、次日无溢价）与本节的"<strong>尾盘裂风</strong>"机制描述完全一致，疑似同一策略改名。以上<strong>均未做合并</strong>，需以后续课次或原始讲义确认。<br>
+        ④ <strong>量能掘金的市值口径有差异</strong>：第 3 节原课为"<strong>市值 0～160 亿</strong>"，本节为"<strong>180 亿以下小盘股</strong>"，两处照录、并列标注。<br>
+        ⑤ <strong>两版之间的差异与判断</strong>：<br>
+        　· <strong>切换日期</strong>：12-13 版记 9 月中旬（课堂实录具体为 <strong>9 月 14 日</strong>）切大盘，12-14 版记为"<strong>10 月 14 号前后</strong>"；第 3 节原课亦指向 9 月中旬，本页以 <strong>9 月中旬 / 9 月 14 日</strong>为主口径并保留两版原文。<br>
+        　· <strong>相关性阈值</strong>：课堂原文为"<strong>相关系数 ≤ 0.3</strong>"，12-14 版智能总结写成"<strong>≤ 1</strong>"，判定为<strong>总结转写错误</strong>，以原文 ≤0.3 为准。<br>
+        　· <strong>轮动效果数字</strong>：课堂原文为"<strong>单策略最大回撤 35% / 20% / 17%，轮动后降至 15%，两年收益 2100%</strong>"，12-14 版总结写成"<strong>轮动后收益达 17%</strong>"，判定为<strong>总结转写错误</strong>，以原文为准。<br>
+        　· <strong>策略名转写</strong>：12-14 版智能总结中出现的"猛猪夜版 / 龙虎合阵 / 龙虎中风 / 同体聚集"等，与 12-13 版原文的"<strong>红福列板 / 龙虎破阵 / 龙虎争锋 / 同频狙击</strong>"对应但转写有误，本页<strong>采用 12-13 版原文</strong>。<br>
+        ⑥ <strong>本节新增内容</strong>：尾盘裂风的策略机制与三场景（高效 / 失效 / 震荡）、行情换挡期的关键点位（4258→3455、3613/3610、3600、3700、3604.43/3616/3629）、四大误区与破局三件套、落地五步流程——以上均为<strong>第 3 节未涉及</strong>的内容。<br>
+        ⑦ <strong>未收录内容</strong>：讲师姓名、所属机构、学员名单与身份、课程营销与资料领取话术、答疑互动数字，<strong>一律不予收录</strong>。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 十一 · 边界声明 ===== -->
+<section class="content" id="boundary">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box">
+      <div class="kb-title">⚠ 阅读前请知悉</div>
+      <p>
+        本页是对<strong>公开课程内容的整理与讲解</strong>，用于内部研究与教学，<strong>不构成投资建议、收益承诺或任何操作指令</strong>。<br>
+        本页属于<strong>财源滚滚课程序列第 9 门《实战沙龙》</strong>（系列 8 节），其前 8 门为前置递进课程；<br>
+        页面中的策略名、阈值参数、点位与收益回撤数据均<strong>照录课程原始内容</strong>；<br>
+        <strong>讲师姓名、所属机构与学员身份不公开</strong>；页面出现的收益数字（2100%、7 万多等）为<strong>课程数据的课堂转述</strong>，<strong>不代表乾元资本业绩</strong>；<br>
+        本页涉及的<strong>点位与行情判断为课程当日讲师个人研判</strong>（课堂口径），<strong>时效性强且未经事后验证</strong>，<strong>不构成任何形式的目标位或操作指引</strong>；<br>
+        本页参数标准<strong>未经本机构独立回测验证</strong>，实际使用前须自行以完整历史数据复核；<br>
+        文中提到的"下节课"内容尚未入库，本页<strong>不代表</strong>后续课次的结论与口径。
+      </p>
+    </div>
+
+    <div class="lesson-nav four">
+      <a href="quant-course-salon-03.html">
+        <div class="lnk">上一节</div>
+        <div class="lnt">← 第 3 节 · 收盘价分位轮动</div>
+      </a>
+      <a href="quant-courses.html">
+        <div class="lnk">返回</div>
+        <div class="lnt">课程中心 · 人工智能量化因子类 →</div>
+      </a>
+      <a href="quant-courses.html#salon">
+        <div class="lnk">课程集</div>
+        <div class="lnt">《实战沙龙》8 节课次清单 →</div>
+      </a>
+      <a href="quant-course-salon-01.html">
+        <div class="lnk">回到第 1 节</div>
+        <div class="lnt">策略轮动与底层逻辑解析 →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 兄弟页 ===== -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-trading.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">交易事业部</div></a>
+      <a href="quant-rd.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">研发事业部</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">《实战沙龙》第 4 节 · 行情换挡策略如何见招拆招与策略轮动</strong></p>
+    <p><a href="quant-course-salon-03.html">← 第 3 节</a> · <a href="quant-courses.html">课程中心</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>

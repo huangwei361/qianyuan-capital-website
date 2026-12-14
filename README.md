@@ -23,6 +23,7 @@ website/
 ├── quant-course-salon-01.html # └ 《实战沙龙》第 1 节详解（策略轮动与底层逻辑解析）
 ├── quant-course-salon-02.html # └ 《实战沙龙》第 2 节详解（涨停家数风格切换）
 ├── quant-course-salon-03.html # └ 《实战沙龙》第 3 节详解（收盘价分位风格切换）
+├── quant-course-salon-04.html # └ 《实战沙龙》第 4 节详解（行情换挡见招拆招）
 ├── invest.html             # 乾元投资
 ├── rental.html             # 乾元租赁
 ├── asset.html              # 乾元资产处理
