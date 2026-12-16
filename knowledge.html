@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>投融资知识地图 · 十大知识域与它们在主业里的分工 · 乾元投融资子公司</title>
+  <meta name="description" content="乾元资本集团旗下 乾元投融资 · 知识地图：信贷、财务、经济学、战略规划、资产管理、法律风险、投资、商业模式、政策、金融十个知识域，各自回答什么问题、在主业哪个环节起作用、对应站内哪一页，以及先学什么后学什么">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #FFD54F;
+      --brand-light: #FFE183;
+      --brand-dim: rgba(255, 213, 79, 0.15);
+    }
+
+    /* ===== 十个知识域总览网格 ===== */
+    .dom-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 26px;
+    }
+    .dom {
+      display: block; text-decoration: none;
+      padding: 16px 14px 15px;
+      background: rgba(15, 45, 77, 0.42);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand);
+      border-radius: 10px;
+      transition: .2s;
+    }
+    .dom:hover {
+      border-color: var(--brand);
+      background: rgba(255, 213, 79, 0.08);
+      transform: translateY(-2px);
+    }
+    .dom-n {
+      font-size: 10px; font-weight: 800; color: var(--brand);
+      letter-spacing: 1.5px; margin-bottom: 7px;
+    }
+    .dom-t { font-size: 14.5px; font-weight: 800; color: #E8EEF5; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .dom-d { font-size: 11.5px; color: var(--text-dim); line-height: 1.65; }
+    .dom-q {
+      margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(255,255,255,0.14);
+      font-size: 11px; color: var(--brand-light); line-height: 1.55;
+    }
+
+    /* ===== 单个知识域详解 ===== */
+    .domain {
+      margin-top: 26px;
+      padding: 26px 28px;
+      background: rgba(10, 37, 64, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .domain-hd { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .domain-no {
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(255, 213, 79, 0.14); border: 1px solid rgba(255, 213, 79, 0.4);
+      color: var(--brand); font-size: 16px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .domain-name { font-size: 20px; font-weight: 800; color: #E8EEF5; letter-spacing: 1px; }
+    .domain-ask {
+      margin-top: 14px; padding: 12px 16px;
+      background: rgba(255, 213, 79, 0.07);
+      border-left: 3px solid var(--brand); border-radius: 0 8px 8px 0;
+      font-size: 13.5px; color: #E8EEF5; line-height: 1.75;
+    }
+    .domain-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 18px;
+    }
+    .domain-col-t {
+      font-size: 11px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 9px;
+    }
+    .domain-list { list-style: none; padding: 0; margin: 0; }
+    .domain-list li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.8;
+      padding-left: 16px; position: relative; margin-bottom: 5px;
+    }
+    .domain-list li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .domain-list li b { color: #E8EEF5; font-weight: 700; }
+    .domain-pages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .domain-pages a {
+      display: inline-block; padding: 4px 11px; border-radius: 16px;
+      font-size: 11.5px; text-decoration: none;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--text); transition: .2s;
+    }
+    .domain-pages a:hover {
+      border-color: var(--brand); color: var(--brand);
+      background: rgba(255, 213, 79, 0.10);
+    }
+
+    /* ===== 映射表 ===== */
+    .map-table {
+      margin: 26px 0 6px; overflow-x: auto;
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .map-table table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    .map-table th {
+      background: rgba(15, 45, 77, 0.95); color: var(--brand);
+      font-size: 12px; font-weight: 800; text-align: left;
+      padding: 12px 14px; letter-spacing: 0.5px;
+      border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .map-table td {
+      padding: 11px 14px; font-size: 12.5px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255, 213, 79, 0.12); line-height: 1.65;
+    }
+    .map-table tr:last-child td { border-bottom: none; }
+    .map-table td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .map-table td.stage {
+      color: var(--brand-light); font-weight: 700; white-space: nowrap;
+    }
+
+    /* ===== 学习次序 ===== */
+    .learn-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px;
+    }
+    .learn {
+      padding: 22px 24px;
+      background: rgba(15, 45, 77, 0.42);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--brand);
+      border-radius: 10px;
+    }
+    .learn-n { font-size: 11px; font-weight: 800; color: var(--brand); letter-spacing: 2px; }
+    .learn-t { font-size: 16px; font-weight: 800; color: #E8EEF5; margin: 7px 0 10px; }
+    .learn-list { list-style: none; padding: 0; margin: 0; }
+    .learn-list li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.8;
+      padding-left: 16px; position: relative; margin-bottom: 4px;
+    }
+    .learn-list li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+
+    /* ===== 红线 ===== */
+    .redline-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 26px;
+    }
+    .redline {
+      padding: 18px 20px;
+      background: rgba(122, 42, 42, 0.18);
+      border: 1px solid rgba(229, 115, 115, 0.32);
+      border-radius: 10px;
+    }
+    .redline h4 { font-size: 13.5px; font-weight: 800; color: #EF9A9A; margin-bottom: 7px; }
+    .redline p { font-size: 12.5px; color: var(--text-dim); line-height: 1.7; }
+
+    /* ===== 边界声明 ===== */
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85;
+      padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+
+    /* ===== 图示 ===== */
+    .figure {
+      margin-top: 30px; padding: 24px 26px;
+      background: rgba(10, 37, 64, 0.42);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .figure-title {
+      font-size: 13px; color: var(--brand); letter-spacing: 3px;
+      margin-bottom: 16px; text-align: center; font-weight: 700;
+    }
+    .figure svg { width: 100%; height: auto; display: block; }
+    .figure-cap {
+      margin-top: 14px; font-size: 12.5px; color: var(--text-dim);
+      line-height: 1.75; text-align: center;
+    }
+    .figure-cap b { color: var(--brand-light); font-weight: 700; }
+    .fig-scroll { overflow-x: auto; }
+
+    @media (max-width: 1100px) {
+      .dom-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .dom-grid { grid-template-columns: repeat(2, 1fr); }
+      .domain-cols { grid-template-columns: 1fr; gap: 16px; }
+      .learn-grid { grid-template-columns: 1fr; }
+      .redline-grid { grid-template-columns: 1fr; }
+      .figure { padding: 18px 12px 14px; }
+      .figure-title { letter-spacing: 1px; }
+    }
+    @media (max-width: 560px) {
+      .dom-grid { grid-template-columns: 1fr; }
+      .domain { padding: 20px 16px; }
+      .domain-name { font-size: 17px; }
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FFD54F'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>知</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="invest.html" class="brand">
+      <div class="brand-mark">知</div>
+      <span>乾元投融资 · 知识地图</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#map">知识地图</a></li>
+      <li><a href="#domains">十大知识域</a></li>
+      <li><a href="#matrix">环节映射</a></li>
+      <li><a href="#learn">学习次序</a></li>
+      <li><a href="#redline">红线</a></li>
+      <li><a href="invest.html" class="back-link">← 投融资主业</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元资本集团 · 乾元投融资子公司 · 主业知识底座</div>
+    <h1>
+      <span class="hl">投融资知识地图</span>
+      <span class="sm">十个知识域 · 各自回答什么问题 · 在主业哪一环起作用</span>
+    </h1>
+    <p class="hero-sub">
+      投融资这门生意，靠的不是某一项绝技，而是<strong>十个知识域同时在线</strong>。<br>
+      缺一个，这一环就靠经验硬扛——结果就是<strong>看不准、算不错、落不了地</strong>。<br>
+      这一页把十个域各自负责什么、在主业的哪一步起作用、先学什么后学什么，摊开摆清楚。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">10 个</div><div class="lbl">知识域</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">6 环</div><div class="lbl">主业环节</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">3 段</div><div class="lbl">学习次序</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">12 条</div><div class="lbl">红线</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 知识地图总览 ===== -->
+<section class="content" id="map">
+  <div class="container">
+    <div class="section-tag">知 识 地 图</div>
+    <h2 class="section-title">十个知识域，不是十个并列的科目</h2>
+    <p class="section-sub">
+      它们有先后、有依赖：<strong>信贷与财务是地基</strong>，<strong>政策与法律是边界</strong>，<strong>战略与商业模式决定怎么打</strong>，<strong>经济学与金融知识负责算账</strong>，<strong>资产管理负责把结果沉淀下来</strong>。<br>
+      下面每一格写的是这个域<strong>回答什么问题</strong>——想清楚了归属，才知道缺的是哪一块。
+    </p>
+
+    <div class="dom-grid">
+      <a href="#d1" class="dom">
+        <div class="dom-n">01</div>
+        <div class="dom-t">信贷知识</div>
+        <div class="dom-d">银行凭什么借钱给你、借多少、什么代价</div>
+        <div class="dom-q">地基 · 决定能不能开始</div>
+      </a>
+      <a href="#d2" class="dom">
+        <div class="dom-n">02</div>
+        <div class="dom-t">财务知识</div>
+        <div class="dom-d">企业的账能不能经得起拆，现金流够不够还</div>
+        <div class="dom-q">地基 · 决定算得准不准</div>
+      </a>
+      <a href="#d3" class="dom">
+        <div class="dom-n">03</div>
+        <div class="dom-t">经济学知识</div>
+        <div class="dom-d">钱往哪流最划算，机会成本和周期怎么算</div>
+        <div class="dom-q">算账 · 决定配置效率</div>
+      </a>
+      <a href="#d4" class="dom">
+        <div class="dom-n">04</div>
+        <div class="dom-t">战略规划</div>
+        <div class="dom-d">先做什么后做什么，怎么排优先级和节奏</div>
+        <div class="dom-q">打法 · 决定顺序</div>
+      </a>
+      <a href="#d5" class="dom">
+        <div class="dom-n">05</div>
+        <div class="dom-t">资产管理</div>
+        <div class="dom-d">买入的资产怎么变成能产生现金流的资产</div>
+        <div class="dom-q">沉淀 · 决定走不走得下去</div>
+      </a>
+      <a href="#d6" class="dom">
+        <div class="dom-n">06</div>
+        <div class="dom-t">法律风险</div>
+        <div class="dom-d">哪些事不能碰，碰了会出什么问题</div>
+        <div class="dom-q">边界 · 决定会不会出事</div>
+      </a>
+      <a href="#d7" class="dom">
+        <div class="dom-n">07</div>
+        <div class="dom-t">投资知识</div>
+        <div class="dom-d">用钱投出去，怎么选、怎么退、怎么算回报</div>
+        <div class="dom-q">用钱 · 决定投得准不准</div>
+      </a>
+      <a href="#d8" class="dom">
+        <div class="dom-n">08</div>
+        <div class="dom-t">商业模式</div>
+        <div class="dom-d">这门生意本身怎么赚钱，靠什么留住客户</div>
+        <div class="dom-q">打法 · 决定赚不赚钱</div>
+      </a>
+      <a href="#d9" class="dom">
+        <div class="dom-n">09</div>
+        <div class="dom-t">政策了解</div>
+        <div class="dom-d">政策给了什么口子，窗口什么时候关</div>
+        <div class="dom-q">外力 · 决定借力借不借得上</div>
+      </a>
+      <a href="#d10" class="dom">
+        <div class="dom-n">10</div>
+        <div class="dom-t">金融知识</div>
+        <div class="dom-d">各类资金工具的差别、期限、条件和成本</div>
+        <div class="dom-q">工具 · 决定用哪种钱</div>
+      </a>
+    </div>
+
+    <!-- 图示：知识域与主业环节的对应 -->
+    <div class="figure">
+      <div class="figure-title">知 识 域 → 主 业 六 环</div>
+      <div class="fig-scroll">
+        <svg viewBox="0 0 1000 420" role="img" aria-label="十个知识域映射到投融资主业六个环节">
+          <defs>
+            <marker id="ah1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#FFD54F"/>
+            </marker>
+            <marker id="ah2" markerWidth="9" markerHeight="9" refX="7" refY="2.5" orient="auto">
+              <path d="M0,0 L0,5 L8,2.5 z" fill="#7FB3D5"/>
+            </marker>
+          </defs>
+
+          <!-- 主业六环 -->
+          <text x="500" y="30" text-anchor="middle" fill="#FFD54F" font-size="14" font-weight="800" letter-spacing="3">投 融 资 主 业 六 环</text>
+
+          <g font-family="Microsoft YaHei, sans-serif">
+            <rect x="40" y="58" width="920" height="56" rx="8" fill="rgba(255,213,79,0.10)" stroke="rgba(255,213,79,0.35)"/>
+            <text x="500" y="82" text-anchor="middle" fill="#E8EEF5" font-size="13.5" font-weight="700">① 定身份 · 提前一个自然年把主体资质做出来</text>
+            <text x="500" y="103" text-anchor="middle" fill="#9FB3C2" font-size="11.5">资质决定银行愿意给你的额度上限</text>
+
+            <rect x="40" y="128" width="920" height="56" rx="8" fill="rgba(255,213,79,0.10)" stroke="rgba(255,213,79,0.35)"/>
+            <text x="500" y="152" text-anchor="middle" fill="#E8EEF5" font-size="13.5" font-weight="700">② 拉营收 · 3—6 个月循序渐进，不能猛拉</text>
+            <text x="500" y="173" text-anchor="middle" fill="#9FB3C2" font-size="11.5">营收决定信用贷的额度基数</text>
+
+            <rect x="40" y="198" width="920" height="56" rx="8" fill="rgba(255,213,79,0.10)" stroke="rgba(255,213,79,0.35)"/>
+            <text x="500" y="222" text-anchor="middle" fill="#E8EEF5" font-size="13.5" font-weight="700">③ 配资产 · 花出去的钱要能再变成钱回来</text>
+            <text x="500" y="243" text-anchor="middle" fill="#9FB3C2" font-size="11.5">资产决定抵押空间与并购、上市的可行性</text>
+
+            <rect x="40" y="268" width="920" height="56" rx="8" fill="rgba(127,179,213,0.10)" stroke="rgba(127,179,213,0.35)"/>
+            <text x="500" y="292" text-anchor="middle" fill="#E8EEF5" font-size="13.5" font-weight="700">④ 融资与投资 · 用金融工具把资产变成资金</text>
+            <text x="500" y="313" text-anchor="middle" fill="#9FB3C2" font-size="11.5">先信用贷、后抵押贷；顺序反了额度会互相扣减</text>
+
+            <rect x="40" y="338" width="920" height="56" rx="8" fill="rgba(127,179,213,0.10)" stroke="rgba(127,179,213,0.35)"/>
+            <text x="500" y="362" text-anchor="middle" fill="#E8EEF5" font-size="13.5" font-weight="700">⑤ 业绩沉淀 · 资产自己产生现金流</text>
+            <text x="500" y="383" text-anchor="middle" fill="#9FB3C2" font-size="11.5">没有这一环，每一轮融资都还是在补窟窿</text>
+          </g>
+        </svg>
+      </div>
+      <div class="figure-cap">
+        十个知识域不是齐头并进地铺开，而是<strong>按环节接力</strong>：<br>
+        <b>信贷 + 财务</b> 定第 0 步能不能开始 → <b>政策 + 战略</b> 决定先做哪一步 → <b>经济学 + 金融</b> 算清楚这笔钱值不值 → <b>投资 + 资产管理</b> 让钱落成资产并自己产出现金流 → <b>商业模式</b> 保证这门生意本身能赚钱 → <b>法律风险</b> 给全程划边界。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 十大知识域详解 ===== -->
+<section class="content" id="domains" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">十 大 知 识 域</div>
+    <h2 class="section-title">一个一个说清楚：它回答什么问题</h2>
+    <p class="section-sub">
+      每个域给三样东西：<strong>它负责回答的问题</strong>、<strong>必须掌握的关键判断</strong>、<strong>站内哪一页是它的落地</strong>。<br>
+      关键判断来自课程素材的整理稿；具体额度、周期、利率均属<strong>行业通行口径</strong>，用于自测与初筛。
+    </p>
+
+    <!-- 01 信贷知识 -->
+    <div class="domain" id="d1">
+      <div class="domain-hd">
+        <div class="domain-no">01</div>
+        <div class="domain-name">信贷知识</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>银行凭什么把钱借给你、借多少、什么代价、多久还？<br>
+        <strong>为什么排第一：</strong>信用是所有融资的前置条件——信用坏了，后面所有环节都白做。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>报告怎么读：</b>分个人征信与企业征信两层，但被阅读的逻辑同一套——银行先看系统标签，再看人</li>
+            <li><b>机器先看的十类维度：</b>归集后分发、分散流入集中流出、结息偏低、收支失衡等，命中即降分</li>
+            <li><b>流水质量看六个数：</b>沉淀比、对手分散度、对手重合度等，都能自己算</li>
+            <li><b>良性标签同样重要：</b>银行不只看扣分项，沉淀比与对手重合度是最硬的经营性证据</li>
+            <li><b>额度公式：</b>融资额 = 营收额 × 融资比例 − 现有负债；速算按营收额 ≈ 融资额 × 3～5 倍</li>
+            <li><b>拿款顺序不可反：</b>先信用贷、后抵押贷；反了会互相扣减，额度凭空少一大截</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="credit-report.html">🪪 征信专栏</a>
+            <a href="credit-report.html#risk">→ 机器先看的十类维度</a>
+            <a href="credit-report.html#flow">→ 流水可算的六个指标</a>
+            <a href="credit-report.html#fix">→ 补真实证据的修复路径</a>
+            <a href="credit-report.html#settle">→ 先把该结的结掉</a>
+            <a href="loan-guide.html#compare">📖 网贷 vs 银行</a>
+            <a href="loan-assist.html#redline">🏦 监管红线</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>把「没有逾期」等同于「信用好」——银行看的是钱的流向与证据能不能核验</li>
+            <li>先抵押后信用，顺序反了才发现额度被扣减</li>
+            <li>相信「征信可以修复」——征信只能靠真实经营证据补齐，没有捷径</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 财务知识 -->
+    <div class="domain" id="d2">
+      <div class="domain-hd">
+        <div class="domain-no">02</div>
+        <div class="domain-name">财务知识</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>这家企业的账经不经得起拆？赚的钱是真是假？现金流够不够还？<br>
+        <strong>为什么排第二：</strong>信贷看的是表现，财务看的是原因。看不懂账，就看不懂银行为什么拒。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>钱的三本账：</b>信用账、资产账、经营账，三本分开看，别混</li>
+            <li><b>资产与负债的唯一判据：</b>看现金流的进出方向——每月往口袋里放钱的是资产，每月从口袋里拿钱的是负债</li>
+            <li><b>好负债与坏负债：</b>好负债 = 资产年化收益 &gt; 融资成本，且资产处置周期 &gt; 负债周期</li>
+            <li><b>借债的八类问题：</b>现金流不足、盈利周期不够、盈利周期不确定、债务占用盈利、融资负债不足、利率过高、周期太长——拿到方案先过这八条</li>
+            <li><b>融资规模的分水岭：</b>融资规模超过 3000 万，一定是有资产在名下的</li>
+            <li><b>两种资金形态：</b>经营产生的现金流，与资产端被动收入</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="invest-plan.html#s2">📋 融资三要素</a>
+            <a href="invest-plan.html#s4">→ 额度与身份阶梯</a>
+            <a href="asset-debt.html#core">💳 不良债权的核心判据</a>
+            <a href="asset-synergy.html#core">🏭 产融结合</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>只看利润不看现金流——账面盈利但回款周期长，一样还不上</li>
+            <li>把「有抵押物」当成「资产配置」，忽略了资产自己能不能持续产生现金流</li>
+            <li>用高息资金套进会贬值的资产，本金被锁死</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 经济学知识 -->
+    <div class="domain" id="d3">
+      <div class="domain-hd">
+        <div class="domain-no">03</div>
+        <div class="domain-name">经济学知识</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>同样一笔钱，放在哪里最划算？周期什么时候反转？机会成本怎么算？<br>
+        <strong>为什么必须有：</strong>没有经济学直觉，前面九个域用得再熟，也可能把资源配到错误的地方。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>两条闭环：</b>放大闭环（信用 → 融钱 → 资产 → 再融钱）、沉淀闭环（经营 → 现金 → 资产 → 被动收入）</li>
+            <li><b>失效点要记住：</b>放大闭环一坏，坏在最前端；沉淀闭环一坏，经营本身不赚钱，沉淀就是空转</li>
+            <li><b>周期与价格：</b>房价下行期就是不良资产上升期；下跌风险与资金充裕度同向</li>
+            <li><b>看相对值不看绝对值：</b>核心城市会跌，低线城市跌得更猛</li>
+            <li><b>机会成本：</b>每一笔配置都要问一句——不做这件事，钱的下一个最好去处是什么</li>
+            <li><b>折现视角：</b>财富自由 = 每月支出 × 100 倍，本质是把「我要赚多少」换成「我每月要花多少」这个当下能动的变量</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="asset-npl.html#method">📐 抄底方法论</a>
+            <a href="asset-npl.html#map">→ 区域与资产地图</a>
+            <a href="invest-plan.html#s8">📋 规划中的校正</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>只做放大闭环、不建沉淀闭环——每一轮融资都在补窟窿</li>
+            <li>在低线城市重仓商用房，忽略人口流向</li>
+            <li>觉得杠杆放大是免费的，没算过下行周期的杀伤力</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 战略规划 -->
+    <div class="domain" id="d4">
+      <div class="domain-hd">
+        <div class="domain-no">04</div>
+        <div class="domain-name">战略规划</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>先做哪一步？哪些事现在不做？节奏怎么排？<br>
+        <strong>为什么单列：</strong>知识是弹药，战略是瞄准镜。同样十个域，顺序排错，投入全打水漂。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>融资三阶段按顺序推进，不可跳级：</b>政策融资 + 银行融资 → 民间融资 → 资本融资</li>
+            <li><b>三大系统缺一不可：</b>没有经营做不稳，没有融资做不大，没有投资做不久</li>
+            <li><b>企业三条根：</b>经营性现金流、融资性现金流、经营性壁垒——只做前两条，企业跑不稳</li>
+            <li><b>主体观：</b>银行把钱借给的是被国家认定的那家企业，不是老板个人</li>
+            <li><b>融资前置：</b>第 0 步不通过，第一步不启动</li>
+            <li><b>能力建设期与资金规模匹配：</b>信用积累期 → 跑通小循环 → 飞轮放大</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="invest.html#plan">📈 5-8 年三阶段</a>
+            <a href="invest.html#loop">→ 投融资飞轮</a>
+            <a href="invest-plan.html">📋 投融资方案</a>
+            <a href="asset-npl.html#gate">📐 业务线准入闸门</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>跳级——信用还没做出来就想着上市、并购</li>
+            <li>规划里只有放大闭环，没有沉淀闭环</li>
+            <li>把资质规划往后拖：身份要提前一个自然年准备，晚了当年就作废</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 资产管理 -->
+    <div class="domain" id="d5">
+      <div class="domain-hd">
+        <div class="domain-no">05</div>
+        <div class="domain-name">资产管理</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>买入的资产怎么变成能产生现金流的资产？值不值？怎么退出？<br>
+        <strong>为什么关键：</strong>它站在主业的最下游，也是最容易被忽略的一环。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>好资产三条标准：</b>买入价低于市场价 + 能稳定产生现金流 + 能从银行拿回更多钱——三条全中才算</li>
+            <li><b>总口诀：</b>花出去的钱一定要让它能够回来</li>
+            <li><b>必须带租约：</b>不带租约不买</li>
+            <li><b>折价区间的常识：</b>三折到五折属正常，一折必有问题；大额资产折价空间更大</li>
+            <li><b>定义要先纠偏：</b>不良资产不是「资产不好」，而是主体出问题或债权有问题、但仍可被处置</li>
+            <li><b>现金流覆盖：</b>资产产生的现金流要能覆盖负债成本，还要留出退出余地</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="asset-npl.html">📐 抄底业务线</a>
+            <a href="asset-npl.html#steps">→ 四步法</a>
+            <a href="asset-debt.html">💳 不良债权</a>
+            <a href="asset-synergy.html">🏭 产融结合</a>
+            <a href="asset-projects.html">📍 项目跟踪</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>以为买下就算完成——资产必须自己产出现金流，否则只是换了个形态的债</li>
+            <li>看评估价不看银行认可值——银行认的是当前评估价，不认你的买入价</li>
+            <li>亲自下场做处置——专业门槛极高，正确做法是自己只对融资结果负责</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 法律风险 -->
+    <div class="domain" id="d6">
+      <div class="domain-hd">
+        <div class="domain-no">06</div>
+        <div class="domain-name">法律风险</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>这件事能不能做？以什么身份做？协议由谁出？<br>
+        <strong>为什么贯穿全程：</strong>前面九个域决定「怎么做成」，这一个决定「会不会出事」。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>协议文本必须由律所出：</b>涉及股权让渡、员工与经销商入股、并购的结构，一律不以课堂经验替代律所文本</li>
+            <li><b>执行主体先定：</b>企业不是老板个人的，主体、持股与担保安排要先过一遍</li>
+            <li><b>征信服务的边界：</b>取得与查询通过持牌机构进行，不承诺结果</li>
+            <li><b>经营范围：</b>不做资金方、不参与配资、不做资金通道</li>
+            <li><b>资产与账户的权属：</b>任何形式的账户代持、资金归集、替他人走账都不做</li>
+            <li><b>个人背书不等于机构资源：</b>课堂上的资源名单属自述，不得转为公司对外承诺</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="credit-report.html#rules">🪪 征信专栏的不做什么</a>
+            <a href="loan-assist.html#redline">🏦 助贷监管红线</a>
+            <a href="global-b2b.html#redline">📦 外贸业务红线</a>
+            <a href="asset-debt.html#boundary">💳 不良债权边界</a>
+            <a href="asset-npl.html#gate">📐 准入闸门</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>觉得「规模小就不用合规」——出问题的都是从小事开始</li>
+            <li>把课堂上的操作直接当成自己的方案</li>
+            <li>把个人资源当成机构背书对外承诺</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 投资知识 -->
+    <div class="domain" id="d7">
+      <div class="domain-hd">
+        <div class="domain-no">07</div>
+        <div class="domain-name">投资知识</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>用钱投出去怎么选标的？怎么算回报？怎么退出？<br>
+        <strong>为什么不能跳过：</strong>投融资是一体化的两面——只会融不会投，飞轮转不起来。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>四条配置通道：</b>战略投资、财务投资、不动产、海外配置——性质与风险完全不同</li>
+            <li><b>量级决定形态：</b>小额用信用，中额用抵押，大额用资产 + 身份</li>
+            <li><b>周期匹配：</b>资产处置周期必须长于负债周期，反了就锁死</li>
+            <li><b>赛道与名次：</b>只选有门槛依赖的赛道、只投机构手里的项目——但一级市场股权流动性极差，与当前阶段不匹配</li>
+            <li><b>回报口径要诚实：</b>「3 年 5 倍」是区间，不是承诺；二级市场不碰、不做收益承诺</li>
+            <li><b>整合方向：</b>不是大整合小，是懂金融的整合不懂金融的</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="invest.html#loop">📈 投融资飞轮</a>
+            <a href="asset-synergy.html#equity">🏭 股权与资产协同</a>
+            <a href="quant.html">📊 乾元量化</a>
+            <a href="quant-trading.html">📈 交易事业部</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>把区间回报当承诺写进任何材料</li>
+            <li>在现金流和合规期都还没稳住时碰一级市场股权</li>
+            <li>用「资源多」代替「会投」——整合能力才是门槛</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 商业模式 -->
+    <div class="domain" id="d8">
+      <div class="domain-hd">
+        <div class="domain-no">08</div>
+        <div class="domain-name">商业模式</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>这门生意本身靠什么赚钱？客户是谁？凭什么留在你这里？<br>
+        <strong>为什么在投融资主业里：</strong>再会融钱，商业模式不成立也白搭。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>两种生意模型要分开：</b>C 端零售与 B 端批发全链路，资金模型、客户决策链、平台机制全不同</li>
+            <li><b>五种经营模型：</b>个体户轻服务、实体店、门店、公司三型、工程基建——每型管理要点不同</li>
+            <li><b>融资的四个不满足：</b>有、短期有、长期有、可持续、有稳定现金流、边界清楚——多数谈得很好却做不成的方案，死在第二、三、六条</li>
+            <li><b>中游整合四步：</b>战略定位、绘制整合框架、搭建顶层股权架构、成立品牌公司</li>
+            <li><b>资金模型决定生意性质：</b>先问这笔钱从哪来、占多久、赚的是什么钱</li>
+            <li><b>常见做法不是好做法：</b>靠让利打价格战换增长，资金链一断就全盘崩</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="global.html">📄 出海业务线</a>
+            <a href="global.html#tracks">→ C 端与 B 端两条线</a>
+            <a href="global-b2b.html#model">📦 B 端两种生意模型</a>
+            <a href="loan-assist.html#models">🏦 助贷模式拆解</a>
+            <a href="asset-npl.html#prep">📐 项目准备</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>把 C 端打法套到 B 端——决策链和资金账完全不同</li>
+            <li>只讲「怎么做大」，不讲「钱从哪来、赚谁的钱」</li>
+            <li>股权架构凭经验搭，不走律所文本</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09 政策了解 -->
+    <div class="domain" id="d9">
+      <div class="domain-hd">
+        <div class="domain-no">09</div>
+        <div class="domain-name">政策了解</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>政策现在给了什么口子？窗口什么时候关？哪些资质能换来哪些资源？<br>
+        <strong>为什么在投融资里：</strong>政策是外部给的第一笔杠杆，比自己攒快得多。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>身份阶梯就是政策阶梯：</b>科技型中小企业 → 高新技术企业 → 专精特新 → 瞪羚 → 小巨人 → 独角兽</li>
+            <li><b>提前一个自然年：</b>资质评审看的是营收曲线，不是某一天的快照；节奏是当年启动、次年申报</li>
+            <li><b>政策资金是「最确定、最便宜、有标准答案」的一档：</b>对应创业基金与科创类额度，条件苛刻但确定性高</li>
+            <li><b>税收跟着资质走：</b>高新技术企业认定后适用 15% 优惠税率</li>
+            <li><b>方法论底座：</b>要落到研发过程、研发经历、研发结果三件事上，政府系统才认</li>
+            <li><b>禁忌：</b>有限合伙不能运作实体经营；不要变商贸公司；高企到期要连续申请并继续往上走</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="invest-plan.html#s4">📋 身份阶梯与额度</a>
+            <a href="invest-plan.html#s6">→ 落地节奏</a>
+            <a href="asset-synergy.html#industry">🏭 产业与政策取向</a>
+            <a href="global-b2b.html#data">📦 属地与产业数据</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>临时抱佛脚——资质要提前一年备数据，年底才想起就赶不上了</li>
+            <li>把政策当救命钱而不是加速器——主业还是要靠自己长出来</li>
+            <li>忽略属地：本地生意才是起点，政策窗口也在本地</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 金融知识 -->
+    <div class="domain" id="d10">
+      <div class="domain-hd">
+        <div class="domain-no">10</div>
+        <div class="domain-name">金融知识</div>
+      </div>
+      <div class="domain-ask">
+        <strong>它回答：</strong>该用哪种钱？期限多长、成本多少、拿什么还？<br>
+        <strong>为什么不能混：</strong>工具选错，好项目也会变成坏生意。
+      </div>
+      <div class="domain-cols">
+        <div>
+          <div class="domain-col-t">必 须 掌 握 的 关 键 判 断</div>
+          <ul class="domain-list">
+            <li><b>三类资金：</b>政策资金（最确定最便宜）→ 银行资金（看营收规模）→ 民间资金（灵活但成本最高，最后考虑）</li>
+            <li><b>三板斧对应三种产品：</b>定身份配科创贷、拉营收配信用贷、配资产配抵押贷——三者可叠加</li>
+            <li><b>额度与门槛：</b>不同产品的近 1 / 3 / 6 月逾期次数、信用卡使用率、大额分期笔数各有门槛</li>
+            <li><b>还债方式三选一：</b>等额本息、先息后本、本金到期一次还清——现金流节奏完全不同</li>
+            <li><b>债务会复利：</b>借 30 万，两种还法结果差很远；置换与续贷是这门生意真正的客户来源</li>
+            <li><b>周期错配即风险：</b>项目回款周期必须长于融资期限</li>
+          </ul>
+        </div>
+        <div>
+          <div class="domain-col-t">站 内 落 地</div>
+          <div class="domain-pages">
+            <a href="invest-plan.html#s3">📋 三类资金与公式</a>
+            <a href="loan-guide.html#trap">📖 债务是怎么滚起来的</a>
+            <a href="loan-guide.html#compare">→ 网贷 vs 银行</a>
+            <a href="loan-guide.html#refi">→ 置换与续贷</a>
+            <a href="credit-report.html#risk">🪪 银行产品门槛比对</a>
+          </div>
+          <div class="domain-col-t" style="margin-top: 20px;">常 见 误 区</div>
+          <ul class="domain-list">
+            <li>先要钱再想怎么还——顺序反了必然爆雷</li>
+            <li>忽略负债周期与资产周期不匹配</li>
+            <li>把「能批下来」当成「该批下来」</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 环节映射 ===== -->
+<section class="content" id="matrix">
+  <div class="container">
+    <div class="section-tag">环 节 映 射</div>
+    <h2 class="section-title">主业六个环节，各自调用哪几个域</h2>
+    <p class="section-sub">
+      拿一张具体的企业来跑，第一步不是翻书，而是先看它卡在哪一环——<br>
+      卡在哪一环，就补哪几个域。补错了地方，等于白补。
+    </p>
+
+    <div class="map-table">
+      <table>
+        <thead>
+          <tr>
+            <th>主业环节</th>
+            <th>这一环要回答什么</th>
+            <th>调用的知识域</th>
+            <th>站内对应</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="stage">① 定身份</td>
+            <td>这家主体够不够格拿这个额度</td>
+            <td>政策理解 · 战略规划 · 法律风险</td>
+            <td class="k"><a href="invest-plan.html#s4">投融资方案 · 身份阶梯</a></td>
+          </tr>
+          <tr>
+            <td class="stage">② 拉营收</td>
+            <td>营收能不能在 3—6 个月内稳步做上去</td>
+            <td>财务知识 · 商业模式 · 经济学</td>
+            <td class="k"><a href="invest-plan.html#s5">投融资方案 · 营收路径</a></td>
+          </tr>
+          <tr>
+            <td class="stage">③ 配资产</td>
+            <td>手上的资产能不能变成抵押物和现金流</td>
+            <td>资产管理 · 经济学 · 法律风险</td>
+            <td class="k"><a href="asset-npl.html#steps">抄底业务线 · 四步法</a></td>
+          </tr>
+          <tr>
+            <td class="stage">④ 融资与投资</td>
+            <td>用哪种钱、什么顺序、什么成本</td>
+            <td>金融知识 · 信贷知识 · 投资知识</td>
+            <td class="k"><a href="loan-guide.html">助贷知识课</a></td>
+          </tr>
+          <tr>
+            <td class="stage">⑤ 业绩沉淀</td>
+            <td>资产能不能自己产生现金流</td>
+            <td>资产管理 · 财务知识 · 经济学</td>
+            <td class="k"><a href="asset-synergy.html#asset">产融结合 · 资产</a></td>
+          </tr>
+          <tr>
+            <td class="stage">⑥ 模式与合规</td>
+            <td>这门生意赚不赚钱，做的过程违不违规</td>
+            <td>商业模式 · 法律风险 · 战略规划</td>
+            <td class="k"><a href="loan-assist.html#redline">助贷业务线 · 红线</a></td>
+          </tr>
+          <tr>
+            <td class="stage">全流程 · 前置</td>
+            <td>征信有没有硬伤，流水能不能核验</td>
+            <td>信贷知识 · 财务知识</td>
+            <td class="k"><a href="credit-report.html">征信专栏</a></td>
+          </tr>
+          <tr>
+            <td class="stage">全流程 · 贯穿</td>
+            <td>每一步的协议、主体、权属是否站得住</td>
+            <td>法律风险</td>
+            <td class="k"><a href="credit-report.html#rules">不做什么</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note-box">
+      <h4>怎么用这张表</h4>
+      <ul>
+        <li><strong>先定位，再补齐：</strong>拿到企业先问「卡在哪一环」，然后只补那一环需要的域——十个域一起补是浪费。</li>
+        <li><strong>前置永远先做：</strong>全流程前置那一行是信用与财务。这两块不合格，后面六个环节做得再漂亮，银行也不批。</li>
+        <li><strong>法律风险是贯穿项，不是选项：</strong>任何一环的方案定稿前，都要过一遍法律风险那一栏。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 学习次序 ===== -->
+<section class="content" id="learn" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">学 习 次 序</div>
+    <h2 class="section-title">十个域一起学是学不完的</h2>
+    <p class="section-sub">
+      按<strong>依赖关系</strong>排，不按兴趣排。前一段没扎实，后一段学了也用不上。<br>
+      下面的次序，和乾元投融资主业当前的能力建设节奏是对齐的。
+    </p>
+
+    <div class="learn-grid">
+      <div class="learn">
+        <div class="learn-n">第 一 段</div>
+        <div class="learn-t">先把这三个吃透</div>
+        <ul class="learn-list">
+          <li><b>信贷知识</b>——不懂征信，所有方案都是纸上谈兵</li>
+          <li><b>财务知识</b>——不懂账，算不出额度也算不了风险</li>
+          <li><b>法律风险</b>——不懂边界，做得越快摔得越重</li>
+        </ul>
+        <div class="learn-n" style="margin-top: 16px;">验 收 标 志</div>
+        <ul class="learn-list">
+          <li>能独立读懂一份征信报告并指出机器先看的维度</li>
+          <li>能用融资额公式给一家企业做额度自测</li>
+          <li>能对着红线清单否掉一个看起来很好的方案</li>
+        </ul>
+      </div>
+      <div class="learn">
+        <div class="learn-n">第 二 段</div>
+        <div class="learn-t">再把这三个补上</div>
+        <ul class="learn-list">
+          <li><b>金融知识</b>——知道该用哪种钱、什么顺序</li>
+          <li><b>战略规划</b>——知道先做什么、什么不做</li>
+          <li><b>经济学知识</b>——知道钱放在哪里最划算</li>
+        </ul>
+        <div class="learn-n" style="margin-top: 16px;">验 收 标 志</div>
+        <ul class="learn-list">
+          <li>能对三类资金做取舍，并说清成本与周期</li>
+          <li>能排出一家企业的第 0 步到第 5 步次序</li>
+          <li>能用好负债公式否掉一笔看似划算的融资</li>
+        </ul>
+      </div>
+      <div class="learn">
+        <div class="learn-n">第 三 段</div>
+        <div class="learn-t">最后这三个决定天花板</div>
+        <ul class="learn-list">
+          <li><b>资产管理</b>——让买来的资产自己产出现金流</li>
+          <li><b>商业模式</b>——让这门生意本身能赚钱</li>
+          <li><b>投资知识</b>——让投出去的钱算得清、退得出</li>
+        </ul>
+        <div class="learn-n" style="margin-top: 16px;">验 收 标 志</div>
+        <ul class="learn-list">
+          <li>能用好资产三条标准筛掉一半标的</li>
+          <li>能说清一门生意的客户、决策链与资金模型</li>
+          <li>能给一个投资项目写出退出路径</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>为什么不是「按重要性学」</h4>
+      <ul>
+        <li><strong>政策了解是例外：</strong>它不用系统学，但要盯窗口。窗口开了才知道该往哪个身份走——所以放在第一段随时刷新，而不是集中攻读。</li>
+        <li><strong>十个域的熟练度不要求齐平：</strong>要求的是「不卡壳」——每到一个具体环节，能知道该调哪个域、那一块学到什么程度够用。</li>
+        <li><strong>每一段学完都要有产出：</strong>验收标志里写的都是可交付的东西，不是「听完了」。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 红线 ===== -->
+<section class="content" id="redline">
+  <div class="container">
+    <div class="section-tag">红 线</div>
+    <h2 class="section-title">十个域里，法律风险这一格是底线</h2>
+    <p class="section-sub">
+      前面九个域决定「怎么做成」，这一格决定「会不会出事」。<br>
+      以下十二条与站内各页既有口径一致，<strong>不因课程内容或客户要求而放松</strong>。
+    </p>
+
+    <div class="redline-grid">
+      <div class="redline">
+        <h4>1 · 不做空壳与资质买卖</h4>
+        <p>不代持、不买壳、不做资质包装、不通过更换法人与股东结构来获得资质——资质必须主体自身申请取得。</p>
+      </div>
+      <div class="redline">
+        <h4>2 · 不做资金方</h4>
+        <p>不提供资金、不参与配资、不做资金通道。只做规划、方法与咨询，出资与放款由持牌机构按其规则执行。</p>
+      </div>
+      <div class="redline">
+        <h4>3 · 不做不实流水</h4>
+        <p>不虚增交易、不配合刷营收、不做不实贸易，不做任何形式的资金归集与账户代持。</p>
+      </div>
+      <div class="redline">
+        <h4>4 · 不加自有杠杆</h4>
+        <p>不以自有资金加杠杆放大资产收益，不做资金归集与替他人走账。</p>
+      </div>
+      <div class="redline">
+        <h4>5 · 协议必须由律所出</h4>
+        <p>涉及股权让渡、员工与经销商入股、并购的结构，一律由律所出协议文本并做资金合规设计。</p>
+      </div>
+      <div class="redline">
+        <h4>6 · 征信不承诺结果</h4>
+        <p>征信报告的取得与查询通过持牌机构进行；任何「修复服务」不得承诺结果。</p>
+      </div>
+      <div class="redline">
+        <h4>7 · 自述不转承诺</h4>
+        <p>课堂上的个人背书与机构资源名单属自述，不得转为公司对外承诺。</p>
+      </div>
+      <div class="redline">
+        <h4>8 · 借债的八个不满足</h4>
+        <p>有、短期有、长期有、可持续、有稳定现金流、边界清楚——六条自检缺一条就不做。</p>
+      </div>
+      <div class="redline">
+        <h4>9 · 区间不写成承诺</h4>
+        <p>回报区间只作区间表述，不作收益承诺；二级市场不碰。</p>
+      </div>
+      <div class="redline">
+        <h4>10 · 主体先于个人</h4>
+        <p>银行看的是主体，不是老板个人。执行主体与持股安排必须先过一遍。</p>
+      </div>
+      <div class="redline">
+        <h4>11 · 资产权属要说清</h4>
+        <p>资产来源、权属、租约、抵押状态四项要在交易前落到纸面。</p>
+      </div>
+      <div class="redline">
+        <h4>12 · 口径统一对外</h4>
+        <p>对外只讲真实经营流水的形成与修复、资质补强、资产凭证补齐。</p>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <h4>这一页的边界</h4>
+      <ul>
+        <li><strong>内容性质：</strong>本页是知识结构图，不是执行方案。每一格给的是判断框架与站内落点，具体方案须逐案单独做。</li>
+        <li><strong>数字口径：</strong>页内额度、周期、利率、比例均属行业通行口径，用于自测与初筛，实际以银行与主管部门最终认定为准。</li>
+        <li><strong>素材来源：</strong>知识域划分来自《现金流 EMBA》课程第二天的知识框架页；各域的关键判断取自该课程正式课与复训期的整理稿，已按合规红线逐条筛选。</li>
+        <li><strong>不构成：</strong>投资建议、法律意见、征信承诺或任何形式的收益承诺。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 兄弟部门 -->
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 C 端方法论</a>
+          <a href="global-selection.html">🎯 C 端选品素材</a>
+          <a href="global-b2b.html">📦 B 端外贸</a>
+          <a href="global-shop.html">🛒 C 端全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="knowledge.html">📚 知识地图</a>
+          <a href="credit-report.html">🪪 征信专栏</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="loan-assist.html">🏦 助贷业务线</a>
+          <a href="loan-guide.html" class="sub">└ 📖 知识课</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">投融资知识地图</strong> · 乾元投融资子公司 · 乾元资本集团旗下</p>
+    <p><a href="invest.html">← 乾元投融资子公司</a> · <a href="credit-report.html">征信专栏</a> · <a href="invest-plan.html">投融资方案</a> · <a href="index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -25,6 +25,7 @@ website/
 ├── quant-course-salon-03.html # └ 《实战沙龙》第 3 节详解（收盘价分位风格切换）
 ├── quant-course-salon-04.html # └ 《实战沙龙》第 4 节详解（行情换挡见招拆招）
 ├── invest.html             # 乾元投资
+├── knowledge.html          # └ 投融资知识地图（十个知识域 · 主业六环映射 · 学习次序 · 12 条红线）
 ├── rental.html             # 乾元租赁
 ├── asset.html              # 乾元资产处理
 ├── asset-npl.html          # 不良资产抄底业务线
