@@ -221,6 +221,18 @@
     @media (max-width: 900px) {
       .quant-decks { grid-template-columns: 1fr; }
     }
+
+    /* 量化集群药丸行：本页集群卡内挂到 5 个药丸（总览/交易/研发/课程/策略总览），
+       而集群卡是三列栅格中的窄卡（宽约 200–250px）。
+       继承 _sub.css 的 flex:1 + nowrap 时，前三个药丸会被压到 27px（文字撑出药丸），
+       且药丸总宽超出卡片造成整页横向溢出。
+       这里与投融资 / 出海集群保持一致：按内容宽度排列、允许换行。 */
+    .sibling-link-quant .sl-subs {
+      flex-wrap: wrap;
+    }
+    .sibling-link-quant .sl-subs a {
+      flex: 0 0 auto;
+    }
   </style>
 </head>
 <body>
@@ -407,6 +419,15 @@
         </p>
         <span class="card-sub-link">进入课程中心 →</span>
       </a>
+      <a href="quant-strategies.html" class="card" style="display:block; text-decoration:none; color:var(--text);">
+        <div class="card-icon">📗</div>
+        <h3>财源滚滚策略总览</h3>
+        <p>
+          全平台在册策略一次登记成册：<strong>223 条</strong>，按短线 / 中长线 / 基本面 / 优选 / 私人定制五类归档，<br>
+          标注赛道与因子标签，并逐条预留<strong>深度研究档案</strong>位
+        </p>
+        <span class="card-sub-link">进入策略总览 →</span>
+      </a>
       <a href="quant-course-salon-04.html" class="card" style="display:block; text-decoration:none; color:var(--text);">
         <div class="card-icon">📖</div>
         <h3>《实战沙龙》第 4 节 · 行情换挡策略如何见招拆招与策略轮动</h3>
@@ -470,6 +491,7 @@
           <a href="quant-trading.html">📈 交易</a>
           <a href="quant-rd.html">🔬 研发</a>
           <a href="quant-courses.html" class="sub">📚 课程</a>
+          <a href="quant-strategies.html" class="sub">📗 策略总览</a>
         </div>
       </div>
       <div class="sibling-link sibling-link-invest">
