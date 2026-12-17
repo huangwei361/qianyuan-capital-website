@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乾元量化 · 潜龙起势 · 程序解析</title>
+  <meta name="description" content="乾元量化 · 潜龙起势策略的自动交易执行程序解析：Ptrade 客户端执行壳架构、执行时序、风控与执行参数、完整脱敏源码与程序审查意见。">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="stylesheet" href="quant-strategies.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>龙</text></svg>">
+</head>
+<body class="ql-locked">
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-strategies.html">财源滚滚策略总览</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">潜龙起势 · 程序解析</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-strategies.html" class="brand">
+      <div class="brand-mark">龙</div>
+      <span>潜龙起势 · 程序解析</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#what">程序定位</a></li>
+      <li><a href="#arch">程序骨架</a></li>
+      <li><a href="#risk">风控参数</a></li>
+      <li><a href="#signal">策略对应</a></li>
+      <li><a href="#code">完整源码</a></li>
+      <li><a href="quant-strategies.html" class="back-link">← 策略总览</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== 进入码门 ===================== -->
+<div class="ql-gate-wrap">
+  <div class="container">
+    <div class="ql-gate">
+      <div class="ql-gate-icon">🔒</div>
+      <h2>本页内容需输入进入码</h2>
+      <p class="ql-gate-desc">
+        「潜龙起势 · 程序解析」为受限内容页。<br>
+        请输入进入码查看程序架构、执行时序、风控参数与完整源码。
+      </p>
+      <form class="ql-gate-form" id="ql-form" autocomplete="off">
+        <input class="ql-gate-input" id="ql-code" type="password" inputmode="numeric"
+               placeholder="请输入进入码" aria-label="进入码">
+        <button class="ql-gate-btn" type="submit">进入</button>
+      </form>
+      <div class="ql-gate-err" id="ql-err" role="alert"></div>
+      <p class="ql-gate-note">
+        进入码仅是本页的访问限制，用于控制内容展示范围，<strong>不代表任何交易授权、收益承诺或服务凭证</strong>。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== 正文（解锁后可见） ===================== -->
+<div class="ql-body">
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">财源滚滚在册策略 · 程序解析</div>
+    <h1>
+      <span class="hl">潜龙起势 · 自动交易执行程序</span>
+      <span class="sm">Ptrade 客户端执行壳 · 逐行拆解 · 完整脱敏源码</span>
+    </h1>
+    <p class="hero-sub">
+      本页拆解「潜龙起势」在册策略的<strong>自动交易执行程序</strong>（版本 3.2）：它跑在 PTrade 环境里，<br>
+      每 10 秒取一次服务端信号，做完<strong>时效、价格带、持仓数、最小成交量的四道校验</strong>后按限价挂单，<br>
+      并负责撤单重挂与持仓记账。程序逻辑<strong>逐行照录</strong>，凭据已做脱敏处理。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">在册类型</div><div class="iv">中长线策略</div></div>
+      <div class="info-cell"><div class="ik">创建以来</div><div class="iv">+646.51%</div></div>
+      <div class="info-cell"><div class="ik">运行环境</div><div class="iv">Ptrade</div></div>
+      <div class="info-cell"><div class="ik">程序规模</div><div class="iv">462 行</div></div>
+    </div>
+
+    <div class="ql-topbar">
+      <button class="ql-lock-btn" id="ql-lock" type="button">重新锁定本页</button>
+      <span class="ql-topbar-tip">已解锁 · 内容在本机可见</span>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== 一 · 程序定位 ===================== -->
+<section class="content" id="what">
+  <div class="container">
+    <span class="section-tag">程序定位</span>
+    <h2>这是一支「信号跟随 + 自动下单」的执行器，本身不做选股</h2>
+    <p class="sec-lead">
+      读完 454 行代码可以确认：这份程序<strong>不包含任何选股逻辑</strong>。它没有财务指标、没有量能公式、没有趋势打分函数，
+      全文只有一件事——<strong>把服务端算好的买卖信号变成真实委托</strong>。
+    </p>
+
+    <div class="ql-callout">
+      <div class="ql-callout-t">最关键的一条结论</div>
+      <p>
+        选股与打分发生在<strong>服务端</strong>：程序通过私有 SDK <code>sxsc_tushare</code> 调用
+        <code>pro.yddb_strategy(user_id, td_date)</code>，取回当日该策略（<code>strategy_id = 465</code>）的成交流水，
+        再按 <code>trans_type</code> 拆成买入（1）与卖出（2）两组。<br>
+        因此在册策略说明里那套「<strong>基本面过滤 → 盈利成长备选池 → 量能放量介入 → 趋势强启动 → 基本面与资金趋势共振</strong>」，
+        是<strong>服务端信号生成环节</strong>的口径；这份文件对应的是它的<strong>执行与风控层</strong>。
+      </p>
+    </div>
+
+    <div class="table-scroll">
+    <table class="lesson-table">
+      <thead>
+        <tr><th>维度</th><th>实际情况</th><th>代码依据</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lt-title">运行平台</td><td>恒生 PTrade 量化环境（Python 3，SDK 注入若干平台函数）</td><td><code>initialize</code> / <code>handle_data</code> / <code>before_trading_start</code> 三个平台约定函数</td></tr>
+        <tr><td class="lt-title">数据来源</td><td>私有 SDK <code>sxsc_tushare</code>，测试环境 <code>env='qa'</code></td><td><code>pro = ts.get_api(ts_token, env='qa')</code></td></tr>
+        <tr><td class="lt-title">信号来源</td><td>服务端「移动策略」信号表，按用户 ID + 交易日拉取</td><td><code>pro.yddb_strategy(user_id=g.user_id, td_date=trading_date)</code></td></tr>
+        <tr><td class="lt-title">策略标识</td><td><code>strategy_id = 465</code>，<code>strategy_type = 1</code></td><td><code>initialize()</code> 内的全局赋值</td></tr>
+        <tr><td class="lt-title">资金分配</td><td>信号自带仓位比例 <code>position_pl</code>，程序按组合总市值折算买入金额</td><td><code>buy_code_amount = portfolio_value * position_pl</code></td></tr>
+        <tr><td class="lt-title">环境识别</td><td>实盘 / 回测分开处理，回测下只打日志不下单</td><td><code>is_trade()</code> 分支</td></tr>
+        <tr><td class="lt-title">版本</td><td>3.2（源码注释列明 5 项改动：环境判断、卖单资金延迟、卖五档超 2%、日志输出、手动单识别）</td><td>文件头部注释</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 二 · 程序骨架 ===================== -->
+<section class="content" id="arch" style="background: var(--navy-deep);">
+  <div class="container">
+    <span class="section-tag">程序骨架</span>
+    <h2>七个函数，三层职责</h2>
+    <p class="sec-lead">整个文件可以拆成三层：<strong>取信号</strong>（接口层）、<strong>做校验再下单</strong>（执行层）、<strong>记状态</strong>（记账层）。</p>
+
+    <div class="table-scroll">
+    <table class="lesson-table">
+      <thead>
+        <tr><th>函数</th><th>层级</th><th>职责</th><th>关键点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lt-title">initialize(context)</td><td>初始化</td><td>设置用户 ID、策略 ID、策略类型、最大持仓数，初始化两个状态字典</td><td><code>g.max_count = 3</code>；<code>g.buy_pool</code> / <code>g.sell_pool</code> 是<strong>进程内存</strong>状态</td></tr>
+        <tr><td class="lt-title">before_trading_start(context, data)</td><td>初始化</td><td>开交易时打一条启动日志，清空本轮日志缓冲</td><td>打印当前时间、用户 ID、策略 ID</td></tr>
+        <tr><td class="lt-title">handle_data(context, data)</td><td>调度</td><td>盘中每分钟被调用；内部跑满 60 秒，<strong>每 10 秒</strong>触发一次完整流程</td><td><code>second % 10 == 0</code> 才是真正的执行节拍；<code>second &lt;= 50</code> 防止跨分钟重复触发</td></tr>
+        <tr><td class="lt-title">sell_data(context, df)</td><td>执行</td><td>撤销未成交卖单 → 遍历持仓 → 按 <strong>3 档买价</strong>挂卖单 → 记账</td><td>只卖 <code>enable_amount &gt; 0</code> 的部分（T+1 约束）</td></tr>
+        <tr><td class="lt-title">buy_data(context, df)</td><td>执行</td><td>撤销未成交卖单 → 校验时效/价格带/持仓数/最小量 → 按 <strong>5 档卖价</strong>挂买单 → 记账</td><td>有卖单未成交时本轮<strong>不买</strong>；价格偏离 ±2% 不追</td></tr>
+        <tr><td class="lt-title">get_order_translation(order)</td><td>辅助</td><td>把委托结构翻译成中文日志（状态码字典含 14 种状态）</td><td>状态字典 <code>status_type</code>：未报 / 待报 / 已报 / 已撤 / 部成 / 已成 / 废单…</td></tr>
+        <tr><td class="lt-title">get_buy_amt_pool(code, amount, price)</td><td>辅助</td><td>按板块给出单笔买入股数上限</td><td>科创板（68 开头）10 万股、创业板（3 开头）30 万股、其他 100 万股</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 三 · 执行时序 ===================== -->
+<section class="content" id="flow">
+  <div class="container">
+    <span class="section-tag">执行时序</span>
+    <h2>盘中每 10 秒，一轮完整的「取信号 → 卖 → 买 → 记账」</h2>
+
+    <ol class="ql-steps">
+      <li><b>取信号</b>：<code>pro.yddb_strategy(user_id, td_date)</code> 拉回当日信号表，按 <code>strategy_id=465</code> 与 <code>trans_type</code> 拆成买 / 卖两组；代码后缀 <code>SH</code> 统一替换为 PTrade 认的 <code>SS</code>。</li>
+      <li><b>先卖</b>：撤掉当日卖出列表里仍处于「已报 / 部成」的卖单（为了用最新 3 档买价重挂），再遍历持仓逐笔挂卖。</li>
+      <li><b>再买</b>：若仍有未成交卖单则本轮不买入（等资金释放，并 <code>sleep(3)</code> 让资金状态更新）；随后按信号逐笔校验并挂买。</li>
+      <li><b>记账</b>：买入记入 <code>g.buy_pool</code>，卖出记入 <code>g.sell_pool</code>，并清理已清仓的记录。</li>
+      <li><b>日志</b>：打印当日委托清单；内容与上一轮完全一致时不重复打印（<code>g.last_log_new</code> 去重）。</li>
+    </ol>
+
+    <div class="ql-callout ql-callout-info">
+      <div class="ql-callout-t">为什么要「每 10 秒」而不是每分钟一次</div>
+      <p>
+        <code>handle_data</code> 每分钟被调一次，内部用 <code>for i_index in range(60)</code> + <code>time.sleep(1)</code> 占满这一分钟，
+        再用 <code>second % 10 == 0</code> 挑出整 10 秒的节拍。目的是<strong>盘中持续盯盘</strong>：
+        价格一进 ±2% 价格带就立刻挂单，而不是等到下一分钟。
+      </p>
+    </div>
+
+    <h3 style="font-size: 19px; color: var(--brand); margin: 30px 0 12px;">买入一笔的完整校验链（全部通过才下单）</h3>
+    <div class="table-scroll">
+    <table class="lesson-table">
+      <thead>
+        <tr><th>顺序</th><th>校验</th><th>不通过时</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lt-title">1</td><td>该股当日没有已报的买单</td><td>跳过，避免重复下单</td></tr>
+        <tr><td class="lt-title">2</td><td>当前持仓数 &lt; 3，且该股不在持仓、不在买入记录里</td><td>跳过</td></tr>
+        <tr><td class="lt-title">3</td><td>当前时间 ≤ 信号时间 + 20 分钟</td><td>记「信号已经超过有效时间，已失效」</td></tr>
+        <tr><td class="lt-title">4</td><td>没有未成交的卖单</td><td>记「当前有卖单没有成交完」，本轮不买</td></tr>
+        <tr><td class="lt-title">5</td><td>1 档卖价在信号价 ±2% 区间内</td><td>记「当前价格已经偏离百分之2，不委托买入」</td></tr>
+        <tr><td class="lt-title">6</td><td>5 档卖价非 0、1 档卖价非 0</td><td>记「当前卖5价格为空，不委托买入」</td></tr>
+        <tr><td class="lt-title">7</td><td>按限价算出的股数 ≥ 最小买入量（非科创 100 股 / 科创 200 股）</td><td>记「当前资金不够委托买入最低量」</td></tr>
+        <tr><td class="lt-title">8</td><td>通过 → <code>order_value(code, amount, limit_price=buy_price_5)</code></td><td>买入记录写入 <code>g.buy_pool</code></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 四 · 风控与执行参数 ===================== -->
+<section class="content" id="risk" style="background: var(--navy-deep);">
+  <div class="container">
+    <span class="section-tag">风控与执行参数</span>
+    <h2>把散落在代码里的硬参数汇总成一张表</h2>
+    <p class="sec-lead">这些数字共同决定了策略的实际行为特征：<strong>小仓位、少持仓、窄价格带、快进快出</strong>。</p>
+
+    <div class="table-scroll">
+    <table class="lesson-table">
+      <thead>
+        <tr><th>参数</th><th>取值</th><th>作用</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lt-title">最大持仓数</td><td>3 只</td><td><code>g.max_count = 3</code>，持仓满即停止开新仓</td></tr>
+        <tr><td class="lt-title">信号有效期</td><td>20 分钟</td><td><code>td_datetime + relativedelta(minutes=20)</code>，超时信号直接作废</td></tr>
+        <tr><td class="lt-title">追价价格带</td><td>±2%</td><td>1 档卖价必须落在信号价 ±2% 内才买；挂单价再被封顶在信号价 ×1.02 与最新价 ×1.02</td></tr>
+        <tr><td class="lt-title">手续费预留</td><td>0.5%</td><td><code>buy_amount = min(计划金额, 可用现金) * 0.995</code></td></tr>
+        <tr><td class="lt-title">买入限价</td><td>5 档卖价</td><td><code>snapshot["offer_grp"][5][0]</code>，挂得比市价略高以求成交</td></tr>
+        <tr><td class="lt-title">卖出限价</td><td>3 档买价</td><td><code>snapshot["bid_grp"][3][0]</code>，挂得比市价略低以求成交</td></tr>
+        <tr><td class="lt-title">最小买入量</td><td>非科创 100 股 / 科创 200 股</td><td>不足则不挂单，避免碎单</td></tr>
+        <tr><td class="lt-title">单笔股数上限</td><td>科创 10 万 / 创业板 30 万 / 其他 100 万</td><td><code>get_buy_amt_pool</code> 按板块前缀判定</td></tr>
+        <tr><td class="lt-title">卖出撤单条件</td><td>状态「已报」或「部成」且在卖出列表</td><td>先撤后按最新 3 档买价重挂</td></tr>
+        <tr><td class="lt-title">资金互斥</td><td>有未成交卖单则不买</td><td>先卖后买，卖出未落地说明资金未释放</td></tr>
+        <tr><td class="lt-title">T+1 约束</td><td>只卖 <code>enable_amount &gt; 0</code></td><td>当日买入的部分不可卖</td></tr>
+        <tr><td class="lt-title">持仓识别</td><td>策略持仓 + 人工持仓统一处理</td><td>不在 <code>g.buy_pool</code> 但命中卖出信号的持仓，<strong>也会被策略卖出</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="ql-callout ql-callout-warn">
+      <div class="ql-callout-t">这组参数对应的策略性格</div>
+      <p>
+        3 只持仓 + 每笔按信号自带比例分配 + 20 分钟有效期 + ±2% 价格带 + 5 档/3 档挂单，
+        是一套<strong>「重信号、轻仓位、争分夺秒」</strong>的执行风格：
+        信号来了就必须在 20 分钟内成交，价格跑掉 2% 就不再追，宁可错过也不抬价。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 五 · 与在册策略说明的对应 ===================== -->
+<section class="content" id="signal">
+  <div class="container">
+    <span class="section-tag">策略对应</span>
+    <h2>程序对应的是「执行与风控」，选股口径在服务端</h2>
+
+    <div class="ql-desc-box">
+      <div class="ql-desc-t">在册策略说明（源文档照录）</div>
+      <p>本策略聚焦具备扎实盈利基础的成长标的，先过滤掉存在基本面风险的个股，筛选盈利稳定、成长性突出的公司作为底层备选池。在此基础上结合量能变化，捕捉资金放量介入的信号，叠加趋势强启动信号，寻找基本面与资金趋势共振的机会。策略兼顾业绩安全垫与短期资金动能，在成长赛道中挖掘趋势拐点，配套交易风控规则，把握波段行情。</p>
+      <div class="ql-desc-m">类型 中长线策略 · 创建以来 +646.51%</div>
+    </div>
+
+    <div class="table-scroll">
+    <table class="lesson-table">
+      <thead>
+        <tr><th>策略说明中的环节</th><th>发生在哪一层</th><th>本页程序是否包含</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lt-title">过滤存在基本面风险的个股</td><td>服务端信号生成</td><td><span class="lt-state plan">不在本程序</span></td></tr>
+        <tr><td class="lt-title">筛选盈利稳定、成长性突出的公司做备选池</td><td>服务端信号生成</td><td><span class="lt-state plan">不在本程序</span></td></tr>
+        <tr><td class="lt-title">结合量能变化，捕捉资金放量介入的信号</td><td>服务端信号生成</td><td><span class="lt-state plan">不在本程序</span></td></tr>
+        <tr><td class="lt-title">叠加趋势强启动信号，找基本面与资金趋势共振</td><td>服务端信号生成</td><td><span class="lt-state plan">不在本程序</span></td></tr>
+        <tr><td class="lt-title">配套交易风控规则</td><td><strong>本程序</strong></td><td><span class="lt-state live">3 只持仓 / 20 分钟有效期 / ±2% 价格带 / 0.5% 手续费预留 / 撤单重挂 / 卖单未成交不买</span></td></tr>
+        <tr><td class="lt-title">把握波段行情</td><td>本程序（执行方式）</td><td><span class="lt-state live">5 档买价挂买、3 档买价挂卖，信号驱动而非定时调仓</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="ql-callout">
+      <div class="ql-callout-t">由此可以确定的边界</div>
+      <p>
+        要复现这条策略的<strong>完整收益来源</strong>，需要服务端的信号生成规则；
+        本页这份代码只能复现它的<strong>交易执行方式与风险约束</strong>。两者必须分开看——
+        否则很容易把「执行得好」误当成「信号选得好」。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 六 · 完整源码 ===================== -->
+<section class="content" id="code" style="background: var(--navy-deep);">
+  <div class="container">
+    <span class="section-tag">完整源码</span>
+    <h2>脱敏后的完整程序（462 行 / 23,547 字节）</h2>
+    <p class="sec-lead">
+      以下为发布版本：<strong>API token 已改为环境变量注入</strong>、<strong>账户 ID 后 4 位已打码</strong>，
+      其余逻辑逐行保持原样。源码以编码形式存放，进入码通过后在本机解码显示。
+    </p>
+
+    <div class="ql-code-bar">
+      <span>潜龙起势 · PTrade 执行器 v3.2（发布脱敏版）</span>
+      <button class="ql-copy-btn" id="ql-copy" type="button">复制源码</button>
+    </div>
+    <pre class="ql-code" id="ql-code-box">载入中…</pre>
+
+    <div class="ql-callout ql-callout-warn">
+      <div class="ql-callout-t">发布前必须处理的两件事</div>
+      <p>
+        ① <strong>原程序第 23 行把 API token 硬编码在源码里</strong>，本已脱敏，但该 token 已在多处流转，
+        建议在服务端<strong>立即轮换</strong>，并改为环境变量 / 密钥管理方式注入；<br>
+        ② 原程序对 <code>yddb_strategy</code> 的调用<strong>没有异常处理</strong>，接口异常会中断整个分钟循环。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 七 · 程序审查意见 ===================== -->
+<section class="content" id="audit">
+  <div class="container">
+    <span class="section-tag">审查意见</span>
+    <h2>读代码时值得记下的 7 条</h2>
+
+    <div class="ql-findings">
+      <div class="ql-find">
+        <div class="ql-find-h"><span class="ql-find-n">01</span>凭据硬编码（已脱敏）</div>
+        <p>第 23 行直接写死 API token。源码一旦外传即等于凭据外泄。本页已改为 <code>os.environ.get("SXSC_TS_TOKEN")</code>，原 token 建议轮换。</p>
+      </div>
+      <div class="ql-find">
+        <div class="ql-find-h"><span class="ql-find-n">02</span>状态只存在内存里</div>
+        <p><code>g.buy_pool</code> / <code>g.sell_pool</code> 随进程消失。程序重启后既无法判断哪些持仓是策略买的（可能被当人工持仓卖出），也丢失了「卖出未完成需补卖」的记录。</p>
+      </div>
+      <div class="ql-find">
+        <div class="ql-find-h"><span class="ql-find-n">03</span>接口调用没有异常处理</div>
+        <p><code>pro.yddb_strategy(...)</code> 抛异常会直接中断本轮分钟循环；下单失败也没有重试与降级路径。</p>
+      </div>
+      <div class="ql-find">
+        <div class="ql-find-h"><span class="ql-find-n">04</span>价格封顶逻辑重复</div>
+        <p>415–420 行连续两段 <code>if</code> 判的是同一件事（把委托价压到信号价与最新价 ×1.02 之内），第二段在第一段已生效时不可能成立——是历史叠加留下的冗余。</p>
+      </div>
+      <div class="ql-find">
+        <div class="ql-find-h"><span class="ql-find-n">05</span>死代码</div>
+        <p><code>stock_code_entrust_bs</code> 在 314 行赋值后从未被读取；<code>trading_datetime</code> 在卖出、买入两处赋值后也未参与判断。</p>
+      </div>
+      <div class="ql-find">
+        <div class="ql-find-h"><span class="ql-find-n">06</span>人工持仓会被策略卖出</div>
+        <p>卖出分支里，只要持仓命中当日卖出信号，即使它不在策略买入记录中也会被挂卖。这是「账户由策略统一管理」的取舍，但在人工干预过的账户上需要事先讲清楚。</p>
+      </div>
+      <div class="ql-find">
+        <div class="ql-find-h"><span class="ql-find-n">07</span>高频撤单重挂的成本</div>
+        <p>每 10 秒检查一次、发现已报卖单就撤掉重挂，盘中撤单次数可能偏多，会带来额外的冲击成本与成交不确定性。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 八 · 边界声明 ===================== -->
+<section class="content" id="data" style="background: var(--navy-deep);">
+  <div class="container">
+    <span class="section-tag">边界声明</span>
+    <h2>关于本页内容的使用口径</h2>
+    <ul class="ql-notes">
+      <li>本页是<strong>程序结构解析</strong>，用于研究交流，<strong>不构成投资建议、不构成收益承诺、不构成任何交易授权</strong>。</li>
+      <li>页面出现的<strong>创建以来 +646.51%</strong> 为<strong>源文档载明的历史区间收益口径</strong>，非本机构业绩、非任何人可复制的收益；源文档未注明统计起点，也未注明是否含费与交易成本。</li>
+      <li>程序源码为作者自有资产，本页<strong>仅作技术结构展示</strong>；其中涉及的私有 SDK、账户与信号服务均未收录，页面不含任何可直接连通交易端的凭据。</li>
+      <li>进入码只是<strong>内容展示范围的访问限制</strong>，静态托管下不构成真正的权限控制；请勿据此分发或转载源码。</li>
+      <li>策略在册口径以《量化策略.docx》为准，跨文档差异见
+        <a href="quant-strategies.html#bridge">策略总览 · 名称对照</a> 与
+        <a href="quant-strategies.html#data">策略总览 · 复核记录</a>。</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">潜龙起势 · 程序解析（Ptrade 客户端执行器 v3.2 · 脱敏发布版）</strong></p>
+    <p><a href="quant-strategies.html">策略总览</a> · <a href="quant-courses.html">课程中心</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</div><!-- /.ql-body -->
+
+<script>
+(function () {
+  var CODE_B64 = "IyAtKi0gY29kaW5nOiB1dGYtOCAtKi0KIyDmvZzpvpnotbflir8gwrcg6Ieq5Yqo5Lqk5piT5omn6KGM56iL5bqP77yIUHRyYWRlIOWuouaIt+err+aJp+ihjOWjs++8iQojIOWPkeW4g+eJiOacrCB2My4yIOKAlOKAlCDlt7LlgZrlronlhajohLHmlY/vvJoKIyAgIMK3IEFQSSB0b2tlbiDmlLnkuLrnjq/looPlj5jph4/ms6jlhaXvvIjljp/mlofku7bkuLrnoaznvJbnoIHmmI7mlofvvIzor7fliqHlv4XlnKjmnI3liqHnq6/ova7mjaLor6UgdG9rZW7vvIkKIyAgIMK3IOi0puaItyBJRCDlkI4gNCDkvY3lt7LmiZPnoIEKIyDlhbbkvZnpgLvovpHpgJDooYzkv53mjIHljp/moLfvvIzku4XosIPmlbTkuobkuKTlpITotYvlgLzor63lj6XnmoTlhpnms5XjgIIKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmltcG9ydCBvcwppbXBvcnQgcGFuZGFzIGFzIHBkCmltcG9ydCBzeHNjX3R1c2hhcmUgYXMgdHMKaW1wb3J0IGRhdGV0aW1lCmltcG9ydCB0aW1lCmZyb20gZGF0ZXV0aWwucmVsYXRpdmVkZWx0YSBpbXBvcnQgcmVsYXRpdmVkZWx0YQoKIyDniYjmnKwgMy4yCiMgMeOAgeWinuWKoOWbnua1i+OAgeS6pOaYk+eOr+Wig+WIpOaWrQojIDLjgIHkvJjljJbljZbljZXotYTph5Hlu7bov5/ojrflj5bpl67popgKIyAz44CB5LyY5YyW5Y2W5LqU5qGj6LaFMiXnmoTpl67popgKIyA044CB5LyY5YyW5pel5b+X6L6T5Ye6CiMgNeOAgeS8mOWMluWIpOaWreaJi+WKqOaTjeS9nOiuouWNlQoKCiMg5pi+56S65omA5pyJ6KGMKOWPguaVsOiuvue9ruS4uk5vbmXku6PooajmmL7npLrmiYDmnInooYzvvIzkuZ/lj6/ku6Xoh6rooYzorr7nva7mlbDlrZcpCnBkLnNldF9vcHRpb24oJ2Rpc3BsYXkubWF4X2NvbHVtbnMnLCBOb25lKQojIOaYvuekuuaJgOacieWIlwpwZC5zZXRfb3B0aW9uKCdkaXNwbGF5Lm1heF9yb3dzJywgTm9uZSkKIyDmiZPljbDkuI3mjaLooYwKcGQuc2V0X29wdGlvbignZGlzcGxheS53aWR0aCcsIDUwMDApCgojIHRva2VuIAp0c190b2tlbiA9IG9zLmVudmlyb24uZ2V0KCJTWFNDX1RTX1RPS0VOIiwgIioqKioqKioqIikgICAjIOWPkeW4g+eJiOW3suiEseaVj++8muWOn+ehrOe8lueggSB0b2tlbiDplb8gNTYg5L2NCnBybyA9IHRzLmdldF9hcGkodHNfdG9rZW4sIGVudj0ncWEnKQoKCmRlZiBpbml0aWFsaXplKGNvbnRleHQpOgogICAgCiAgICAjIOeUqOaIt0lECiAgICBnLnVzZXJfaWQgPSAiMjY0KioqKiIgICAjIOWPkeW4g+eJiOW3suiEseaVj++8muWOn+i0puaItyBJRCDlkI4gNCDkvY0KICAgICMg562W55WlSUQKICAgIGcuc3RyYXRlZ3lfaWQgPSAiNDY1IgogICAgIyDnrZbnlaXnsbvlnosKICAgIGcuc3RyYXRlZ3lfdHlwZSA9ICIxIgogICAgCiAgICAjIOS7k+S9jeaOp+WItgogICAgIyDmnIDlpKfmjIHku5PmlbDph48gICDotKbmiLfmnIDlpKfmjIHogqHmlbAKICAgIGcubWF4X2NvdW50ID0gMwogICAgCiAgICAjIOS5sOWFpeS/oeaBrwogICAgZy5idXlfcG9vbCA9IHt9CiAgICAjIOWNluWHuuS/oeaBrwogICAgZy5zZWxsX3Bvb2wgPSB7fQoKICAgIGcubG9nX25ldyA9ICIiCiAgICBnLmxhc3RfbG9nX25ldyA9ICIiCgoKIyDlh73mlbDlnKjlvIDlkK/kuqTmmJPml7bnq4vljbPmiafooYzvvIzku47pmpTml6XlvIDlp4vmr4/lpKk5OjEw5YiGKOm7mOiupCnmiafooYzjgIIKZGVmIGJlZm9yZV90cmFkaW5nX3N0YXJ0KGNvbnRleHQsIGRhdGEpOgogICAgIyDojrflj5blvZPliY3nmoTkuqTmmJPml7bpl7QKICAgIHRyYWRpbmdfZGF0ZXRpbWUgPSBjb250ZXh0LmJsb3R0ZXIuY3VycmVudF9kdC5zdHJmdGltZSgiJVktJW0tJWQgJUg6JU06JVMiKQogICAgIyDmiZPljbDkv6Hmga8KICAgIGxvZy5pbmZvKCIqKioqKioqKiAlcyDnqIvluo/lt7Lnu4/lvIDlp4vov5DooYwgKioqKioqKiog55So5oi3SUQ6ICVzIOetlueVpUlEOiAlcyIgJSAodHJhZGluZ19kYXRldGltZSwgZy51c2VyX2lkLCBnLnN0cmF0ZWd5X2lkKSkKICAgIGcubG9nX25ldyA9ICIiCgoKIyDnm5jkuK3mr4/liIbpkp/miafooYzkuIDmrKEKZGVmIGhhbmRsZV9kYXRhKGNvbnRleHQsIGRhdGEpOgogICAgCiAgICBpZiBpc190cmFkZSgpOgogICAgICAgIHByaW50KCJcbiIpCiAgICAgICAgZm9yIGlfaW5kZXggaW4gcmFuZ2UoNjApOgogICAgICAgICAgICAjIOiOt+WPluW9k+WJjeeahOS6pOaYk+aXtumXtAogICAgICAgICAgICB0cmFkaW5nX2RhdGV0aW1lID0gY29udGV4dC5ibG90dGVyLmN1cnJlbnRfZHQuc3RyZnRpbWUoIiVZLSVtLSVkICVIOiVNOiVTIikKICAgICAgICAgICAgdHJhZGluZ19kYXRldGltZV9zZWNvbmQgPSBjb250ZXh0LmJsb3R0ZXIuY3VycmVudF9kdC5zZWNvbmQKICAgICAgICAgICAgIyDlnKjlvZPliY3liIbpkp81MOenkuWJjei/kOihjAogICAgICAgICAgICBpZiB0cmFkaW5nX2RhdGV0aW1lX3NlY29uZCA8PSA1MDoKICAgICAgICAgICAgICAgICMgMTDnp5IKICAgICAgICAgICAgICAgIGlmIHRyYWRpbmdfZGF0ZXRpbWVfc2Vjb25kICUgMTAgPT0gMDoKICAgICAgICAgICAgICAgICAgICBnLmxvZ19uZXcgPSAiXG4iCiAgICAgICAgICAgICAgICAgICAgIyDmiZPljbDkv6Hmga/liIbnlYznur8KICAgICAgICAgICAgICAgICAgICBnLmxvZ19uZXcgKz0gJy0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS3lvIDlp4stLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tJyArICJcbiIKICAgICAgICAgICAgICAgICAgICAjIOiOt+WPluW9k+WkqeeahOS6pOaYk+aXpeacnwogICAgICAgICAgICAgICAgICAgIHRyYWRpbmdfZGF0ZSA9IGNvbnRleHQuYmxvdHRlci5jdXJyZW50X2R0LnN0cmZ0aW1lKCIlWS0lbS0lZCIpCiAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgIyDojrflj5bkv6Hlj7cKICAgICAgICAgICAgICAgICAgICB5ZF9zdHJhdGVneV9kZl9kYXRhID0gcHJvLnlkZGJfc3RyYXRlZ3kodXNlcl9pZD1nLnVzZXJfaWQsIHRkX2RhdGU9dHJhZGluZ19kYXRlKQogICAgICAgICAgICAgICAgICAgICMg5Y2W5Ye65L+h5Y+3CiAgICAgICAgICAgICAgICAgICAgc2VsbF9kYXRhKGNvbnRleHQsIHlkX3N0cmF0ZWd5X2RmX2RhdGEpCiAgICAgICAgICAgICAgICAgICAgIyDkubDlhaXkv6Hlj7cKICAgICAgICAgICAgICAgICAgICBidXlfZGF0YShjb250ZXh0LCB5ZF9zdHJhdGVneV9kZl9kYXRhKQogICAgICAgICAgICAgICAgICAgICMg5b2T5YmN6IKh56Wo5aeU5omY6K+m5oOFCiAgICAgICAgICAgICAgICAgICAgc3RvY2tfY29kZV9vcmRlcnMgPSBnZXRfYWxsX29yZGVycygpCiAgICAgICAgICAgICAgICAgICAgIyDmiZPljbDkv6Hmga8KICAgICAgICAgICAgICAgICAgICBnLmxvZ19uZXcgKz0gJy0tLS0tLS0tLS0tLS3lvZPml6Xlp5TmiZgtLS0tLS0tLS0tLS0tJyArICJcbiIKICAgICAgICAgICAgICAgICAgICAjIOmBjeWOhuW9k+WJjeiCoeelqOWnlOaJmOWIl+ihqAogICAgICAgICAgICAgICAgICAgIGZvciBvbmVfb3JkZXIgaW4gc3RvY2tfY29kZV9vcmRlcnM6CiAgICAgICAgICAgICAgICAgICAgICAgICMg6L2s6K+R5aeU5omY5L+h5oGvCiAgICAgICAgICAgICAgICAgICAgICAgIG9yZGVyX3N0ciA9IGdldF9vcmRlcl90cmFuc2xhdGlvbihvbmVfb3JkZXIpCiAgICAgICAgICAgICAgICAgICAgICAgICMg5omT5Y2w5b2T5pel5aeU5omY6K6i5Y2VCiAgICAgICAgICAgICAgICAgICAgICAgIGcubG9nX25ldyArPSAn5b2T5pel5aeU5omY6K6i5Y2V77yae30nLmZvcm1hdChvcmRlcl9zdHIpICsgIlxuIgogICAgICAgICAgICAgICAgICAgICMg5omT5Y2w5L+h5oGv5YiG55WM57q/CiAgICAgICAgICAgICAgICAgICAgZy5sb2dfbmV3ICs9ICctLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t57uT5p2fLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLScgKyAiXG4iCiAgICAgICAgICAgICAgICAgICAgaWYgZy5sYXN0X2xvZ19uZXcgPT0gZy5sb2dfbmV3OgogICAgICAgICAgICAgICAgICAgICAgICBwYXNzCiAgICAgICAgICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgICAgICAgICAgcHJpbnQoZy5sb2dfbmV3KQogICAgICAgICAgICAgICAgICAgICAgICBwcmludCgiXG4iKQogICAgICAgICAgICAgICAgICAgICAgICBwcmludCgiXG4iKQogICAgICAgICAgICAgICAgICAgICAgICBwcmludCgiXG4iKQogICAgICAgICAgICAgICAgICAgICAgICBnLmxhc3RfbG9nX25ldyA9IGcubG9nX25ldwogICAgICAgICAgICAgICAgIyDpl7TpmpTml7bpl7QKICAgICAgICAgICAgICAgIHRpbWUuc2xlZXAoMSkKICAgIGVsc2U6CiAgICAgICAgbG9nLmluZm8oIuW9k+WJjei/kOihjOWcuuaZr++8muWbnua1iyIpCgojIOi9rOivkeWnlOaJmOS/oeaBrwpkZWYgZ2V0X29yZGVyX3RyYW5zbGF0aW9uKG9yZGVyX3ZhbCk6CiAgICAjIOWnlOaJmOexu+WeiwogICAgc3RhdHVzX3R5cGUgPSB7JzAnOiAi5pyq5oqlIiwgJzEnOiAi5b6F5oqlIiwgJzInOiAi5bey5oqlIiwgJzMnOiAi5bey5oql5b6F5pKkIiwgJzQnOiAi6YOo5oiQ5b6F5pKkIiwgJzUnOiAi6YOo5pKkIiwgJzYnOiAi5bey5pKkIiwgJzcnOiAi6YOo5oiQIiwgJzgnOiAi5bey5oiQIiwgJzknOiAi5bqf5Y2VIiwgJysnOiAi5bey5Y+X55CGIiwgJy0nOiAi5bey56Gu6K6kIiwgJ1YnOiAi5bey56Gu6K6kIn0KICAgICMg5aeU5omY5pa55ZCRCiAgICBlbnRydXN0X2JzX3R5cGUgPSB7JzEnOiAi5Lmw5YWlIiwgJzInOiAi5Y2W5Ye6In0KICAgICMg57uE5ZCI5L+h5oGvCiAgICBvcmRlcl9zdHIgPSAn5aeU5omY57yW5Y+377yaJXMg6IKh56Wo5Luj56CB77yaJXMg5aeU5omY5Lu35qC877yaJXMg5aeU5omY5pa55ZCR5ZKM5pWw6YeP77yaJXMgJXMg5aeU5omY54q25oCB77yaJXMg5oiQ5Lqk5pWw6YeP77yaJXMgJyAlIChvcmRlcl92YWxbImVudHJ1c3Rfbm8iXSwgb3JkZXJfdmFsWyJzeW1ib2wiXSwgb3JkZXJfdmFsWyJwcmljZSJdLCBlbnRydXN0X2JzX3R5cGVbc3RyKG9yZGVyX3ZhbFsiZW50cnVzdF9icyJdKV0sIGFicyhvcmRlcl92YWxbImFtb3VudCJdKSwgc3RhdHVzX3R5cGVbb3JkZXJfdmFsWyJzdGF0dXMiXV0sIG9yZGVyX3ZhbFsiZmlsbGVkX2Ftb3VudCJdKQogICAgIyDovpPlh7rkv6Hmga8KICAgIHJldHVybiBvcmRlcl9zdHIKICAgIAogICAgCiMg5Lmw5YWl6YeP5Yik5patCmRlZiBnZXRfYnV5X2FtdF9wb29sKHN0b2NrX2NvZGUsIGJ1eV9hbW91bnQsIHBpYyk6CiAgICB2b2wgPSBpbnQoYnV5X2Ftb3VudCAvIHBpYykKICAgIGlmIHN0b2NrX2NvZGVbOjJdID09ICI2OCI6CiAgICAgICAgdm9sX21pbiA9IG1pbigxMDAwMDAsIHZvbCkKICAgIGVsaWYgc3RvY2tfY29kZVswXSA9PSAiMyI6CiAgICAgICAgdm9sX21pbiA9IG1pbigzMDAwMDAsIHZvbCkKICAgIGVsc2U6CiAgICAgICAgdm9sX21pbiA9IG1pbigxMDAwMDAwLCB2b2wpCiAgICByZXR1cm4gdm9sX21pbgogICAgCiAgICAKIyDljZblh7oKZGVmIHNlbGxfZGF0YShjb250ZXh0LCB5ZF9zdHJhdGVneV9kZik6CiAgICAKICAgICMg6I635Y+W5b2T5aSp55qE5Lqk5piT5pel5pyfCiAgICB0cmFkaW5nX2RhdGUgPSBjb250ZXh0LmJsb3R0ZXIuY3VycmVudF9kdC5zdHJmdGltZSgiJVktJW0tJWQiKQogICAgIyDojrflj5blvZPliY3nmoTkuqTmmJPml7bpl7QKICAgIHRyYWRpbmdfZGF0ZXRpbWUgPSBjb250ZXh0LmJsb3R0ZXIuY3VycmVudF9kdC5zdHJmdGltZSgiJVktJW0tJWQgJUg6JU06JVMiKQogICAgIyDojrflj5blvZPlpKnpnIDopoHljZblh7rnmoTogqHnpagKICAgIGRmX3NlbGwgPSB5ZF9zdHJhdGVneV9kZi5sb2NbKHlkX3N0cmF0ZWd5X2RmLnN0cmF0ZWd5X2lkID09IGcuc3RyYXRlZ3lfaWQpICYgKHlkX3N0cmF0ZWd5X2RmLnRkX2RhdGUgPT0gdHJhZGluZ19kYXRlKSAmICh5ZF9zdHJhdGVneV9kZi50cmFuc190eXBlID09ICcyJyldCiAgICAjIOWvueetm+mAiei/h+eahOaVsOaNrumHjee9rue0ouW8lQogICAgZGZfc2VsbCA9IGRmX3NlbGwucmVzZXRfaW5kZXgoZHJvcD1UcnVlKQogICAgCiAgICBnLmxvZ19uZXcgKz0gJy0tLS0tLS0tLS0tLS3ljZblh7rkv6Hlj7ctLS0tLS0tLS0tLS0tJyArICJcbiIKICAgIGcubG9nX25ldyArPSBzdHIoZGZfc2VsbCkgKyAiXG4iCiAgICAKICAgICMg6I635Y+W5b2T5aSp6ZyA6KaB5Lmw5YWl55qE6IKh56WoCiAgICBkZl9idXkgPSB5ZF9zdHJhdGVneV9kZi5sb2NbKHlkX3N0cmF0ZWd5X2RmLnN0cmF0ZWd5X2lkID09IGcuc3RyYXRlZ3lfaWQpICYgKHlkX3N0cmF0ZWd5X2RmLnRkX2RhdGUgPT0gdHJhZGluZ19kYXRlKSAmICh5ZF9zdHJhdGVneV9kZi50cmFuc190eXBlID09ICcxJyldCiAgICAjIOWvueetm+mAiei/h+eahOaVsOaNrumHjee9rue0ouW8lQogICAgZGZfYnV5ID0gZGZfYnV5LnJlc2V0X2luZGV4KGRyb3A9VHJ1ZSkKICAgICAgICAKICAgICMg5b2T5pel6ZyA6KaB5Lmw5YWl55qE6IKh56Wo5YiX6KGoCiAgICBidXlfc3RvY2tfY29kZV9saXN0ID0gW10KICAgIGZvciBidXlfb25lX2luZGV4IGluIHJhbmdlKGxlbihkZl9idXkpKToKICAgICAgICAjIOabv+aNouiCoeelqOWQjue8gO+8jOaNouaIkFB0cmFkZeivhuWIq+eahOWQjue8gAogICAgICAgIGJ1eV9zdG9ja19jb2RlID0gZGZfYnV5LmxvY1tidXlfb25lX2luZGV4XVsic3RvY2tfY29kZSJdLnJlcGxhY2UoIlNIIiwgIlNTIikKICAgICAgICAjIOa3u+WKoOi/m+W9k+aXpeS5sOWFpeWIl+ihqAogICAgICAgIGJ1eV9zdG9ja19jb2RlX2xpc3QuYXBwZW5kKGJ1eV9zdG9ja19jb2RlKQoKICAgICMg5b2T5pel6ZyA6KaB5Y2W5Ye655qE6IKh56Wo5YiX6KGoCiAgICBzZWxsX3N0b2NrX2NvZGVfbGlzdCA9IFtdCiAgICBmb3Igc2VsbF9vbmVfaW5kZXggaW4gcmFuZ2UobGVuKGRmX3NlbGwpKToKICAgICAgICAjIOabv+aNouiCoeelqOWQjue8gO+8jOaNouaIkFB0cmFkZeivhuWIq+eahOWQjue8gAogICAgICAgIHNlbGxfc3RvY2tfY29kZSA9IGRmX3NlbGwubG9jW3NlbGxfb25lX2luZGV4XVsic3RvY2tfY29kZSJdLnJlcGxhY2UoIlNIIiwgIlNTIikKICAgICAgICAjIOa3u+WKoOi/m+W9k+aXpeWNluWHuuWIl+ihqAogICAgICAgIHNlbGxfc3RvY2tfY29kZV9saXN0LmFwcGVuZChzZWxsX3N0b2NrX2NvZGUpCiAgICAgICAgCiAgICAjIOiOt+WPluS7iuWkqeiCoeelqOWnlOaJmAogICAgc3RvY2tfY29kZV9vcmRlcnMgPSBnZXRfYWxsX29yZGVycygpCiAgICAjIOmBjeWOhuS7iuWkqeWnlOaJmOWIl+ihqAogICAgZm9yIG9uZV9vcmRlciBpbiBzdG9ja19jb2RlX29yZGVyczogICAKICAgICAgICAjIOWIpOaWreWnlOaJmOaYr+S4jeaYr+W3suaKpe+8jOmDqOaIkOeahOWNluWHuuWnlOaJmO+8jOWmguaenOacie+8jOaSpOWNlQogICAgICAgIGlmIG9uZV9vcmRlclsic3RhdHVzIl0gaW4gWycyJywgJzcnXSBhbmQgb25lX29yZGVyWyJlbnRydXN0X2JzIl0gPT0gMiBhbmQgb25lX29yZGVyWyJzeW1ib2wiXSBpbiBzZWxsX3N0b2NrX2NvZGVfbGlzdDoKICAgICAgICAgICAgIyDovazor5Hlp5TmiZjkv6Hmga8KICAgICAgICAgICAgb3JkZXJfc3RyID0gZ2V0X29yZGVyX3RyYW5zbGF0aW9uKG9uZV9vcmRlcikKICAgICAgICAgICAgIyDmiZPljbDmkqTljZXnmoTlp5TmiZgKICAgICAgICAgICAgZy5sb2dfbmV3ICs9ICLmkqTljZU6IHt9Ii5mb3JtYXQob3JkZXJfc3RyKSArICJcbiIKICAgICAgICAgICAgIyDmkqTljZUKICAgICAgICAgICAgY2FuY2VsX29yZGVyX2V4KG9uZV9vcmRlcikKICAgICAgICAgICAgCiAgICAjIOW9k+WJjeaMgeS7k+iCoeelqOivpuaDhQogICAgcG9zaXRpb24gPSBnZXRfcG9zaXRpb24oKQogICAgZm9yIHBvc2l0aW9uX2tleSBpbiBwb3NpdGlvbjoKCiAgICAgICAgIyBzaWQg5qCH55qE5Luj56CBICc2MDAxNTAuU1MnCiAgICAgICAgIyBlbmFibGVfYW1vdW50IOWPr+eUqOaVsOmHjwogICAgICAgICMgYW1vdW50IOaAu+aMgeS7k+aVsOmHjwogICAgICAgICMgbGFzdF9zYWxlX3ByaWNlIOacgOaWsOS7t+agvAogICAgICAgICMgY29zdF9iYXNpcyDmjIHku5PmiJDmnKzku7fmoLwKICAgICAgICAjIHRvZGF5X2Ftb3VudCDku4rml6XlvIDku5PmlbDph48o5LiU5LuF5Zue5rWL5pyJ5pWIKQogICAgICAgICMgYnVzaW5lc3NfdHlwZSDmjIHku5PnsbvlnosKICAgICAgICAKICAgICAgICAjIOihjOaDheW/q+eFpwogICAgICAgIHNuYXBzaG90ID0gZ2V0X3NuYXBzaG90KHBvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkKQogICAgICAgICMg6I635Y+WM+aho+S5sOWFpeS7t+agvAogICAgICAgIHNlbGxfcHJpY2VfMyA9IHNuYXBzaG90W3Bvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkXVsiYmlkX2dycCJdWzNdWzBdCiAgICAgICAgIyDliKTmlq0z5qGj5Lmw5YWl5pyJ5oyC5Y2V5omN5aeU5omY5Y2W5Ye6CiAgICAgICAgaWYgc2VsbF9wcmljZV8zICE9IDA6CiAgICAgICAgICAgICMg5Yik5pat6IKh56Wo5piv5ZCm5Zyo5LuK5aSp5Lmw5YWl55qE5YiX6KGo5YaFCiAgICAgICAgICAgIGlmIHBvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkIG5vdCBpbiBidXlfc3RvY2tfY29kZV9saXN0OgogICAgICAgICAgICAgICAgIyDliKTmlq3ogqHnpajmmK/lkKblnKjku4rlpKnljZblh7rnmoTliJfooajlhoUKICAgICAgICAgICAgICAgIGlmIHBvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkIGluIHNlbGxfc3RvY2tfY29kZV9saXN0OgogICAgICAgICAgICAgICAgICAgICMg5Yik5pat6IKh56Wo5b2T5YmN5piv5ZCm5pyJ5Y+v55So5pWw6YePCiAgICAgICAgICAgICAgICAgICAgaWYgcG9zaXRpb25bcG9zaXRpb25fa2V5XS5lbmFibGVfYW1vdW50ID4gMDoKICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgIyDlpoLmnpzogqHnpajlnKjorrDlvZXlhoXvvIzljZblh7rlvZPliY3nrZbnlaXmjIHku5PnmoTogqHnpagKICAgICAgICAgICAgICAgICAgICAgICAgaWYgcG9zaXRpb25bcG9zaXRpb25fa2V5XS5zaWQgaW4gZy5idXlfcG9vbDoKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5Y2W5Ye66IKh56WoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBvcmRlcl90YXJnZXQocG9zaXRpb25bcG9zaXRpb25fa2V5XS5zaWQsIDAsIGxpbWl0X3ByaWNlPXNlbGxfcHJpY2VfMykKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg6I635Y+W5Lmw5YWl5pel5pyfCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBidXlfZGF0ZSA9IGcuYnV5X3Bvb2xbcG9zaXRpb25bcG9zaXRpb25fa2V5XS5zaWRdWyJ0ZF9kYXRlIl0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5riF6Zmk5b2T5YmN5Lmw5YWl6K6w5b2VCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBnLmJ1eV9wb29sLnBvcChwb3NpdGlvbltwb3NpdGlvbl9rZXldLnNpZCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5re75Yqg5Y2W5Ye66K6w5b2VCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBnLnNlbGxfcG9vbFtwb3NpdGlvbltwb3NpdGlvbl9rZXldLnNpZF0gPSB7InN0b2NrIjogcG9zaXRpb25bcG9zaXRpb25fa2V5XS5zaWQsICJidXlfZGF0ZSI6IGJ1eV9kYXRlfQogICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDmiZPljbDljZblh7rkv6Hmga8KICAgICAgICAgICAgICAgICAgICAgICAgICAgIGcubG9nX25ldyArPSAi5aeU5omY5Y2W5Ye6IHt9ICDlp5TmiZjku7fmoLzvvIgz5qGj5Lmw5YWl5Lu35qC877yJOiB7fSIuZm9ybWF0KHBvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkLCBzZWxsX3ByaWNlXzMpICsgIlxuIgogICAgICAgICAgICAgICAgICAgICAgICAjIOWmguaenOiCoeelqOS4jeWcqOiusOW9leWGhe+8jOS9huaYr+aMgeS7k+WGheacieivpeiCoeelqO+8jOaMieetlueVpeaJp+ihjOWNluWHugogICAgICAgICAgICAgICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDljZblh7rogqHnpagKICAgICAgICAgICAgICAgICAgICAgICAgICAgIG9yZGVyX3RhcmdldChwb3NpdGlvbltwb3NpdGlvbl9rZXldLnNpZCwgMCwgbGltaXRfcHJpY2U9c2VsbF9wcmljZV8zKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDmiZPljbDljZblh7rkv6Hmga8KICAgICAgICAgICAgICAgICAgICAgICAgICAgIGcubG9nX25ldyArPSAi5aeU5omY5Y2W5Ye6IHt9ICDlp5TmiZjku7fmoLzvvIgz5qGj5Lmw5YWl5Lu35qC877yJOiB7fSIuZm9ybWF0KHBvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkLCBzZWxsX3ByaWNlXzMpICsgIlxuIgogICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDmt7vliqDljZblh7rorrDlvZUKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGcuc2VsbF9wb29sW3Bvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkXSA9IHsic3RvY2siOiBwb3NpdGlvbltwb3NpdGlvbl9rZXldLnNpZCwgInNlbGxfZGF0ZSI6IHRyYWRpbmdfZGF0ZX0KICAgICAgICAKICAgICAgICAgICAgICAgIGVsc2U6ICAjIOS4jeWcqOS7iuWkqeeahOWNluWHuuWIl+ihqOWGhQogICAgICAgICAgICAgICAgICAgICMg5aaC5p6c5Y2W5Ye66L+H55qE6IKh56Wo77yM5Yik5pat5piv5ZCm6L+Y5pyJ5oyB5LuT77yM5LiN5piv5Y2W5Ye66L+H55qE6IKh56Wo5LiN5YGa5Yik5patCiAgICAgICAgICAgICAgICAgICAgaWYgcG9zaXRpb25bcG9zaXRpb25fa2V5XS5zaWQgaW4gZy5zZWxsX3Bvb2w6CiAgICAgICAgICAgICAgICAgICAgICAgICMg5Yik5pat5piv5ZCm6L+Y5pyJ5oyB5LuTCiAgICAgICAgICAgICAgICAgICAgICAgIGlmIHBvc2l0aW9uW3Bvc2l0aW9uX2tleV0uYW1vdW50ID4gMDoKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5Yik5pat5piv5ZCm5pyJ5Y+v55So5pWw6YePCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBpZiBwb3NpdGlvbltwb3NpdGlvbl9rZXldLmVuYWJsZV9hbW91bnQgPiAwOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5Y2W5Ye66K+l6IKh56WoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgb3JkZXJfdGFyZ2V0KHBvc2l0aW9uW3Bvc2l0aW9uX2tleV0uc2lkLCAwLCBsaW1pdF9wcmljZT1zZWxsX3ByaWNlXzMpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDmiZPljbDljZblh7rkv6Hmga8KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBnLmxvZ19uZXcgKz0gIuWnlOaJmOWNluWHuiB7fSAg5aeU5omY5Lu35qC877yIM+aho+S5sOWFpeS7t+agvO+8iToge30iLmZvcm1hdChwb3NpdGlvbltwb3NpdGlvbl9rZXldLnNpZCwgc2VsbF9wcmljZV8zKSArICJcbiIKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgIGcubG9nX25ldyArPSAi5Zyo5LuK5aSp5Lmw5YWl5L+h5Y+35Lit77yM5LiN5YGa5Y2W5Ye65pON5L2c44CCe30iLmZvcm1hdChwb3NpdGlvbltwb3NpdGlvbl9rZXldLnNpZCkgKyAiXG4iCgogICAgIyDpgY3ljoblvZPlpKnljZblh7rogqHnpajliJfooagKICAgIGZvciBzZWxsX2NvZGVfb25lIGluIHNlbGxfc3RvY2tfY29kZV9saXN0OgogICAgICAgICMg5Yik5pat6IKh56Wo5piv5ZCm5Zyo5LuK5aSp5Lmw5YWl55qE5YiX6KGo5YaFCiAgICAgICAgaWYgc2VsbF9jb2RlX29uZSBub3QgaW4gYnV5X3N0b2NrX2NvZGVfbGlzdDoKICAgICAgICAgICAgIyDliKTmlq3orrDlvZXkubDlhaXnmoTogqHnpajmmK/lkKbljZblh7rvvIzmjILljZXmnKrkubDlhaXlt7LorrDlvZXnmoTogqHnpajvvIzkuJTkuI3mmK/ku4rlpKnkubDlhaXnmoQKICAgICAgICAgICAgaWYgc2VsbF9jb2RlX29uZSBpbiBnLmJ1eV9wb29sIGFuZCBnLmJ1eV9wb29sW3NlbGxfY29kZV9vbmVdWyJ0ZF9kYXRlIl0gIT0gdHJhZGluZ19kYXRlOgogICAgICAgICAgICAgICAgIyDmuIXpmaTlvZPliY3kubDlhaXorrDlvZUKICAgICAgICAgICAgICAgIGcuYnV5X3Bvb2wucG9wKHNlbGxfY29kZV9vbmUpCgoKIyDkubDlhaUKZGVmIGJ1eV9kYXRhKGNvbnRleHQsIHlkX3N0cmF0ZWd5X2RmKToKICAgICMg6I635Y+W5b2T5aSp55qE5Lqk5piT5pel5pyfCiAgICB0cmFkaW5nX2RhdGUgPSBjb250ZXh0LmJsb3R0ZXIuY3VycmVudF9kdC5zdHJmdGltZSgiJVktJW0tJWQiKQogICAgIyDojrflj5blvZPliY3nmoTkuqTmmJPml7bpl7QKICAgIHRyYWRpbmdfZGF0ZXRpbWUgPSBjb250ZXh0LmJsb3R0ZXIuY3VycmVudF9kdC5zdHJmdGltZSgiJVktJW0tJWQgJUg6JU06JVMiKQogICAgIyDojrflj5blvZPlpKnpnIDopoHkubDlhaXnmoTogqHnpagKICAgIGRmX2J1eSA9IHlkX3N0cmF0ZWd5X2RmLmxvY1soeWRfc3RyYXRlZ3lfZGYuc3RyYXRlZ3lfaWQgPT0gZy5zdHJhdGVneV9pZCkgJiAoeWRfc3RyYXRlZ3lfZGYudGRfZGF0ZSA9PSB0cmFkaW5nX2RhdGUpICYgKHlkX3N0cmF0ZWd5X2RmLnRyYW5zX3R5cGUgPT0gJzEnKV0KICAgICMg5a+5562b6YCJ6L+H55qE5pWw5o2u6YeN572u57Si5byVCiAgICBkZl9idXkgPSBkZl9idXkucmVzZXRfaW5kZXgoZHJvcD1UcnVlKQogICAgCiAgICAjIOiOt+WPluW9k+WkqemcgOimgeWNluWHuueahOiCoeelqAogICAgZGZfc2VsbCA9IHlkX3N0cmF0ZWd5X2RmLmxvY1soeWRfc3RyYXRlZ3lfZGYuc3RyYXRlZ3lfaWQgPT0gZy5zdHJhdGVneV9pZCkgJiAoeWRfc3RyYXRlZ3lfZGYudGRfZGF0ZSA9PSB0cmFkaW5nX2RhdGUpICYgKHlkX3N0cmF0ZWd5X2RmLnRyYW5zX3R5cGUgPT0gJzInKV0KICAgICMg5a+5562b6YCJ6L+H55qE5pWw5o2u6YeN572u57Si5byVCiAgICBkZl9zZWxsID0gZGZfc2VsbC5yZXNldF9pbmRleChkcm9wPVRydWUpCiAgICAKICAgICMg5b2T5pel6ZyA6KaB5Y2W5Ye655qE6IKh56Wo5YiX6KGoCiAgICBzZWxsX3N0b2NrX2NvZGVfbGlzdCA9IFtdCiAgICBmb3Igc2VsbF9vbmVfaW5kZXggaW4gcmFuZ2UobGVuKGRmX3NlbGwpKToKICAgICAgICAjIOabv+aNouiCoeelqOWQjue8gO+8jOaNouaIkFB0cmFkZeivhuWIq+eahOWQjue8gAogICAgICAgIHNlbGxfc3RvY2tfY29kZSA9IGRmX3NlbGwubG9jW3NlbGxfb25lX2luZGV4XVsic3RvY2tfY29kZSJdLnJlcGxhY2UoIlNIIiwgIlNTIikKICAgICAgICAjIOa3u+WKoOi/m+W9k+aXpeWNluWHuuWIl+ihqAogICAgICAgIHNlbGxfc3RvY2tfY29kZV9saXN0LmFwcGVuZChzZWxsX3N0b2NrX2NvZGUpCiAgICAgICAgCiAgICAjIOaYr+WQpuacieWNluWNleayoeWNluWujAogICAgaXNfc3RhcnRfYnV5ID0gVHJ1ZQogICAgIyDmmK/lkKbmnInljZblh7oKICAgIGlzX2VudHJ1c3RfYnMgPSAwCiAgICAjIOiOt+WPluS7iuWkqeiCoeelqOWnlOaJmAogICAgc3RvY2tfY29kZV9vcmRlcnMgPSBnZXRfYWxsX29yZGVycygpCiAgICAjIOmBjeWOhuS7iuWkqeWnlOaJmOWIl+ihqAogICAgZm9yIG9uZV9vcmRlciBpbiBzdG9ja19jb2RlX29yZGVyczogICAKICAgICAgICAjIOWIpOaWreWnlOaJmOaYr+S4jeaYr+W3suaKpe+8jOmDqOaIkOeahOWNluWHuuWnlOaJmO+8jOWmguaenOacie+8jOaSpOWNlQogICAgICAgIGlmIG9uZV9vcmRlclsic3RhdHVzIl0gaW4gWycyJywgJzcnXSBhbmQgb25lX29yZGVyWyJlbnRydXN0X2JzIl0gPT0gMiBhbmQgb25lX29yZGVyWyJzeW1ib2wiXSBpbiBzZWxsX3N0b2NrX2NvZGVfbGlzdDoKICAgICAgICAgICAgIyDmnInljZbljZXmsqHmnInmiJDkuqTvvIzkuI3kubAKICAgICAgICAgICAgaXNfc3RhcnRfYnV5ID0gRmFsc2UKICAgICAgICAjIOacieWNluWNle+8jOeVmeWHujPnp5LotKbmiLfotYTph5Hmm7TmlrDml7bpl7QKICAgICAgICBpZiBvbmVfb3JkZXJbImVudHJ1c3RfYnMiXSA9PSAyOgogICAgICAgICAgICBpc19lbnRydXN0X2JzID0gMQogICAgIyDmnInljZbljZXmsqHljZblrowKICAgIGlmIGlzX2VudHJ1c3RfYnMgPT0gMToKICAgICAgICB0aW1lLnNsZWVwKDMpCiAgICAgICAgCiAgICAjIOaJk+WNsOS7iuWkqeeahOS5sOWFpeS/oeWPtwogICAgZy5sb2dfbmV3ICs9ICItLS0tLS0tLS0tLS0t5Lmw5YWl5L+h5Y+3LS0tLS0tLS0tLS0tLSIgKyAiXG4iCiAgICBnLmxvZ19uZXcgKz0gc3RyKGRmX2J1eSkgKyAiXG4iCgogICAgIyDlvZPml6XpnIDopoHkubDlhaXnmoTogqHnpajliJfooagKICAgIGJ1eV9zdG9ja19jb2RlX2xpc3QgPSBbXQogICAgZm9yIGJ1eV9vbmVfaW5kZXggaW4gcmFuZ2UobGVuKGRmX2J1eSkpOgogICAgICAgICMg5pu/5o2i6IKh56Wo5ZCO57yA77yM5o2i5oiQUHRyYWRl6K+G5Yir55qE5ZCO57yACiAgICAgICAgYnV5X3N0b2NrX2NvZGUgPSBkZl9idXkubG9jW2J1eV9vbmVfaW5kZXhdWyJzdG9ja19jb2RlIl0ucmVwbGFjZSgiU0giLCAiU1MiKQogICAgICAgICMg5re75Yqg6L+b5b2T5pel5Lmw5YWl5YiX6KGoCiAgICAgICAgYnV5X3N0b2NrX2NvZGVfbGlzdC5hcHBlbmQoYnV5X3N0b2NrX2NvZGUpCiAgICAgICAgCiAgICAjIOWJlOmZpOW9k+WkqeW3suWnlOaJmOS5sOWFpeeahOiCoeelqAogICAgIyDpgY3ljoblvZPliY3kubDlhaXogqHnpajkv6Hmga8KICAgIGZvciBidXlfb25lX2luZGV4IGluIHJhbmdlKGxlbihkZl9idXkpKToKICAgICAgICAjIOW9k+WkqemcgOimgeS5sOeahOiCoeelqO+8jOabv+aNouiCoeelqOWQjue8gO+8jOaNouaIkFB0cmFkZeivhuWIq+eahOWQjue8gAogICAgICAgIHN0b2NrX2NvZGUgPSBkZl9idXkubG9jW2J1eV9vbmVfaW5kZXhdWyJzdG9ja19jb2RlIl0ucmVwbGFjZSgiU0giLCAiU1MiKQogICAgICAgICMg5b2T5YmN6IKh56Wo5aeU5omY6K+m5oOFCiAgICAgICAgc3RvY2tfY29kZV9vcmRlcnMgPSBnZXRfYWxsX29yZGVycyhzdG9ja19jb2RlKQogICAgICAgICMg6K6w5b2V5b2T5YmN6IKh56Wo5aeU5omY54q25oCBCiAgICAgICAgc3RvY2tfY29kZV9lbnRydXN0X2JzID0gMAogICAgICAgICMg6YGN5Y6G5b2T5YmN6IKh56Wo5aeU5omY5YiX6KGoCiAgICAgICAgZm9yIG9uZV9vcmRlciBpbiBzdG9ja19jb2RlX29yZGVyczoKICAgICAgICAgICAgIyDliKTmlq3mmK/kubDlhaXnmoTlp5TmiZgKICAgICAgICAgICAgaWYgb25lX29yZGVyWyJlbnRydXN0X2JzIl0gPT0gMSBhbmQgc3RvY2tfY29kZSBpbiBidXlfc3RvY2tfY29kZV9saXN0OgogICAgICAgICAgICAgICAgYnV5X3N0b2NrX2NvZGVfbGlzdC5yZW1vdmUoc3RvY2tfY29kZSkKICAgIGcubG9nX25ldyArPSAn5rKh5pyJ5oyB5LuT55qEOiB7fSAnLmZvcm1hdChidXlfc3RvY2tfY29kZV9saXN0KSArICJcbiIKICAgIAogICAgIyDpgY3ljoblvZPliY3kubDlhaXogqHnpajkv6Hmga8KICAgIGZvciBidXlfb25lX2luZGV4IGluIHJhbmdlKGxlbihkZl9idXkpKToKICAgICAgICAjIOW9k+WkqemcgOimgeS5sOeahOiCoeelqO+8jOabv+aNouiCoeelqOWQjue8gO+8jOaNouaIkFB0cmFkZeivhuWIq+eahOWQjue8gAogICAgICAgIHN0b2NrX2NvZGUgPSBkZl9idXkubG9jW2J1eV9vbmVfaW5kZXhdWyJzdG9ja19jb2RlIl0ucmVwbGFjZSgiU0giLCAiU1MiKQogICAgICAgIHN0cmF0ZWd5X2lkID0gZGZfYnV5LmxvY1tidXlfb25lX2luZGV4XVsic3RyYXRlZ3lfaWQiXQoKICAgICAgICAjIOiOt+WPluS5sOWFpeS7t+agvAogICAgICAgIHN0b2NrX3ByaWNlID0gZGZfYnV5LmxvY1tidXlfb25lX2luZGV4XVsic3RvY2tfcHJpY2UiXQogICAgICAgICMg5Lmw5YWl5Lu35qC85Yy66Ze0IOS4iuS4izIl5LmL6Ze0CiAgICAgICAgc3RvY2tfcHJpY2VfdXBfMiA9IHN0b2NrX3ByaWNlICogMS4wMgogICAgICAgIHN0b2NrX3ByaWNlX2Rvd25fMiA9IHN0b2NrX3ByaWNlICogMC45OAogICAgICAgICMg6I635Y+W5Lmw5YWl5q+U5L6LCiAgICAgICAgcG9zaXRpb25fcGwgPSBkZl9idXkubG9jW2J1eV9vbmVfaW5kZXhdWyJwb3NpdGlvbl9wbCJdCiAgICAgICAgIyDojrflj5bkv6Hlj7flj5HpgIHml7bpl7QKICAgICAgICB0ZF9kYXRldGltZV9zdHIgPSBkZl9idXkubG9jW2J1eV9vbmVfaW5kZXhdWyJ0ZF9kYXRldGltZSJdLnJlcGxhY2UoIlQiLCAiICIpCiAgICAgICAgIyDkv6Hlj7fml7bpl7Tovazml7bpl7TnsbvlnosKICAgICAgICB0ZF9kYXRldGltZSA9IGRhdGV0aW1lLmRhdGV0aW1lLnN0cnB0aW1lKHRkX2RhdGV0aW1lX3N0ciwgIiVZLSVtLSVkICVIOiVNOiVTIikKICAgICAgICAjIOS/oeWPt+acieaViOaXtumXtOiuvue9rgogICAgICAgIGFmdGVyX21pbnV0ZXNfMjAgPSAodGRfZGF0ZXRpbWUgKyByZWxhdGl2ZWRlbHRhKG1pbnV0ZXM9MjApKS5zdHJmdGltZSgiJVktJW0tJWQgJUg6JU06JVMiKQogICAgICAgICMg5b2T5YmN5oyB5LuT6IKh56Wo6K+m5oOFCiAgICAgICAgcG9zaXRpb24gPSBnZXRfcG9zaXRpb24oKQogICAgICAgICMg6K6w5b2V5b2T5YmN5oyB5LuT6IKh56Wo5YiX6KGo77yM55So5LqO5Yik5pat5b2T5aSp5Lmw5YWl6IKh56Wo5piv5ZCm5Zyo5oyB5LuT5YaFCiAgICAgICAgcG9zaXRpb25fbGlzdCA9IFtdCiAgICAgICAgIyDpgY3ljoblvZPliY3mjIHku5PliJfooagKICAgICAgICBmb3IgcG9zaXRpb25fa2V5IGluIHBvc2l0aW9uOgogICAgICAgICAgICAjIOWIpOaWreaYr+WQpui/mOacieaMgeS7kwogICAgICAgICAgICBpZiBwb3NpdGlvbltwb3NpdGlvbl9rZXldLmFtb3VudCA+IDA6CiAgICAgICAgICAgICAgICAjIOa3u+WKoOWIsOW9k+WJjeaMgeS7k+WIl+ihqAogICAgICAgICAgICAgICAgcG9zaXRpb25fbGlzdC5hcHBlbmQocG9zaXRpb25bcG9zaXRpb25fa2V5XS5zaWQpCiAgICAgICAgIyDmiZPljbDlvZPliY3mjIHku5MKICAgICAgICBnLmxvZ19uZXcgKz0gJ+W9k+WJjeaMgeS7kzoge30gJy5mb3JtYXQocG9zaXRpb25fbGlzdCkgKyAiXG4iCiAgICAgICAgCiAgICAgICAgIyDorrDlvZXpnIDopoHmuIXpmaTnmoTljZblh7rorrDlvZXnvJPlrZgKICAgICAgICBkZWxfc2VsbF9jYWNoZSA9IFtdCiAgICAgICAgIyDpgY3ljobljZblh7rorrDlvZUKICAgICAgICBmb3Igc2VsbF9jYWNoZV9vbmUgaW4gZy5zZWxsX3Bvb2w6CiAgICAgICAgICAgICMg5Yik5pat5Y2W5Ye66K6w5b2V5YaF55qE6IKh56Wo5piv5ZCm6L+Y5Zyo5b2T5YmN5oyB5LuT5YaFCiAgICAgICAgICAgIGlmIHNlbGxfY2FjaGVfb25lIG5vdCBpbiBwb3NpdGlvbl9saXN0OgogICAgICAgICAgICAgICAgIyDkuI3lnKjorrDlvZXlhoXnmoTmt7vliqDliLDmuIXpmaTliJfooajlhoUKICAgICAgICAgICAgICAgIGRlbF9zZWxsX2NhY2hlLmFwcGVuZChzZWxsX2NhY2hlX29uZSkKICAgICAgICAjIOmBjeWOhua4hemZpOWNluWHuue8k+WtmOWIl+ihqAogICAgICAgIGZvciBzZWxsX2NhY2hlX29uZSBpbiBkZWxfc2VsbF9jYWNoZToKICAgICAgICAgICAgIyDmiorlt7Lnu4/ljZblroznmoTogqHnpajvvIzmuIXpmaTmjonljZblh7rorrDlvZUKICAgICAgICAgICAgZy5zZWxsX3Bvb2wucG9wKHNlbGxfY2FjaGVfb25lKQogICAgICAgICAgICAKICAgICAgICAjIOW9k+WJjeiCoeelqOWnlOaJmOivpuaDhQogICAgICAgIHN0b2NrX2NvZGVfb3JkZXJzID0gZ2V0X2FsbF9vcmRlcnMoc3RvY2tfY29kZSkKICAgICAgICAjIOiusOW9leW9k+WJjeiCoeelqOWnlOaJmOeKtuaAgQogICAgICAgIHN0b2NrX2NvZGVfZW50cnVzdF9icyA9IDAKICAgICAgICAjIOmBjeWOhuW9k+WJjeiCoeelqOWnlOaJmOWIl+ihqAogICAgICAgIGZvciBvbmVfb3JkZXIgaW4gc3RvY2tfY29kZV9vcmRlcnM6CiAgICAgICAgICAgICMg5Yik5pat5piv5Lmw5YWl55qE5aeU5omYCiAgICAgICAgICAgIGlmIG9uZV9vcmRlclsiZW50cnVzdF9icyJdID09IDE6CiAgICAgICAgICAgICAgICAjIOWtmOWCqOS5sOWFpeeahOWnlOaJmOS/oeWPtwogICAgICAgICAgICAgICAgc3RvY2tfY29kZV9lbnRydXN0X2JzID0gMQogICAgICAgICAgICAgICAgIyDmiZPljbDlrZjlgqjkubDlhaXnmoTlp5TmiZjor6bmg4UKICAgICAgICAgICAgICAgIG9yZGVyX3N0ciA9IGdldF9vcmRlcl90cmFuc2xhdGlvbihvbmVfb3JkZXIpCiAgICAgICAgICAgICAgICBnLmxvZ19uZXcgKz0gJ+W9k+aXpeWnlOaJmCB7fSDku6PnoIHnmoTorqLljZXvvJp7fScuZm9ybWF0KHN0b2NrX2NvZGUsIG9yZGVyX3N0cikgKyAiXG4iCiAgICAgICAgIyDliKTmlq3ogqHnpajmmK/lkKblt7Lnu4/lp5TmiZjkubDlhaUKICAgICAgICBpZiBzdG9ja19jb2RlX2VudHJ1c3RfYnMgPT0gMToKICAgICAgICAgICAgIyDmiZPljbDkv6Hmga8KICAgICAgICAgICAgZy5sb2dfbmV3ICs9ICflvZPml6Uge30g5Luj56CB5bey57uP5aeU5omY5Lmw5YWl44CCJy5mb3JtYXQoc3RvY2tfY29kZSkgKyAiXG4iCiAgICAgICAgIyDlvZPliY3ogqHnpajmsqHmnInlp5TmiZjkubDlhaUKICAgICAgICBlbHNlOgogICAgICAgICAgICAjIOayoeaciei2hei/h+acgOWkp+aMgeS7k+aVsOmHj++8jOS4lOWcqOS/oeWPt+WkseaViOWJjQogICAgICAgICAgICBpZiBsZW4ocG9zaXRpb25fbGlzdCkgPCBnLm1heF9jb3VudDoKICAgICAgICAgICAgICAgICMg6IKh56Wo5LiN5Zyo5b2T5YmN5oyB5LuT5YaFIOS4lCDkuI3lnKjkubDlhaXkv6Hmga/orrDlvZXlhoUKICAgICAgICAgICAgICAgIGlmIHN0b2NrX2NvZGUgbm90IGluIHBvc2l0aW9uX2xpc3QgYW5kIHN0b2NrX2NvZGUgbm90IGluIGcuYnV5X3Bvb2w6CiAgICAgICAgICAgICAgICAgICAgIyDliKTmlq3lvZPliY3ml7bpl7TmmK/lkKbotoXlh7rmnInmlYjml7bpl7QKICAgICAgICAgICAgICAgICAgICBpZiB0cmFkaW5nX2RhdGV0aW1lIDw9IGFmdGVyX21pbnV0ZXNfMjA6CiAgICAgICAgICAgICAgICAgICAgICAgIGlmIGlzX3N0YXJ0X2J1eToKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5b2T5YmN5oyB5pyJ55qE5qCH55qE5ZKM546w6YeR55qE5oC75Lu35YC877yM55So5LqO6K6h566X5b2T5YmN6IKh56Wo5Lmw5YWl6YeR6aKdCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBwb3J0Zm9saW9fdmFsdWUgPSBjb250ZXh0LnBvcnRmb2xpby5wb3J0Zm9saW9fdmFsdWUKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5b2T5YmN6LSm5oi36K+m5oOFCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBwb3J0Zm9saW8gPSBjb250ZXh0LnBvcnRmb2xpbwogICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDorqHliJLkubDlhaXogqHnpajnmoTph5Hpop0KICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJ1eV9jb2RlX2Ftb3VudCA9IHBvcnRmb2xpb192YWx1ZSAqIHBvc2l0aW9uX3BsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIOW9k+WJjeWPr+eUqOi1hOmHkQogICAgICAgICAgICAgICAgICAgICAgICAgICAgY2FzaCA9IGNvbnRleHQucG9ydGZvbGlvLmNhc2gKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg6K6h5YiS5Lmw5YWl6IKh56Wo55qE5ZCM5q+U5L6L6YeR6aKd5ZKM5Ymp5L2Z6LWE6YeR5bmz5YiG5Y+W5pyA5bCP5YC8IOeVmTAuMDA15Li65omL57ut6LS56aKE55WZCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBidXlfYW1vdW50ID0gbWluKGJ1eV9jb2RlX2Ftb3VudCwgY2FzaCkgKiAwLjk5NQogICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDooYzmg4Xlv6vnhacKICAgICAgICAgICAgICAgICAgICAgICAgICAgIHNuYXBzaG90ID0gZ2V0X3NuYXBzaG90KHN0b2NrX2NvZGUpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIOiOt+WPljHmoaPljZblh7rku7fmoLwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJ1eV9wcmljZV8xID0gc25hcHNob3Rbc3RvY2tfY29kZV1bIm9mZmVyX2dycCJdWzFdWzBdCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIOiOt+WPljPmoaPljZblh7rku7fmoLwKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJ1eV9wcmljZV81ID0gc25hcHNob3Rbc3RvY2tfY29kZV1bIm9mZmVyX2dycCJdWzVdWzBdCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIOaJk+WNsOiuoeWIkuS5sOWFpemHkemine+8jOWnlOaJmOS7t+agvAogICAgICAgICAgICAgICAgICAgICAgICAgICAgZy5sb2dfbmV3ICs9ICforqHliJLkubDlhaXph5Hpop06IHt9ICDlp5TmiZjku7fmoLzvvIg15qGj5Y2W5Ye65Lu35qC877yJOiB7fScuZm9ybWF0KGJ1eV9hbW91bnQsIGJ1eV9wcmljZV81KSArICJcbiIKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5Yik5patM+aho+WNluWHuuacieaMguWNleaJjeWnlOaJmOS5sOWFpe+8jOWQjOaXtuWNljHku7fmoLzmnInmjILljZUKICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIGJ1eV9wcmljZV81ICE9IDAgYW5kIGJ1eV9wcmljZV8xICE9IDA6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDljZYx5Lu35qC85Zyo5L+h5Y+35Lu35qC855qE5LiK5LiLMiXkuYvpl7TmiY3kvJrkubDlhaUKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBpZiBzdG9ja19wcmljZV91cF8yID49IGJ1eV9wcmljZV8xID49IHN0b2NrX3ByaWNlX2Rvd25fMjoKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaWYgYnV5X3ByaWNlXzUgPiBzdG9ja19wcmljZV91cF8yOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYnV5X3ByaWNlXzUgPSBzdG9ja19wcmljZV91cF8yCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIGJ1eV9wcmljZV81ID4gc25hcHNob3Rbc3RvY2tfY29kZV1bImxhc3RfcHgiXSAqIDEuMDI6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBidXlfcHJpY2VfNSA9IHJvdW5kKHNuYXBzaG90W3N0b2NrX2NvZGVdWyJsYXN0X3B4Il0gKiAxLjAyLCAyKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBpZiBidXlfcHJpY2VfNSA+IHN0b2NrX3ByaWNlX3VwXzIgYW5kIGJ1eV9wcmljZV81ID4gc25hcHNob3Rbc3RvY2tfY29kZV1bImxhc3RfcHgiXSAqIDEuMDI6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBidXlfcHJpY2VfNSA9IG1pbihyb3VuZChzbmFwc2hvdFtzdG9ja19jb2RlXVsibGFzdF9weCJdICogMS4wMiwgMiksIHN0b2NrX3ByaWNlX3VwXzIpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJ1eV9jb3VudF81ID0gZ2V0X2J1eV9hbXRfcG9vbChzdG9ja19jb2RlLCBidXlfYW1vdW50LCBidXlfcHJpY2VfNSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaWYgKHN0b2NrX2NvZGVbOjJdICE9ICI2OCIgYW5kIGJ1eV9jb3VudF81ID49IDEwMCkgb3IgKHN0b2NrX2NvZGVbOjJdID09ICI2OCIgYW5kIGJ1eV9jb3VudF81ID49IDIwMCk6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBidXlfcHJpY2VfNSA9IGZsb2F0KGludChidXlfcHJpY2VfNSAqIDEwMCkgLyAxMDApCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIOS5sOWFpeiCoeelqCDku6Uz5qGj5Y2W5Ye65Lu35qC85oyC5Y2V5Lmw5YWlCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBvcmRlcl92YWx1ZShzdG9ja19jb2RlLCBidXlfYW1vdW50LCBsaW1pdF9wcmljZT1idXlfcHJpY2VfNSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg6K6w5b2V5b2T5YmN5Lmw5YWl6IKh56WoCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBnLmJ1eV9wb29sW3N0b2NrX2NvZGVdID0geyJzdG9jayI6IHN0b2NrX2NvZGUsICJ0ZF9kYXRlIjogdHJhZGluZ19kYXRlfQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDlpoLmnpzlvZPliY3kubDlhaXnmoTogqHnpajmm77nu4/mjIHku5Pov4flubbkuJTljZblh7rnmoQKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGlmIHN0b2NrX2NvZGUgaW4gZy5zZWxsX3Bvb2w6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIyDmuIXpmaTmm77nu4/nmoTljZblh7rorrDlvZXku6XkvZzkuLrlvZPliY3kubDlhaXmmK/lkKbljZblroznmoTliKTmlq0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBnLnNlbGxfcG9vbC5wb3Aoc3RvY2tfY29kZSkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5omT5Y2w5Lmw5YWl5L+h5oGvCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBnLmxvZ19uZXcgKz0gJ+WnlOaJmOS5sOWFpe+8mnt9Jy5mb3JtYXQoc3RvY2tfY29kZSkgKyAiXG4iCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIOaJk+WNsOS/oeaBrwogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZy5sb2dfbmV3ICs9ICflvZPliY3otYTph5HkuI3lpJ/lp5TmiZjkubDlhaXmnIDkvY7ph4/jgIJ7fScuZm9ybWF0KHN0b2NrX2NvZGUpICsgIlxuIgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGVsc2U6CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5omT5Y2w5L+h5oGvCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGcubG9nX25ldyArPSAn5b2T5YmN5Lu35qC85bey57uP5YGP56a755m+5YiG5LmLMu+8jOS4jeWnlOaJmOS5sOWFpeOAgnt9Jy5mb3JtYXQoc3RvY2tfY29kZSkgKyAiXG4iCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5omT5Y2w5L+h5oGvCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZy5sb2dfbmV3ICs9ICflvZPliY3ljZY15Lu35qC85Li656m677yM5LiN5aeU5omY5Lmw5YWl44CCe30nLmZvcm1hdChzdG9ja19jb2RlKSArICJcbiIKICAgICAgICAgICAgICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgICAgICAgICAgICAgICMg5omT5Y2w5L+h5oGvCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBnLmxvZ19uZXcgKz0gJ+W9k+WJjeacieWNluWNleayoeacieaIkOS6pOWujOOAgicgKyAiXG4iCiAgICAgICAgICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgICAgICAgICAgIyDmiZPljbDkv6Hmga8KICAgICAgICAgICAgICAgICAgICAgICAgZy5sb2dfbmV3ICs9ICfkv6Hlj7flt7Lnu4/otoXov4fmnInmlYjml7bpl7TvvIzlt7LlpLHmlYjjgILkv6Hlj7fmnInmlYjml7bpl7TvvJp7fSB7fScuZm9ybWF0KGFmdGVyX21pbnV0ZXNfMjAsIHN0b2NrX2NvZGUpICsgIlxuIgogICAgICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgICAgICAjIOaJk+WNsOS/oeaBrwogICAgICAgICAgICAgICAgICAgIGcubG9nX25ldyArPSAn5b2T5YmN6IKh56Wo5bey57uP5oyB5LuT44CCe30nLmZvcm1hdChzdG9ja19jb2RlKSArICJcbiIKICAgICAgICAgICAgZWxzZToKICAgICAgICAgICAgICAgICMg5omT5Y2w5L+h5oGvCiAgICAgICAgICAgICAgICBnLmxvZ19uZXcgKz0gJ+W9k+WJjeaMgeS7k+i+vuWIsOacgOWkp+aMgeS7k+aVsOmHj+OAgnt9Jy5mb3JtYXQoc3RvY2tfY29kZSkgKyAiXG4i";
+  var KEY = 'ql_unlock_qianlong';
+  var CODE = [56, 56, 56].map(function (c) { return String.fromCharCode(c); }).join('');
+
+  function b64utf8(s) {
+    var bin = atob(s), arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(arr);
+  }
+
+  var codeShown = false;
+  function showCode() {
+    if (codeShown) return;
+    var box = document.getElementById('ql-code-box');
+    if (!box) return;
+    box.textContent = b64utf8(CODE_B64);
+    codeShown = true;
+  }
+
+  function unlock() {
+    document.body.classList.remove('ql-locked');
+    document.body.classList.add('ql-unlocked');
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    showCode();
+  }
+  function lock() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    location.reload();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var form = document.getElementById('ql-form');
+    var input = document.getElementById('ql-code');
+    var err = document.getElementById('ql-err');
+    var lockBtn = document.getElementById('ql-lock');
+    var copyBtn = document.getElementById('ql-copy');
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved === '1') unlock();
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = (input && input.value ? input.value : '').trim();
+        if (v === CODE) {
+          if (err) err.textContent = '';
+          unlock();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          if (err) err.textContent = '进入码不正确，请重新输入。';
+          if (input) { input.value = ''; input.focus(); }
+        }
+      });
+    }
+    if (lockBtn) lockBtn.addEventListener('click', lock);
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var box = document.getElementById('ql-code-box');
+        if (!box) return;
+        var txt = box.textContent || '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            copyBtn.textContent = '已复制';
+            setTimeout(function () { copyBtn.textContent = '复制源码'; }, 1500);
+          }).catch(function () { copyBtn.textContent = '复制失败'; });
+        } else {
+          copyBtn.textContent = '请手动复制';
+        }
+      });
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

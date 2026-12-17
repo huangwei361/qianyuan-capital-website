@@ -26,6 +26,7 @@ website/
 ├── quant-course-salon-04.html # └ 《实战沙龙》第 4 节详解（行情换挡见招拆招）
 ├── quant-strategies.html     # └ 财源滚滚策略总览（223 条策略清单 + 深度研究档案）
 ├── quant-strategies.css      # └ 策略总览页专用样式
+├── quant-strategy-qianlong.html # └ 潜龙起势 · 程序解析（Ptrade 执行器拆解，进入码 888）
 ├── invest.html             # 乾元投资
 ├── knowledge.html          # └ 投融资知识地图（十个知识域 · 主业六环映射 · 学习次序 · 12 条红线）
 ├── rental.html             # 乾元租赁

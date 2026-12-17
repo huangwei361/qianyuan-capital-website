@@ -265,7 +265,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
 }
+.stg-plink {
+  font-size: 11.5px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  white-space: nowrap;
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  text-decoration: none;
+  transition: 0.2s;
+}
+.stg-plink:hover { color: var(--navy); background: var(--brand); }
 .stg-rbadge {
   font-size: 11.5px;
   padding: 3px 9px;
@@ -331,4 +344,256 @@
   .stg-grid { grid-template-columns: 1fr; }
   .stg-toolbar { position: static; }
   .stg-flabel { width: auto; }
+}
+
+/* ============================================================
+   潜龙起势 · 程序解析页（quant-strategy-qianlong.html）
+   ============================================================ */
+
+/* ===== 进入码门 ===== */
+body.ql-locked .ql-body { display: none !important; }
+body:not(.ql-locked) .ql-gate-wrap { display: none !important; }
+
+.ql-gate-wrap { padding: 72px 0 90px; }
+.ql-gate {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+  background: rgba(15, 45, 77, 0.45);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 32px 32px;
+}
+.ql-gate-icon { font-size: 40px; line-height: 1; margin-bottom: 14px; }
+.ql-gate h2 { font-size: 22px; color: var(--text); font-weight: 800; margin: 0 0 12px; }
+.ql-gate-desc { font-size: 14px; color: var(--text-dim); line-height: 1.9; margin-bottom: 24px; }
+.ql-gate-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ql-gate-input {
+  flex: 1 1 220px;
+  max-width: 280px;
+  padding: 11px 16px;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-align: center;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+}
+.ql-gate-input:focus { border-color: var(--brand); }
+.ql-gate-btn {
+  padding: 11px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  background: linear-gradient(135deg, var(--brand) 0%, var(--gold-light) 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.ql-gate-btn:hover { filter: brightness(1.08); }
+.ql-gate-err { min-height: 22px; margin-top: 12px; font-size: 13px; color: #ff8a80; }
+.ql-gate-note {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.42);
+  line-height: 1.8;
+}
+.ql-gate-note strong { color: var(--brand-light); }
+
+/* ===== 顶部解锁条 ===== */
+.ql-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ql-lock-btn {
+  padding: 7px 16px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.ql-lock-btn:hover { color: var(--brand-light); border-color: var(--brand); }
+.ql-topbar-tip { font-size: 12px; color: rgba(255, 255, 255, 0.38); }
+
+/* ===== 提示框 ===== */
+.ql-callout {
+  margin: 22px 0;
+  padding: 20px 22px;
+  background: rgba(212, 175, 55, 0.07);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-left: 4px solid var(--brand);
+  border-radius: 10px;
+}
+.ql-callout-t {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brand);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.ql-callout p { font-size: 14px; line-height: 1.95; color: var(--text-dim); }
+.ql-callout p strong { color: var(--text); }
+.ql-callout code {
+  padding: 1px 6px;
+  font-size: 13px;
+  color: var(--gold-light);
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 4px;
+}
+.ql-callout-info { background: rgba(79, 195, 247, 0.07); border-color: rgba(79, 195, 247, 0.3); border-left-color: #4FC3F7; }
+.ql-callout-info .ql-callout-t { color: #4FC3F7; }
+.ql-callout-warn { background: rgba(255, 138, 128, 0.07); border-color: rgba(255, 138, 128, 0.28); border-left-color: #ff8a80; }
+.ql-callout-warn .ql-callout-t { color: #ff8a80; }
+
+/* ===== 步骤列表 ===== */
+.ql-steps { margin: 20px 0 26px; padding-left: 4px; list-style: none; counter-reset: qlstep; }
+.ql-steps li {
+  position: relative;
+  counter-increment: qlstep;
+  padding: 12px 16px 12px 52px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+}
+.ql-steps li::before {
+  content: counter(qlstep);
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  width: 24px;
+  height: 24px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--brand);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 24px;
+}
+.ql-steps li b { color: var(--brand-light); }
+.ql-steps code, .ql-find code {
+  padding: 1px 6px;
+  font-size: 13px;
+  color: var(--gold-light);
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 4px;
+}
+
+/* ===== 在册说明引用框 ===== */
+.ql-desc-box {
+  margin: 20px 0 24px;
+  padding: 22px 24px;
+  background: rgba(15, 45, 77, 0.45);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+.ql-desc-t {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+.ql-desc-box p { font-size: 14.5px; line-height: 2; color: var(--text); }
+.ql-desc-m { margin-top: 14px; font-size: 12.5px; color: var(--text-dim); }
+
+/* ===== 代码块 ===== */
+.ql-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+}
+.ql-copy-btn {
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--brand);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.ql-copy-btn:hover { color: var(--navy); background: var(--brand); }
+.ql-code {
+  margin: 0;
+  max-height: 720px;
+  overflow: auto;
+  padding: 20px 22px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #CFE3F5;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 0 0 10px 10px;
+  white-space: pre;
+  tab-size: 4;
+}
+
+/* ===== 审查意见 ===== */
+.ql-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 20px; }
+.ql-find {
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+}
+.ql-find-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.ql-find-n {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--navy);
+  background: var(--brand);
+  border-radius: 5px;
+  padding: 2px 7px;
+  letter-spacing: 1px;
+}
+.ql-find p { font-size: 13.5px; line-height: 1.9; color: var(--text-dim); }
+.ql-find p strong { color: var(--brand-light); }
+
+/* ===== 边界声明 ===== */
+.ql-notes { margin: 18px 0 0; padding-left: 22px; }
+.ql-notes li { font-size: 14px; line-height: 2; color: var(--text-dim); margin-bottom: 10px; }
+.ql-notes li strong { color: var(--brand-light); }
+.ql-notes a { color: var(--brand); }
+
+/* ===== 五 · 响应式（程序解析页） ===== */
+@media (max-width: 900px) {
+  .ql-gate { padding: 32px 20px 26px; }
+  .ql-gate-input { max-width: none; }
+  .ql-code { max-height: 520px; font-size: 12px; }
+  .ql-steps li { padding-left: 44px; }
 }
