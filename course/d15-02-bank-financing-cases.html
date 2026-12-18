@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业银行融资策略：拉营收与配资产的实操方法与案例解析 · 第 15 次复训 · 现金流 EMBA 课程体系</title>
+  <meta name="description" content="本节课聚焦银行融资的第二个环节“拉营收”：先区分“有订单缺生产资金”与“缺可被认可的营业额”两类企业，再用“部门公司化”与同行互增两种方式复用同一笔流水，并强调纳税规范是银行认可能力的底线。后半段集中拆解十余个客户案例，。第 15 次复训">
+  <link rel="stylesheet" href="../_sub.css">
+  <style>
+    :root {
+      --brand: #FFD54F;
+      --brand-light: #FFE183;
+      --brand-dim: rgba(255, 213, 79, 0.15);
+    }
+
+    .lesson-hero {
+      background: rgba(10,37,64,.55);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 26px 28px; margin-top: 26px;
+    }
+    .lesson-meta {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+    }
+    .lesson-chip {
+      font-size: 11px; font-weight: 700; padding: 3px 11px; border-radius: 20px;
+      background: rgba(255,213,79,.12); border: 1px solid rgba(255,213,79,.32); color: var(--brand-light);
+    }
+    .lesson-chip.ghost {
+      background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.16); color: var(--text-dim);
+    }
+    .lesson-title { font-size: 23px; font-weight: 800; color: #E8EEF5; line-height: 1.5; }
+    .lesson-summary {
+      margin-top: 16px; padding: 16px 18px; border-radius: 9px;
+      background: rgba(255,213,79,.06); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .blk { margin-top: 30px; }
+    .blk-t {
+      font-size: 12px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 13px;
+    }
+    .pts { list-style: none; padding: 0; margin: 0; }
+    .pts li {
+      font-size: 13.5px; color: var(--text-dim); line-height: 1.9;
+      padding-left: 22px; position: relative; margin-bottom: 9px;
+    }
+    .pts li::before {
+      content: counter(ptc); counter-increment: ptc;
+      position: absolute; left: 0; top: 1px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(255,213,79,.16); border: 1px solid rgba(255,213,79,.4);
+      color: var(--brand); font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pts { counter-reset: ptc; }
+    .num-table {
+      border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
+    }
+    .num-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .num-table th {
+      background: rgba(15,45,77,.95); color: var(--brand);
+      font-size: 12px; font-weight: 800; text-align: left; padding: 11px 14px;
+      border-bottom: 1px solid var(--border); letter-spacing: .5px;
+    }
+    .num-table td {
+      padding: 11px 14px; font-size: 12.5px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,213,79,.1); line-height: 1.65; vertical-align: top;
+    }
+    .num-table tr:last-child td { border-bottom: none; }
+    .num-table td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .num-table td.v {
+      color: var(--brand-light); font-family: Consolas, Menlo, monospace;
+      font-weight: 700; white-space: nowrap;
+    }
+    .num-table td.n { font-size: 11.5px; color: var(--text-dim); }
+    .quotes { display: flex; flex-direction: column; gap: 12px; }
+    .quote {
+      padding: 15px 18px; border-radius: 9px;
+      background: rgba(10,37,64,.5); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .cases { display: flex; flex-direction: column; gap: 14px; }
+    .case {
+      padding: 18px 20px; border-radius: 10px;
+      background: rgba(15,45,77,.42); border: 1px solid var(--border);
+    }
+    .case-n { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 9px; }
+    .case-row { display: grid; grid-template-columns: 68px 1fr; gap: 12px; margin-bottom: 7px; }
+    .case-k { font-size: 11.5px; font-weight: 800; color: var(--brand-light); line-height: 1.8; }
+    .case-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; }
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212,175,55,.07); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: .5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85; padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .nav-lesson { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+    .nav-lesson a {
+      display: inline-block; padding: 7px 15px; border-radius: 18px;
+      font-size: 12.5px; text-decoration: none;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); color: var(--text);
+      transition: .2s;
+    }
+    .nav-lesson a:hover { border-color: var(--brand); color: var(--brand); }
+    @media (max-width: 900px) {
+      .lesson-hero { padding: 20px 16px; }
+      .lesson-title { font-size: 19px; }
+      .case-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+  </style>
+  <link rel="icon" type="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FFD54F'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>课</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../course.html" class="brand">
+      <div class="brand-mark">课</div>
+      <span>现金流 EMBA · 课程体系</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../course.html#sessions">全部期次</a></li>
+      <li><a href="../course.html#modules">主题分布</a></li>
+      <li><a href="../course.html#structure">四天结构</a></li>
+      <li><a href="../course.html#boundary">口径与边界</a></li>
+      <li><a href="../invest.html" class="back-link">← 投融资主业</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">第 15 次复训 · 银行融资篇 · 2026-12-11</div>
+    <h1>
+      <span class="hl">银行融资</span>
+      <span class="sm">现金流 EMBA · 第 15 次复训</span>
+    </h1>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">15</div><div class="lbl">期次</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">2</div><div class="lbl">天数</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">6</div><div class="lbl">关键要点</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">6</div><div class="lbl">关键数字</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content">
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-chip">第 15 次复训</span>
+        <span class="lesson-chip">银行融资篇</span>
+        <span class="lesson-chip">银行融资</span>
+        <span class="lesson-chip ghost">2026-12-11</span>
+      </div>
+      <div class="lesson-title">企业银行融资策略：拉营收与配资产的实操方法与案例解析</div>
+      <div class="lesson-summary">本节课聚焦银行融资的第二个环节“拉营收”：先区分“有订单缺生产资金”与“缺可被认可的营业额”两类企业，再用“部门公司化”与同行互增两种方式复用同一笔流水，并强调纳税规范是银行认可能力的底线。后半段集中拆解十余个客户案例，覆盖传统行业转科技公司、拆分多个科技主体、配置资产与债务替代后的额度与成本变化。</div>
+    </div>
+
+    <div class="nav-lesson"><a href="../course.html">← 课程体系</a><a href="../invest.html">投融资主业</a><a href="../knowledge.html">知识地图</a><a href="d15-02-tech-identity-upgrade.html">← 上一课</a><a href="d15-02-bank-credit-and-identity.html">下一课 →</a></div>
+
+    <div class="blk"><div class="blk-t">关 键 要 点</div><ol class="pts"><li>拉营收的第一种方法是部门公司化：把采购环节独立成公司，采购款先过关联公司再买回，哥哥的营业额不变，弟弟公司获得可融资的营业额</li><li>利益分配口径为对方出资金、自己出人力，按企业年化回报约20%测算分给对方10%收益，其中一半资金必须回流给自己公司使用</li><li>硬约束是纳税规范：纳税不规范银行就不会给钱，这是必须付出的摩擦成本，靠找融资中介付10%~20%的费用也补不上营收缺口</li><li>取舍原则是两者相害选其轻，不愿走这些路径就回到正经营路——改变模式、产品体系与内容，把营收实实在在拉起来</li><li>银行融资是数字题：只要满足条件就一定能拿到钱，但选项多、过程复杂，往往要同时增加专利、改变模式、拉升业绩</li><li>路径组合见效明显：转科技公司、拆分多个科技主体、配置资产与用低成本资金替代高成本债务，可把融资利率从5%降到2.4%，并保住被抽贷的额度后追加授信</li></ol></div><div class="blk"><div class="blk-t">关 键 数 字 与 公 式</div><div class="num-table"><table><thead><tr><th>项目</th><th>数值 / 公式</th><th>说明</th></tr></thead><tbody><tr><td class="k">部门公司化模型</td><td class="v">年采购1000万、关联公司获1000万营业额、假设可融600万、300万须回流</td><td class="n">哥哥营业额不变，弟弟公司取得可融资流水</td></tr><tr><td class="k">利益分配比例</td><td class="v">企业年化回报20%，分给出资方10%</td><td class="n">出资方出资金、企业方出人力</td></tr><tr><td class="k">汽修厂转型案例</td><td class="v">105.5万 + 81.1万 ＝ 185.6万</td><td class="n">半年辅导周期批复后，稳定性提升阶段再次获批</td></tr><tr><td class="k">印刷厂转型案例</td><td class="v">138.7万（6个月）+ 258.2万（1个月）</td><td class="n">开发溯源与一物一码系统并增加专利</td></tr><tr><td class="k">建筑公司拆分案例</td><td class="v">拆为9个科技公司，合计1282.7万</td><td class="n">相比融资中介方案节省100多万元</td></tr><tr><td class="k">融资成本下降</td><td class="v">5% 降至 2.4%，每年省利息几十万元</td><td class="n">通过主体重构、债务替代与业务赋能实现</td></tr></tbody></table></div></div><div class="blk"><div class="blk-t">课 程 观 点</div><div class="quotes"><div class="quote">你不要把你的营业额只用一次，你的流水越多，它是能产生价值的。</div><div class="quote">纳税不规范，银行就不会给你钱的，你可以理解为那玩意儿叫摩擦成本。</div><div class="quote">没有营收，别的都解决不了，想都不用想。</div><div class="quote">两者相害，选其轻，看你想解决什么问题，你不能既要又要又要。</div></div></div><div class="blk"><div class="blk-t">案 例</div><div class="cases"><div class="case"><div class="case-n">汽修厂转型汽车后市场数字科技平台</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">从汽修实体转为靠平台服务费与系统费盈利，并升级为科技公司做研发服务、申请专利走科技扶持</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">半年辅导周期后批复105.5万元，稳定性提升后再次批复81.1万元，合计185.6万元</div></div></div><div class="case"><div class="case-n">传统印刷厂转型包装科技企业</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">开发溯源二维码系统、一物一码数字化营销系统与车间扫码系统，从接单印刷转为整体解决方案</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">6个月融出138.7万元，继续增加后一个月再融出258.2万元</div></div></div><div class="case"><div class="case-n">传统建筑公司拆分多个科技主体</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">把一家银行不偏好的行业主体拆为9个科技公司，股权、品牌与法人相互独立，各自转型并融资</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">9个主体均拿到结果，合计1282.7万元，相比融资中介方案节省100多万元</div></div></div></div></div><div class="blk"><div class="note-box"><h4>本页边界</h4><ul><li>本页内容为课程素材的公开化整理，只保留判断框架与可复算的数字，不含任何操作步骤或话术。</li><li>额度、周期、利率、比例均属行业通行口径，用于自测与初筛；实际以银行与主管部门最终认定为准。</li><li>课程中的个人背书与机构资源属自述，不得转为公司对外承诺；涉及协议、股权与代持的安排须由律所出文本。</li><li>素材形态与原文口径以归档整理稿为准；截图类素材存在识别误差，无法确认处已在原稿标注。</li></ul></div></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="../index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="../gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="../global.html">📄 总览</a>
+          <a href="../global-method.html">🧭 C 端方法论</a>
+          <a href="../global-selection.html">🎯 C 端选品素材</a>
+          <a href="../global-b2b.html">📦 B 端外贸</a>
+          <a href="../global-shop.html">🛒 C 端全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="../quant.html">📊 总览</a>
+          <a href="../quant-trading.html">📈 交易</a>
+          <a href="../quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="../invest.html">📈 主业</a>
+          <a href="../course.html">🎓 课程体系</a>
+          <a href="../knowledge.html">📚 知识地图</a>
+          <a href="../credit-report.html">🪪 征信专栏</a>
+          <a href="../qifu.html">💼 企服</a>
+          <a href="../asset.html">⚖️ 资产处理</a>
+          <a href="../asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="../asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="../asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="../asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="../asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="../loan-assist.html">🏦 助贷业务线</a>
+          <a href="../loan-guide.html" class="sub">└ 📖 知识课</a>
+          <a href="../invest-plan.html">📋 方案</a>
+          <a href="../invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="../rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">现金流 EMBA · 课程体系</strong> · 乾元投融资子公司 · 乾元资本集团旗下</p>
+    <p><a href="../invest.html">← 乾元投融资子公司</a> · <a href="../knowledge.html">知识地图</a> · <a href="../credit-report.html">征信专栏</a> · <a href="../index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业现金流与周转率改造：薄利快销、部门公司化与圈子投资逻辑 · 第 15 次复训 · 现金流 EMBA 课程体系</title>
+  <meta name="description" content="本节课把企业盈利算法从收入减支出改为利润率乘以周转率。课程口径以一家腻子粉工厂为例：原料运输与生产最多7天，理论年周转52次，但因下游经销商赊账60天，实际周转只有6次、年化回报60%；改为一手交钱一手交货并让利5%后，。第 15 次复训">
+  <link rel="stylesheet" href="../_sub.css">
+  <style>
+    :root {
+      --brand: #FFD54F;
+      --brand-light: #FFE183;
+      --brand-dim: rgba(255, 213, 79, 0.15);
+    }
+
+    .lesson-hero {
+      background: rgba(10,37,64,.55);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 26px 28px; margin-top: 26px;
+    }
+    .lesson-meta {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+    }
+    .lesson-chip {
+      font-size: 11px; font-weight: 700; padding: 3px 11px; border-radius: 20px;
+      background: rgba(255,213,79,.12); border: 1px solid rgba(255,213,79,.32); color: var(--brand-light);
+    }
+    .lesson-chip.ghost {
+      background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.16); color: var(--text-dim);
+    }
+    .lesson-title { font-size: 23px; font-weight: 800; color: #E8EEF5; line-height: 1.5; }
+    .lesson-summary {
+      margin-top: 16px; padding: 16px 18px; border-radius: 9px;
+      background: rgba(255,213,79,.06); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .blk { margin-top: 30px; }
+    .blk-t {
+      font-size: 12px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 13px;
+    }
+    .pts { list-style: none; padding: 0; margin: 0; }
+    .pts li {
+      font-size: 13.5px; color: var(--text-dim); line-height: 1.9;
+      padding-left: 22px; position: relative; margin-bottom: 9px;
+    }
+    .pts li::before {
+      content: counter(ptc); counter-increment: ptc;
+      position: absolute; left: 0; top: 1px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(255,213,79,.16); border: 1px solid rgba(255,213,79,.4);
+      color: var(--brand); font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pts { counter-reset: ptc; }
+    .num-table {
+      border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
+    }
+    .num-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .num-table th {
+      background: rgba(15,45,77,.95); color: var(--brand);
+      font-size: 12px; font-weight: 800; text-align: left; padding: 11px 14px;
+      border-bottom: 1px solid var(--border); letter-spacing: .5px;
+    }
+    .num-table td {
+      padding: 11px 14px; font-size: 12.5px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,213,79,.1); line-height: 1.65; vertical-align: top;
+    }
+    .num-table tr:last-child td { border-bottom: none; }
+    .num-table td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .num-table td.v {
+      color: var(--brand-light); font-family: Consolas, Menlo, monospace;
+      font-weight: 700; white-space: nowrap;
+    }
+    .num-table td.n { font-size: 11.5px; color: var(--text-dim); }
+    .quotes { display: flex; flex-direction: column; gap: 12px; }
+    .quote {
+      padding: 15px 18px; border-radius: 9px;
+      background: rgba(10,37,64,.5); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .cases { display: flex; flex-direction: column; gap: 14px; }
+    .case {
+      padding: 18px 20px; border-radius: 10px;
+      background: rgba(15,45,77,.42); border: 1px solid var(--border);
+    }
+    .case-n { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 9px; }
+    .case-row { display: grid; grid-template-columns: 68px 1fr; gap: 12px; margin-bottom: 7px; }
+    .case-k { font-size: 11.5px; font-weight: 800; color: var(--brand-light); line-height: 1.8; }
+    .case-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; }
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212,175,55,.07); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: .5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85; padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .nav-lesson { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+    .nav-lesson a {
+      display: inline-block; padding: 7px 15px; border-radius: 18px;
+      font-size: 12.5px; text-decoration: none;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); color: var(--text);
+      transition: .2s;
+    }
+    .nav-lesson a:hover { border-color: var(--brand); color: var(--brand); }
+    @media (max-width: 900px) {
+      .lesson-hero { padding: 20px 16px; }
+      .lesson-title { font-size: 19px; }
+      .case-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+  </style>
+  <link rel="icon" type="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FFD54F'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>课</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../course.html" class="brand">
+      <div class="brand-mark">课</div>
+      <span>现金流 EMBA · 课程体系</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../course.html#sessions">全部期次</a></li>
+      <li><a href="../course.html#modules">主题分布</a></li>
+      <li><a href="../course.html#structure">四天结构</a></li>
+      <li><a href="../course.html#boundary">口径与边界</a></li>
+      <li><a href="../invest.html" class="back-link">← 投融资主业</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">第 15 次复训 · 守富篇 · 2026-12-13</div>
+    <h1>
+      <span class="hl">现金流管理</span>
+      <span class="sm">现金流 EMBA · 第 15 次复训</span>
+    </h1>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">15</div><div class="lbl">期次</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">4</div><div class="lbl">天数</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">6</div><div class="lbl">关键要点</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">7</div><div class="lbl">关键数字</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content">
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-chip">第 15 次复训</span>
+        <span class="lesson-chip">守富篇</span>
+        <span class="lesson-chip">现金流管理</span>
+        <span class="lesson-chip ghost">2026-12-13</span>
+      </div>
+      <div class="lesson-title">企业现金流与周转率改造：薄利快销、部门公司化与圈子投资逻辑</div>
+      <div class="lesson-summary">本节课把企业盈利算法从收入减支出改为利润率乘以周转率。课程口径以一家腻子粉工厂为例：原料运输与生产最多7天，理论年周转52次，但因下游经销商赊账60天，实际周转只有6次、年化回报60%；改为一手交钱一手交货并让利5%后，年化回报可达260%，让利8%、每笔只赚2%仍有104%。在此基础上，课程给出人工成本清零的部门公司化模型、支出转收入的房租与咨询费回流设计，以及门店开业前回本与开业即回本的两种收款模式。</div>
+    </div>
+
+    <div class="nav-lesson"><a href="../course.html">← 课程体系</a><a href="../invest.html">投融资主业</a><a href="../knowledge.html">知识地图</a><a href="d15-04-guard-wealth-money-grows.html">← 上一课</a><a href="d15-04-lp-guild-cloud-chain.html">下一课 →</a></div>
+
+    <div class="blk"><div class="blk-t">关 键 要 点</div><ol class="pts"><li>周转率是很多老板算不清账的根源：理论7天周转对应年52次，赊账60天则只剩6次。</li><li>改造路径是把预付变成预收：经销商一手交钱一手交货，出厂价让利5%，年化回报由60%升到260%。</li><li>让利8%、每笔只赚2%时年化回报仍有104%，结论是薄利快销而不是高毛利才是活路。</li><li>人工成本清零的做法是部门公司化：负责人自建公司承接内部业务，可融资并参与投资，收入反而提高。</li><li>利润率只有两条提升路径：降低公司成本，或把公司支出变成公司收入，核心是管钱而不是管货。</li><li>中小企业的投资纪律：超过1年回本的事不建议干，超过5年更不干，短债长投必死无疑。</li></ol></div><div class="blk"><div class="blk-t">关 键 数 字 与 公 式</div><div class="num-table"><table><thead><tr><th>项目</th><th>数值 / 公式</th><th>说明</th></tr></thead><tbody><tr><td class="k">理论周转周期</td><td class="v">7天（运输3天 + 生产最多4天）</td><td class="n">对应年周转52次</td></tr><tr><td class="k">改造前的周转与回报</td><td class="v">周转60天、年周转6次、年化投资回报率60%</td><td class="n">原因是下游经销商赊账60天才结账</td></tr><tr><td class="k">改造后让利5%</td><td class="v">周转52次、每次赚5%，年化投资回报率260%</td><td class="n">前提是经销商一手交钱一手交货</td></tr><tr><td class="k">改造后让利8%</td><td class="v">每次只赚2%，年化投资回报率仍有104%</td><td class="n">比原模式的60%更高</td></tr><tr><td class="k">经销商融资方案</td><td class="v">融资100万、融资成本3%、进货让利8%</td><td class="n">相当于少出5%成本、卖出多赚5%</td></tr><tr><td class="k">部门公司化案例</td><td class="v">销售额5000万、流量占比20%即1000万；负责人月薪1.5万，可融资30%即300万</td><td class="n">资金投向年化52%、12%以上、13%以上三处，扣除3%融资成本后约10%，一年可赚30万，高于原年薪18万</td></tr><tr><td class="k">门店预收模式</td><td class="v">瑜伽店50人各交1万送2万元储值；餐饮店30人各投2万共60万</td><td class="n">招不够就不开，股东同时是消费客户</td></tr></tbody></table></div></div><div class="blk"><div class="blk-t">课 程 观 点</div><div class="quotes"><div class="quote">这个年代不要做这样生意，做这样生意就找死。</div><div class="quote">只要不亏本，只要我有利润，哪怕我利润低一点，我只要周转快，我现金流量就大，我就把同行都干死。</div><div class="quote">超过1年以上时间才能收回本金的事儿，我不建议你干……短债长投，必死无疑。</div><div class="quote">管企业的核心就是管钱，你的每1分钱流向哪里，你就应该管到哪里。</div></div></div><div class="blk"><div class="blk-t">案 例</div><div class="cases"><div class="case"><div class="case-n">腻子粉工厂的周转率改造</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">把经销商赊账60天改为一手交钱一手交货，出厂价让利5%到8%</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">年化投资回报率由60%提升到260%乃至104%；现场收款第一年1000多万、第二年再收1000多万，两年合计1800多万</div></div></div><div class="case"><div class="case-n">瑜伽店与餐饮店的开业前回本</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">瑜伽店先招50个合伙人、每人交1万并送2万元储值；餐饮店先招30个股东、每人投2万</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">开店前即收回成本，股东同时成为消费客户；招不够就不开</div></div></div><div class="case"><div class="case-n">大健康门店的开业即回本</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">开业第一件事做开业活动，要求所有合伙人把周围的人招来现场收钱，收完再开业</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">当天开业、当天回本，并提前收回6个月的房租与工资</div></div></div></div></div><div class="blk"><div class="note-box"><h4>本页边界</h4><ul><li>本页内容为课程素材的公开化整理，只保留判断框架与可复算的数字，不含任何操作步骤或话术。</li><li>额度、周期、利率、比例均属行业通行口径，用于自测与初筛；实际以银行与主管部门最终认定为准。</li><li>课程中的个人背书与机构资源属自述，不得转为公司对外承诺；涉及协议、股权与代持的安排须由律所出文本。</li><li>素材形态与原文口径以归档整理稿为准；截图类素材存在识别误差，无法确认处已在原稿标注。</li></ul></div></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="../index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="../gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="../global.html">📄 总览</a>
+          <a href="../global-method.html">🧭 C 端方法论</a>
+          <a href="../global-selection.html">🎯 C 端选品素材</a>
+          <a href="../global-b2b.html">📦 B 端外贸</a>
+          <a href="../global-shop.html">🛒 C 端全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="../quant.html">📊 总览</a>
+          <a href="../quant-trading.html">📈 交易</a>
+          <a href="../quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="../invest.html">📈 主业</a>
+          <a href="../course.html">🎓 课程体系</a>
+          <a href="../knowledge.html">📚 知识地图</a>
+          <a href="../credit-report.html">🪪 征信专栏</a>
+          <a href="../qifu.html">💼 企服</a>
+          <a href="../asset.html">⚖️ 资产处理</a>
+          <a href="../asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="../asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="../asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="../asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="../asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="../loan-assist.html">🏦 助贷业务线</a>
+          <a href="../loan-guide.html" class="sub">└ 📖 知识课</a>
+          <a href="../invest-plan.html">📋 方案</a>
+          <a href="../invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="../rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">现金流 EMBA · 课程体系</strong> · 乾元投融资子公司 · 乾元资本集团旗下</p>
+    <p><a href="../invest.html">← 乾元投融资子公司</a> · <a href="../knowledge.html">知识地图</a> · <a href="../credit-report.html">征信专栏</a> · <a href="../index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
+

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>供应链金融平台模式与银行融资三板斧（定身份、拉营收、配资产）实战案例解析 · 第 12 次复训 · 现金流 EMBA 课程体系</title>
+  <meta name="description" content="本节以供应链金融平台模式切入银行融资三板斧的实操。课程口径指出，有订单有营业额却缺生产资金的一类老板，与没有营业额缺业务的一类老板天然互补：把一部分营业额拆出来让对方去融，融到后再分成，双方各取所需，企业由此拥有自己的供。第 12 次复训">
+  <link rel="stylesheet" href="../_sub.css">
+  <style>
+    :root {
+      --brand: #FFD54F;
+      --brand-light: #FFE183;
+      --brand-dim: rgba(255, 213, 79, 0.15);
+    }
+
+    .lesson-hero {
+      background: rgba(10,37,64,.55);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 26px 28px; margin-top: 26px;
+    }
+    .lesson-meta {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+    }
+    .lesson-chip {
+      font-size: 11px; font-weight: 700; padding: 3px 11px; border-radius: 20px;
+      background: rgba(255,213,79,.12); border: 1px solid rgba(255,213,79,.32); color: var(--brand-light);
+    }
+    .lesson-chip.ghost {
+      background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.16); color: var(--text-dim);
+    }
+    .lesson-title { font-size: 23px; font-weight: 800; color: #E8EEF5; line-height: 1.5; }
+    .lesson-summary {
+      margin-top: 16px; padding: 16px 18px; border-radius: 9px;
+      background: rgba(255,213,79,.06); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .blk { margin-top: 30px; }
+    .blk-t {
+      font-size: 12px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 13px;
+    }
+    .pts { list-style: none; padding: 0; margin: 0; }
+    .pts li {
+      font-size: 13.5px; color: var(--text-dim); line-height: 1.9;
+      padding-left: 22px; position: relative; margin-bottom: 9px;
+    }
+    .pts li::before {
+      content: counter(ptc); counter-increment: ptc;
+      position: absolute; left: 0; top: 1px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(255,213,79,.16); border: 1px solid rgba(255,213,79,.4);
+      color: var(--brand); font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pts { counter-reset: ptc; }
+    .num-table {
+      border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
+    }
+    .num-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .num-table th {
+      background: rgba(15,45,77,.95); color: var(--brand);
+      font-size: 12px; font-weight: 800; text-align: left; padding: 11px 14px;
+      border-bottom: 1px solid var(--border); letter-spacing: .5px;
+    }
+    .num-table td {
+      padding: 11px 14px; font-size: 12.5px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,213,79,.1); line-height: 1.65; vertical-align: top;
+    }
+    .num-table tr:last-child td { border-bottom: none; }
+    .num-table td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .num-table td.v {
+      color: var(--brand-light); font-family: Consolas, Menlo, monospace;
+      font-weight: 700; white-space: nowrap;
+    }
+    .num-table td.n { font-size: 11.5px; color: var(--text-dim); }
+    .quotes { display: flex; flex-direction: column; gap: 12px; }
+    .quote {
+      padding: 15px 18px; border-radius: 9px;
+      background: rgba(10,37,64,.5); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .cases { display: flex; flex-direction: column; gap: 14px; }
+    .case {
+      padding: 18px 20px; border-radius: 10px;
+      background: rgba(15,45,77,.42); border: 1px solid var(--border);
+    }
+    .case-n { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 9px; }
+    .case-row { display: grid; grid-template-columns: 68px 1fr; gap: 12px; margin-bottom: 7px; }
+    .case-k { font-size: 11.5px; font-weight: 800; color: var(--brand-light); line-height: 1.8; }
+    .case-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; }
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212,175,55,.07); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: .5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85; padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .nav-lesson { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+    .nav-lesson a {
+      display: inline-block; padding: 7px 15px; border-radius: 18px;
+      font-size: 12.5px; text-decoration: none;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); color: var(--text);
+      transition: .2s;
+    }
+    .nav-lesson a:hover { border-color: var(--brand); color: var(--brand); }
+    @media (max-width: 900px) {
+      .lesson-hero { padding: 20px 16px; }
+      .lesson-title { font-size: 19px; }
+      .case-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+  </style>
+  <link rel="icon" type="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FFD54F'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>课</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../course.html" class="brand">
+      <div class="brand-mark">课</div>
+      <span>现金流 EMBA · 课程体系</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../course.html#sessions">全部期次</a></li>
+      <li><a href="../course.html#modules">主题分布</a></li>
+      <li><a href="../course.html#structure">四天结构</a></li>
+      <li><a href="../course.html#boundary">口径与边界</a></li>
+      <li><a href="../invest.html" class="back-link">← 投融资主业</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">第 12 次复训 · 信用融资篇 · 2026-11-24</div>
+    <h1>
+      <span class="hl">银行融资</span>
+      <span class="sm">现金流 EMBA · 第 12 次复训</span>
+    </h1>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">12</div><div class="lbl">期次</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">2</div><div class="lbl">天数</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">6</div><div class="lbl">关键要点</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">6</div><div class="lbl">关键数字</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content">
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-chip">第 12 次复训</span>
+        <span class="lesson-chip">信用融资篇</span>
+        <span class="lesson-chip">银行融资</span>
+        <span class="lesson-chip ghost">2026-11-24</span>
+      </div>
+      <div class="lesson-title">供应链金融平台模式与银行融资三板斧（定身份、拉营收、配资产）实战案例解析</div>
+      <div class="lesson-summary">本节以供应链金融平台模式切入银行融资三板斧的实操。课程口径指出，有订单有营业额却缺生产资金的一类老板，与没有营业额缺业务的一类老板天然互补：把一部分营业额拆出来让对方去融，融到后再分成，双方各取所需，企业由此拥有自己的供应链金融平台。课程用汽修、印刷包装两个转型案例说明升级科技身份、拉动营收、整合同行的组合效果，并预告配资产环节，同时划定不承诺百分之百对接成功、不做不实营收拉升的底线。</div>
+    </div>
+
+    <div class="nav-lesson"><a href="../course.html">← 课程体系</a><a href="../invest.html">投融资主业</a><a href="../knowledge.html">知识地图</a><a href="d12-02-tech-transform.html">← 上一课</a><a href="d12-03-npl-asset-debt-restructuring.html">下一课 →</a></div>
+
+    <div class="blk"><div class="blk-t">关 键 要 点</div><ol class="pts"><li>有营业额的一方把部分营业额拆出、让缺营业额的一方融到钱后再分成，企业相当于在外面融到一笔可用资金。</li><li>整合方向由是否懂金融决定，而不是企业规模大小；懂金融的整合不懂金融的。</li><li>高企合资方案四步：本人买高企、找有产能的代工方、成立合资公司装入资源、用合资公司融资后一半一半分配。</li><li>身份、营收、资产三者叠加，融资效果相乘更好，单独具备一项则额度受限。</li><li>配资产分优质资产与不良资产两类，分别对应低首付拿下与折价买入银行高评估资产两条路径。</li><li>不承诺百分之百对接成功，也不做不实营收拉升，课程强调正式线下合作的必要性。</li></ol></div><div class="blk"><div class="blk-t">关 键 数 字 与 公 式</div><div class="num-table"><table><thead><tr><th>项目</th><th>数值 / 公式</th><th>说明</th></tr></thead><tbody><tr><td class="k">案例累计融资额</td><td class="v">将近 2000 万</td><td class="n">上海客户通过高企加合资公司方案累计融到的金额</td></tr><tr><td class="k">合资公司股权结构</td><td class="v">一方占股 51%，另一方占股 49%</td><td class="n">代工方把业绩、员工、场地、设备装入合资的高新技术企业</td></tr><tr><td class="k">百万营业额可贷比例</td><td class="v">10%～100% 不等</td><td class="n">额度与身份、资产相关，具体测算需单独评估</td></tr><tr><td class="k">优质资产首付门槛</td><td class="v">首付 30 万的资产，可能首付 5 万到 10 万拿下</td><td class="n">配资产环节的预告内容</td></tr><tr><td class="k">不良资产折价空间</td><td class="v">用 300 万买银行评估价 1000 万的资产</td><td class="n">折价买入是满足好资产三条标准的关键</td></tr><tr><td class="k">转型案例融资额</td><td class="v">185.6 万</td><td class="n">汽修实体转型为汽车后市场数字供应链科技平台后获得</td></tr></tbody></table></div></div><div class="blk"><div class="blk-t">课 程 观 点</div><div class="quotes"><div class="quote">把你的营业额拆一部分出来，不影响你原有营业额的情况下，你给他去融到钱，融到钱了之后他给你一部分，你就相当于你在外面融了好多钱给你这个企业用。</div><div class="quote">谁学的好谁整合谁，能懂金融的整合不懂金融的。</div><div class="quote">不是大老板整合小的，是懂得整合不懂的，跟大小没有任何关系。</div><div class="quote">我认为坐绿皮火车好过戴银手铐。</div></div></div><div class="blk"><div class="blk-t">案 例</div><div class="cases"><div class="case"><div class="case-n">上海高企联合代工方合资融资</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">老板本人买下上海高企，找到为国际家电品牌做代工、年龄超过 75 岁且财务不规范的另一方，成立合资公司（51% 与 49%），由代工方把业绩、员工、场地、设备全部装入合资的高新技术企业，再用合资公司融资，融资款一半给原代工产业链、一半给高企一方</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">累计融资将近 2000 万，且过程中产生盈利收入</div></div></div><div class="case"><div class="case-n">汽修厂转型数字供应链平台</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">新能源车冲击下汽修业务萎缩、传统银行没有特殊政策，平台帮助其从汽修实体升级为汽车后市场数字供应链科技公司，做研发服务、提升每月销量、申请专利并对接科技扶持</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">最终获得 185.6 万融资；该企业此前找中介未能解决，中介开口收费达融资额的 10% 以上</div></div></div><div class="case"><div class="case-n">印刷与纸箱包装厂数字化改造</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">传统印刷靠接单、薄利多销、竞争激烈，平台帮助做一物一码数字化营销、多元化定制与业务改造</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">6 个月撬动 800 万资金，获得超预期的百万级贷款</div></div></div></div></div><div class="blk"><div class="note-box"><h4>本页边界</h4><ul><li>本页内容为课程素材的公开化整理，只保留判断框架与可复算的数字，不含任何操作步骤或话术。</li><li>额度、周期、利率、比例均属行业通行口径，用于自测与初筛；实际以银行与主管部门最终认定为准。</li><li>课程中的个人背书与机构资源属自述，不得转为公司对外承诺；涉及协议、股权与代持的安排须由律所出文本。</li><li>素材形态与原文口径以归档整理稿为准；截图类素材存在识别误差，无法确认处已在原稿标注。</li></ul></div></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="../index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="../gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="../global.html">📄 总览</a>
+          <a href="../global-method.html">🧭 C 端方法论</a>
+          <a href="../global-selection.html">🎯 C 端选品素材</a>
+          <a href="../global-b2b.html">📦 B 端外贸</a>
+          <a href="../global-shop.html">🛒 C 端全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="../quant.html">📊 总览</a>
+          <a href="../quant-trading.html">📈 交易</a>
+          <a href="../quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="../invest.html">📈 主业</a>
+          <a href="../course.html">🎓 课程体系</a>
+          <a href="../knowledge.html">📚 知识地图</a>
+          <a href="../credit-report.html">🪪 征信专栏</a>
+          <a href="../qifu.html">💼 企服</a>
+          <a href="../asset.html">⚖️ 资产处理</a>
+          <a href="../asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="../asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="../asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="../asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="../asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="../loan-assist.html">🏦 助贷业务线</a>
+          <a href="../loan-guide.html" class="sub">└ 📖 知识课</a>
+          <a href="../invest-plan.html">📋 方案</a>
+          <a href="../invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="../rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">现金流 EMBA · 课程体系</strong> · 乾元投融资子公司 · 乾元资本集团旗下</p>
+    <p><a href="../invest.html">← 乾元投融资子公司</a> · <a href="../knowledge.html">知识地图</a> · <a href="../credit-report.html">征信专栏</a> · <a href="../index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
+
