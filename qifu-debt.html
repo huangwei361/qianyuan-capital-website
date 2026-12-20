@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>法务债务服务：协商分期、化债与解冻 · 乾元企服</title>
+  <meta name="description" content="乾元企服 · 法务债务业务框架：解卡与解冻的区别、受理与不受理范围、信用卡与网贷的协商路径、企业端提前规划、化债与执行回款的框架与业务红线。">
+  <link rel="stylesheet" href="_sub.css">
+  <style>
+    :root {
+      --brand: #D4AF37;
+      --brand-light: #E0C773;
+      --brand-dim: rgba(212, 175, 55, 0.15);
+    }
+
+    /* 页面骨架 */
+    .page-hero-sub { color: var(--text-dim); font-size: 14px; line-height: 1.9; margin-top: 14px; max-width: 880px; }
+    .lesson-hero {
+      background: rgba(15,45,77,.34); border: 1px solid var(--border);
+      border-left: 3px solid var(--brand); border-radius: 10px;
+      padding: 22px 24px; margin-bottom: 22px;
+    }
+    .lesson-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lesson-chip {
+      font-size: 11px; font-weight: 700; letter-spacing: .5px;
+      background: rgba(212,175,55,.13); border: 1px solid rgba(212,175,55,.32);
+      color: var(--brand-light); padding: 3px 10px; border-radius: 20px;
+    }
+    .lesson-chip.ghost { background: transparent; border-color: var(--border); color: var(--text-dim); }
+    .lesson-title { font-size: 22px; font-weight: 800; color: #E8EEF5; line-height: 1.45; }
+    .lesson-summary { color: var(--text-dim); font-size: 14px; line-height: 1.9; margin-top: 12px; }
+    .nav-lesson { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .nav-lesson a {
+      font-size: 12.5px; color: var(--text-dim); text-decoration: none;
+      border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px;
+    }
+    .nav-lesson a:hover { border-color: var(--brand); color: var(--brand); }
+    /* 内容块 */
+    .blk { margin-bottom: 26px; }
+    .blk-t {
+      font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--brand);
+      border-left: 3px solid var(--brand); padding-left: 10px; margin-bottom: 14px;
+    }
+    .blk p { color: var(--text-dim); font-size: 14px; line-height: 1.95; margin: 10px 0; }
+    .blk p strong { color: var(--brand-light); }
+    .blk ul, .blk ol { margin: 10px 0; padding-left: 22px; }
+    .blk li { color: var(--text-dim); font-size: 14px; line-height: 1.95; margin-bottom: 8px; }
+    .blk li strong { color: var(--brand-light); }
+    /* 要点列表 */
+    .pts { list-style: none; counter-reset: pt; padding-left: 0 !important; }
+    .pts li { position: relative; padding-left: 32px; margin-bottom: 11px; }
+    .pts li::before {
+      counter-increment: pt; content: counter(pt);
+      position: absolute; left: 0; top: 4px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(212,175,55,.14); border: 1px solid rgba(212,175,55,.35);
+      color: var(--brand); font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* 表格 */
+    .num-table { overflow-x: auto; }
+    .num-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .num-table th {
+      text-align: left; font-size: 12px; color: var(--brand); font-weight: 700;
+      padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .num-table td {
+      padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,.05);
+      font-size: 13.5px; color: var(--text-dim); line-height: 1.75; vertical-align: top;
+    }
+    .num-table td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .num-table td.v { color: var(--brand-light); }
+    .num-table td.n { color: var(--text-dim); }
+    /* 金句 */
+    .quotes { display: flex; flex-direction: column; gap: 10px; }
+    .quote {
+      border-left: 3px solid var(--brand); background: rgba(212,175,55,.06);
+      padding: 12px 16px; border-radius: 0 8px 8px 0;
+      color: #E8EEF5; font-size: 14px; line-height: 1.85;
+    }
+    /* 案例 */
+    .cases { display: flex; flex-direction: column; gap: 14px; }
+    .case {
+      border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+      background: rgba(15,45,77,.28);
+    }
+    .case-n { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 10px; }
+    .case-row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; margin-bottom: 7px; }
+    .case-k { font-size: 12.5px; color: var(--text-dim); opacity: .85; }
+    .case-v { font-size: 13.5px; color: #D6E2EC; line-height: 1.8; }
+    /* 边界 */
+    .note-box {
+      border: 1px solid var(--border); border-left: 3px solid var(--brand);
+      background: rgba(15,45,77,.3); border-radius: 0 10px 10px 0; padding: 18px 20px;
+    }
+    .note-box h4 { font-size: 13.5px; color: var(--brand); margin-bottom: 10px; letter-spacing: 1px; }
+    .note-box ul { padding-left: 20px; margin: 0; }
+    .note-box li { font-size: 13px; line-height: 1.9; margin-bottom: 7px; color: var(--text-dim); }
+    .note-box li:last-child { margin-bottom: 0; }
+    /* 卡片 */
+    .svc-card {
+      border: 1px solid var(--border); border-top: 2px solid var(--brand);
+      border-radius: 10px; padding: 18px 20px; background: rgba(15,45,77,.3);
+      display: block; text-decoration: none;
+    }
+    .svc-card:hover { border-color: var(--brand); }
+    .svc-card-h { font-size: 16px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; }
+    .svc-card-p { font-size: 13.5px; color: var(--text-dim); line-height: 1.85; }
+    .svc-card-t { font-size: 12.5px; color: var(--brand); margin-top: 10px; font-weight: 700; }
+    .pending-card {
+      border: 1px dashed var(--border); border-radius: 10px; padding: 18px 20px;
+      background: rgba(15,45,77,.16); opacity: .72;
+    }
+    .pending-card-h { font-size: 15px; font-weight: 700; color: var(--text-dim); margin-bottom: 8px; }
+    .pending-card-p { font-size: 13px; color: var(--text-dim); line-height: 1.8; }
+    @media (max-width: 760px) {
+      .case-row { grid-template-columns: 1fr; gap: 2px; }
+      .lesson-title { font-size: 19px; }
+      .num-table table { min-width: 480px; }
+    }
+
+  </style>
+  <link rel="icon" type="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>企</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="qifu.html" class="brand">
+      <div class="brand-mark">企</div>
+      <span>乾元企服 · 法律与债务服务</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="qifu.html">企服总览</a></li>
+      <li><a href="qifu-bankruptcy.html">破产清算</a></li>
+      <li><a href="qifu-isolation.html">资产隔离</a></li>
+      <li><a href="qifu-debt.html">法务债务</a></li>
+      <li><a href="index.html" class="back-link">← 集团主站</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元企服 · 法律与债务服务 · 2026-11-05 素材</div>
+    <h1>
+      <span class="hl">法务债务服务：协商分期、化债与解冻</span>
+      <span class="sm">乾元企服 · 法律与债务服务</span>
+    </h1>
+    <p class="page-hero-sub">先把债务结构、时间表和可协商空间梳理清楚，再决定走协商、诉讼还是破产程序。本专题只说明业务框架与适用边界：解卡与解冻不是一回事、哪些情形受理哪些不受理、企业端如何提前一个月做规划，以及本业务明确不做的几件事。</p>
+    <div class="hero-stats"><div class="hero-stat"><div class="num" style="color: #D4AF37;">2 类</div><div class="lbl">解卡 / 解冻</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">4 项</div><div class="lbl">协商路径</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">3 段</div><div class="lbl">业务环节</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">1—60 期</div><div class="lbl">协商上限</div></div></div>
+  </div>
+</header>
+
+<section class="content">
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="lesson-meta"><span class="lesson-chip">法务债务</span><span class="lesson-chip">协商与代理</span><span class="lesson-chip ghost">2026-11-05</span></div>
+      <div class="lesson-title">法务债务服务：协商分期、化债与解冻</div>
+      <div class="lesson-summary">先把债务结构、时间表和可协商空间梳理清楚，再决定走协商、诉讼还是破产程序。本专题只说明业务框架与适用边界：解卡与解冻不是一回事、哪些情形受理哪些不受理、企业端如何提前一个月做规划，以及本业务明确不做的几件事。</div>
+    </div>
+
+    <div class="nav-lesson"><a href="qifu.html">← 企服总览</a><a href="qifu-bankruptcy.html">破产清算</a><a href="qifu-isolation.html">资产隔离</a><a href="qifu-debt.html">法务债务</a></div>
+
+    <div class="blk"><div class="blk-t">业 务 定 位</div><p>法务债务服务是乾元企服在法律与债务方向上的一类业务，内容来自课程口径的业务介绍。它解决的是<strong>债务危机已经发生、或正在临近</strong>时的处置问题：把债务结构、时间表和可协商空间梳理清楚，再决定走协商、诉讼还是破产程序。</p><p>业务分为三段：</p><div class="num-table"><table><thead><tr><th>环节</th><th>做什么</th><th>面向对象</th></tr></thead><tbody><tr><td class="k">① 债务梳理</td><td class="v">整理各笔债务的来源、余额、到期与归本时间、是否已涉诉或被冻结</td><td class="n">个人与中小企业主</td></tr><tr><td class="k">② 协商与代理</td><td class="v">按债权类型分别走协商、减免、分期或代理追偿</td><td class="n">债务人 / 债权人</td></tr><tr><td class="k">③ 危机预案</td><td class="v">在风险暴露前做提前规划与方案对比</td><td class="n">有融资与债务节奏的企业主</td></tr></tbody></table></div><p>本页只说明<strong>业务框架与适用边界</strong>：收费、分成、合同期等商业条件不在本页转载；实际以律所出具的正式文本与主办机构规则为准。</p></div><div class="blk"><div class="blk-t">解 卡 与 解 冻：不 是 一 回事</div><div class="num-table"><table><thead><tr><th>业务</th><th>触发场景</th><th>核心区别</th></tr></thead><tbody><tr><td class="k">解卡</td><td class="v">一般涉及刑事案件，公安冻结了账户</td><td class="n">账户里的资金来源存疑，通常需要先退赔再解除</td></tr><tr><td class="k">解冻</td><td class="v">一般涉及诉讼案件——要么民间借贷起诉，要么银行机构起诉</td><td class="n">本质是民事债务纠纷，重点在协商与举证</td></tr></tbody></table></div><p>两者的判断顺序完全相反：<strong>解冻的案件一般都是涉案、被起诉；解卡一般都是涉刑事案件，即资金来源不干净、进了账户</strong>。服务的第一步因此是分清案件性质，而不是先谈方案。</p></div><div class="blk"><div class="blk-t">受 理 范 围 与 不 受 理 范 围</div><div class="num-table"><table><thead><tr><th>情形</th><th>是否受理</th><th>说明</th></tr></thead><tbody><tr><td class="k">诉前冻结解除</td><td class="v">仅承接信用卡、网贷、银行贷款</td><td class="n">其他类型的诉前冻结不在本业务范围</td></tr><tr><td class="k">诉中、判决执行阶段</td><td class="v">个人起诉的信用卡、网贷、银行贷款均可</td><td class="n">个人全部支付账户被冻结，或冻结账户是唯一收入来源的案件，属受理范围</td></tr><tr><td class="k">网赌案件</td><td class="v">可接</td><td class="n">卡内合法资金可正常使用，赃款需要退赔</td></tr><tr><td class="k">涉诈案件</td><td class="v">可接</td><td class="n">需要退赔</td></tr><tr><td class="k">涉黄案件</td><td class="v">可接</td><td class="n">按刑事案件口径处理</td></tr><tr><td class="k">合法收益被冻结</td><td class="v">可接</td><td class="n">可协助解除账户冻结</td></tr><tr><td class="k">明知违法且有收益</td><td class="v">不接</td><td class="n">例如参与网络赌博，或在卡内替他人收过资金并收取报酬（帮信罪）——明知违法与不知情纯帮忙，是两种不同定性</td></tr><tr><td class="k">对公账户冻结</td><td class="v">不受理</td><td class="n"></td></tr><tr><td class="k">信用卡冻结</td><td class="v">不受理</td><td class="n"></td></tr></tbody></table></div></div><div class="blk"><div class="blk-t">协 商 路 径</div><div class="num-table"><table><thead><tr><th>债务类型</th><th>协商目标</th><th>口径要点</th></tr></thead><tbody><tr><td class="k">信用卡</td><td class="v">为有还款意愿但无力偿还的客户与银行协商个性化分期</td><td class="n">最长 60 期</td></tr><tr><td class="k">网贷</td><td class="v">协商减免部分，或本金结清</td><td class="n">按债权方政策逐笔谈</td></tr><tr><td class="k">通用协商</td><td class="v">按债权方的政策一览表逐家确认</td><td class="n">减免、分期与分期后的利息，均以债权方当期政策为依据</td></tr><tr><td class="k">小额债权（债权人方向）</td><td class="v">金额小、请律师或自行开庭不划算的全风险代理</td><td class="n">按约定周期追偿，约定周期内未追回则退还定金</td></tr></tbody></table></div><p>协商之所以可行，在于<strong>有依据、有方案</strong>：各家的首付、约定还款期限、减免幅度、减免后是否还能分期、分期后的利息，都是可以逐项核对的，而不是凭感觉报一个数。课程口径反复强调这一点——先看政策，再谈方案。</p></div><div class="blk"><div class="blk-t">企 业 端 的 提 前 规 划</div><p>不是所有债务危机都等到被起诉才处理。企业主更实用的做法是提前规划：</p><ol class="pts"><li><strong>先梳理</strong>：列出每家债权方的总欠款、归本时间，判断哪些可以提前协商；</li><li><strong>看条件</strong>：无本续贷是多数企业主一定会遇到的困境，要提前一个月去协商，而且不能有逾期记录，否则没有协商空间；</li><li><strong>出方案</strong>：逐家给出能减免多少、分多少期、分期后月供是多少，再与原月供做对比——原来每月还 3 万的，协商后可能降到 1 万、5000 块、8000 块左右，这个对比本身就是决策依据。</li></ol><p>课程口径给了一个必要的提醒：<strong>100 个客户不可能都顺利完成融资</strong>，总有一部分企业会先撞上债务危机，所以这一段规划必须前置到危机之前。</p></div><div class="blk"><div class="blk-t">化 债 与 执 行 回 款</div><p>课程口径预告的「化债」专题，区分两种性质完全不同的情况：</p><div class="num-table"><table><thead><tr><th>类型</th><th>适用情形</th><th>方法方向</th></tr></thead><tbody><tr><td class="k">执行回款</td><td class="v">有还款能力但拒不偿还，把钱藏起来或做了转移</td><td class="n">通过审计与财务审查找到财产线索，支撑执行追偿与风险防控</td></tr><tr><td class="k">化债（债务人无力偿还）</td><td class="v">债务人确实没有钱，但想消掉这笔债；债权人想把权益拿回来</td><td class="n">供应链化债、资本溢价化债两类思路</td></tr><tr><td class="k">企业债主方向</td><td class="v">作为债权人，对方无力偿还</td><td class="n">主张债权、谈减免、谈展期</td></tr></tbody></table></div><p>两类方法的共同前提是：<strong>债务人不用掏钱，债权人也能把权益拿回来</strong>，并在此过程中完成一笔债的化解。这里讲的是框架与适用条件，具体方案须由承办律所结合个案事实出具。</p></div><div class="blk"><div class="blk-t">情 绪 与 压 力 疏 导</div><p>第一次遇到催收与冻结的人，绝大多数会「非常慌、有草木皆兵的感觉」。业务里有一块内容是把催收流程讲清楚、把应对方式说明白，让债务人知道<strong>哪些该做、哪些不用怕</strong>，并在群内持续给出正确的应对说明。</p><p>这一块是<strong>沟通与说明层面的支持</strong>，以债务事项的梳理与应对认知建设为主，不涉及心理诊断、心理治疗，也不替代任何专业心理服务。</p></div><div class="blk"><div class="blk-t">本 业 务 的 红 线</div><div class="note-box"><h4>不 做 的 事</h4><ul><li><strong>不承诺结果</strong>：不写「包解冻」「保证撤诉」「必成」这类表述，协商结果取决于债权方政策、案件事实与司法程序，任何第三方无法替债权人做决定。</li><li><strong>不做资金方、不做资金通道</strong>：不代收、不归集、不过手债务人的还款资金，款项一律走债务人与债权方之间的法定路径。</li><li><strong>不承接明知违法的委托</strong>：参与网络赌博、在账户内替他人收过资金并收取报酬等情形，属帮助信息网络犯罪活动罪的范畴，不在受理范围。</li><li><strong>不替代司法程序</strong>：诉讼、保全、执行与破产清算均须由法院与承办律所推进，本页内容不能替代正式法律意见。</li><li><strong>不转载商业条件</strong>：收费、分成、合同期等一律不在本页呈现，以律所出具的正式文本为准。</li><li>本站为个人博客性质，不构成法律意见、投资建议或商业承诺。</li></ul></div></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="global.html">📄 总览</a>
+          <a href="global-method.html">🧭 C 端方法论</a>
+          <a href="global-selection.html">🎯 C 端选品素材</a>
+          <a href="global-b2b.html">📦 B 端外贸</a>
+          <a href="global-shop.html">🛒 C 端全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="quant.html">📊 总览</a>
+          <a href="quant-trading.html">📈 交易</a>
+          <a href="quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="invest.html">📈 主业</a>
+          <a href="course.html">🎓 课程体系</a>
+          <a href="knowledge.html">📚 知识地图</a>
+          <a href="credit-report.html">🪪 征信专栏</a>
+          <a href="qifu.html">💼 企服</a>
+          <a href="qifu-bankruptcy.html" class="sub">⚖️ 破产清算</a>
+          <a href="qifu-isolation.html" class="sub">🏠 资产隔离</a>
+          <a href="qifu-debt.html" class="sub">🧾 法务债务</a>
+          <a href="asset.html">⚖️ 资产处理</a>
+          <a href="asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="loan-assist.html">🏦 助贷业务线</a>
+          <a href="loan-guide.html" class="sub">└ 📖 知识课</a>
+          <a href="invest-plan.html">📋 方案</a>
+          <a href="invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">乾元企服 · 法律与债务服务</strong> · 乾元资本集团旗下</p>
+    <p><a href="qifu.html">← 乾元企服</a> · <a href="invest.html">投融资主业</a> · <a href="index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议、法律意见或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
+

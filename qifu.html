@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>乾元投融资子公司 · 企服版块 · 乾元系</title>
-  <meta name="description" content="乾元资本集团旗下 乾元投融资子公司 · 企服版块 · 集团内部资金中心 · 8 大职能">
+  <meta name="description" content="乾元资本集团旗下 乾元投融资子公司 · 企服版块 · 集团内部资金中心 · 法律与债务服务">
   <link rel="stylesheet" href="_sub.css">
   <style>
     :root {
@@ -12,8 +12,115 @@
       --brand-light: #E0C773;
       --brand-dim: rgba(212, 175, 55, 0.15);
     }
+
+    /* 页面骨架 */
+    .page-hero-sub { color: var(--text-dim); font-size: 14px; line-height: 1.9; margin-top: 14px; max-width: 880px; }
+    .lesson-hero {
+      background: rgba(15,45,77,.34); border: 1px solid var(--border);
+      border-left: 3px solid var(--brand); border-radius: 10px;
+      padding: 22px 24px; margin-bottom: 22px;
+    }
+    .lesson-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .lesson-chip {
+      font-size: 11px; font-weight: 700; letter-spacing: .5px;
+      background: rgba(212,175,55,.13); border: 1px solid rgba(212,175,55,.32);
+      color: var(--brand-light); padding: 3px 10px; border-radius: 20px;
+    }
+    .lesson-chip.ghost { background: transparent; border-color: var(--border); color: var(--text-dim); }
+    .lesson-title { font-size: 22px; font-weight: 800; color: #E8EEF5; line-height: 1.45; }
+    .lesson-summary { color: var(--text-dim); font-size: 14px; line-height: 1.9; margin-top: 12px; }
+    .nav-lesson { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+    .nav-lesson a {
+      font-size: 12.5px; color: var(--text-dim); text-decoration: none;
+      border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px;
+    }
+    .nav-lesson a:hover { border-color: var(--brand); color: var(--brand); }
+    /* 内容块 */
+    .blk { margin-bottom: 26px; }
+    .blk-t {
+      font-size: 12px; font-weight: 800; letter-spacing: 2px; color: var(--brand);
+      border-left: 3px solid var(--brand); padding-left: 10px; margin-bottom: 14px;
+    }
+    .blk p { color: var(--text-dim); font-size: 14px; line-height: 1.95; margin: 10px 0; }
+    .blk p strong { color: var(--brand-light); }
+    .blk ul, .blk ol { margin: 10px 0; padding-left: 22px; }
+    .blk li { color: var(--text-dim); font-size: 14px; line-height: 1.95; margin-bottom: 8px; }
+    .blk li strong { color: var(--brand-light); }
+    /* 要点列表 */
+    .pts { list-style: none; counter-reset: pt; padding-left: 0 !important; }
+    .pts li { position: relative; padding-left: 32px; margin-bottom: 11px; }
+    .pts li::before {
+      counter-increment: pt; content: counter(pt);
+      position: absolute; left: 0; top: 4px;
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(212,175,55,.14); border: 1px solid rgba(212,175,55,.35);
+      color: var(--brand); font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* 表格 */
+    .num-table { overflow-x: auto; }
+    .num-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .num-table th {
+      text-align: left; font-size: 12px; color: var(--brand); font-weight: 700;
+      padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .num-table td {
+      padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,.05);
+      font-size: 13.5px; color: var(--text-dim); line-height: 1.75; vertical-align: top;
+    }
+    .num-table td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .num-table td.v { color: var(--brand-light); }
+    .num-table td.n { color: var(--text-dim); }
+    /* 金句 */
+    .quotes { display: flex; flex-direction: column; gap: 10px; }
+    .quote {
+      border-left: 3px solid var(--brand); background: rgba(212,175,55,.06);
+      padding: 12px 16px; border-radius: 0 8px 8px 0;
+      color: #E8EEF5; font-size: 14px; line-height: 1.85;
+    }
+    /* 案例 */
+    .cases { display: flex; flex-direction: column; gap: 14px; }
+    .case {
+      border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px;
+      background: rgba(15,45,77,.28);
+    }
+    .case-n { font-size: 15px; font-weight: 800; color: var(--brand); margin-bottom: 10px; }
+    .case-row { display: grid; grid-template-columns: 78px 1fr; gap: 10px; margin-bottom: 7px; }
+    .case-k { font-size: 12.5px; color: var(--text-dim); opacity: .85; }
+    .case-v { font-size: 13.5px; color: #D6E2EC; line-height: 1.8; }
+    /* 边界 */
+    .note-box {
+      border: 1px solid var(--border); border-left: 3px solid var(--brand);
+      background: rgba(15,45,77,.3); border-radius: 0 10px 10px 0; padding: 18px 20px;
+    }
+    .note-box h4 { font-size: 13.5px; color: var(--brand); margin-bottom: 10px; letter-spacing: 1px; }
+    .note-box ul { padding-left: 20px; margin: 0; }
+    .note-box li { font-size: 13px; line-height: 1.9; margin-bottom: 7px; color: var(--text-dim); }
+    .note-box li:last-child { margin-bottom: 0; }
+    /* 卡片 */
+    .svc-card {
+      border: 1px solid var(--border); border-top: 2px solid var(--brand);
+      border-radius: 10px; padding: 18px 20px; background: rgba(15,45,77,.3);
+      display: block; text-decoration: none;
+    }
+    .svc-card:hover { border-color: var(--brand); }
+    .svc-card-h { font-size: 16px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; }
+    .svc-card-p { font-size: 13.5px; color: var(--text-dim); line-height: 1.85; }
+    .svc-card-t { font-size: 12.5px; color: var(--brand); margin-top: 10px; font-weight: 700; }
+    .pending-card {
+      border: 1px dashed var(--border); border-radius: 10px; padding: 18px 20px;
+      background: rgba(15,45,77,.16); opacity: .72;
+    }
+    .pending-card-h { font-size: 15px; font-weight: 700; color: var(--text-dim); margin-bottom: 8px; }
+    .pending-card-p { font-size: 13px; color: var(--text-dim); line-height: 1.8; }
+    @media (max-width: 760px) {
+      .case-row { grid-template-columns: 1fr; gap: 2px; }
+      .lesson-title { font-size: 19px; }
+      .num-table table { min-width: 480px; }
+    }
+
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='#D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>服</text></svg>">
+  <link rel="icon" type="image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>服</text></svg>">
 </head>
 <body>
 
@@ -26,6 +133,7 @@
     <ul class="nav-menu">
       <li><a href="#about">业务介绍</a></li>
       <li><a href="#content">核心内容</a></li>
+      <li><a href="#legal">法律与债务服务</a></li>
       <li><a href="#plan">5-8 年规划</a></li>
       <li><a href="index.html" class="back-link">← 乾元资本主站</a></li>
     </ul>
@@ -37,11 +145,11 @@
     <div class="hero-tag">乾元资本集团旗下 · 乾元投融资子公司 · 企服版块</div>
     <h1>
       <span class="hl">乾元投融资子公司 · 企服版块</span>
-      <span class="sm">集团内部资金中心 · 8 大职能</span>
+      <span class="sm">集团内部资金中心 · 法律与债务服务</span>
     </h1>
-    <p class="hero-sub">集团内部的<strong>资金 + 服务</strong>中枢，<br>8 大职能模块支撑 9 家公司运转，<br>5-8 年后期才正式启动。</p>
+    <p class="hero-sub">集团内部的<strong>资金 + 服务</strong>中枢，<br>8 大职能模块支撑 9 家公司运转，<br>并承担法律与债务方向的企业服务。</p>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="num" style="color: #D4AF37;">8</div><div class="lbl">大职能</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">1+9</div><div class="lbl">服务架构</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">5-8 年</div><div class="lbl">启动周期</div></div>
+      <div class="hero-stat"><div class="num" style="color: #D4AF37;">8</div><div class="lbl">大职能</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">1+9</div><div class="lbl">服务架构</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">3</div><div class="lbl">法律专题</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">5-8 年</div><div class="lbl">启动周期</div></div>
     </div>
   </div>
 </header>
@@ -50,7 +158,7 @@
   <div class="container">
     <div class="section-tag">业 务 定 位</div>
     <h2 class="section-title">关于 乾元企服</h2>
-    <p class="section-sub">乾元企服是乾元资本集团旗下的<strong>内部资金中心</strong>，<br>负责集团内 9 家公司的资金归集、税务、福利、风险等核心职能。</p>
+    <p class="section-sub">乾元企服是乾元资本集团旗下的<strong>内部资金中心</strong>，<br>负责集团内 9 家公司的资金归集、税务、福利、风险等核心职能；<br>并对外承接法律与债务方向的企业服务。</p>
   </div>
 </section>
 
@@ -64,32 +172,69 @@
         <h4>💰 资金归集</h4>
         <p>集团账户体系 / 资金池管理 / 内部转账。</p>
       </div>
-<div class="card">
+      <div class="card">
         <div class="card-icon"></div>
         <h4>📊 投资调度</h4>
         <p>集团闲置资金理财 / 短期投资 / 流动性管理。</p>
       </div>
-<div class="card">
+      <div class="card">
         <div class="card-icon"></div>
         <h4>💼 融资支持</h4>
         <p>为各子公司对接融资渠道 / 银行贷款 / 股权融资。</p>
       </div>
-<div class="card">
+      <div class="card">
         <div class="card-icon"></div>
         <h4>📋 税务福利</h4>
         <p>集团税务筹划 / 员工福利 / 社保公积金代缴。</p>
       </div>
-<div class="card">
+      <div class="card">
         <div class="card-icon"></div>
         <h4>⚖️ 风控合规</h4>
         <p>集团整体风险监控 / 合规审查 / 内部审计。</p>
       </div>
-<div class="card">
+      <div class="card">
         <div class="card-icon"></div>
         <h4>🔍 战略投资</h4>
         <p>新业务孵化投资 / 战略并购 / 股权管理。</p>
       </div>
+    </div>
+  </div>
+</section>
 
+<section class="content" id="legal" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">法 律 与 债 务 服 务</div>
+    <h2 class="section-title">企服新增的三块法律专题</h2>
+    <p class="section-sub">面向企业主在<strong>债务危机</strong>与<strong>主体退出</strong>两条线上的实务问题，<br>只讲判断框架与可复算的数字，不讲操作步骤与话术。</p>
+    <div class="card-grid cols-3" style="margin-top: 24px;">
+      <a class="svc-card" href="qifu-bankruptcy.html">
+        <div class="svc-card-h">⚖️ 破产清算</div>
+        <div class="svc-card-p">破产制度的定位与市场数据、清算/重整/和解三条路径的选择标准、清算五步流程、第 113 条清偿顺位、股东五类连带责任与三条刑事红线。</div>
+        <div class="svc-card-t">进入专题 →</div>
+      </a>
+      <a class="svc-card" href="qifu-isolation.html">
+        <div class="svc-card-h">🏠 资产隔离</div>
+        <div class="svc-card-p">六类财产混同的典型表现、四项隔离措施、破产撤销权的两个时间节点，以及企业盘活六问与退出原则。</div>
+        <div class="svc-card-t">进入专题 →</div>
+      </a>
+      <a class="svc-card" href="qifu-debt.html">
+        <div class="svc-card-h">🧾 法务债务</div>
+        <div class="svc-card-p">解卡与解冻的区别、受理与不受理范围、信用卡与网贷的协商路径、企业端提前规划、化债与执行回款的框架。</div>
+        <div class="svc-card-t">进入专题 →</div>
+      </a>
+      <div class="pending-card">
+        <div class="pending-card-h">📈 拉伸营业收入</div>
+        <div class="pending-card-p">素材尚未到位，业务框架位置先占住、内容不臆补。素材到位后逐块补齐。</div>
+      </div>
+    </div>
+    <div class="note-box" style="margin-top: 22px;">
+      <h4>公 开 口 径</h4>
+      <ul>
+        <li>本页只呈现业务框架、适用边界与判断标准，不转载收费、分成、合同期等商业条件，也不承诺任何结果。</li>
+        <li>不代收、不归集、不经手债务人的还款资金；款项一律走债务人与债权方之间的法定路径。</li>
+        <li>不承接明知违法的委托；诉讼与破产程序须由法院与承办律所推进。</li>
+        <li>具体案件的事实认定、适用与结论，须以承办律所出具的正式法律意见为准。</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -104,24 +249,20 @@
         <h4>5-6 年 建设期</h4>
         <p>账户体系设计 + 制度建立</p>
       </div>
-<div class="stage-card">
+      <div class="stage-card">
         <div class="stage">🌿 7-8 年 试运营</div>
         <h4>7-8 年 试运营</h4>
         <p>服务 2-3 家子公司</p>
       </div>
-<div class="stage-card">
+      <div class="stage-card">
         <div class="stage">🌳 8 年后 全面运营</div>
         <h4>8 年后 全面运营</h4>
         <p>服务全部 9 家子公司</p>
       </div>
-
     </div>
   </div>
 </section>
 
-
-
-<!-- 兄弟部门 -->
 <section class="sibling">
   <div class="container">
     <div class="section-tag">乾 元 系 其 他 子 公 司</div>
@@ -155,13 +296,19 @@
           <a href="invest.html">📈 主业</a>
           <a href="course.html">🎓 课程体系</a>
           <a href="knowledge.html">📚 知识地图</a>
+          <a href="credit-report.html">🪪 征信专栏</a>
           <a href="qifu.html">💼 企服</a>
+          <a href="qifu-bankruptcy.html" class="sub">⚖️ 破产清算</a>
+          <a href="qifu-isolation.html" class="sub">🏠 资产隔离</a>
+          <a href="qifu-debt.html" class="sub">🧾 法务债务</a>
           <a href="asset.html">⚖️ 资产处理</a>
           <a href="asset-npl.html">⚖️ 抄底业务线</a>
           <a href="asset-debt.html" class="sub">💳 不良债权</a>
           <a href="asset-synergy.html" class="sub">🏭 产融结合</a>
           <a href="asset-courses.html" class="sub">📚 课程档案</a>
           <a href="asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="loan-assist.html">🏦 助贷业务线</a>
+          <a href="loan-guide.html" class="sub">└ 📖 知识课</a>
           <a href="invest-plan.html">📋 方案</a>
           <a href="invest-brochure.html">📰 宣传册</a>
         </div>
@@ -174,10 +321,11 @@
 <footer class="footer">
   <div class="container">
     <p><strong style="color: var(--brand);">乾元企服</strong> · 乾元资本集团旗下</p>
-    <p><a href="index.html">← 乾元资本集团主站</a> · <a href="global.html">乾元出海</a></p>
-    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+    <p><a href="qifu.html">← 乾元企服</a> · <a href="invest.html">投融资主业</a> · <a href="index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议、法律意见或商业承诺</p>
   </div>
 </footer>
 
 </body>
 </html>
+
