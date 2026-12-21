@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>乾元投融资子公司 · 企服版块 · 乾元系</title>
-  <meta name="description" content="乾元资本集团旗下 乾元投融资子公司 · 企服版块 · 集团内部资金中心 · 法律与债务服务">
+  <title>乾元企服 · 企业服务 · 乾元系</title>
+  <meta name="description" content="乾元资本集团旗下 乾元企服 · 对外企业服务平台 · 通用职能服务与专项服务 · 营业收入拉伸 / 破产清算 / 资产隔离 / 法务债务 四项专项服务及各自技术支撑专题">
   <link rel="stylesheet" href="_sub.css">
   <style>
     :root {
@@ -35,6 +35,21 @@
       border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px;
     }
     .nav-lesson a:hover { border-color: var(--brand); color: var(--brand); }
+    /* 专题归属：本页是某项服务的技术支撑 */
+    .svc-belong {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 16px; padding: 9px 14px;
+      border: 1px solid var(--border); border-left: 3px solid var(--brand);
+      border-radius: 0 8px 8px 0; background: rgba(212,175,55,.07);
+    }
+    .svc-belong-l {
+      font-size: 11px; font-weight: 800; letter-spacing: 1px;
+      color: var(--brand); border: 1px solid rgba(212,175,55,.35);
+      padding: 3px 9px; border-radius: 20px;
+    }
+    .svc-belong-v { font-size: 13.5px; color: #E8EEF5; font-weight: 700; }
+    .svc-belong-a { margin-left: auto; font-size: 12.5px; color: var(--text-dim); text-decoration: none; }
+    .svc-belong-a:hover { color: var(--brand); }
     /* 内容块 */
     .blk { margin-bottom: 26px; }
     .blk-t {
@@ -97,7 +112,7 @@
     .note-box ul { padding-left: 20px; margin: 0; }
     .note-box li { font-size: 13px; line-height: 1.9; margin-bottom: 7px; color: var(--text-dim); }
     .note-box li:last-child { margin-bottom: 0; }
-    /* 卡片 */
+    /* 服务卡（服务为主，专题作为技术支撑挂靠） */
     .svc-card {
       border: 1px solid var(--border); border-top: 2px solid var(--brand);
       border-radius: 10px; padding: 18px 20px; background: rgba(15,45,77,.3);
@@ -107,6 +122,20 @@
     .svc-card-h { font-size: 16px; font-weight: 800; color: #E8EEF5; margin-bottom: 8px; }
     .svc-card-p { font-size: 13.5px; color: var(--text-dim); line-height: 1.85; }
     .svc-card-t { font-size: 12.5px; color: var(--brand); margin-top: 10px; font-weight: 700; }
+    /* 技术支撑专题行 */
+    .svc-card-tech {
+      margin-top: 13px; padding-top: 11px; border-top: 1px dashed var(--border);
+      display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap;
+      font-size: 13px; line-height: 1.8;
+    }
+    .svc-card-tech-l {
+      font-size: 11px; font-weight: 800; letter-spacing: 1px; flex-shrink: 0;
+      color: var(--brand); border: 1px solid rgba(212,175,55,.35);
+      padding: 3px 9px; border-radius: 20px;
+    }
+    .svc-card-tech a { color: #E8EEF5; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--brand); }
+    .svc-card-tech a:hover { color: var(--brand); }
+    .svc-card-tech-d { color: var(--text-dim); font-size: 12.5px; flex: 1 1 100%; }
     .pending-card {
       border: 1px dashed var(--border); border-radius: 10px; padding: 18px 20px;
       background: rgba(15,45,77,.16); opacity: .72;
@@ -120,20 +149,20 @@
     }
 
   </style>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>服</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>企</text></svg>">
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
     <a href="index.html" class="brand">
-      <div class="brand-mark">服</div>
-      <span>乾元投融资子公司 · 企服版块 · 乾元系</span>
+      <div class="brand-mark">企</div>
+      <span>乾元企服 · 乾元系</span>
     </a>
     <ul class="nav-menu">
-      <li><a href="#about">业务介绍</a></li>
-      <li><a href="#content">核心内容</a></li>
-      <li><a href="#legal">企业服务专题</a></li>
+      <li><a href="#about">业务定位</a></li>
+      <li><a href="#services">企业服务</a></li>
+      <li><a href="#topics">服务与专题</a></li>
       <li><a href="#plan">5-8 年规划</a></li>
       <li><a href="index.html" class="back-link">← 乾元资本主站</a></li>
     </ul>
@@ -142,14 +171,14 @@
 
 <header class="hero">
   <div class="container">
-    <div class="hero-tag">乾元资本集团旗下 · 乾元投融资子公司 · 企服版块</div>
+    <div class="hero-tag">乾元资本集团旗下 · 乾元企服</div>
     <h1>
-      <span class="hl">乾元投融资子公司 · 企服版块</span>
-      <span class="sm">集团内部资金中心 · 企业服务</span>
+      <span class="hl">乾元企服 · 企业服务</span>
+      <span class="sm">对外服务平台</span>
     </h1>
-    <p class="hero-sub">集团内部的<strong>资金 + 服务</strong>中枢，<br>8 大职能模块支撑 9 家公司运转，<br>并承担法律、债务与经营增长方向的企业服务。</p>
+    <p class="hero-sub">对外提供<strong>企业服务</strong>的平台，<br>通用职能服务与专项服务并行，<br>每项服务下挂对应的技术支撑专题。</p>
     <div class="hero-stats">
-      <div class="hero-stat"><div class="num" style="color: #D4AF37;">8</div><div class="lbl">大职能</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">1+9</div><div class="lbl">服务架构</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">4</div><div class="lbl">业务专题</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">5-8 年</div><div class="lbl">启动周期</div></div>
+      <div class="hero-stat"><div class="num" style="color: #D4AF37;">8</div><div class="lbl">通用职能服务</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">4</div><div class="lbl">专项服务</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">4</div><div class="lbl">技术支撑专题</div></div><div class="hero-stat"><div class="num" style="color: #D4AF37;">1+9</div><div class="lbl">服务架构</div></div>
     </div>
   </div>
 </header>
@@ -158,14 +187,15 @@
   <div class="container">
     <div class="section-tag">业 务 定 位</div>
     <h2 class="section-title">关于 乾元企服</h2>
-    <p class="section-sub">乾元企服是乾元资本集团旗下的<strong>内部资金中心</strong>，<br>负责集团内 9 家公司的资金归集、税务、福利、风险等核心职能；<br>并对外承接法律、债务与经营增长方向的企业服务。</p>
+    <p class="section-sub">乾元企服是乾元资本集团旗下的<strong>企业服务平台</strong>，<br>以对外服务为主，承接法律与债务、经营增长两个方向的企业需求；<br>也可承接集团内 9 家公司的资金归集、税务、福利、风险等职能。</p>
   </div>
 </section>
 
-<section class="content" id="content">
+<section class="content" id="services">
   <div class="container">
-    <div class="section-tag">核 心 内 容</div>
-    <h2 class="section-title">乾元企服 业务模块</h2>
+    <div class="section-tag">企 业 服 务</div>
+    <h2 class="section-title">通用职能服务</h2>
+    <p class="section-sub">面向企业与机构的通用职能型服务，<br>既可对外承接，也支撑集团内 9 家公司的日常运转。</p>
     <div class="card-grid cols-3" style="margin-top: 24px;">
       <div class="card">
         <div class="card-icon"></div>
@@ -197,41 +227,51 @@
         <h4>🔍 战略投资</h4>
         <p>新业务孵化投资 / 战略并购 / 股权管理。</p>
       </div>
+      <div class="card">
+        <div class="card-icon"></div>
+        <h4>🏥 福利社保</h4>
+        <p>集团统一福利体系 / 社保公积金集中管理。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"></div>
+        <h4>🧾 内部审计</h4>
+        <p>集团整体合规框架 / 内部审计与制度执行检查。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="content" id="legal" style="background: var(--navy-deep);">
+<section class="content" id="topics" style="background: var(--navy-deep);">
   <div class="container">
-    <div class="section-tag">企 业 服 务 专 题</div>
-    <h2 class="section-title">企服新增的四块专题</h2>
-    <p class="section-sub">面向企业主在<strong>债务危机</strong>、<strong>主体退出</strong>与<strong>营收增长</strong>三条线上的实务问题，<br>只讲判断框架与可复算的数字，不讲操作步骤与话术。</p>
-    <div class="card-grid cols-3" style="margin-top: 24px;">
-      <a class="svc-card" href="qifu-bankruptcy.html">
-        <div class="svc-card-h">⚖️ 破产清算</div>
-        <div class="svc-card-p">破产制度的定位与市场数据、清算/重整/和解三条路径的选择标准、清算五步流程、第 113 条清偿顺位、股东五类连带责任与三条刑事红线。</div>
-        <div class="svc-card-t">进入专题 →</div>
-      </a>
-      <a class="svc-card" href="qifu-isolation.html">
-        <div class="svc-card-h">🏠 资产隔离</div>
-        <div class="svc-card-p">六类财产混同的典型表现、四项隔离措施、破产撤销权的两个时间节点，以及企业盘活六问与退出原则。</div>
-        <div class="svc-card-t">进入专题 →</div>
-      </a>
-      <a class="svc-card" href="qifu-debt.html">
-        <div class="svc-card-h">🧾 法务债务</div>
-        <div class="svc-card-p">解卡与解冻的区别、受理与不受理范围、信用卡与网贷的协商路径、企业端提前规划、化债与执行回款的框架。</div>
-        <div class="svc-card-t">进入专题 →</div>
-      </a>
-      <a class="svc-card" href="qifu-revenue.html">
-        <div class="svc-card-h">📈 营业收入拉伸</div>
-        <div class="svc-card-p">营收基线怎么定、融资额如何倒推营收目标、14 类合法的经营拉升方法、时间节奏与分阶段目标、真实经营要件，以及 12 条本业务明确不做的红线。</div>
-        <div class="svc-card-t">进入专题 →</div>
-      </a>
+    <div class="section-tag">专 项 服 务</div>
+    <h2 class="section-title">四项专项服务</h2>
+    <p class="section-sub">面向企业主在<strong>债务危机</strong>、<strong>主体退出</strong>与<strong>营收增长</strong>三条线上的实务问题。<br>每项服务下挂一份技术支撑专题，只讲判断框架与可复算的数字，不讲操作步骤与话术。</p>
+    <div class="card-grid cols-2" style="margin-top: 24px;">
+      <div class="svc-card">
+        <div class="svc-card-h">📈 营业收入拉伸服务</div>
+        <div class="svc-card-p">面向需要放大银行可贷额度的企业与个体工商户：在真实经营前提下把营业额做上去，从融资目标倒推营收目标，再选合法的经营动作分阶段完成。</div>
+        <div class="svc-card-tech"><span class="svc-card-tech-l">技术支撑</span><a href="qifu-revenue.html">营业收入拉伸专题</a><span class="svc-card-tech-d">营收基线口径 / 融资额倒推营收目标 / 14 类合法经营拉升方法 / 时间节奏与分阶段目标 / 真实经营要件</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-h">⚖️ 破产清算服务</div>
+        <div class="svc-card-p">面向资不抵债、陷入债务危机的企业与个人，提供主体退出路径的判断依据：清算、重整与和解三条路径怎么选，债权怎么按法定顺序分，股东在什么情形下要为公司债务买单。</div>
+        <div class="svc-card-tech"><span class="svc-card-tech-l">技术支撑</span><a href="qifu-bankruptcy.html">破产清算专题</a><span class="svc-card-tech-d">三条路径选择标准 / 清算五步流程 / 第 113 条清偿顺位 / 股东五类连带责任 / 三条刑事红线</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-h">🏠 资产隔离服务</div>
+        <div class="svc-card-p">面向企业与股东，在风险显现前把公司资产与家庭资产的边界切开：哪些行为会被撤销、哪些混同状态意味着兜底，具体做哪几件事才能真正分账。</div>
+        <div class="svc-card-tech"><span class="svc-card-tech-l">技术支撑</span><a href="qifu-isolation.html">资产隔离专题</a><span class="svc-card-tech-d">六类财产混同典型表现 / 四项隔离措施 / 破产撤销权两个时间节点 / 企业盘活六问</span></div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-card-h">🧾 法务债务服务</div>
+        <div class="svc-card-p">面向债务危机已经发生或正在临近的个人与中小企业主：把债务结构、时间表和可协商空间梳理清楚，再决定走协商、诉讼还是破产程序。</div>
+        <div class="svc-card-tech"><span class="svc-card-tech-l">技术支撑</span><a href="qifu-debt.html">法务债务专题</a><span class="svc-card-tech-d">解卡与解冻的区别 / 受理与不受理范围 / 信用卡与网贷协商路径 / 企业端提前规划 / 化债与执行回款框架</span></div>
+      </div>
     </div>
     <div class="note-box" style="margin-top: 22px;">
       <h4>公 开 口 径</h4>
       <ul>
-        <li>本页只呈现业务框架、适用边界与判断标准，不转载收费、分成、合同期等商业条件，也不承诺任何结果。</li>
+        <li>本页只呈现服务框架、适用边界与判断标准，不转载收费、分成、合同期等商业条件，也不承诺任何结果。</li>
         <li>不代收、不归集、不经手债务人的还款资金；款项一律走债务人与债权方之间的法定路径。</li>
         <li>不承接明知违法的委托；诉讼与破产程序须由法院与承办律所推进。</li>
         <li>营业收入拉伸以真实经营为前提，不承接、不指导、不协助编造数据、借用资质与假交易的营收做法。</li>
@@ -300,10 +340,10 @@
           <a href="knowledge.html">📚 知识地图</a>
           <a href="credit-report.html">🪪 征信专栏</a>
           <a href="qifu.html">💼 企服</a>
+          <a href="qifu-revenue.html" class="sub">📈 营业收入拉伸</a>
           <a href="qifu-bankruptcy.html" class="sub">⚖️ 破产清算</a>
           <a href="qifu-isolation.html" class="sub">🏠 资产隔离</a>
           <a href="qifu-debt.html" class="sub">🧾 法务债务</a>
-          <a href="qifu-revenue.html" class="sub">📈 营业收入拉伸</a>
           <a href="asset.html">⚖️ 资产处理</a>
           <a href="asset-npl.html">⚖️ 抄底业务线</a>
           <a href="asset-debt.html" class="sub">💳 不良债权</a>
