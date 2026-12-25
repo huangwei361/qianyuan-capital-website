@@ -29,6 +29,7 @@ website/
 ├── quant-course-adv-03.html  # └ 《高阶实战沙龙》第 3 节（估值分位点轮动策略与年末市场分化应对）
 ├── quant-course-adv-03a.html # └ 《高阶实战沙龙》第 3a 节（跨年行情迷雾下的投资策略与智能轮动实战）
 ├── quant-course-adv-05.html  # └ 《高阶实战沙龙》第 5 节（股市地量见地价与老牌明星轮动策略）
+├── quant-client-program.html # └ 客户端程序专题（财源滚滚 Ptrade 执行壳 v3.2 · 一份程序跑所有策略）
 ├── quant-strategies.html     # └ 财源滚滚策略总览（223 条策略清单 + 深度研究档案）
 ├── quant-strategies.css      # └ 策略总览页专用样式
 ├── quant-strategy-qianlong.html # └ 潜龙起势 · 程序解析（Ptrade 执行器拆解，进入码 888）

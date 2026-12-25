@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>乾元量化 · 财源滚滚客户端执行程序 · 专题</title>
+  <meta name="description" content="乾元量化课程中心 · 程序专题：财源滚滚客户端执行程序（Ptrade 执行壳 v3.2）——一份程序跑所有策略，信号由服务端下发，客户端只做校验与下单；以潜龙起势（strategy_id=465）为实例解读。">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="stylesheet" href="quant-course-adv.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='66' font-size='38' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>端</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">客户端程序专题</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html" class="brand">
+      <div class="brand-mark">端</div>
+      <span>客户端程序 · 专题</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">专题定位</a></li>
+      <li><a href="#arch">通用机制</a></li>
+      <li><a href="#flow">执行时序</a></li>
+      <li><a href="#sell">卖出流程</a></li>
+      <li><a href="#buy">买入流程</a></li>
+      <li><a href="#params">风控参数</a></li>
+      <li><a href="#review">审查意见</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">乾元量化 · 课程中心 · 程序专题</div>
+    <h1>
+      <span class="hl">财源滚滚客户端执行程序</span>
+      <span class="sm">一份程序，跑所有策略 —— 信号在服务端，客户端只做校验与下单</span>
+    </h1>
+    <p class="hero-sub">
+      本专题解读财源滚滚策略在 Ptrade 客户端里实际运行的那份自动交易程序。<br>
+      素材实例是一份文件名为「潜龙起势」的程序，但<strong>从代码看它是一份策略无关的通用执行壳</strong>：
+      通篇没有任何选股逻辑，唯一区分策略的只有初始化里的 <code>strategy_id</code> 配置项——
+      潜龙起势对应 <code>465</code>，换一个编号，同一份程序就是另一条策略的客户端程序。<br>
+      · 买什么、卖什么、买多少，全部由服务端 <code>yddb_strategy</code> 接口下发信号，客户端拿到信号后校验并限价下单。<br>
+      · 完整脱敏源码与逐行拆解在 <a href="quant-strategy-qianlong.html">潜龙起势 · 程序解析页</a>（进入码 888），本页不重复贴全文，只讲通用机制。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">程序版本</div><div class="iv">v3.2（更新日志 5 条）</div></div>
+      <div class="info-cell"><div class="ik">程序形态</div><div class="iv">Ptrade 客户端自动交易执行壳</div></div>
+      <div class="info-cell"><div class="ik">素材实例</div><div class="iv">潜龙起势（strategy_id=465）</div></div>
+      <div class="info-cell"><div class="ik">专题位置</div><div class="iv">课程中心 · 程序专题</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">专 题 定 位</div>
+    <h2 class="section-title">为什么「一个程序」能跑所有策略</h2>
+    <p class="sec-lead">这不是一句宣传，是代码结构本身决定的：策略差异被收敛成一个编号，其余全部通用。</p>
+    <div class="gd-blocks">
+      <p>这份程序在 Ptrade 客户端里常驻运行，职责只有三件事：<strong>取信号 → 校验 → 下单</strong>。选股、择时、仓位比例的计算全部发生在服务端——客户端通过平台私有数据 SDK <code>sxsc_tushare</code> 的 <code>pro.yddb_strategy(user_id, td_date)</code> 接口，取回当天已经算好的买卖信号表。</p>
+      <ul class="gd-list">
+        <li>信号表按 <code>strategy_id</code> 过滤——代码里所有筛选都写成 <code>yd_strategy_df.strategy_id == g.strategy_id</code>，没有任何一处写死具体策略。</li>
+        <li>初始化块只有四个业务配置：<code>user_id</code>（账户，发布版已打码）、<code>strategy_id</code>（策略编号，本实例 465）、<code>strategy_type</code>（策略类型，值为 1）、<code>max_count</code>（最大持仓 3 只）。</li>
+        <li>据此，本站使用者的口径是：<strong>各策略的客户端程序基本就是这一份</strong>，换编号即换策略；本专题按「通用执行壳」来讲它的机制。</li>
+      </ul>
+      <div class="key-box gd-info">
+        <div class="kb-title">🔌 信号协议（照录字段）</div>
+        <p><code>user_id</code> 账户 · <code>strategy_id</code> 策略编号 · <code>td_date</code> 交易日期 · <code>trans_type</code> 方向（1=买，2=卖） · <code>stock_code</code> 股票代码（客户端把 SH 后缀换成 Ptrade 识别的 SS） · <code>stock_price</code> 信号价格 · <code>position_pl</code> 买入比例 · <code>td_datetime</code> 信号发出时间。客户端的全部行为都建立在这八 个字段上。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="arch" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">通 用 机 制</div>
+    <h2 class="section-title">程序骨架：初始化、环境判断与依赖</h2>
+    <p class="sec-lead">骨架极简——四个 Ptrade 框架钩子函数撑起全部逻辑。</p>
+    <div class="gd-blocks">
+      <div class="table-scroll"><table class="lesson-table">
+        <thead><tr><th>组成部分</th><th>内容（照录）</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td class="lt-title">依赖</td><td class="lt-title">pandas / sxsc_tushare / datetime / time / dateutil.relativedelta</td><td><code>sxsc_tushare</code> 为平台私有数据 SDK，非公开库</td></tr>
+          <tr><td class="lt-title">数据接口</td><td class="lt-title">ts.get_api(ts_token, env='qa')</td><td>token 原文件为硬编码明文（56 位），本站页面一律脱敏</td></tr>
+          <tr><td class="lt-title">initialize</td><td class="lt-title">user_id / strategy_id / strategy_type / max_count=3 / buy_pool / sell_pool</td><td>策略差异只在这里；买池卖池是运行时缓存</td></tr>
+          <tr><td class="lt-title">before_trading_start</td><td class="lt-title">开启交易时立即执行，隔日起每天 9:10（默认）</td><td>打印「程序已经开始运行」与用户/策略 ID</td></tr>
+          <tr><td class="lt-title">handle_data</td><td class="lt-title">盘中每分钟执行一次</td><td>每分钟内再按秒级循环跑轮询</td></tr>
+          <tr><td class="lt-title">is_trade() 环境判断</td><td class="lt-title">回测环境只打日志「当前运行场景：回测」</td><td>v3.2 更新日志第一条「增加回测、交易环境判断」</td></tr>
+          <tr><td class="lt-title">辅助函数</td><td class="lt-title">get_order_translation / get_buy_amt_pool / sell_data / buy_data</td><td>委托转译、买入量上限、卖出流程、买入流程</td></tr>
+        </tbody>
+      </table></div>
+      <div class="key-box gd-warn">
+        <div class="kb-title">⚠ 版本更新日志（v3.2 头部照录）</div>
+        <p>1、增加回测、交易环境判断；2、优化卖单资金延迟获取问题；3、优化卖五档超2%的问题；4、优化日志输出；5、优化判断手动操作订单。<br>日志是理解程序演进的最好线索——每一条都对应一段现存的防御性代码。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="flow">
+  <div class="container">
+    <div class="section-tag">执 行 时 序</div>
+    <h2 class="section-title">一个交易日里，程序什么时候做什么</h2>
+    <p class="sec-lead">时序照录代码注释与循环结构：日频预备、分钟级驱动、秒级轮询。</p>
+    <div class="gd-blocks">
+      <div class="process-grid">
+        <div class="process-cell"><div class="pnum">01</div><div class="pdesc"><strong>9:10 预备</strong>（隔日起每个交易日）——打印程序启动横幅，清空当日日志缓存。</div></div>
+        <div class="process-cell"><div class="pnum">02</div><div class="pdesc"><strong>盘中每分钟</strong>——handle_data 被框架调用；交易环境下进入 60 秒循环，<code>sleep(1)</code> 逐秒推进。</div></div>
+        <div class="process-cell"><div class="pnum">03</div><div class="pdesc"><strong>每 10 秒一轮</strong>——秒数 ≤50 且能被 10 整除时执行：取当日信号 → 先卖后买 → 打印当日委托；日志与上轮相同则不重复打印。</div></div>
+        <div class="process-cell"><div class="pnum">04</div><div class="pdesc"><strong>收盘后</strong>——无显式收尾钩子；买池/卖池缓存仅存内存，程序重启后重建（以委托与持仓为准）。</div></div>
+      </div>
+      <p>轮询设计的目的写在 v3.2 更新日志里：<strong>「优化卖单资金延迟获取问题」</strong>——卖出成交后账户资金到账有延迟，程序用「有卖单就 sleep(3) 再取资金」加高频重试来消化这个延迟。</p>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="sell" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">卖 出 流 程</div>
+    <h2 class="section-title">先卖后买：卖出流程六步（照录代码路径）</h2>
+    <p class="sec-lead">每轮轮询里卖出永远先于买入执行，为的是腾出资金与持仓名额。</p>
+    <div class="gd-blocks">
+      <div class="process-grid">
+        <div class="process-cell"><div class="pnum">01</div><div class="pdesc">取当日<strong>卖出信号</strong>：<code>trans_type=='2'</code>，代码后缀 SH→SS 转换。</div></div>
+        <div class="process-cell"><div class="pnum">02</div><div class="pdesc">撤残单：对状态「已报/部成」的卖出委托先撤单，避免挂单价偏离。</div></div>
+        <div class="process-cell"><div class="pnum">03</div><div class="pdesc">遍历持仓：取<strong>3 档买价</strong>（bid_grp 第 3 档），有挂单才委托卖出。</div></div>
+        <div class="process-cell"><div class="pnum">04</div><div class="pdesc">保护当日买入：股票在今天买入信号列表内的，不做卖出操作。</div></div>
+        <div class="process-cell"><div class="pnum">05</div><div class="pdesc">挂卖单：<code>order_target(sid, 0, limit_price=3档买价)</code>，清买池、记卖池。</div></div>
+        <div class="process-cell"><div class="pnum">06</div><div class="pdesc">扫尾：卖出过的股票若仍有可用持仓，继续挂卖；挂单未成交的买入记录隔日清除。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="buy">
+  <div class="container">
+    <div class="section-tag">买 入 流 程</div>
+    <h2 class="section-title">买入流程八步（照录代码路径）</h2>
+    <p class="sec-lead">买入被多层条件门住：卖单清空、委托去重、价格带、有效期、档位挂单、最低量。</p>
+    <div class="gd-blocks">
+      <div class="process-grid">
+        <div class="process-cell"><div class="pnum">01</div><div class="pdesc">取当日<strong>买入信号</strong>：<code>trans_type=='1'</code>。</div></div>
+        <div class="process-cell"><div class="pnum">02</div><div class="pdesc">资金门槛：有卖单未成交 → 本轮不买（<code>is_start_buy=False</code>）；有卖单 → <code>sleep(3)</code> 等资金刷新。</div></div>
+        <div class="process-cell"><div class="pnum">03</div><div class="pdesc">委托去重：已委托买入的股票从当日列表剔除；已持仓或在买池内的跳过。</div></div>
+        <div class="process-cell"><div class="pnum">04</div><div class="pdesc">仓位校验：当前持仓数 &lt; <code>max_count</code>（3 只）才继续。</div></div>
+        <div class="process-cell"><div class="pnum">05</div><div class="pdesc">有效期：信号发出后 <strong>20 分钟</strong>内有效，超时不买。</div></div>
+        <div class="process-cell"><div class="pnum">06</div><div class="pdesc">价格带：卖 1 价必须在信号价 <strong>±2%</strong> 区间内；5 档卖价超界则截断（不超信号价上浮 2%、不超最新价×1.02）。</div></div>
+        <div class="process-cell"><div class="pnum">07</div><div class="pdesc">金额：<code>min(组合总值×比例, 可用资金) × 0.995</code>——预留 0.5% 手续费。</div></div>
+        <div class="process-cell"><div class="pnum">08</div><div class="pdesc">下单：以 5 档卖价限价买入（<code>order_value</code>）；最低量非科创 100 股、科创 200 股，不足则放弃并记日志。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="params" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">风 控 参 数</div>
+    <h2 class="section-title">风控与执行参数一览（照录代码）</h2>
+    <p class="sec-lead">以下数值全部来自源码，未做换算；这些参数对任何策略实例同样生效。</p>
+    <div class="gd-blocks">
+      <div class="table-scroll"><table class="lesson-table">
+        <thead><tr><th>参数</th><th>数值</th><th>代码出处</th></tr></thead>
+        <tbody>
+          <tr><td class="lt-title">最大持仓数量</td><td class="lt-title">3 只</td><td>initialize · g.max_count = 3</td></tr>
+          <tr><td class="lt-title">信号有效期</td><td class="lt-title">20 分钟</td><td>relativedelta(minutes=20)</td></tr>
+          <tr><td class="lt-title">价格偏离带</td><td class="lt-title">±2%</td><td>stock_price × 1.02 / × 0.98</td></tr>
+          <tr><td class="lt-title">手续费预留</td><td class="lt-title">0.5%</td><td>buy_amount = min(…) × 0.995</td></tr>
+          <tr><td class="lt-title">最小买入量</td><td class="lt-title">非科创 100 股 / 科创 200 股</td><td>buy_count_5 判断（68 开头=科创）</td></tr>
+          <tr><td class="lt-title">单笔股数上限</td><td class="lt-title">科创 10 万 / 创业板 30 万 / 其他 100 万股</td><td>get_buy_amt_pool · min(vol_min, vol)</td></tr>
+          <tr><td class="lt-title">买入委托价</td><td class="lt-title">5 档卖价（offer_grp[5][0]）</td><td>同时要求卖 1 价有挂单且在价格带内</td></tr>
+          <tr><td class="lt-title">卖出委托价</td><td class="lt-title">3 档买价（bid_grp[3][0]）</td><td>3 档为 0（无挂单）则不卖</td></tr>
+          <tr><td class="lt-title">卖单未成交时</td><td class="lt-title">停止买入</td><td>is_start_buy = False</td></tr>
+          <tr><td class="lt-title">资金刷新等待</td><td class="lt-title">3 秒</td><td>time.sleep(3)</td></tr>
+          <tr><td class="lt-title">轮询频率</td><td class="lt-title">每分钟内每 10 秒一轮</td><td>trading_datetime_second % 10 == 0</td></tr>
+          <tr><td class="lt-title">只卖可用量</td><td class="lt-title">enable_amount &gt; 0</td><td>T+1 约束下的可用持仓判断</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="review">
+  <div class="container">
+    <div class="section-tag">审 查 意 见</div>
+    <h2 class="section-title">读这份程序时该留意的 6 处</h2>
+    <div class="gd-blocks">
+      <div class="case-grid">
+        <div class="case-card"><div class="ct">这不是选股程序</div><p>通篇没有任何选股逻辑。信号由服务端 <code>yddb_strategy</code> 接口下发，客户端只做校验与执行——课程里讲的「基本面过滤 → 量能放量 → 趋势强启动 → 共振」等选股环节都在服务端信号生成侧，不在这份文件里。</p></div>
+        <div class="case-card"><div class="ct">人工持仓会被策略卖出</div><p>持仓里不在策略买池记录、但命中当日卖出信号的股票，同样会被挂单卖出——手动买的仓位也会被程序接管。手动操作与程序并行时需要意识到这一点（v3.2 更新日志「优化判断手动操作订单」即与此相关）。</p></div>
+        <div class="case-card"><div class="ct">凭据硬编码</div><p>原程序第 23 行明文写死 56 位 API token，账户 ID 同为明文。本站所有页面只放脱敏版（token 改环境变量注入、账户 ID 打码），并建议持有方在服务端轮换该 token。</p></div>
+        <div class="case-card"><div class="ct">未见涨跌停/停牌特殊处理</div><p>代码用「档位有挂单 + 价格带」间接规避极端行情，但没有对涨跌停、停牌的显式分支——停牌股档位为 0 时自然不委托，但已挂委托的后续处理依赖撤单逻辑。</p></div>
+        <div class="case-card"><div class="ct">运行状态在内存</div><p>买池/卖池是运行时缓存，程序重启即清空，重建依据是当日委托与实际持仓；跨日状态依赖 Ptrade 框架的持仓查询，不依赖本地文件。</p></div>
+        <div class="case-card"><div class="ct">回测环境不交易</div><p><code>is_trade()</code> 为假时只打一行日志「当前运行场景：回测」，不做任何下单动作——回测口径与实盘口径在这份程序里是同一份代码、两个环境。</p></div>
+      </div>
+      <a href="quant-strategy-qianlong.html" class="sibling-card" style="margin-top:16px;">
+        <div class="sibling-arrow">→</div>
+        <div>
+          <div class="sibling-tag">配套档案 · 完整源码（进入码 888）</div>
+          <h3>潜龙起势 · 程序解析</h3>
+          <p>本专题素材实例的逐行拆解与完整脱敏源码：程序定位、骨架、执行时序、风控参数、策略对应、审查意见与边界声明</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="boundary" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box">
+      <div class="kb-title">⚠ 阅读前请知悉</div>
+      <ul class="gd-list">
+        <li>本页是第三方平台程序的代码整理与结构解读，不构成投资建议、软件使用建议或收益承诺。</li>
+        <li>程序为财源滚滚客户端导出，版权归原方；本页仅做机制分析，完整源码见配套解析页。</li>
+        <li>原程序含明文 API token 与账户 ID，本页及站内所有相关页面均为脱敏版本；该凭据建议持有方在服务端轮换。</li>
+        <li>「一份程序跑所有策略」的结论基于 v3.2 单一版本源码（策略差异收敛为 strategy_id 配置）与使用者口径；不同策略、不同版本的客户端程序可能存在差异，素材未提供其他实例佐证。</li>
+        <li>本站未实际运行该程序；页面中的流程与参数描述均出自代码静态阅读，非实测结果。</li>
+        <li>机构名与人名已按全站口径处理；素材为第三方课程/程序导出，风险与口径以原方说明为准。</li>
+      </ul>
+    </div>
+    <div class="lesson-nav four">
+      <a href="quant-courses.html"><div class="lnk">返回</div><div class="lnt">课程中心 · 人工智能量化因子类 →</div></a>
+      <a href="quant-strategy-qianlong.html"><div class="lnk">配套解析</div><div class="lnt">潜龙起势 · 程序解析（进入码 888）→</div></a>
+      <a href="quant-strategies.html"><div class="lnk">策略清单</div><div class="lnt">财源滚滚策略总览（223 条）→</div></a>
+      <a href="quant.html"><div class="lnk">总览</div><div class="lnt">乾元量化总览 →</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-trading.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">交易事业部</div></a>
+      <a href="quant-rd.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">研发事业部</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+      <a href="quant-strategies.html" class="sibling-link"><div class="sl-tag">档案</div><div class="sl-name">策略总览</div></a>
+      <a href="quant-strategy-qianlong.html" class="sibling-link"><div class="sl-tag">程序</div><div class="sl-name">潜龙起势解析</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">财源滚滚客户端执行程序 · 专题</strong></p>
+    <p><a href="quant-courses.html">课程中心</a> · <a href="quant-strategy-qianlong.html">潜龙起势程序解析</a> · <a href="quant-strategies.html">策略总览</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
