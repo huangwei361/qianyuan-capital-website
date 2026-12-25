@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企业融资与资产配置：无闭环不融资，花出去的钱一定要回流 · 第 17 次复训 · 现金流 EMBA 课程体系</title>
+  <meta name="description" content="本节课回到全局篇的无闭环不融资，专讲配资产。三条路径对应三类贷款：定身份对应科创贷，拉营收对应信用贷，配资产对应抵押贷；资产是银行认可、有价值、可抵押撬动现金流的东西。核心结论：花出去的钱一定要回流回来，买100 万的房。第 17 次复训">
+  <link rel="stylesheet" href="../_sub.css">
+  <style>
+    :root {
+      --brand: #FFD54F;
+      --brand-light: #FFE183;
+      --brand-dim: rgba(255, 213, 79, 0.15);
+    }
+
+    .lesson-hero {
+      background: rgba(10,37,64,.55);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 12px;
+      padding: 26px 28px; margin-top: 26px;
+    }
+    .lesson-meta {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;
+    }
+    .lesson-chip {
+      font-size: 11px; font-weight: 700; padding: 3px 11px; border-radius: 20px;
+      background: rgba(255,213,79,.12); border: 1px solid rgba(255,213,79,.32); color: var(--brand-light);
+    }
+    .lesson-chip.ghost {
+      background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.16); color: var(--text-dim);
+    }
+    .lesson-title { font-size: 23px; font-weight: 800; color: #E8EEF5; line-height: 1.5; }
+    .lesson-summary {
+      margin-top: 16px; padding: 16px 18px; border-radius: 9px;
+      background: rgba(255,213,79,.06); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .blk { margin-top: 30px; }
+    .blk-t {
+      font-size: 12px; font-weight: 800; color: var(--brand);
+      letter-spacing: 2px; margin-bottom: 13px;
+    }
+    .pts { list-style: none; padding: 0; margin: 0; }
+    .pts li {
+      font-size: 13.5px; color: var(--text-dim); line-height: 1.9;
+      padding-left: 22px; position: relative; margin-bottom: 9px;
+    }
+    .pts li::before {
+      content: counter(ptc); counter-increment: ptc;
+      position: absolute; left: 0; top: 1px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(255,213,79,.16); border: 1px solid rgba(255,213,79,.4);
+      color: var(--brand); font-size: 10px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pts { counter-reset: ptc; }
+    .num-table {
+      border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
+    }
+    .num-table table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .num-table th {
+      background: rgba(15,45,77,.95); color: var(--brand);
+      font-size: 12px; font-weight: 800; text-align: left; padding: 11px 14px;
+      border-bottom: 1px solid var(--border); letter-spacing: .5px;
+    }
+    .num-table td {
+      padding: 11px 14px; font-size: 12.5px; color: var(--text-dim);
+      border-bottom: 1px solid rgba(255,213,79,.1); line-height: 1.65; vertical-align: top;
+    }
+    .num-table tr:last-child td { border-bottom: none; }
+    .num-table td.k { color: #E8EEF5; font-weight: 700; white-space: nowrap; }
+    .num-table td.v {
+      color: var(--brand-light); font-family: Consolas, Menlo, monospace;
+      font-weight: 700; white-space: nowrap;
+    }
+    .num-table td.n { font-size: 11.5px; color: var(--text-dim); }
+    .quotes { display: flex; flex-direction: column; gap: 12px; }
+    .quote {
+      padding: 15px 18px; border-radius: 9px;
+      background: rgba(10,37,64,.5); border-left: 3px solid var(--brand);
+      font-size: 13.5px; color: #D5E0EA; line-height: 1.85;
+    }
+    .cases { display: flex; flex-direction: column; gap: 14px; }
+    .case {
+      padding: 18px 20px; border-radius: 10px;
+      background: rgba(15,45,77,.42); border: 1px solid var(--border);
+    }
+    .case-n { font-size: 14px; font-weight: 800; color: var(--brand); margin-bottom: 9px; }
+    .case-row { display: grid; grid-template-columns: 68px 1fr; gap: 12px; margin-bottom: 7px; }
+    .case-k { font-size: 11.5px; font-weight: 800; color: var(--brand-light); line-height: 1.8; }
+    .case-v { font-size: 12.5px; color: var(--text-dim); line-height: 1.8; }
+    .note-box {
+      margin-top: 28px; padding: 22px 26px;
+      background: rgba(212,175,55,.07); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .note-box h4 { font-size: 15px; color: var(--brand); margin-bottom: 10px; letter-spacing: .5px; }
+    .note-box ul { list-style: none; padding: 0; margin: 0; }
+    .note-box li {
+      font-size: 12.5px; color: var(--text-dim); line-height: 1.85; padding-left: 16px; position: relative;
+    }
+    .note-box li::before {
+      content: '·'; position: absolute; left: 0; color: var(--brand); font-weight: 800;
+    }
+    .nav-lesson { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+    .nav-lesson a {
+      display: inline-block; padding: 7px 15px; border-radius: 18px;
+      font-size: 12.5px; text-decoration: none;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.16); color: var(--text);
+      transition: .2s;
+    }
+    .nav-lesson a:hover { border-color: var(--brand); color: var(--brand); }
+    @media (max-width: 900px) {
+      .lesson-hero { padding: 20px 16px; }
+      .lesson-title { font-size: 19px; }
+      .case-row { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23FFD54F'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>课</text></svg>">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../course.html" class="brand">
+      <div class="brand-mark">课</div>
+      <span>现金流 EMBA · 课程体系</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="../course.html#sessions">全部期次</a></li>
+      <li><a href="../course.html#modules">主题分布</a></li>
+      <li><a href="../course.html#structure">四天结构</a></li>
+      <li><a href="../course.html#boundary">口径与边界</a></li>
+      <li><a href="../invest.html" class="back-link">← 投融资主业</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">第 17 次复训 · 资产融资篇 · 2026-12-21</div>
+    <h1>
+      <span class="hl">现金流闭环</span>
+      <span class="sm">现金流 EMBA · 第 17 次复训</span>
+    </h1>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">17</div><div class="lbl">期次</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">3</div><div class="lbl">天数</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">6</div><div class="lbl">关键要点</div></div>
+      <div class="hero-stat"><div class="num" style="color: #FFD54F;">8</div><div class="lbl">关键数字</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content">
+  <div class="container">
+    <div class="lesson-hero">
+      <div class="lesson-meta">
+        <span class="lesson-chip">第 17 次复训</span>
+        <span class="lesson-chip">资产融资篇</span>
+        <span class="lesson-chip">现金流闭环</span>
+        <span class="lesson-chip ghost">2026-12-21</span>
+      </div>
+      <div class="lesson-title">企业融资与资产配置：无闭环不融资，花出去的钱一定要回流</div>
+      <div class="lesson-summary">本节课回到全局篇的无闭环不融资，专讲配资产。三条路径对应三类贷款：定身份对应科创贷，拉营收对应信用贷，配资产对应抵押贷；资产是银行认可、有价值、可抵押撬动现金流的东西。核心结论：花出去的钱一定要回流回来，买100 万的房子可抵押出100 万甚至更多；负债率过高从来不是问题，营业额与资产盖不住负债才是问题，只有增加营业额或增加资产两条路；抵押贷比信用贷更安全、成本更低、时间更长，故先拿信用贷再加抵押，第二阶段把信用贷转抵押贷。此外厘清企业不是老板的儿子、大股东是国家、工资与借款分别记账，及资产对并购、上市与传承的意义。</div>
+    </div>
+
+    <div class="nav-lesson"><a href="../course.html">← 课程体系</a><a href="../invest.html">投融资主业</a><a href="../knowledge.html">知识地图</a><a href="d17-03-npl-cycle.html">← 上一课</a><a href="d17-04-wealth-guard.html">下一课 →</a></div>
+
+    <div class="blk"><div class="blk-t">关 键 要 点</div><ol class="pts"><li>三大现金流系统要齐备：只有经营性现金流做不稳，加融资性现金流才能做大，加投资性现金流才能做不久，对应活下来、富起来、闲下来三个阶段。</li><li>三条路径对应三类贷款：定身份对应科创身份与科创贷，拉营收对应信用贷，配资产对应抵押贷。</li><li>资产的定义是银行认可、有价值、可以通过抵押或其他方式撬动更多现金流的东西，银行能接受的抵押物才有资格叫资产；课程只讲住宅、商铺、写字楼、厂房、土地这类实体资产。</li><li>花出去的钱一定要回流回来：买入100 万的房子，凭科技公司身份可抵押出100 万甚至更多，现金出去又回来，同时持有房产。</li><li>负债率过高从来不是问题，营业额和资产盖不住负债才是问题，化解只有增加营业额与增加资产两条路。</li><li>抵押贷比信用贷更安全（不容易被抽贷）、成本更低（利息更低）、时间更长，因此第一阶段先拿信用贷再加抵押，第二阶段把信用贷变成抵押贷。</li></ol></div><div class="blk"><div class="blk-t">关 键 数 字 与 公 式</div><div class="num-table"><table><thead><tr><th>项目</th><th>数值 / 公式</th><th>说明</th></tr></thead><tbody><tr><td class="k">现金流系统构成</td><td class="v">经营性现金流、融资性现金流、投资性现金流，共三大现金流</td><td class="n">对应没有经营做不稳、没有融资做不大、没有投资做不久</td></tr><tr><td class="k">资产回流示例</td><td class="v">买入100 万，抵押出100 万甚至更多</td><td class="n">凭科技公司身份，抵押物可做到100%甚至更多</td></tr><tr><td class="k">负债覆盖判断口径</td><td class="v">负债1 个亿对应营业额30 亿；负债1000 万对应名下5 个亿豪宅</td><td class="n">用于说明不能只看负债的绝对数</td></tr><tr><td class="k">融资需求示例</td><td class="v">营业额300 万，已融200 万，仍想再融</td><td class="n">对应课堂上反馈较多的负债率偏高情形</td></tr><tr><td class="k">抵押贷相对信用贷的差异</td><td class="v">更安全、成本更低、时间更长</td><td class="n">信用贷更容易被抽贷、利息更高、期限更短</td></tr><tr><td class="k">银行放款偏好对比</td><td class="v">两个老板营业额都是1000 万，一个名下无住宅，一个有住宅</td><td class="n">有住宅的一方更受青睐，因为跑路风险更低</td></tr><tr><td class="k">某月子会所经营者资产选择</td><td class="v">当地房价6000 元一平，目标物业为5 层、每层几千平、背后有大湖</td><td class="n">该家庭此前名下无任何资产与住宅</td></tr><tr><td class="k">案例当事人收入水平</td><td class="v">年薪约200 万</td><td class="n">用于说明高收入但零资产仍会在融资上受限</td></tr></tbody></table></div></div><div class="blk"><div class="blk-t">课 程 观 点</div><div class="quotes"><div class="quote">无闭环不融资。</div><div class="quote">花出去的钱一定要回流回来。</div><div class="quote">负债率过高从来不是问题，你的营业额和资产盖不住你的负债才是问题。</div><div class="quote">创业的尽头是收租，老板的尽头是自由。</div></div></div><div class="blk"><div class="blk-t">案 例</div><div class="cases"><div class="case"><div class="case-n">江西某月子会所经营者的资产选择</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">家庭名下没有任何资产与住宅，信奉不买房；被合伙人踢出月子中心后想自营，看中一处5 层、每层几千平、背后有大湖的物业</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">课程口径用来说明有资产与无资产在融资上的差别，并确立个人住宅放个人名下、其余资产放公司名下的归属原则</div></div></div><div class="case"><div class="case-n">某建筑公司老板转型置产</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">建筑行业下行前完成转型，在上海各区域中心置办资产</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">现为当地最大写字楼持有者之一；案例用于回答企业消亡前能否找到第二增长曲线或已把财富自由之路铺好</div></div></div><div class="case"><div class="case-n">某传统果汁品牌的兴衰</div><div class="case-row"><div class="case-k">做法</div><div class="case-v">交通便利、消费者可以喝到现榨果汁后失去根据地，被新式茶饮品牌围剿</div></div><div class="case-row"><div class="case-k">结果</div><div class="case-v">说明企业消亡与老板本人无关、实为时代进步所致，老板自身也有生命周期</div></div></div></div></div><div class="blk"><div class="note-box"><h4>本页边界</h4><ul><li>本页内容为课程素材的公开化整理，只保留判断框架与可复算的数字，不含任何操作步骤或话术。</li><li>额度、周期、利率、比例均属行业通行口径，用于自测与初筛；实际以银行与主管部门最终认定为准。</li><li>课程中的个人背书与机构资源属自述，不得转为公司对外承诺；涉及协议、股权与代持的安排须由律所出文本。</li><li>素材形态与原文口径以归档整理稿为准；截图类素材存在识别误差，无法确认处已在原稿标注。</li></ul></div></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 系 其 他 子 公 司</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="../index.html" class="sibling-link"><div class="sl-tag">集团总部</div><div class="sl-name">乾元资本</div></a>
+      <a href="../gold.html" class="sibling-link"><div class="sl-tag">🟢 业务</div><div class="sl-name">乾元黄金</div></a>
+      <div class="sibling-link sibling-link-global">
+        <div class="sl-tag">🟢 业务</div>
+        <div class="sl-name">乾元出海</div>
+        <div class="sl-subs">
+          <a href="../global.html">📄 总览</a>
+          <a href="../global-method.html">🧭 C 端方法论</a>
+          <a href="../global-selection.html">🎯 C 端选品素材</a>
+          <a href="../global-b2b.html">📦 B 端外贸</a>
+          <a href="../global-shop.html">🛒 C 端全球精选</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-quant">
+        <div class="sl-tag">🟡 业务</div>
+        <div class="sl-name">乾元量化</div>
+        <div class="sl-subs">
+          <a href="../quant.html">📊 总览</a>
+          <a href="../quant-trading.html">📈 交易</a>
+          <a href="../quant-rd.html">🔬 研发</a>
+        </div>
+      </div>
+      <div class="sibling-link sibling-link-invest">
+        <div class="sl-tag">🟡 业务集群</div>
+        <div class="sl-name">乾元投融资规划和管理</div>
+        <div class="sl-subs">
+          <a href="../invest.html">📈 主业</a>
+          <a href="../course.html">🎓 课程体系</a>
+          <a href="../knowledge.html">📚 知识地图</a>
+          <a href="../credit-report.html">🪪 征信专栏</a>
+          <a href="../qifu.html">💼 企服</a>
+          <a href="../qifu-revenue.html" class="sub">📈 营业收入拉伸</a>
+          <a href="../qifu-bankruptcy.html" class="sub">⚖️ 破产清算</a>
+          <a href="../qifu-isolation.html" class="sub">🏠 资产隔离</a>
+          <a href="../qifu-debt.html" class="sub">🧾 法务债务</a>
+          <a href="../asset.html">⚖️ 资产处理</a>
+          <a href="../asset-npl.html">⚖️ 抄底业务线</a>
+          <a href="../asset-debt.html" class="sub">💳 不良债权</a>
+          <a href="../asset-synergy.html" class="sub">🏭 产融结合</a>
+          <a href="../asset-courses.html" class="sub">📚 课程档案</a>
+          <a href="../asset-projects.html" class="sub">📍 项目跟踪</a>
+          <a href="../loan-assist.html">🏦 助贷业务线</a>
+          <a href="../loan-guide.html" class="sub">└ 📖 知识课</a>
+          <a href="../invest-plan.html">📋 方案</a>
+          <a href="../invest-brochure.html">📰 宣传册</a>
+        </div>
+      </div>
+      <a href="../rental.html" class="sibling-link"><div class="sl-tag">⚪ 自营</div><div class="sl-name">乾元租赁</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">现金流 EMBA · 课程体系</strong> · 乾元投融资子公司 · 乾元资本集团旗下</p>
+    <p><a href="../invest.html">← 乾元投融资子公司</a> · <a href="../knowledge.html">知识地图</a> · <a href="../credit-report.html">征信专栏</a> · <a href="../index.html">集团主站</a></p>
+    <p>© 2026 乾元资本 · 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
+
