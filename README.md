@@ -24,6 +24,11 @@ website/
 ├── quant-course-salon-02.html # └ 《实战沙龙》第 2 节详解（涨停家数风格切换）
 ├── quant-course-salon-03.html # └ 《实战沙龙》第 3 节详解（收盘价分位风格切换）
 ├── quant-course-salon-04.html # └ 《实战沙龙》第 4 节详解（行情换挡见招拆招）
+├── quant-course-adv-01.html  # └ 《高阶实战沙龙》第 1 节（跨年行情分析与智能策略轮动系统介绍）
+├── quant-course-adv-02.html  # └ 《高阶实战沙龙》第 2 节（「踏火掘金」策略轮动实战与收益解析）
+├── quant-course-adv-03.html  # └ 《高阶实战沙龙》第 3 节（估值分位点轮动策略与年末市场分化应对）
+├── quant-course-adv-03a.html # └ 《高阶实战沙龙》第 3a 节（跨年行情迷雾下的投资策略与智能轮动实战）
+├── quant-course-adv-05.html  # └ 《高阶实战沙龙》第 5 节（股市地量见地价与老牌明星轮动策略）
 ├── quant-strategies.html     # └ 财源滚滚策略总览（223 条策略清单 + 深度研究档案）
 ├── quant-strategies.css      # └ 策略总览页专用样式
 ├── quant-strategy-qianlong.html # └ 潜龙起势 · 程序解析（Ptrade 执行器拆解，进入码 888）
@@ -40,6 +45,7 @@ website/
 ├── quant-trading.css       # 量化交易子站独立样式
 ├── quant-rd.css            # 量化研发子站独立样式
 ├── quant-courses.css       # 量化课程栏目独立样式
+├── quant-course-adv.css    # 高阶沙龙课程页专用样式（gd-blocks / gd-list / gd-info / gd-warn）
 ├── main.js                 # 主站交互
 │
 ├── _gen.py                 # 7 个标准子站批量生成脚本
