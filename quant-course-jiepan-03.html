@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《实战解盘课》第 3 节 · 机构榜单功能实战与当日收盘点评</title>
+  <meta name="description" content="乾元量化课程中心 · 人工智能量化因子类 · 《实战解盘课》第 3 节：上午讲透机构榜单借力优秀机构选股的完整方法，下午复盘高开低走下的防守要义与板块方向">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="stylesheet" href="quant-course-adv.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>解</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#cats">人工智能量化因子类</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#c5">《实战解盘课》</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">第 3 节</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html#c5" class="brand">
+      <div class="brand-mark">解</div>
+      <span>实战解盘 · 第 3 节</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">本课定位</a></li>
+      <li><a href="#sec1">功能拆解</a></li>
+      <li><a href="#sec2">机构画像</a></li>
+      <li><a href="#sec3">实战案例</a></li>
+      <li><a href="#numbers">关键数字</a></li>
+      <li><a href="#names">名称对照</a></li>
+      <li><a href="#replay">内容脉络</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">人工智能量化因子类 · 《实战解盘课》· 第 3 节</div>
+    <h1>
+      <span class="hl">机构榜单功能实战与当日收盘点评</span>
+      <span class="sm">上午讲透机构榜单借力优秀机构选股的完整方法，下午复盘高开低走下的防守要义与板块方向</span>
+    </h1>
+    <p class="hero-sub">
+      本节为 10 月 31 日两场直播的整理：上午实战解盘课面向刚接触量化工具、打开过机构榜单却被密集数据劝退的普通股民，完整讲透这一功能的调用路径与筛选方法——如何借优秀机构之力精选个股；下午收盘点评课面向持仓学员，复盘当日高开低走走势，校验止跌条件并给出防守与板块观察思路。适合想理解机构资金跟踪方法与仓位防守规则的读者阅读。<br>· 上午课核心：机构榜单的完整使用路径——从加入打榜工具栏，到按盈利占比（参考线 60%）与操作股票数量双重排序筛选优秀机构<br>· 选股思维转换：两市 5500 只股票不会选时，跟随外资、私募、牛散三类核心机构资金<br>· 课程体系位置：第二章节资金类因子实操；第三/四章节将进入策略搭建与自定义（胜率、盈亏比、最大回撤、止盈止损幅度、持股天数）<br>· 下午课核心：止跌条件校验（收盘站上五日线且收盘上涨）与防守三件事（控仓、个股止盈止损、不抄底）<br>· 板块观察框架：筹码好坏与趋势方向优先于业绩
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">授课时间</div><div class="iv">2026 年 10 月 31 日</div></div>
+      <div class="info-cell"><div class="ik">课程时长</div><div class="iv">素材未标注</div></div>
+      <div class="info-cell"><div class="ik">课程领域</div><div class="iv">量化投资 / 实盘解盘与策略工具</div></div>
+      <div class="info-cell"><div class="ik">课程集位置</div><div class="iv">第 5 门 · 第 5 门 · 已入库 4 节（第 1–4 节）</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">课程定位</div>
+    <h2 class="section-title">本节定位：机构榜单实操与当日收盘点评</h2>
+<p class="sec-lead">上午场讲平台功能「机构榜单」，下午场为当日收盘点评，两场同日完成。</p>
+    <div class="gd-blocks"><p>上午场属于「实战量化精英训练营」课程体系，主题是机构榜单。课程称其为「非常重要的一项功能」，目前处于「打地基」阶段——后续平台定制过程中会「多次调用机构榜单里面的核心数据来帮我们进行股票的筛选」。课程也点出普遍痛点：不少股友打开这个功能后面对「密密麻麻的数据，包括很多的界面，感觉无从下手，慢慢就放弃了」，甚至从未看过。</p><ul class="gd-list"><li>课程体系位置（素材口径）：当前处于第二章节「资金类因子的实操运用」（素材转写作「资金的高监金因子」，疑似转写失真），此前课程已讲解多空资金、资金雷达、主力资金、高管增减持榜的具体调用与使用</li><li>第三章起「上难度」：讲解如何搭建核心策略，这些核心策略是可以自定义的</li><li>第四章难度继续提升</li><li>策略需要不断调优：课程以「作文都是修改出来的」类比——写完读一遍发现哪里不好就改哪里，量化策略同样要结合数据反复调整</li></ul><ul class="gd-list"><li>策略自定义的四维度数据：胜率、盈亏比、最大回撤等</li><li>策略自定义的细分参数：止盈止损的幅度、持股的天数等，课程称「这些都是可以来自定义的」</li></ul><div class="key-box"><div class="kb-title">选股思维的转换</div><p>「两市加在一起，总共要5500个股票，我如何去精选个股？」「假设我当前不会选股，我能不能借助机构的力量，机构跟踪关注哪些品种」——机构榜单给出的答案是借力打力，抄优秀机构与牛散的作业。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec1" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">功能拆解</div>
+    <h2 class="section-title">机构榜单：解决什么问题、界面怎么看</h2>
+<p class="sec-lead">课程把机构榜单的大框架概括为「站在巨人的肩膀上来进行前行」。</p>
+    <div class="gd-blocks"><p>机构无论从资金实力还是选股能力、信息研究等维度，都是普通投资者无法比拟的。「如何借力打力抄优秀机构牛散作业，把他们的研究成果为我们所用？这是机构榜单这一个功能存在的价值。」功能打开后页面显示私募、外资、公募、超级牛散等投资主体，很多股友对这些机构的投资模式与运作体系并不熟悉，课程随后逐一展开。</p><div class="process-grid"><div class="process-cell"><div class="pnum">01</div><div class="pdesc">在 K 线页面调出功能入口（素材原话描述为「开线的云窗」，转写失真，具体入口名称以软件实际为准）</div></div><div class="process-cell"><div class="pnum">02</div><div class="pdesc">在其中找到「机构榜单」，点击后点右侧箭头、再点确认，将其加入「打榜工具栏」</div></div><div class="process-cell"><div class="pnum">03</div><div class="pdesc">在打榜工具栏点击机构榜单，页面跳转显示私募、外资、公募、超级牛散等主体</div></div><div class="process-cell"><div class="pnum">04</div><div class="pdesc">以超级牛散为例：点击「超级牛散」后，拖动下方灰色滚动条，直到界面出现「盈利占比」一列（课程把这一步演示了两遍）</div></div><div class="process-cell"><div class="pnum">05</div><div class="pdesc">将报告期设置为 4 个报告期</div></div><div class="process-cell"><div class="pnum">06</div><div class="pdesc">按「盈利股票占比」或「操作股票数量」排序：先用盈利占比淘汰不达标机构（课程参考线 60%），再以操作股票数量排序找样本充足的机构，同时核对年化收益率</div></div></div><p>筛选逻辑：盈利占比优先——「第一个 pass、第二个 pass」地淘汰；再兼顾操作股票数量，因为样本太少的机构参考意义不足。点击机构主体名称可跳转详细界面，按披露日期做正序或倒序排列，查看每只股票的新进、加仓、退出时间与预估成本价，交易情况「基本上都是能够通过机构榜单来进行观察」。</p><div class="key-box gd-info"><div class="kb-title">三类核心关注资金</div><p>课程明确核心关注三类资金：外资、私募、牛散。公募可以关注，但参考价值相对逊色（机构画像见下一板块）。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec2">
+  <div class="container">
+    <div class="section-tag">机构画像</div>
+    <h2 class="section-title">四类机构资金画像</h2>
+<p class="sec-lead">课程花相当篇幅解释机构榜单中各投资主体的运作模式与局限性。</p>
+    <div class="gd-blocks"><div class="table-scroll"><table class="lesson-table"><thead><tr><th>投资主体</th><th>运作特征（课程口径）</th><th>课程给出的定位</th></tr></thead><tbody><tr><td>外资</td><td>喜欢左侧交易：在下跌中认定价值后不断分批买入；锚定上市公司基本面，偏好现金流充分（素材称「奥义比较高的」，疑似 ROE 的转写失真）、行业内有很强盈利模式特征、行业头部状态的标的</td><td>三类核心跟踪资金之一</td></tr><tr><td>公募</td><td>擅长抱团：景气度高、市场热的时候容易追涨，会强化某主题或板块的趋势；受相对收益考核与排名博弈约束；股票型基金仓位规定至少 80%、偏股型基金约 60%，仓位受限，极端抱团行情中只能跟随抱团</td><td>可关注，但参考价值相对逊色，不建议花太长时间研究</td></tr><tr><td>私募</td><td>仓位灵活：可以空仓、一股股票都不买，调仓灵活；敢于重仓单一赛道或集中买入十个左右的股票，持有时间较长；服务资金量较大的少数投资者</td><td>三类核心跟踪资金之一，优秀私募战绩亮眼</td></tr><tr><td>牛散</td><td>以机构端的纪律要求自己；资金量动辄几十亿，头部牛散上百亿；没有公募的排名枷锁，也没有私募的清盘线</td><td>三类核心跟踪资金之一，投资氛围最好，锁定长期价值品种、做价值投资</td></tr></tbody></table></div><p>「满仓」口径说明：课程强调公募的满仓指规定股票型基金仓位至少 80%，「基本上和满仓区别也不大了」；另一类偏股型基金的仓位框架约 60%。正因多重短期考核，公募「很难认定为是真正的价值投资」。</p><p>定价权讨论：普通投资者「在市场当中是没有定价权的」，但怎么做、做什么股票可以自己决定——「冲锋陷阵的事情，让外资，让私募，让牛散，让市场当中具有一定话语权、体量级的机构来主导」。</p></div>
+  </div>
+</section>
+<section class="content" id="sec3" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">实战案例</div>
+    <h2 class="section-title">牛散与外资跟踪案例：时间轴与成本线</h2>
+<p class="sec-lead">上午课用多个实盘案例演示如何用机构榜单跟踪机构的交易行为。</p>
+    <div class="gd-blocks"><p>以下机构主体名与个股名均为素材转写原词（转写变体较多，见名称对照与风险说明）。</p><div class="case-grid"><div class="case-card"><div class="ct">牛散案例：盈利占比 71.43%</div><p>超级牛散界面按操作股票数量排序（前列为 25、18、14、10、7 家）后锁定「陈金东」（素材转写变体包括「纯京东」「陈京东」）：操作 7 只股票、盈利 5 只，盈利占比 71.43%；年化收益率素材转写作「幺九七」（另一处作「幺九五点八四」，按谐音即 195.84%）。课程将其与盈利占比不足 60% 的对照示例（57.17%）比较，演示「什么叫优秀的机构」的筛选标准。</p></div><div class="case-card"><div class="ct">优利德：成本价 36.73 元</div><p>时间线显示：4 月 25 号参与新进、其后加仓（素材提及代码「六八八六二八」，即 688628）、8 月 15 号退出；界面标注持仓成本价 36.73 元。讲师回看 K 线：季报披露前后低位有牛散跟踪关注、平台区间有增仓，「卖的都非常准」，随后走出波段行情，最高 108 元、其后跳水回落至 53 元再反弹。素材中同一案例另以 38 元成本举例说明止损规则。</p></div><div class="case-card"><div class="ct">维钢科技：一季报切入（预估成本 17.07 元）</div><p>披露时间 2025-04-29（一季报）切入，新进位置「卡位卡得特别准」，卖出虽非最高点但接近理想位置；预估成本 17.07 元，最高涨至 32 元。讲师结合多空资金、资金雷达观察该股出现多头共振，「这就是顺势而为」。</p></div><div class="case-card"><div class="ct">外资案例：香港金融管理局自有资金</div><p>操作 53 只股票、做对 35 只、盈利占比 66%、年化收益率 71.26%（课程同时展示另一外资：操作 32 只标的、做对 20 只、成功率 62.5%）。以天辰科技（素材亦转写作「天成科技」）为例：4 月 28 号（一季报）新进、8 月 29 号退出，成本价 82.48 元、在彩带附近介入，随后走出波段行情；讲师提示「一旦趋势出现转折的时候，你要格外的小心，尤其是外资机构卖出的时候，你更要小心」，可通过蓝粉彩带、中期彩带设定止盈位，触发前可持股、触发后及时清理切割。</p></div></div><p>成本线持股规则（讲师方法）：机构的成本线上方若一直保持横盘震荡状态，可以持股；「最要命的一点是当它的成本线被击穿的时候」。课程举例：成本 38 元的股票跌到 35 元甚至 34 元（即跌破成本约 10%）时，建议止损——「因为你根本不知道这个股票未来它会跌到哪里去，不要去冒险」「我们要学会自我保护」。</p><div class="key-box gd-warn"><div class="kb-title">机构也会犯错</div><p>「你要允许机构犯错」——讲师以极端市场环境下机构买入的成功率可能只有约 60% 为例，说明盈利占比超过 60% 的机构依然会有亏损的股票；跌破机构成本线时止损幅度建议 10%。</p></div><p>数据时效与后续：机构榜单的数据根据上市公司披露的季报、年报、半年报，「存在一定的时间的延迟」，观察交易行为以季度为单位。讲师预告：后续会有比当前直接观察机构榜单「更为便捷的方式」（简化版，但背后的原理至少要知道一个大概），进阶内容还包括个股层面的止盈止损。</p></div>
+  </div>
+</section>
+<section class="content" id="sec4">
+  <div class="container">
+    <div class="section-tag">收盘点评</div>
+    <h2 class="section-title">高开低走：止跌条件一个都没达成</h2>
+<p class="sec-lead">下午收盘点评课对当日大盘走势的复盘与定性。</p>
+    <div class="gd-blocks"><p>当日大盘高开低走：不仅收盘下跌，还跌破五日线。昨日收评给出的两个止跌条件——「今天收盘站上五日线，且收盘上涨」——「一个条件都没有达成」，表明自九月下旬以来的单边下跌走势还没有结束，大盘还没止跌，继续防守。</p><ul class="gd-list"><li>前半小时围绕昨日收盘 3735 点窄幅波动（区间 3729–3743），第一个半小时收 3734，相当于对昨收的争夺</li><li>第二个半小时「慢慢水下」但离昨收并不远；十点半之后明显远离收盘价——讲师称此时分时「就已经告诉你弱了」</li><li>下午开盘继续下跌至 3710（当日五日线在 3722，已破位）后又横盘接近一小时</li><li>尾盘继续向下打到 3703（昨日低点 3702 一带有支撑），随后反抽至 3718（下午两点后的高点），既站不上五日线，更不可能站上昨收 3735</li><li>讲师定性：「后面不管是怎么演戏，都是想诓你进去去抄底」——昨日尾盘半小时有大资金护盘、ETF 放量把大盘拉红站上五天线，今日尾盘不再来</li></ul><p>昨日信号的意义：昨日是下跌 15 天以来第一次收盘站上五天线，但「很极致的单边下跌、破位的下跌」中只有一天收盘站上五天线是不可靠的，需要再观察一天的持续性。持续性有两个条件：今日继续收盘站上五日线、收盘价还要上涨；由于五日线本身继续下行，第一条其实不难，关键就看收盘是否上涨——上涨才叫止跌。</p><p>后续两种可能：较好的可能进入筑底，横盘筑底完成后再反弹；坏的可能向下跌破前低 3674、继续单边下跌——讲师称这种概率「一家一半，就没法测」。这正是要等止跌的原因：止跌前最差走势是跌破前低继续跌，止跌后最差也是横盘筑底、好的直接上涨，带来的风险完全不同。</p></div>
+  </div>
+</section>
+<section class="content" id="sec5" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">防守要义</div>
+    <h2 class="section-title">防守三件事与时间窗口</h2>
+<p class="sec-lead">防守被课程拆解为控仓、个股止盈止损、不抄底三件事。</p>
+    <div class="gd-blocks"><ul class="gd-list"><li>控制总体仓位：双蓝彩带状态下整体仓位控制在两成仓及以下（最多两成仓，零成仓也可以）</li><li>个股止盈止损：控仓之下手中保留的一两成仓若买了股票，要做好个股的止盈和止损</li><li>不抄底：大盘已明显形成下跌趋势时不抄底；「很多人最容易犯的毛病——赔得不多、不止损不卖，反而去补仓」，再跌还抄底</li></ul><p>超跌反弹的两种形态：上周四（素材称「上周四大盘收盘已经超卖了」）之后出现的反弹是横盘反弹，「以时间换空间」；另一种是向上的反弹。两者事先无法区分，「你并不知道它走哪种，所以超跌反弹其实是比较难做的」——横在底下不获利，跌破之后又被套，因此不做超跌股。</p><p>时间窗口：大盘单边下跌已经 16 天，本周后半周还有时间窗口观察能否出现「时空共振」——周四为单边下跌第 17 天、周五为第 18 天。窗口能否打开看能量：「真正打开窗口是爆量大阳线」，能量要体现在价格上，「爆量不涨白费」；下跌途中的反弹窗口（如下跌第八天的长下影）都没有真正打开过，当前趋势下依然明显缺量。</p><p>按规则办事：讲师强调没必要把股市任何细节都搞明白，「虽然我不明白，但我要做的就是按规则办事」——不抄底即是规则之一；秉承该原则，当日分时图怎么「演戏」都骗不到遵守纪律的人。</p><div class="key-box gd-info"><div class="kb-title">等止跌之后做什么</div><p>大盘止跌后不是做超跌股（难以分辨向上反弹还是横向反弹），而是做「强势的票」：小市值题材股，最好有龙头大哥带动的方向；或经历过「一涨二回三主升」（素材转写作「一展二回三主升」）回踩之后要走主升段的；或平台突破后回踩平台不破、止跌企稳的标的——买在回踩点、止跌的位置，不追高。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec6">
+  <div class="container">
+    <div class="section-tag">板块方向</div>
+    <h2 class="section-title">板块轮动与筹码视角</h2>
+<p class="sec-lead">当日板块呈轮动格局，课程用筹码结构解释强弱分化。</p>
+    <div class="gd-blocks"><p>当日板块轮动：领涨前十包括养殖业（防御性质、跌深反弹）、IT 服务、其他电子、电子化学品元件（素材转写作「电子化原件」）、文化传媒、通信设备、光学光电子、消费电子、农产品加工等，既有防御也有软科技与硬科技分支——课程定性为轮动格局或超跌反弹。</p><ul class="gd-list"><li>软科技：应用方向、物理 AI、端侧 AI 等「之前没有炒过的科技分支」筹码干净、位置低、没有什么机构套牢盘——上半年经常炒硬科技，行情切换后可能换炒软科技</li><li>硬科技：业绩好但筹码乱了——素材以「宁德也很好，还大跌」「长新也很好，还大跌了」为例：「股市不是只看业绩的」，关键是筹码</li><li>量能约束：「现在有没有钱啊？一点四万亿，他怎么给你拉的动啊」；筹码修复需要时间，可能需要非常长的时间</li><li>操作含义：远离筹码乱、筹码坏的方向，重新选择筹码好的、趋势向上的板块</li></ul><p>指数对比：科创 50 当日反弹收涨「一个点」但冲高回落、收在五日线之下；创业板受权重拖累创新低（素材提及宁德大跌），深成指当日也创新低——课程将这类反弹定性为超跌反弹，反弹力度有限。</p><p>传媒方向：新华传媒当日涨 6 个多点创新高，板块「回踩之后止跌」、上升趋势走势好、开盘两天无负反馈。课程建议：现在可以寻找储备标的——大盘若横盘筑底走好，或跌破前低后总也有止跌的那一天，届时小市值、抗跌、经过回踩要走主升或平台突破回踩不破的方向就有机会。</p></div>
+  </div>
+</section>
+<section class="content" id="numbers">
+  <div class="container">
+    <div class="section-tag">关 键 数 字</div>
+    <h2 class="section-title">本节关键数字一览（照录课程口径）</h2>
+    <p class="sec-lead">下列数字<strong>全部照录课程原始内容</strong>；凡课程未说明统计区间、是否含费、是否为回测的，均在第三列注明。</p>
+    <div class="table-scroll"><table class="lesson-table"><thead><tr><th>名称</th><th>数值</th><th>口径与出处</th></tr></thead><tbody><tr><td class="lt-title">两市股票总数</td><td class="lt-title">5500 只</td><td>上午课：『两市加在一起，总共要5500个股票』；全市场选股背景口径</td></tr><tr><td class="lt-title">机构盈利占比筛选参考线</td><td class="lt-title">60%</td><td>上午课讲师给出的优秀机构参考线（『机构盈利占比超过60%』）；课程经验口径，素材未提供回测</td></tr><tr><td class="lt-title">优秀机构年化收益率对照线</td><td class="lt-title">20%</td><td>上午课：『年化收益率超过百分之多少20』，作为案例牛散远超该线的参照；课程口径</td></tr><tr><td class="lt-title">牛散案例盈利占比</td><td class="lt-title">71.43%</td><td>机构榜单超级牛散界面展示：操作 7 只、盈利 5 只；统计区间素材未注明</td></tr><tr><td class="lt-title">牛散案例年化收益率</td><td class="lt-title">197%（另一处转写作「幺九五点八四」，即 195.84%）</td><td>机构榜单界面展示，口语转写按谐音还原；统计区间素材未注明</td></tr><tr><td class="lt-title">对照机构盈利占比示例</td><td class="lt-title">57.17%</td><td>上午课演示中低于 60% 参考线的机构示例，界面展示数据</td></tr><tr><td class="lt-title">跌破机构成本线止损建议</td><td class="lt-title">10%</td><td>讲师建议：个股跌破机构成本价约 10% 时止损；课程经验口径，非回测</td></tr><tr><td class="lt-title">极端行情机构买入成功率（讲师举例）</td><td class="lt-title">约 60%</td><td>讲师举例说明机构也会亏损的口径，未注明统计依据</td></tr><tr><td class="lt-title">股票型基金最低仓位</td><td class="lt-title">80%</td><td>上午课讲公募约束时引用：『股票型基金的仓位至少要在80%』</td></tr><tr><td class="lt-title">偏股型基金仓位框架</td><td class="lt-title">60%</td><td>同上：『偏股型的基金……仓位框架……在百分之60』</td></tr><tr><td class="lt-title">私募集中持股数量</td><td class="lt-title">约 10 只</td><td>上午课讲私募风格：『就买差不多十个左右的股票』；讲师概括口径</td></tr><tr><td class="lt-title">头部牛散资金量</td><td class="lt-title">几十亿至百亿级</td><td>上午课：『资金量动不动都是几十个亿』『头部的牛散……上百亿』；讲师概括口径</td></tr><tr><td class="lt-title">机构榜单报告期设置</td><td class="lt-title">4 个报告期</td><td>界面演示：报告期设置为 4 个报告期后再排序筛选</td></tr><tr><td class="lt-title">操作股票数量排序前列样本</td><td class="lt-title">25、18、14、10、7 家</td><td>超级牛散界面按操作股票数量排序的前几名展示（『25家，然后18家14家十家七家』）</td></tr><tr><td class="lt-title">香港金融管理局自有资金操作股票数</td><td class="lt-title">53 只（做对 35 只）</td><td>机构榜单外资界面展示：『做了53个股票』『做对的股票35个股票』</td></tr><tr><td class="lt-title">该外资盈利占比</td><td class="lt-title">66%</td><td>同上界面展示（53 只做对 35 只）；统计区间素材未注明</td></tr><tr><td class="lt-title">该外资年化收益率</td><td class="lt-title">71.26%</td><td>机构榜单界面展示：『多少七十一点二六啊，年化收率会更高』；统计区间素材未注明</td></tr><tr><td class="lt-title">另一外资示例</td><td class="lt-title">32 只（对 20 只，成功率 62.5%）</td><td>界面展示的对照外资示例：『32个标的个股对了20个……成功率六十二点五』</td></tr><tr><td class="lt-title">优利德持仓成本价</td><td class="lt-title">36.73 元</td><td>机构榜单时间线标注的牛散持仓成本（素材『36块七毛三』）；同一案例另以 38 元举例讲止损规则</td></tr><tr><td class="lt-title">优利德波段最高与回落价</td><td class="lt-title">最高 108 元、回落 53 元</td><td>讲师回看 K 线的波段描述（另提及区间约 42 元）；事后回看口径，非实时可操作收益</td></tr><tr><td class="lt-title">维钢科技预估成本</td><td class="lt-title">17.07 元</td><td>机构榜单界面预估成本（素材『17块零七分』），2025-04-29 一季报披露切入</td></tr><tr><td class="lt-title">维钢科技波段最高价</td><td class="lt-title">32 元</td><td>讲师回看口径：『最高我们看到涨到32块钱』</td></tr><tr><td class="lt-title">天辰科技成本价</td><td class="lt-title">82.48 元</td><td>外资案例时间线标注（素材『82块四毛八』）；4月28号新进、8月29号退出</td></tr><tr><td class="lt-title">浩洋股份新进日期</td><td class="lt-title">2026-08-23</td><td>机构榜单时间线：『二六年的8月23号……新进了这个股票，叫做浩洋股份』</td></tr><tr><td class="lt-title">大盘昨日收盘点位</td><td class="lt-title">3735 点</td><td>下午课：当日分时围绕昨日收盘 3735 争夺（『昨天收盘三七三五』）</td></tr><tr><td class="lt-title">大盘当日第一半小时区间</td><td class="lt-title">3729–3743 点（半场收 3734 点）</td><td>下午课分时复盘：前半小时窄幅波动区间及第一个半小时收盘（『三七二九到三七四三』『收在三七三四』）</td></tr><tr><td class="lt-title">大盘当日尾盘低点</td><td class="lt-title">3703 点（昨日低点 3702 点）</td><td>下午课：尾盘打到 3703，昨日低点 3702 一带有支撑</td></tr><tr><td class="lt-title">当日五日线位置</td><td class="lt-title">3722 点</td><td>下午课：『今天五天线在三七二二』（素材亦转写作『50线今天在三七二十二』），收盘未能站上</td></tr><tr><td class="lt-title">大盘前低</td><td class="lt-title">3674 点</td><td>下午课：向下跌破前低 3674 则继续单边下跌；讲师称概率『一家一半』</td></tr><tr><td class="lt-title">大盘单边下跌天数</td><td class="lt-title">16 天</td><td>下午课：『大盘单边下跌已经16天了』；同一素材另称周四为第 17 天、周五第 18 天，两处口径不一致（见风险说明）</td></tr><tr><td class="lt-title">昨日首次站上五天线前的下跌天数</td><td class="lt-title">15 天</td><td>下午课：『下跌15天以来，第一天收盘占上五天线』（指昨日）</td></tr><tr><td class="lt-title">双蓝彩带仓位上限</td><td class="lt-title">两成以下</td><td>下午课仓位建议：双蓝彩带整体仓位控在两成仓级以下（最多两成仓或零成仓）</td></tr><tr><td class="lt-title">双粉彩带仓位</td><td class="lt-title">六到八成</td><td>上午课结尾：若市场变为双粉彩带，仓位可以到六到八成；课程规则口径</td></tr><tr><td class="lt-title">市场量能（讲师提及）</td><td class="lt-title">约 1.4 万亿</td><td>下午课讲筹码时提及『现在有没有钱啊？一点四万亿』；口径未注明（成交额或可用资金）</td></tr><tr><td class="lt-title">科创50 当日涨幅</td><td class="lt-title">一个点（约 1%）</td><td>下午课原词：『收盘还是上涨的，只上涨一个点了』；科创50 反弹收涨但冲高回落、收于五日线之下</td></tr><tr><td class="lt-title">新华传媒当日涨幅</td><td class="lt-title">6 个多点</td><td>下午课：新华传媒当日涨 6 个多点创新高，传媒方向案例</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="content" id="names" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">名 称 对 照</div>
+    <h2 class="section-title">课程里说的名称，对得上在册清单吗</h2>
+    <p class="sec-lead">对照基准是<strong>财源滚滚在册策略清单（223 条）</strong>。名称不一致的一律<strong>照录、不强行合并</strong>；判定依据与状态逐条给出。本课程素材为语音转写稿，<strong>转写失真处以本表判定为准</strong>。</p>
+    <div class="table-scroll"><table class="lesson-table"><thead><tr><th>课程里的名称</th><th>清单中的可能对应</th><th>判定依据</th><th>状态</th></tr></thead><tbody><tr><td class="lt-title">机构榜单</td><td class="lt-title">清单中无同名项</td><td>平台数据功能（查看私募/外资/公募/牛散持仓与交易数据的界面），非单条策略；清单中机构游龙、机构聚势、机构擒龙、聚资猎榜等为以机构数据为因子的策略，与该功能的名称和定位均不同</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">打榜工具栏</td><td class="lt-title">清单中无同名项</td><td>软件界面功能（机构榜单、高管增减持等功能入口所在的工具栏），非策略</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">超级牛散</td><td class="lt-title">清单中无同名项</td><td>机构榜单界面内的主体分类选项；清单有牛散猎金、牛散狙击、牛散领航等以牛散数据为因子的策略，但「超级牛散」本身为界面分类名</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">阳光私募</td><td class="lt-title">清单中无同名项</td><td>机构榜单界面内与私募并列显示的主体分类选项，非策略</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">双蓝彩带（转写变体：双人彩蛋、双篮才带、双蓝彩、双彩带）</td><td class="lt-title">彩带蓝筹、彩带掘金（清单中彩带族候选）</td><td>素材中双蓝彩带为仓位管理指标状态（双蓝对应两成以下仓位、绿量能环境）；与清单两条彩带族策略是否同机制无法从素材确定</td><td><span class="lt-state plan">疑似族对应</span></td></tr><tr><td class="lt-title">双粉彩带</td><td class="lt-title">彩带蓝筹、彩带掘金（清单中彩带族候选）</td><td>素材中双粉彩带对应仓位可放大至六到八成的指标状态；与清单彩带族策略的机制关联无法确定</td><td><span class="lt-state plan">疑似族对应</span></td></tr><tr><td class="lt-title">蓝粉彩带、中期彩带（素材连写作「蓝粉仔的中基仔」）</td><td class="lt-title">彩带蓝筹、彩带掘金（清单中彩带族候选）</td><td>上午课：『通过蓝粉仔的中基仔做一个比较合理的止盈位的设定』，疑似「蓝粉彩带的中期彩带」转写失真；清单无同名项，彩带族机制关联无法确定</td><td><span class="lt-state plan">疑似族对应</span></td></tr><tr><td class="lt-title">操盘提醒</td><td class="lt-title">清单中无同名项</td><td>下午课提及的特色指标（『连操盘提醒都在五天线之上』），非策略</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">多空资金</td><td class="lt-title">多空聚爆（清单候选）</td><td>资金类因子功能/指标名，本节仅被列举提及（第二章已讲）；与清单多空聚爆名称近族，机制是否同源素材未展开</td><td><span class="lt-state plan">疑似族对应</span></td></tr><tr><td class="lt-title">资金雷达</td><td class="lt-title">雷达智选（清单候选）</td><td>资金类因子功能/指标名，本节仅被列举提及；与清单雷达智选名称近族，机制是否同源素材未展开</td><td><span class="lt-state plan">疑似族对应</span></td></tr><tr><td class="lt-title">主力资金</td><td class="lt-title">清单中无同名项</td><td>资金类因子指标名，本节仅被列举提及；清单有主力跟踪、主力擒龙等多条主力系策略，与该指标名的对应无法确定</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">高管增减持榜（素材亦作「高管增减持」）</td><td class="lt-title">清单中无同名项</td><td>资金类因子功能名（打榜工具栏内的功能之一），非策略</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">五日线（素材转写变体：五天线、五日线、50天线、50线）</td><td class="lt-title">清单中无同名项</td><td>通用技术指标（五日均线），下午课止跌条件的核心参照，非平台策略</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">时间窗口、时空共振</td><td class="lt-title">清单中无同名项</td><td>课程分析概念（单边下跌天数与时间周期的观察方法），非策略</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">一展二回三主升（疑似「一涨二回三主升」）</td><td class="lt-title">清单中无同名项</td><td>下午课选股口诀（回踩后走主升段的结构描述），素材两处转写不一（『一展二回三主升』『一涨二回』），非清单策略</td><td><span class="lt-state plan">待确认</span></td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="content" id="risks">
+  <div class="container">
+    <div class="section-tag">口 径 与 风 险</div>
+    <h2 class="section-title">读这一节时该留意的 7 处</h2>
+    <div class="case-grid"><div class="case-card"><div class="ct">转写失真严重，主体与个股名以交易所披露为准</div><p>牛散名「陈金东」在素材中有「纯京东」「陈京东」等变体；个股名「优利德/优利得」「维钢科技/维刚科技/伟刚科技」「天辰科技/天成科技」混用；本稿按高频写法统一，准确名称以公开披露为准</p></div><div class="case-card"><div class="ct">年化收益率为口语转写，统计区间全部未注明</div><p>「幺九七」「幺九五点八四」按谐音还原为 197%、195.84%，两处是否同一口径素材未说明；机构榜单全部界面数据的统计区间、是否含费素材均未注明</p></div><div class="case-card"><div class="ct">机构榜单数据存在披露延迟，案例收益为事后回看口径</div><p>课程自述数据按季报/年报/半年报披露、以季度为单位存在延迟；案例中新进/卖出时点与波段最高价（如优利德 108 元）为事后回看，实际可跟随时点滞后于披露，不可等同于可复制收益</p></div><div class="case-card"><div class="ct">筛选与止损规则为课程经验口径，未经回测验证</div><p>「机构盈利占比超 60%」「年化超 20%」「跌破机构成本线约 10% 止损」等规则素材未提供回测或统计验证，属课程经验方法</p></div><div class="case-card"><div class="ct">单边下跌天数素材内部口径不一致</div><p>一处说「大盘单边下跌已经16天」，另一处说「周四是单边下跌第17天、周五是第18天」，两处相差约 2 天，起算日素材未明确，照录两处</p></div><div class="case-card"><div class="ct">下午行情判断为时点观点且讲师自述不可测</div><p>跌破前低 3674 继续下跌的概率，讲师自述「一家一半，就没法测」；止跌与否的判断为 2026-10-31 时点观点</p></div><div class="case-card"><div class="ct">部分转写无法还原，本稿作方向性描述处理</div><p>如「奥义比较高」疑似 ROE、「电子化原件」疑似电子化学品/元件板块、「长新」及 IT 服务涨停个股段（「灰尘」「大厂海天」等原词）无法可靠还原，本稿仅对可判读处加括注，不可判读处不点名</p></div></div>
+  </div>
+</section>
+<section class="content" id="replay" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">内 容 脉 络</div>
+    <h2 class="section-title">按推进顺序逐段拆解</h2>
+    <p class="sec-lead">本课程素材为录屏语音转写稿，<strong>无内嵌时间戳</strong>，此处按内容推进顺序拆解；小标题为本站概括，内容照录素材。</p>
+    <div class="timeline"><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">开场：机构榜单能解决什么问题</div><div class="tl-desc">课程提出疑问：这项核心功能究竟能解决哪些问题、实战中能起怎样的效果；部分股友面对密集数据无从下手甚至从未打开</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">功能阶段：打地基</div><div class="tl-desc">课程称机构榜单非常重要、目前处于打地基阶段，后续平台定制会多次调用其核心数据帮做股票筛选</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">课程体系说明</div><div class="tl-desc">量化训练营当前处于第二章节资金类因子实操，第三章起上难度、第四章继续提升；此前已讲多空资金、资金雷达、主力资金、高管增减持榜</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">策略自定义维度</div><div class="tl-desc">以作文修改类比策略调优：胜率、盈亏比、最大回撤等四维度数据，止盈止损幅度、持股天数等细分参数均可自定义</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">核心问题：5500 只怎么选</div><div class="tl-desc">两市合计 5500 只股票如何精选；不会选股时换思维借机构之力，跟随优秀机构关注的品种</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">调用路径演示</div><div class="tl-desc">从 K 线页面把机构榜单加入打榜工具栏，打开后页面跳转显示私募、外资、公募、超级牛散等主体</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">框架：站在巨人肩膀上</div><div class="tl-desc">机构在资金、选股、信息研究上远超普通投资者，机构榜单的价值是借力优秀机构与牛散的研究成果</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">四类机构画像</div><div class="tl-desc">外资左侧交易锚定基本面；公募抱团追涨、受 80%/60% 仓位与排名考核约束；私募灵活可空仓、集中持股约十只；牛散大资金、无排名枷锁无清盘线</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">定价权讨论</div><div class="tl-desc">普通投资者无定价权，怎么做、做什么自己决定，冲锋陷阵交给有话语权、体量级的机构主导</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">超级牛散筛选演示</div><div class="tl-desc">报告期设 4 个，拖动滚动条找到盈利占比列，按盈利占比与操作股票数量双重排序筛选优秀机构</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">牛散案例：陈金东</div><div class="tl-desc">操作 7 只盈利 5 只、盈利占比 71.43%，年化收益率素材转写作 197%；对照 57.17% 的不达标示例演示筛选</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">时间线观察方法</div><div class="tl-desc">点开机构名称看详细交易记录：优利德 4 月 25 参与新进、8 月 15 退出，界面标注成本价 36.73 元</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">成本线持股规则</div><div class="tl-desc">机构成本线上方横盘震荡可持股；成本线被击穿（约跌破 10%）建议止损，讲师以 38 元跌至 35/34 元举例</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">维钢科技案例</div><div class="tl-desc">预估成本 17.07 元、2025-04-29 一季报披露切入，最高涨至 32 元，结合多空资金与资金雷达看多头共振</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">外资筛选演示</div><div class="tl-desc">香港金融管理局自有资金操作 53 只做对 35 只、盈利占比 66%、年化 71.26%；对照另一外资 32 只对 20 只、成功率 62.5%</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">天辰科技与趋势转折</div><div class="tl-desc">外资 4 月 28 新进、8 月 29 退出，成本 82.48 元；趋势转折尤其外资卖出时要格外小心，及时清理切割</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">数据时效与仓位收尾</div><div class="tl-desc">机构榜单数据按季报/年报/半年报披露、存在时间延迟；仓位管理：双蓝彩带两成以下、双粉彩带可六到八成</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">收盘点评：高开低走</div><div class="tl-desc">当日大盘高开低走、收盘下跌跌破五日线，昨日收评止跌两条件（站上五日线且收盘上涨）均未达成</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">分时复盘</div><div class="tl-desc">前半小时 3729–3743 围绕昨收 3735 争夺，十点半后明显走弱，下午跌至 3710，尾盘 3703 反抽 3718 不过五日线</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">16 天与时间窗口</div><div class="tl-desc">单边下跌 16 天未结束；周四周五（第 17/18 天）有时间窗口，能否出现时空共振、打开窗口需要爆量大阳线级别的能量</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">防守三件事</div><div class="tl-desc">控仓（双蓝彩带两成以下）、个股止盈止损、不抄底；按规则办事，不被分时『演戏』骗进场抄底</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">超跌反弹两形态与筑底两种可能</div><div class="tl-desc">超跌反弹分横盘换时间与向上两种、事先难分辨故不做；后续较好走法横盘筑底再反弹，坏走法跌破前低 3674 继续单边下跌，概率对半</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">板块轮动与筹码分析</div><div class="tl-desc">养殖业防御领涨、软科技筹码干净；硬科技业绩好但筹码乱，约 1.4 万亿量能拉不动，筹码修复需要时间</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">指数与个股对比</div><div class="tl-desc">科创50 冲高回落收涨「一个点」、创业板与深成指创新低；新华传媒涨 6 个多点创新高，传媒趋势向上</div></div><div class="tl-item"><div class="tl-time">未标注</div><div class="tl-title">止跌后的选股方向</div><div class="tl-desc">不做超跌股，做小市值题材、有龙头带动、一涨二回三主升回踩后走主升，或平台突破回踩不破的强势票；现在可储备标的</div></div></div>
+  </div>
+</section>
+<section class="content" id="keypoints">
+  <div class="container">
+    <div class="section-tag">重 点 速 览</div>
+    <h2 class="section-title">这一节最该记住的几条</h2>
+    <div class="key-box"><div class="kb-title">📎 本节速览</div><ul class="gd-list"><li>机构榜单的定位：「站在巨人的肩膀上」——借优秀机构与牛散的研究成果选股；课程称后续平台定制会多次调用其核心数据</li><li>筛选优秀机构的方法：报告期设 4 个，先按盈利占比（参考线 60%）淘汰，再按操作股票数量排序找样本充足的机构，兼顾年化收益率</li><li>三类核心跟踪资金：外资（左侧交易、锚定基本面）、私募（灵活可空仓、集中持股约十只）、牛散（几十亿至上百亿资金、无排名枷锁与清盘线）；公募因考核与 80%/60% 仓位约束参考价值相对逊色</li><li>成本线规则：机构成本线上方横盘可持股，跌破成本约 10% 建议止损；「你要允许机构犯错」，盈利占比超 60% 的机构依然会有亏损股票</li><li>机构榜单数据按季报/年报/半年报披露，以季度为单位，存在时效延迟</li><li>当日大盘高开低走跌破五日线：昨日收评止跌两条件（收盘站上五日线且收盘上涨）均未达成，自九月下旬以来的单边下跌未结束、继续防守</li><li>防守三件事：控仓（双蓝彩带两成以下）、个股止盈止损、不抄底；双粉彩带时仓位可到六到八成</li><li>时间窗口：单边下跌 16 天，周四周五（第 17/18 天）观察能否时空共振；打开窗口需要爆量大阳线，「爆量不涨白费」</li><li>筑底分岔：较好走法横盘筑底再反弹，坏走法跌破前低 3674 继续单边下跌，讲师称概率对半、无法测</li><li>板块方向看筹码：软科技与传媒筹码干净、趋势向上；硬科技业绩好但筹码乱，约 1.4 万亿量能难拉动，筹码修复需要时间</li></ul></div>
+  </div>
+</section>
+<section class="content" id="boundary" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box"><div class="kb-title">⚠ 阅读前请知悉</div><ul class="gd-list"><li>本页为课程内容整理，不构成任何投资建议或操作依据</li><li>收益率、盈利占比、年化收益率等均为课程演示口径（机构榜单界面数据），统计区间、是否含费、是否回测素材均未注明</li><li>行情判断（未止跌、继续防守、跌破前低概率等）为 2026 年 10 月 31 日时点观点，不构成后市预测</li><li>素材为语音转写稿，术语与名称失真处以名称对照表及正文括注为准</li><li>机构名与人名已按规范处理：讲师身份信息不收录，统一写「讲师」「课程方」；牛散、外资等数据主体名为课程案例数据照录</li><li>课程营销互动引导语（互动数字、听课要求、客服信息等）已剔除，未收录进正文</li><li>原素材版权归课程方所有，本整理稿仅作内容结构化</li></ul></div>
+<div class="lesson-nav four"><a href="quant-course-jiepan-02.html"><div class="lnk">上一节</div><div class="lnt">← 第 2 节 · 收盘点评与主力资金指标实战</div></a><a href="quant-courses.html"><div class="lnk">返回</div><div class="lnt">课程中心 · 人工智能量化因子类 →</div></a><a href="quant-courses.html#c5"><div class="lnk">课程集</div><div class="lnt">《实战解盘课》课次清单 →</div></a><a href="quant-course-jiepan-01.html"><div class="lnk">回到第 1 节</div><div class="lnt">《实战解盘课》第 1 节 →</div></a></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+      <a href="quant-strategies.html" class="sibling-link"><div class="sl-tag">档案</div><div class="sl-name">策略总览</div></a>
+      <a href="quant-course-salon-01.html" class="sibling-link"><div class="sl-tag">系列</div><div class="sl-name">《实战沙龙》</div></a>
+      <a href="quant-course-adv-01.html" class="sibling-link"><div class="sl-tag">系列</div><div class="sl-name">《高阶实战沙龙》</div></a>
+      <a href="quant-client-program.html" class="sibling-link"><div class="sl-tag">程序</div><div class="sl-name">客户端程序专题</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">《实战解盘课》第 3 节 · 机构榜单功能实战与当日收盘点评</strong></p>
+    <p><a href="quant-course-jiepan-02.html">← 第 2 节</a> · <a href="quant-course-jiepan-04.html">第 4 节 →</a> · <a href="quant-courses.html">课程中心</a> · <a href="quant-strategies.html">策略总览</a> · <a href="quant-client-program.html">客户端程序</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>
