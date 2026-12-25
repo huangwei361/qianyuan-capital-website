@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《高阶实战沙龙》第 2 节 · 平台量化“踏火掘金”策略轮动实战与收益解析</title>
+  <meta name="description" content="乾元量化课程中心 · 人工智能量化因子类 · 《高阶实战沙龙》第 2 节：以中证1000与沪深300的六年市场宽度分位点为客观标准，在主力踏浪、火星破势与四核低波之间做三档切换的轮动框架">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="stylesheet" href="quant-course-adv.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>阶</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#cats">人工智能量化因子类</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#gjsalon">《高阶实战沙龙》</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">第 2 节</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html#gjsalon" class="brand">
+      <div class="brand-mark">阶</div>
+      <span>高阶沙龙 · 第 2 节</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">本课定位</a></li>
+      <li><a href="#sec1">观念破局</a></li>
+      <li><a href="#sec2">方法机制</a></li>
+      <li><a href="#sec3">实盘验证</a></li>
+      <li><a href="#numbers">关键数字</a></li>
+      <li><a href="#names">名称对照</a></li>
+      <li><a href="#replay">课堂实录</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">人工智能量化因子类 · 《高阶实战沙龙》· 第 2 节</div>
+    <h1>
+      <span class="hl">平台量化“踏火掘金”策略轮动实战与收益解析</span>
+      <span class="sm">以中证1000与沪深300的六年市场宽度分位点为客观标准，在主力踏浪、火星破势与四核低波之间做三档切换的轮动框架</span>
+    </h1>
+    <p class="hero-sub">
+      本节是《高阶实战沙龙》第2节，承接第1节（2026-12-18）的跨年行情分析与智能策略轮动系统主题，把“策略轮动”落到一条可判定的规则链上：以中证1000与沪深300的六年市场宽度分位点（65% 阈值及两者相对强弱）作为客观标准，替代看指数红绿与经验主义，在“主力踏浪（小盘）—火星破势（大盘）—四核低波（防守低吸）”之间切换，并用 7 月至 9 月的实盘区间逐段验证，最终落脚于自动轮动工具对人工盯盘短板的替代。面向已学过该策略、但自评基础偏弱的学员。<br>· 规则层：用“市场宽度六年分位点”替代指数红绿，切换依据是实时更新的数值而非盘感。<br>· 机制层：低相关、高互补的策略之间做轮动，整体才能不断向上（素材称此点仅快速温习，未展开推导）。<br>· 验证层：用 7 月 20 日至 7 月 30 日、8 月 14 日起、9 月第三次回踩三个实盘节点回看判断依据。<br>· 落地层：以 20 万本金测算轮动与不轮动的差额，并给出自动轮动工具的执行方式。<br>· 审查层：素材未给出分位点计算公式、统计区间与是否含费，复现存在缺口。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">授课时间</div><div class="iv">2026 年 12 月 21 日</div></div>
+      <div class="info-cell"><div class="ik">课程时长</div><div class="iv">57 分钟</div></div>
+      <div class="info-cell"><div class="ik">课程领域</div><div class="iv">量化投资 / 策略轮动与系统实操</div></div>
+      <div class="info-cell"><div class="ik">课程集位置</div><div class="iv">第 2 节 · 共 5 节已入库（第 1、2、3、3a、5 节）</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">课 次 定 位</div>
+    <h2 class="section-title">第 2 节：用宽度数据决定轮动方向</h2>
+<p class="sec-lead">本课围绕“踏火掘金”轮动策略展开，核心是以中证1000与沪深300的六年市场宽度分位点（65% 阈值及两者相对强弱）作为客观标准，替代看指数红绿与经验主义。</p>
+    <div class="gd-blocks"><p><strong>本节讲什么</strong>——三档切换标准（主力踏浪 / 火星破势 / 四核低波 + 定投）、7 月至 9 月的实盘逐段验证、以 20 万本金为例的收益测算，以及自动轮动工具对人工盯盘短板的替代。</p><p><strong>给谁听</strong>——课前摸底中绝大多数学员反馈学过“踏火掘金”，讲师据此表示要把基础薄弱的学员带起来，讲解维度从“听得懂”推进到“实战执行逻辑”。</p><ul class="gd-list"><li><strong>规则层</strong>：用“市场宽度六年分位点”替代指数红绿，切换依据是实时更新的数值而非盘感。</li><li><strong>机制层</strong>：低相关、高互补的策略之间做轮动，整体才能不断向上（素材称此点仅快速温习，未展开推导）。</li><li><strong>验证层</strong>：用 7 月 20 日至 7 月 30 日、8 月 14 日起、9 月第三次回踩三段行情回看判断依据。</li><li><strong>落地层</strong>：以 20 万本金测算轮动与不轮动的差额，并说明自动轮动工具的执行方式。</li><li><strong>审查层</strong>：素材未给出分位点计算公式、统计区间与是否含费，复现存在缺口。</li></ul><div class="table-scroll"><table class="lesson-table"><thead><tr><th>档位</th><th>触发条件（宽度分位点）</th><th>执行策略</th><th>选择理由</th></tr></thead><tbody><tr><td>标准一 · 小盘占优</td><td>中证1000（代表小盘股）市场宽度六年分位点大于 65%，且高于沪深300 的市场宽度</td><td>主力踏浪</td><td>小盘股赚钱效应强，不再看市场涨跌红绿</td></tr><tr><td>标准二 · 大盘占优</td><td>沪深300（代表大盘股）赚钱效应更好</td><td>火星破势</td><td>不逆势在小票中苦苦挣扎；转向营收规模大、处于机构聚光灯下、未来预期较好的标的</td></tr><tr><td>标准三 · 两者都低</td><td>两个赚钱效应都比较低迷（均小于 65%）</td><td>四核低波绝技 + 四核定投</td><td>先求稳、稳中求进，保留低吸与抄底概念</td></tr></tbody></table></div><div class="key-box gd-warn"><div class="kb-title">读数提示</div><p>本页出现的策略收益、倍数与净值均为课程演示口径；素材未说明统计区间、是否含费、是否为回测，也未给出最大回撤数值。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec1" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">观 念 破 局</div>
+    <h2 class="section-title">为什么不能只看指数红绿</h2>
+<p class="sec-lead">课程先否定“看指数涨跌定方向”的做法：指数的红绿掩盖了大小票之间的结构分化，也掩盖了指数效应与赚钱效应的差别。</p>
+    <div class="gd-blocks"><p>素材以当日为例：上证涨了 0.12%，但据此无法判断是大盘还是小盘在涨，是指数效应还是赚钱效应比较好；又举连续 7 连阳（2、4、6、7）的例子，指出其中存在假阳真阴。</p><ul class="gd-list"><li>只看点位与红绿：知道“涨了多少”，不知道“谁在涨”。</li><li>只看点位与红绿：知道“连着涨了几天”，不知道“有没有赚到钱”。</li><li>结论（素材原话）：只看红绿“看不了全局，看不了本质”。</li><li>对策：穿透市场表现，直接观察大小票各自的赚钱效应（市场宽度），以此决定资金投向哪一类股票。</li></ul><div class="key-box"><div class="kb-title">课堂金句</div><p>“穿透市场的表现来看本质。”</p></div><div class="case-grid"><div class="case-card"><div class="ct">指数涨跌掩盖结构分化</div><p>上证 0.12% 的上涨既可能来自大盘也可能来自小盘，既可能是指数效应也可能是赚钱效应，指数层面无法区分。</p></div><div class="case-card"><div class="ct">穿透表象看本质</div><p>策略要求直接观察中证1000 与沪深300 各自的市场宽度，用宽度而非涨跌决定资金投向哪一类股票。</p></div><div class="case-card"><div class="ct">低相关、高互补与策略持续性</div><p>不同风格策略的节奏“张牙舞爪”、有涨有跌，轮动之后整体才能不断向上；此点在素材中仅快速温习，未展开推导。</p></div></div><div class="key-box gd-info"><div class="kb-title">理论展开程度</div><p>“低相关、高互补”被称为轮动有效的理论基础，但素材明确标注讲师仅快速温习、未作推导，读者不应据此视为已验证的量化结论。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec2">
+  <div class="container">
+    <div class="section-tag">方 法 机 制</div>
+    <h2 class="section-title">踏火掘金的三档切换标准</h2>
+<p class="sec-lead">三档标准都建立在同一个数据口径上：中证1000 与沪深300 的市场宽度六年分位点，以及两者的相对强弱。</p>
+    <div class="gd-blocks"><div class="process-grid"><div class="process-cell"><div class="pnum">01</div><div class="pdesc">取中证1000 与沪深300 的市场宽度数据，回看周期为 6 年。</div></div><div class="process-cell"><div class="pnum">02</div><div class="pdesc">每日新增一个数据，剔除六年前最早的一个数据，再重算六年分位值。</div></div><div class="process-cell"><div class="pnum">03</div><div class="pdesc">读数：50% 视为中轴；素材原话为“60，65% 我们可以理解为是一个偏高的一个分位”。</div></div><div class="process-cell"><div class="pnum">04</div><div class="pdesc">判档：中证1000 分位点大于 65% 且高于沪深300 → 主力踏浪；沪深300 赚钱效应更好 → 火星破势；两者都小于 65% → 四核低波绝技 + 四核定投。</div></div><div class="process-cell"><div class="pnum">05</div><div class="pdesc">执行：按判档结果切换策略，并保留“低吸 / 抄底”的预备动作。</div></div></div><div class="table-scroll"><table class="lesson-table"><thead><tr><th>策略</th><th>适用环境</th><th>素材给出的特征</th><th>定位</th></tr></thead><tbody><tr><td>主力踏浪</td><td>小盘股（以中证1000 为代表）赚钱效应强</td><td>板块共振、捕捉主力资金持续介入方向的短线思路（对照在册策略机制描述）</td><td>进攻</td></tr><tr><td>火星破势</td><td>大盘股（以沪深300 为代表）赚钱效应更好</td><td>营收规模大、处于机构聚光灯之下、未来预期较好，可实现快速上行</td><td>进攻</td></tr><tr><td>四核低波绝技</td><td>两个赚钱效应都比较低迷</td><td>先求稳、稳中求进，保留低吸与抄底概念，配合四核定投</td><td>防守</td></tr></tbody></table></div><ul class="gd-list"><li>策略体系比喻（素材原话）：整套体系称为“金饭碗”，主力踏浪、火星破势、四核低波是其中的“金疙瘩、宝贝疙瘩”，是“一顶一的好策略”。</li><li>心态提醒：不要因为近期下跌就判定“这是一个破策略”。</li><li>强调点：切换必须“看数据”，不能靠猜、靠经验主义。</li></ul><div class="key-box"><div class="kb-title">课堂金句</div><p>“不是靠猜的，也不是经验主义，而是看数据。”“市场永远在进化，经验可能对可能错。”</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec3" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">实 盘 验 证</div>
+    <h2 class="section-title">7 月—9 月三段行情的逐段复盘</h2>
+<p class="sec-lead">素材用三个实盘节点回看规则：7 月 20 日起的救市段、8 月中旬的小票段、9 月的第三次回踩。</p>
+    <div class="gd-blocks"><div class="table-scroll"><table class="lesson-table"><thead><tr><th>时点</th><th>数据事实</th><th>判定</th><th>动作</th></tr></thead><tbody><tr><td>7 月 20 日至 7 月 30 日</td><td>中证1000 分位点在 65% 以上，但沪深300 宽度分位值更高，达 84.18%</td><td>维稳行情“大票先行”</td><td>执行火星破势</td></tr><tr><td>8 月 14 日（周五）起</td><td>中证1000 宽度连续 9 天大于沪深300</td><td>对应“权重搭台、小票唱戏”</td><td>切换主力踏浪，捕捉又一波上行</td></tr><tr><td>9 月初至第三次回踩 3850 附近</td><td>中证1000 与沪深300 赚钱效应双双小于 65%，且连续 9 天</td><td>亏钱效应强</td><td>不应幻想小票再起，切换四核低波并保留低吸</td></tr></tbody></table></div><p><strong>指数对照</strong>——素材称这一阶段上证指数只是箱体震荡：从 3800 几、3850 到 3900、3990，期间 150 个点，得出“这个结论没有意义的”；只有中证1000 快速修复的宽度数据，才给出主力踏浪的明确信号。</p><p><strong>逐字稿补充的复盘点位</strong>——素材提到 3995、3990、3994、3995 一带的前高，以及 9 月 22 号这一次回落到 3960 左右；这些点位在素材中为口头逐个报出，未标注对应日期。</p><div class="key-box gd-warn"><div class="kb-title">第三个节点被明确点名为“坑”</div><p>第三次回踩时若凭“下方 3850 很扎实”的经验判断去接小票，就是高位站岗；唯一依据是双宽度同时低于 65% 且连续 9 天。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec4">
+  <div class="container">
+    <div class="section-tag">收 益 测 算</div>
+    <h2 class="section-title">以 20 万本金为例的轮动收益测算</h2>
+<p class="sec-lead">素材先算“踏空”的代价，再算两波收益，最后给出整体与单策略的长期对比；所有数字都缺少统计区间与费用口径。</p>
+    <div class="gd-blocks"><div class="table-scroll"><table class="lesson-table"><thead><tr><th>波次</th><th>区间</th><th>素材给出的涨幅</th><th>以 20 万为本金的测算</th><th>口径</th></tr></thead><tbody><tr><td>第一波（未从四核低波轮动到火星破势）</td><td>7 月 31 日—8 月 17 日，约半个月</td><td>错失 14.16%</td><td>约少赚 2.8 万—3 万元（素材口播“28000”“接近一点，3 万块钱”）；若本金 50 万约 6 万元</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td>第二波（主力踏浪）</td><td>8 月 17 日—9 月 15 日，不到一个月</td><td>24.67%</td><td>接近 5 万元</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td>两波合计</td><td>一个半月</td><td>—</td><td>20 万约到手 8 万元（素材明确“不复利计算”）</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td>第三波（防守）</td><td>9 月 15 日之后</td><td>区间净值由 1293 升至 2316（截至上周五）</td><td>—</td><td>课程演示口径；素材未说明净值起点日期、统计区间与是否含费</td></tr></tbody></table></div><p><strong>长期对比（课程演示口径）</strong>——整体策略截至 18 日收益约 2300%，同期沪深300 仅 0.78%，约为其 2969 倍，时间为 1 年多；四核低波约 1300% 多，轮动后接近 1.7 倍；主力踏浪轮动后 8.26 倍，某单一波收获 67.31 倍。素材未说明统计区间、是否含费、是否为回测，也未给出最大回撤数值。</p><p><strong>素材的对比立意</strong>——以“万年 3000 点”的市场说法为参照，指出若自己的账户常年停在 20 万—30 万（素材另举“今年 30 万、明年还是 30 万或者 35 万”）的量级，属于执行问题；并强调第一波的差距若是 14.16%，则“少赚”是踏空而非亏损，但复利下去差距会放大。</p><div class="key-box gd-warn"><div class="kb-title">口径提醒</div><p>上述收益、倍数、净值均按课程演示口径照录，素材未说明统计区间、是否含费、是否为回测；素材亦未给出最大回撤数值，年化仅有一句转写残句“2000 年化的话呢也是非常的高”。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec5" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">工 具 落 地</div>
+    <h2 class="section-title">从人工盯盘到自动轮动工具</h2>
+<p class="sec-lead">素材把“轮动难执行”拆成三类人工痛点，再对照自动轮动工具的四个特征，最后补一条策略适配原则。</p>
+    <div class="gd-blocks"><ul class="gd-list"><li>痛点一 · 数据处理繁琐：每日新增一个数据、剔除六年前最早的数据，再重算六年分位值。</li><li>痛点二 · 信号判断依赖盯盘与经验。</li><li>痛点三 · 需全天候盯盘、复盘、统计跟踪，容易手忙脚乱、受情绪干扰。</li><li>素材判断：轮动是长期技术活，关键动作执行到位即可；切换后出现的回撤能否接受并坚守，是执行轮动的前提。</li></ul><div class="case-grid"><div class="case-card"><div class="ct">盘中自动识别行情风格</div><p>无需人工值守，盘中自动识别风格、捕捉切换节点并完成策略切换（素材类比：该打麻将打麻将，该自摸自摸）。</p></div><div class="case-card"><div class="ct">智能量化客观研判</div><p>用客观研判代替经验主义，减少人为失误与“我自己手哆嗦了”的情绪影响。</p></div><div class="case-card"><div class="ct">完全依照预设算法执行</div><p>执行标准高度统一，轮动不受情绪干扰。</p></div><div class="case-card"><div class="ct">满足条件即快速切换</div><p>满足轮动条件即可完成策略切换与执行，响应速度快。</p></div></div><p><strong>策略适配原则</strong>——以芯片等主题类策略作反例，指出单一主题策略是“随波逐流”；正确做法是做好策略适配，用完整体系应对上行、震荡、冲高、回落等不同行情，素材以去年 4 月 7 日至 10 月份左右的走势为例证。</p><div class="key-box gd-info"><div class="kb-title">工具相关表述的性质</div><p>“经过几百个日夜的研发”“可以自动切换”等属平台自述与产品功能描述，素材未提供可核验的实现细节、适用账户类型与费用安排。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec6">
+  <div class="container">
+    <div class="section-tag">审 查 风 险</div>
+    <h2 class="section-title">口径、冲突与不可复现之处</h2>
+<p class="sec-lead">本页所有数字都能在素材中找到出处，但出处本身缺少统计口径与一致性说明；以下为审读时必须留意的地方。</p>
+    <div class="gd-blocks"><div class="table-scroll"><table class="lesson-table"><thead><tr><th>审读项</th><th>素材表现</th><th>存疑点</th></tr></thead><tbody><tr><td>收益与倍数</td><td>2300%、0.78%、2969 倍、1300% 多、1.7 倍、8.26 倍、67.31 倍、1293→2316</td><td>均未说明统计区间、是否含费、是否为回测；倍数之间换算关系未交代</td></tr><tr><td>年化</td><td>逐字稿仅有“2000 年化的话呢也是非常的高”</td><td>属转写残句，未见明确年化数值</td></tr><tr><td>最大回撤</td><td>仅定性提到“切换以后可以出现什么回撤”</td><td>未给出任何回撤数字</td></tr><tr><td>指数点位</td><td>3741.11、3850、3900、3990/3995、3960 与“3900 点到 3455 点、目前 3600 点左右”并存</td><td>未说明是否同一指数、是否同一区间</td></tr><tr><td>日期表述</td><td>主线为 7 月—9 月，逐字稿另出现“10 月 31 号”“4160 多来到 3700 多”</td><td>疑为转写误差，未做校准</td></tr><tr><td>阈值参数</td><td>65%、50%、素材原话“60，65%”、连续 9 天</td><td>未给出分位点计算公式与“连续 9 天”的判定细节</td></tr></tbody></table></div><ul class="gd-list"><li>素材自述与产品能力（机构背景、研发投入、工具效果）属宣传性表述，未作独立核实。</li><li>本节录音未提供课堂图片，公式与数据依据录音转写整理，未做视觉校准。</li><li>课堂中的点名式互动引导与营销话术未收录；课间与事务性闲聊与课程内容无关，未收录。</li></ul><div class="key-box gd-warn"><div class="kb-title">使用边界</div><p>本页是课程内容整理，不构成投资建议或收益承诺；所有行情判断均为授课当时时点的观点，不构成对后市的预测。</p></div></div>
+  </div>
+</section>
+<section class="content" id="numbers">
+  <div class="container">
+    <div class="section-tag">关 键 数 字</div>
+    <h2 class="section-title">本节关键数字一览（照录课程口径）</h2>
+    <p class="sec-lead">下列数字<strong>全部照录课程原始内容</strong>；凡课程未说明统计区间、是否含费、是否为回测的，均在第三列注明。</p>
+    <div class="table-scroll"><table class="lesson-table"><thead><tr><th>名称</th><th>数值</th><th>口径与出处</th></tr></thead><tbody><tr><td class="lt-title">中证1000 六年市场宽度分位点阈值</td><td class="lt-title">65%</td><td>课程演示口径：中证1000 分位点大于 65% 且高于沪深300 时切小盘；50% 为中轴，素材原话另提到“60，65%”为偏高分位；素材未给出分位点计算公式</td></tr><tr><td class="lt-title">市场宽度中轴</td><td class="lt-title">50%</td><td>课程演示口径：素材原话“50 可以理解为是一个中轴”</td></tr><tr><td class="lt-title">偏高分位参考</td><td class="lt-title">60，65%</td><td>课程演示口径：素材原话“60，65% 我们可以理解为是一个偏高的一个分位”（素材未在“60”后单独标注百分号）</td></tr><tr><td class="lt-title">分位点回看周期</td><td class="lt-title">6 年</td><td>课程演示口径：每日新增一个数据、剔除六年前最早的一个数据后再重算分位值；素材未给出样本口径</td></tr><tr><td class="lt-title">当日上证涨幅（举例）</td><td class="lt-title">0.12%</td><td>素材举例：上证涨了 0.12%，但据此无法判断是大盘还是小盘在涨、是指数效应还是赚钱效应</td></tr><tr><td class="lt-title">连阳举例</td><td class="lt-title">连续 7 连阳（2、4、6、7）</td><td>素材举例，其中 2、4、6、7 的含义未作说明</td></tr><tr><td class="lt-title">7 月20 日低点</td><td class="lt-title">3741.11 点</td><td>课程演示口径：素材称为 7 月 20 号打出的最低点，作为救市段复盘起点</td></tr><tr><td class="lt-title">7 月20 日—30 日 沪深300 宽度分位值</td><td class="lt-title">84.18%</td><td>课程演示口径：与中证1000 的 65.0% 对比，得出维稳行情“大票先行”</td></tr><tr><td class="lt-title">7 月20 日—30 日 中证1000 分位值</td><td class="lt-title">65.0%</td><td>课程演示口径：素材以 65.0% 与 84.18% 两个数据的对比作为结论依据</td></tr><tr><td class="lt-title">小盘宽度连续领先天数</td><td class="lt-title">连续 9 天</td><td>课程演示口径：8 月 14 日（周五）起，中证1000 宽度连续 9 天大于沪深300</td></tr><tr><td class="lt-title">第三次回踩位置</td><td class="lt-title">3850 附近</td><td>课程演示口径：9 月初第三次回踩点位，被用作经验主义接小票的反例</td></tr><tr><td class="lt-title">双低持续天数</td><td class="lt-title">连续 9 天</td><td>课程演示口径：两个宽度同时小于 65% 且连续 9 天，判定为亏钱效应强，切防守</td></tr><tr><td class="lt-title">第一波区间</td><td class="lt-title">7 月31 日—8 月17 日（约半个月）</td><td>课程演示口径：素材称这一波约半个月</td></tr><tr><td class="lt-title">第一波错失涨幅</td><td class="lt-title">14.16%</td><td>课程演示口径：素材称若未轮动到火星破势将错过该涨幅；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">20 万本金第一波少赚</td><td class="lt-title">约 2.8 万—3 万元（口播“28000”“接近一点，3 万块钱”）</td><td>课程演示口径：按 20 万本金测算，不复利；素材未说明统计区间与是否含费</td></tr><tr><td class="lt-title">50 万本金第一波少赚</td><td class="lt-title">约 6 万元</td><td>课程演示口径：素材以 50 万本金同比例换算</td></tr><tr><td class="lt-title">第二波区间</td><td class="lt-title">8 月17 日—9 月15 日（不到一个月）</td><td>课程演示口径：素材称不到一个月</td></tr><tr><td class="lt-title">第二波涨幅</td><td class="lt-title">24.67%</td><td>课程演示口径：主力踏浪贡献；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">20 万本金第二波收益</td><td class="lt-title">接近 5 万元</td><td>课程演示口径：素材按 20 万本金测算（口播“21 万是多少？24.0 接近 5 万块钱吧”）</td></tr><tr><td class="lt-title">两波合计</td><td class="lt-title">一个半月；20 万约到手 8 万元</td><td>课程演示口径：素材明确“不复利计算”</td></tr><tr><td class="lt-title">四核低波区间净值</td><td class="lt-title">1293 → 2316（截至上周五）</td><td>课程演示口径：素材未说明净值起点日期、统计区间、是否含费与是否为回测</td></tr><tr><td class="lt-title">策略整体收益</td><td class="lt-title">截至 18 日约 2300%</td><td>课程演示口径：素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">同期沪深300 收益</td><td class="lt-title">0.78%</td><td>课程演示口径：素材与整体 2300% 并列比较，未说明统计区间</td></tr><tr><td class="lt-title">整体与沪深300 的倍数</td><td class="lt-title">2969 倍</td><td>课程演示口径：素材未说明统计区间、是否含费</td></tr><tr><td class="lt-title">对比统计时长</td><td class="lt-title">1 年多</td><td>素材称“多长的时间？那也就是 1 年多的时间”</td></tr><tr><td class="lt-title">四核低波单策略收益</td><td class="lt-title">约 1300% 多</td><td>课程演示口径：素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">四核低波轮动后</td><td class="lt-title">接近 1.7 倍</td><td>课程演示口径：与“约 1300% 多”的换算关系未在素材中交代</td></tr><tr><td class="lt-title">主力踏浪轮动后</td><td class="lt-title">8.26 倍</td><td>课程演示口径：素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">主力踏浪单波收获</td><td class="lt-title">67.31 倍</td><td>课程演示口径：素材称“收获一波是 67.31 倍”，未说明统计区间与是否含费</td></tr><tr><td class="lt-title">年化</td><td class="lt-title">素材转写为“2000 年化的话呢也是非常的高”，未见明确年化数值</td><td>课程演示口径：属转写残句，数值不可直接引用；素材未说明统计区间与是否含费</td></tr><tr><td class="lt-title">最大回撤</td><td class="lt-title">素材未给出数值</td><td>素材仅定性提到“切换以后可以出现什么回撤，你能不能接受”，无具体回撤数字</td></tr><tr><td class="lt-title">策略适配举例区间</td><td class="lt-title">去年 4 月 7 日—10 月份左右</td><td>用来说明同一体系覆盖上行、震荡、冲高、回落等不同行情</td></tr><tr><td class="lt-title">指数点位（逐字稿）</td><td class="lt-title">3900 点到 3455 点、目前 3600 点左右</td><td>逐字稿原文；与本课其它点位（3741.11、3850、3900、3990/3995）的关系未作说明</td></tr><tr><td class="lt-title">9 月复盘点位（逐字稿）</td><td class="lt-title">3995、3990、3994、3995；9 月22 号附近约 3960 点</td><td>逐字稿逐个报出的点位，未标注对应日期</td></tr><tr><td class="lt-title">上证箱体区间（逐字稿）</td><td class="lt-title">3800 几、3850 到 3900、3990，期间 150 个点</td><td>逐字稿原文，用于说明单看指数箱体得不出有效结论</td></tr><tr><td class="lt-title">账户规模举例</td><td class="lt-title">20 万、30 万、35 万、50 万</td><td>用于收益测算与心态对比，非业绩数据</td></tr><tr><td class="lt-title">授课时长</td><td class="lt-title">57 分钟</td><td>素材“课程信息”标注：授课时间 2026-12-21 16:15:03，时长 57 分钟</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="content" id="names" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">名 称 对 照</div>
+    <h2 class="section-title">课程里说的策略名，对得上在册清单吗</h2>
+    <p class="sec-lead">对照基准是<strong>财源滚滚在册策略清单（223 条）</strong>。名称不一致的一律<strong>照录、不强行合并</strong>；判定依据与状态逐条给出。</p>
+    <div class="table-scroll"><table class="lesson-table"><thead><tr><th>课程里的名称</th><th>清单中的可能对应</th><th>判定依据</th><th>状态</th></tr></thead><tbody><tr><td class="lt-title">踏火掘金</td><td class="lt-title">清单中无同名项</td><td>名称依据：在册清单中没有“踏火掘金”；机制依据：素材将其定义为“依据大小票赚钱效应进行策略轮动的总框架”，由主力踏浪、火星破势、四核低波三条策略构成，属于轮动框架而非清单中的单条策略，无法确定对应项。</td><td><span class="lt-state plan">待确认</span></td></tr><tr><td class="lt-title">主力踏浪</td><td class="lt-title">主力踏浪</td><td>名称依据：清单存在完全同名条目（类型：短线策略）；机制依据：素材描述其为“小盘股赚钱效应强时使用的进攻策略”，与清单条目“捕捉主力资金持续介入方向、板块共振、偏中短线交易思路”一致。</td><td><span class="lt-state live">一致</span></td></tr><tr><td class="lt-title">火星破势</td><td class="lt-title">火行破势</td><td>名称依据：清单无“火星破势”，仅有近音的“火行破势”；机制依据：素材描述其用于大盘占优时，标的“营收规模大、站在机构聚光灯之下、未来预期好、可快速上行”，与清单“火行破势”确认市场广度安全后拥抱高估值大市值成长型公司、要求显著营收规模的描述吻合。</td><td><span class="lt-state live">高度疑似同一策略</span></td></tr><tr><td class="lt-title">四核低波绝技（逐字稿转写亦作“四合低波”“四个低波”）</td><td class="lt-title">四合低波掘金</td><td>名称依据：清单有“四合低波掘金”，与逐字稿中出现的“四合低波”完全一致、与智能总结中的“四核低波”近音；机制依据：素材称其为双低环境下的防守策略，求稳、稳中求进并保留低吸/抄底，与清单条目“多因子交叉筛选、波动管控、持续轮动跟踪、平衡行情弹性与回撤风险”一致。</td><td><span class="lt-state live">高度疑似同一策略</span></td></tr><tr><td class="lt-title">四核定投</td><td class="lt-title">清单中无同名项</td><td>名称依据：在册清单中没有“定投”类条目；机制依据：素材称其与四核低波配合使用、用于双低环境下的稳中求进，但清单中的“四合猛进/四合共振/四合稳拓/四合稳量优选”均无定投机制描述，无法确定对应项。</td><td><span class="lt-state plan">待确认</span></td></tr><tr><td class="lt-title">金饭碗（金疙瘩、宝贝疙瘩）</td><td class="lt-title">清单中无同名项</td><td>名称依据：清单无此名称；机制依据：素材明确把它当作比喻——整套策略体系的总称（主力踏浪、火星破势、四核低波是其中的“金疙瘩、宝贝疙瘩”），属组合/体系名而非单条策略。</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">自动轮动工具（自动切换工具）</td><td class="lt-title">清单中无同名项</td><td>名称依据：清单中无对应名称；机制依据：素材描述其为可盘中自动识别行情风格并完成切换的工具，属系统/产品名，不是单条选股策略。</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">芯片（等主题类策略）</td><td class="lt-title">芯片先锋 / 芯片猎手 / 芯片龙头 / MCU芯片 / 半导体行业精选</td><td>名称依据：素材未点名具体策略，只以“芯片”“半导体”等主题类策略作反例；机制依据：清单中芯片/半导体赛道有多个候选条目（含“行业芯选”“启航之芯”等），素材对机制亦无描述，只能判定为同族，不能确定具体哪一条。</td><td><span class="lt-state plan">疑似族对应</span></td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="content" id="risks">
+  <div class="container">
+    <div class="section-tag">口 径 与 风 险</div>
+    <h2 class="section-title">读这一节时该留意的 8 处</h2>
+    <div class="case-grid"><div class="case-card"><div class="ct">收益数字缺少统计口径</div><p>整体约 2300%、沪深300 0.78%、2969 倍、四核低波约 1300% 多、1.7 倍、主力踏浪 8.26 倍、67.31 倍、14.16%、24.67%、净值 1293→2316 全部按课程演示口径照录；素材未说明统计区间、是否含费、是否为回测，也未给出最大回撤数值。</p></div><div class="case-card"><div class="ct">倍数之间的换算关系没有交代</div><p>四核低波“约 1300% 多”与“轮动后接近 1.7 倍”、主力踏浪“8.26 倍”与“单波 67.31 倍”之间的换算关系素材未说明；1293→2316 的净值起点日期也未给出，无法核对。</p></div><div class="case-card"><div class="ct">年化只有一句转写残句</div><p>逐字稿仅有“那 2000 年化的话呢也是非常的高”，属残句，未见明确年化数值，不应作为年化数据引用。</p></div><div class="case-card"><div class="ct">指数点位体系前后不一致</div><p>3741.11 点、3850、3900、3990/3995、3960 与逐字稿中“3900 点到 3455 点、目前 3600 点左右”并存，素材未说明是否同一指数、是否同一区间；同一句里还出现“3800 几、3850 到 3900、3990”与“期间 150 个点”的混用。</p></div><div class="case-card"><div class="ct">日期与幅度疑似转写误差</div><p>主线是 7 月 31 日—9 月 15 日，逐字稿却出现“10 月 31 号”“4160 多来到 3700 多”，以及“7 月17 7 月20 号打出来的一个最低”；本节录音未提供课堂图片，未做视觉校准，这些表述无法核对。</p></div><div class="case-card"><div class="ct">阈值与计算细节不可复现</div><p>65%、50% 与素材原话“60，65%”这三个分位点，加上“连续 9 天”的判定规则、六年样本的起始与更新方式均未给出公式，“市场宽度”的具体计算口径也未说明，无法据素材复算任何一次切换结论。</p></div><div class="case-card"><div class="ct">连阳举例表述含混</div><p>“连续 7 连阳（2、4、6、7）”中 2、4、6、7 的含义素材未作说明，是日期还是别的计数无从判断。</p></div><div class="case-card"><div class="ct">平台宣传性表述与产品能力未经独立核实</div><p>机构背景（与境外对冲基金签约、服务顶尖量化投资经理）、“经过几百个日夜的研发”、自动切换工具的效果描述均属平台自述与产品功能描述，素材未提供可核验细节；“低相关、高互补”这一轮动理论基础在素材中明确只作了快速温习，未展开推导。</p></div></div>
+  </div>
+</section>
+<section class="content" id="replay" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">课 堂 实 录</div>
+    <h2 class="section-title">按时间戳逐段拆解</h2>
+    <p class="sec-lead">时间戳与标题<strong>照录课程章节概要</strong>，每条补一句内容说明，便于回看定位。</p>
+    <div class="timeline"><div class="tl-item"><div class="tl-time">00:00:01</div><div class="tl-title">开场与机构背景介绍</div><div class="tl-desc">以互动提问开场，介绍平台的机构背景与高阶策略定位（机构背景属平台自述，未作事实收录）。</div></div><div class="tl-item"><div class="tl-time">00:02:57</div><div class="tl-title">课前摸底：踏火掘金学习情况</div><div class="tl-desc">课前摸底了解学员对“踏火掘金”的掌握程度，据反馈决定讲解维度。</div></div><div class="tl-item"><div class="tl-time">00:03:59</div><div class="tl-title">踏火掘金的三档切换标准</div><div class="tl-desc">以中证1000 与沪深300 的六年市场宽度分位点 65% 为阈值给出三档切换：小盘强做主力踏浪、大盘强做火星破势、双低做四核低波加定投。</div></div><div class="tl-item"><div class="tl-time">00:06:57</div><div class="tl-title">7 月20 日救市段复盘</div><div class="tl-desc">以 3741.11 点低点为起点，展示 7 月20 日至 30 日中证1000 在 65% 以上但沪深300 分位值达 84.18%，说明维稳行情大票先行，应执行火星破势。</div></div><div class="tl-item"><div class="tl-time">00:08:40</div><div class="tl-title">8 月中旬小票段复盘</div><div class="tl-desc">8 月14 日起中证1000 宽度连续 9 天大于沪深300，对应权重搭台、小票唱戏，应切换主力踏浪。</div></div><div class="tl-item"><div class="tl-time">00:09:37</div><div class="tl-title">9 月第三次回踩的陷阱</div><div class="tl-desc">9 月初第三次回踩 3850 附近时，双宽度同时小于 65% 且连续 9 天，凭盘感接小票是高位站岗，正确动作是求稳并低吸。</div></div><div class="tl-item"><div class="tl-time">00:12:05</div><div class="tl-title">轮动的必要性与执行难点</div><div class="tl-desc">指出轮动是长期技术活，难点在数据处理繁琐与信号判断依赖盯盘经验。</div></div><div class="tl-item"><div class="tl-time">00:13:13</div><div class="tl-title">课间闲聊（与课程无关）</div><div class="tl-desc">课间生活话题闲聊，与课程内容无关，未收录。</div></div><div class="tl-item"><div class="tl-time">00:18:36</div><div class="tl-title">轮动收益展示</div><div class="tl-desc">展示低相关高互补策略轮动后的整体曲线：截至 18 日约 2300% 收益，同期沪深300 仅 0.78%；四核低波约 1300% 多、轮动后近 1.7 倍；主力踏浪 8.26 倍、单波 67.31 倍。</div></div><div class="tl-item"><div class="tl-time">00:20:19</div><div class="tl-title">自动轮动工具的推出</div><div class="tl-desc">介绍经数百个日夜研发的自动切换工具，可在盘中自动识别风格、完成切换，解放盯盘时间。</div></div><div class="tl-item"><div class="tl-time">00:21:23</div><div class="tl-title">策略适配与反例</div><div class="tl-desc">以芯片等主题类策略为反例说明单一策略随波逐流，强调要用完整体系适配上行、震荡、冲高、回落等不同行情。</div></div><div class="tl-item"><div class="tl-time">00:23:39</div><div class="tl-title">自动轮动的四大优势</div><div class="tl-desc">归纳为：盘中自动识别风格无需值守、智能量化客观研判减少人为失误、依预设算法执行不受情绪干扰、满足条件即快速切换。</div></div><div class="tl-item"><div class="tl-time">00:24:20</div><div class="tl-title">20 万本金收益测算</div><div class="tl-desc">以 7 月31 日至 8 月17 日错过 14.16% 为例测算少赚约 3 万元，8 月17 日至 9 月15 日主力踏浪 24.67% 约赚 5 万元，一个半月合计约 8 万元。</div></div><div class="tl-item"><div class="tl-time">00:26:12</div><div class="tl-title">上证指数与宽度指标的对比</div><div class="tl-desc">指出同期上证指数只是 3850—3990 的箱体震荡，结论无意义；而中证1000 快速修复的宽度数据才给出主力踏浪的明确信号。</div></div><div class="tl-item"><div class="tl-time">00:28:15</div><div class="tl-title">9 月15 日后的防守判断</div><div class="tl-desc">9 月15 日第三次探底时双宽度同步杀跌，应切换到四核低波求稳低吸；该区间净值由 1293 升至 2316。</div></div><div class="tl-item"><div class="tl-time">00:29:43</div><div class="tl-title">回撤容忍度互动</div><div class="tl-desc">提问学员能否接受切换后的回撤并坚守，作为执行轮动的心理前提。</div></div><div class="tl-item"><div class="tl-time">00:32:40</div><div class="tl-title">旁谈者插话（与课程无关）</div><div class="tl-desc">事务性内容插话，与课程知识无关，未收录。</div></div><div class="tl-item"><div class="tl-time">00:53:31</div><div class="tl-title">录音尾部闲聊（与课程无关）</div><div class="tl-desc">录音末尾的日常对话，与课程无关，未收录。</div></div></div>
+  </div>
+</section>
+<section class="content" id="keypoints">
+  <div class="container">
+    <div class="section-tag">重 点 速 览</div>
+    <h2 class="section-title">这一节最该记住的几条</h2>
+    <div class="key-box"><div class="kb-title">📎 本节速览</div><ul class="gd-list"><li>00:04:09 三档切换阈值：中证1000 六年分位点 &gt; 65% 且高于沪深300 → 主力踏浪；沪深300 更强 → 火星破势；两者均 &lt; 65% → 四核低波 + 定投。</li><li>市场宽度六年分位点是全课唯一判据：50% 为中轴，素材原话另提“60，65%”为偏高分位。</li><li>00:07:57 数据替代经验：结论来自 65.0% 与 84.18% 两个数值的对比，不是经验主义。</li><li>7 月20 日至 30 日大票先行（沪深300 84.18%），应执行火星破势。</li><li>00:11:05 第三次回踩陷阱：双宽度同时 &lt; 65% 且连续 9 天即为亏钱效应，此时接小票是高位站岗，应求稳低吸。</li><li>以 20 万本金测算：7 月31 日—8 月17 日错失 14.16%（少赚约 3 万），8 月17 日—9 月15 日主力踏浪 24.67%（约赚近 5 万），一个半月合计约 8 万元且不复利。</li><li>00:26:38 单看指数无效：上证在该阶段只是 3850—3990 的箱体震荡，结论没有意义。</li><li>人工轮动的三个难点是数据处理繁琐、信号判断依赖盯盘经验、需全天候盯盘复盘；自动轮动工具以盘中识别风格、客观研判、预设算法、快速切换应对。</li></ul></div>
+  </div>
+</section>
+<section class="content" id="boundary" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box"><div class="kb-title">⚠ 阅读前请知悉</div><ul class="gd-list"><li>本页是课程内容整理，不构成投资建议，也不构成任何收益承诺或收益预测。</li><li>收益率、倍数与净值均为课程演示口径；素材未说明统计区间、是否含费、是否为回测，也未给出最大回撤数值。</li><li>行情判断均为授课当时时点的观点，不构成对后市的预测。</li><li>平台宣传性自述、机构背景与产品功能描述未经独立核实。</li><li>机构名与人名已脱敏，页面不出现机构真名与讲师姓名；素材中的课堂点名式互动引导与营销话术未收录。</li><li>素材为第三方课程导出，版权归原方；本页仅作课程内容整理使用。</li></ul></div>
+<div class="lesson-nav four"><a href="quant-course-adv-01.html"><div class="lnk">上一节</div><div class="lnt">← 第 1 节 · A 股跨年行情分析与智能策略轮动</div></a><a href="quant-courses.html"><div class="lnk">返回</div><div class="lnt">课程中心 · 人工智能量化因子类 →</div></a><a href="quant-courses.html#gjsalon"><div class="lnk">课程集</div><div class="lnt">《高阶实战沙龙》课次清单 →</div></a><a href="quant-course-adv-01.html"><div class="lnk">回到第 1 节</div><div class="lnt">《高阶实战沙龙》第 1 节 →</div></a></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-trading.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">交易事业部</div></a>
+      <a href="quant-rd.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">研发事业部</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+      <a href="quant-strategies.html" class="sibling-link"><div class="sl-tag">档案</div><div class="sl-name">策略总览</div></a>
+      <a href="quant-course-salon-01.html" class="sibling-link"><div class="sl-tag">系列</div><div class="sl-name">《实战沙龙》</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">《高阶实战沙龙》第 2 节 · 平台量化“踏火掘金”策略轮动实战与收益解析</strong></p>
+    <p><a href="quant-course-adv-01.html">← 第 1 节</a> · <a href="quant-course-adv-03.html">第 3 节 →</a> · <a href="quant-courses.html">课程中心</a> · <a href="quant-strategies.html">策略总览</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>

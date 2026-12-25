@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《高阶实战沙龙》第 3 节 · 估值分位点轮动策略与年末市场分化应对</title>
+  <meta name="description" content="乾元量化课程中心 · 人工智能量化因子类 · 《高阶实战沙龙》第 3 节：用中证1000 与沪深300 的估值分位决定风格切换——「猛进破天」的选策略标准、76% 三档阈值与计算取值">
+  <link rel="stylesheet" href="_sub.css">
+  <link rel="stylesheet" href="quant-courses.css">
+  <link rel="stylesheet" href="quant-course-adv.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%23D4AF37'/><text x='50' y='62' font-size='40' text-anchor='middle' fill='%230A2540' font-family='serif' font-weight='800'>阶</text></svg>">
+</head>
+<body>
+
+<div class="breadcrumb">
+  <div class="container">
+    <a href="quant.html">乾元量化</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html">课程中心</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#cats">人工智能量化因子类</a>
+    <span class="bc-sep">/</span>
+    <a href="quant-courses.html#gjsalon">《高阶实战沙龙》</a>
+    <span class="bc-sep">/</span>
+    <span class="bc-cur">第 3 节</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="quant-courses.html#gjsalon" class="brand">
+      <div class="brand-mark">阶</div>
+      <span>高阶沙龙 · 第 3 节</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#summary">本课定位</a></li>
+      <li><a href="#sec1">行情分化</a></li>
+      <li><a href="#sec2">因子与风格</a></li>
+      <li><a href="#sec3">轮动搭建</a></li>
+      <li><a href="#numbers">关键数字</a></li>
+      <li><a href="#names">名称对照</a></li>
+      <li><a href="#replay">课堂实录</a></li>
+      <li><a href="quant-courses.html" class="back-link">← 课程中心</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-tag">人工智能量化因子类 · 《高阶实战沙龙》· 第 3 节</div>
+    <h1>
+      <span class="hl">估值分位点轮动策略与年末市场分化应对</span>
+      <span class="sm">用中证1000 与沪深300 的估值分位决定风格切换——「猛进破天」的选策略标准、76% 三档阈值与计算取值</span>
+    </h1>
+    <p class="hero-sub">
+      本课是《高阶实战沙龙》第三讲，主题为估值分位点轮动策略与年末市场分化应对。承接前两节的收盘价分位点与市场宽度分位点方法，讲透组合轮动策略「猛进破天」的搭建逻辑：先用低相关、高互补的策略做底座，再用中证1000 与沪深300 的估值分位高低决定切换到哪一条策略，并给出四段历史切换复盘。适合已掌握基础选股与分位计算、需要应对年末分化的轮动使用者。<br>· 主题：用中证1000 与沪深300 的估值分位高低判断小盘 / 大盘风格切换。<br>· 承接：前两节的收盘价分位点与市场宽度分位点，本课补上「估值分位」这一更左侧的方法。<br>· 交付：可执行的三档切换标准（连续 6 个交易日 + 76% 阈值）与估值分位的取值、计算、滚动更新流程。<br>· 验证：四段历史切换复盘，以及组合「猛进破天」的效果口径。<br>· 给谁：已学过基础选股与分位计算、需要应对年末分化的轮动使用者。
+    </p>
+
+    <div class="info-grid">
+      <div class="info-cell"><div class="ik">授课时间</div><div class="iv">2026 年 12 月 22 日</div></div>
+      <div class="info-cell"><div class="ik">课程时长</div><div class="iv">59 分钟</div></div>
+      <div class="info-cell"><div class="ik">课程领域</div><div class="iv">量化投资 / 策略轮动与系统实操</div></div>
+      <div class="info-cell"><div class="ik">课程集位置</div><div class="iv">第 3 节 · 共 5 节已入库（第 1、2、3、3a、5 节）</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="content" id="summary">
+  <div class="container">
+    <div class="section-tag">知 识 精 讲</div>
+    <h2 class="section-title">本课定位：第四大能力「估值分位点」与压轴轮动策略</h2>
+<p class="sec-lead">本课讲的是估值分位轮动策略「猛进破天」的搭建方法：先用低相关、高互补的策略做底座，再用中证1000 与沪深300 的估值分位高低决定切换到哪一条。</p>
+    <div class="gd-blocks"><p>课程从彼得·林奇看 PEG、巴菲特看 ROE 切入，指出交易大师真正分析的是上市公司的内在价值，而不是以短期涨跌作判断；由此引出本课体系中的第四大能力「估值分位点」，素材称其能先人一步挖掘轮动的本质。</p><p>落地对象是组合轮动策略「猛进破天」：由四合猛进（小市值低吸）、破净遇险（大市值破净）、龙虎霸天（跟随主力资金抱团）三条策略组成，按中证1000 与沪深300 的估值分位高低切换。素材给出的课程演示口径为累计收益 2400 多、最大回撤 16.8%。</p><div class="case-grid"><div class="case-card"><div class="ct">方法定位</div><p>以估值分位而非市场宽度作为轮动触发条件，属于偏左侧、可先人一步的择时口径。</p></div><div class="case-card"><div class="ct">为什么用估值</div><p>下跌过程里估值先调到位，赚钱效应随后才起来；大资金往往在估值到位时提前埋伏，等赚钱效应好时再继续加仓。</p></div><div class="case-card"><div class="ct">本课交付</div><p>可执行的三档切换标准（连续 6 个交易日 + 76% 阈值）、估值分位的取值与计算流程、四段历史切换复盘。</p></div></div><div class="key-box"><div class="kb-title">课堂金句</div><p>高手看赚钱效应，王者看估值。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec1" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">行 情 分 化</div>
+    <h2 class="section-title">年末分化加剧：跨年至次年二三月份的应对背景</h2>
+<p class="sec-lead">行情部分讲得不多，只给判断与背景：市场分化在加剧，热点像电风扇一样轮番，没有一个热点从头贯到尾。</p>
+    <div class="gd-blocks"><p>行情简评给出三点：年末机构排名战使市场分化加剧，创业板当日跌 3.4%、上证指数相对抗跌；指数仍在构筑头肩底的右肩；跨年到次年二三月份的分化与轮动必须摆到案头。</p><ul class="gd-list"><li>个股涨跌家数：当日 4000 多家上涨、次日 4000 多家下跌，前前一日 1600 家上涨，再前一日 2700 家上涨。</li><li>9 月至今大盘三度攻击 4000 点未果，随后一路跌到 3455 点。</li><li>2026 年大盘整体震荡下跌：下跌阶段周期股领涨，打到 4258 点时题材回暖，震荡下跌阶段科技回撤、银行不断新高。</li><li>没有哪一个热点能从头贯到尾，2025 年如此，2026 年同样如此。</li></ul><div class="table-scroll"><table class="lesson-table"><thead><tr><th>2025 年时段</th><th>领涨方向（素材口述）</th></tr></thead><tbody><tr><td>1—3 月</td><td>半导体</td></tr><tr><td>4—6 月</td><td>白酒、银行、券商护盘</td></tr><tr><td>7—9 月</td><td>大盘单边上行，半导体与消费电子</td></tr><tr><td>年末</td><td>商业银行，17 连</td></tr></tbody></table></div><div class="key-box gd-warn"><div class="kb-title">当时时点的观点（2026 年 12 月 22 日）</div><p>指数仍处弱势震荡、继续构筑头肩底右肩，原话是「接下来无非就是时间的问题」；跨年至次年二三月份的分化轮动需要提前布局。以上均为授课当时的判断，不是对后市的预测。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec2">
+  <div class="container">
+    <div class="section-tag">因 子 与 风 格</div>
+    <h2 class="section-title">策略表现由风格品性决定：四合猛进与强买裂风的适配差异</h2>
+<p class="sec-lead">策略榜单里有的涨有的跌，根源是策略自身的因子风格与市场环境是否匹配，而不是策略本身的好坏。</p>
+    <div class="gd-blocks"><p>讲师以四合猛进与强买裂风在同一段行情中的分化表现，说明「风格适配」这一底层逻辑，并强调策略表现取决于风格与市场环境的匹配。</p><div class="table-scroll"><table class="lesson-table"><thead><tr><th>策略</th><th>风格与机制</th><th>适配环境</th></tr></thead><tbody><tr><td>四合猛进</td><td>小市值低吸：买入优先排序为流通市值小到大；「四合一」因子四信号同时为红</td><td>大盘下跌、情绪低迷阶段，条件严苛，践行低吸反转</td></tr><tr><td>强买裂风</td><td>主力资金做涨停的追涨风格，对市场赚钱效应要求极高</td><td>情绪高涨时涨得比四合猛进更快；情绪弱时持续回撤</td></tr></tbody></table></div><p>四合一因子由四个部分组成，需要同时为红色状态：蓝粉彩带为粉色支撑、操盘提醒为红柱、主力资金为红柱流入、资金雷达为红色面积图。</p><ul class="gd-list"><li>资金雷达看过去 5 天、10 天、20 天、30 天的中长线资金流入。</li><li>主力资金看每日短中期的资金流入流出。</li><li>两者结合要求上涨趋势强且短、中期资金均流入，条件严苛，严格践行低吸反转。</li><li>素材同时指出：四合猛进历史上也出现过不涨与回撤的阶段。</li></ul><div class="key-box gd-info"><div class="kb-title">春夏秋冬穿衣</div><p>不同温度穿不同衣服。季节轮动按固定周期循环，容易形成规律；策略轮动不是固定周期，需要实时感知市场温度后再做判断，因此更难。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec3" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">轮 动 搭 建</div>
+    <h2 class="section-title">猛进破天：低相关高互补的底座 + 估值分位三档切换</h2>
+<p class="sec-lead">组合效果与搭建两步走：先验证三条策略低相关、高互补，再给出可执行的三档切换标准。</p>
+    <div class="gd-blocks"><p>组合效果的课程演示口径为：累计收益 2400 多、最大回撤 16.8%；三条子策略单独最大回撤分别为 20、19、14，组合后回撤不升反降，收益率提升至少两倍以上（相对破净遇险提升 7 倍以上）。</p><p>搭建轮动策略第一步是选取低相关性、高互补性的策略，从因子角度与曲线角度双重验证。</p><ul class="gd-list"><li>因子角度 · 四合猛进：买入按流通市值小到大排序，属小市值风格。</li><li>因子角度 · 破净遇险：要求市净率 ≤ 1 倍（破净）、营业收入 ≥ 1 亿、换手率小到大排序；破净股多为银行、周期股、钢铁、煤炭、有色、港口等大体量传统股，且换手率分母为市值、大市值换手率天然偏小，故属大市值风格。</li><li>因子角度 · 龙虎霸天：资金揭秘中龙虎资金 + 主力资金红柱，跟随龙虎与主力资金抱团，用于两个估值分位都偏高、机会与风险并存时。</li><li>曲线角度：拆分三条策略曲线可见各阶段表现不完全同步——有的横盘、有的下跌、有的反弹、有的先跌后涨，总有涨得快的，说明三者低相关、高互补。</li></ul><div class="table-scroll"><table class="lesson-table"><thead><tr><th>档位</th><th>触发条件（连续 6 个交易日）</th><th>操作</th></tr></thead><tbody><tr><td>小盘档</td><td>中证1000 估值一年分位 ≤ 76%，且低于沪深300 估值分位</td><td>切换到四合猛进（小市值）</td></tr><tr><td>大盘档</td><td>沪深300 估值一年分位 ≤ 76%，且低于中证1000 估值分位</td><td>切换到破净遇险（大市值）</td></tr><tr><td>双高档</td><td>中证1000 与沪深300 估值分位双双在 76% 以上</td><td>不乱做股票，切换到龙虎霸天跟随龙虎 / 主力资金抱团</td></tr></tbody></table></div><div class="key-box gd-warn"><div class="kb-title">方向不要搞反</div><p>估值是谁低谁好（越低性价比越高）；市场宽度是谁高谁好（代表赚钱效应）。估值由股价与业绩共同决定，股价涨但业绩释放更多时估值反而下降，故估值高低与指数涨跌有时呈反向关系，不能刻舟求剑地用「20 倍高、10 倍低」判断贵贱。</p></div><div class="key-box"><div class="kb-title">课堂金句</div><p>策略是菜，轮动是盐，要够味儿；真正的轮动不是以涨跌论英雄——收益率低的策略在好的波段里同样能发光发热。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec4">
+  <div class="container">
+    <div class="section-tag">估 值 分 位</div>
+    <h2 class="section-title">估值分位怎么取、怎么算，以及与市场宽度的差别</h2>
+<p class="sec-lead">估值分位与市场宽度是两种不同的应用方法：估值分位看底部、偏左侧，可以先人一步。</p>
+    <div class="gd-blocks"><div class="process-grid"><div class="process-cell"><div class="pnum">01</div><div class="pdesc">打开中证1000（000852）指数，切到日K 线。</div></div><div class="process-cell"><div class="pnum">02</div><div class="pdesc">在副图输入「市盈率TTM」（SYLTTM）并回车，调出市盈率估值曲线。</div></div><div class="process-cell"><div class="pnum">03</div><div class="pdesc">把光标放在曲线上，逐日记录估值数值——记的是估值，不是收盘价。</div></div><div class="process-cell"><div class="pnum">04</div><div class="pdesc">提取中证1000 或沪深300 最近一年的估值数据填入表格，按从小到大排序。</div></div><div class="process-cell"><div class="pnum">05</div><div class="pdesc">计算分位点：分位点 =（当日估值排名 − 1）÷（总交易数 − 1），得到 0~100 的估值分位。</div></div><div class="process-cell"><div class="pnum">06</div><div class="pdesc">每日滚动更新：去掉最老的一个数值，加入最新一天的估值，再重新排序。</div></div></div><div class="table-scroll"><table class="lesson-table"><thead><tr><th>维度</th><th>估值分位</th><th>市场宽度分位</th></tr></thead><tbody><tr><td>看什么</td><td>底部估值</td><td>赚钱效应（市场宽度）</td></tr><tr><td>方向</td><td>谁低谁好</td><td>谁高谁好</td></tr><tr><td>时点</td><td>偏左侧，不用等股票突破均线</td><td>偏右侧，需等越来越多股票突破 20 日均线</td></tr><tr><td>结果</td><td>有可能买在最低点</td><td>市场回暖后才行动</td></tr><tr><td>比喻</td><td>立春：温度仍在 0℃ 以下，春天已至</td><td>等到平均气温 5 度到 10 度以上的春天</td></tr></tbody></table></div><div class="key-box gd-info"><div class="kb-title">两者不存在替代关系</div><p>想先人一步用估值分位，想等彻底回暖用市场宽度，两种方案各有道理。估值分位是本课压轴讲解的方法。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec5" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">实 盘 复 盘</div>
+    <h2 class="section-title">四次切换复盘：4 月 / 7 月 / 8 月底 / 10 月底</h2>
+<p class="sec-lead">用四段历史区间验证三档切换标准，反复强调标准的可重复性。</p>
+    <div class="gd-blocks"><div class="table-scroll"><table class="lesson-table"><thead><tr><th>时间</th><th>估值分位状态</th><th>切换动作</th><th>素材记录的收益变化</th></tr></thead><tbody><tr><td>4 月 10 日—17 日</td><td>中证1000 为 82/85/88、沪深300 为 83/87/93，双双高于 76</td><td>切龙虎霸天</td><td>从 42 涨到 313（此前 2 月—4 月横盘甚至回撤）</td></tr><tr><td>7 月 6 日—13 日</td><td>中证1000 低于 76 且低于沪深300</td><td>切四合猛进</td><td>几乎买在最低点，7 月 14 日 315 涨到 9 月 7 日 585</td></tr><tr><td>8 月 28 日—9 月 4 日</td><td>沪深300 更低</td><td>切破净遇险</td><td>266 涨到 316，在爆雷与救市阶段逆市上涨</td></tr><tr><td>10 月 26 日—11 月 2 日</td><td>中证1000 更低</td><td>再切四合猛进</td><td>625 涨到 960，不断新高（同一素材另有一处口述为 905）</td></tr></tbody></table></div><ul class="gd-list"><li>4 月的双高分位说明当时市场估值并不低，但不做分位计算很难感知到。</li><li>7 月一档中，四合猛进在切换前处于快速回落与回撤，切换后先人一步把握起涨点。</li><li>8 月一档处于「很多资金爆雷、国家队救市」的难做阶段，大市值策略实现逆市上涨。</li><li>素材另提到 11 月 3 日为智能切换日。</li></ul><div class="key-box"><div class="kb-title">课堂金句</div><p>标准之所以是标准，在于一次对、两次对、第三次第四次都对。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec6">
+  <div class="container">
+    <div class="section-tag">智 能 轮 动</div>
+    <h2 class="section-title">智能轮动落地：程序自动切换、调仓期表现与接力赛逻辑</h2>
+<p class="sec-lead">轮动不创造新的选股方式，轮到谁就用谁的选股方式调仓；价值在于组合最优而非单兵最强。</p>
+    <div class="gd-blocks"><p>素材称「猛进破天」已实现程序自动计算数据、自动切换，图上每个圆点即一次自动切换点，历经 N 次切换后达成最终收益。</p><ul class="gd-list"><li>4×100 米接力 · 第一棒：起跑速度要快，接力赛往往从弯道起步。</li><li>4×100 米接力 · 第二棒：速度与耐力。</li><li>4×100 米接力 · 第三棒：弯道技术，场地绕圈后再次进入弯道，需要速度。</li><li>4×100 米接力 · 第四棒：冲刺能力最强、心理素质最好。</li><li>4×100 米接力的平均速度一定高于单人百米，策略轮动同理。</li></ul><ul class="gd-list"><li>切换后的调仓期表现：20% 多、21%、29%、24% 等多次大涨。</li><li>对比：若 4 月 20 日—7 月 14 日继续执行破净遇险，则错过龙虎霸天这一段大涨；素材另述龙虎霸天在该区间执行 14 只股票，其中 10 只胜率 71%。</li><li>同期对比口述：四合猛进今年只涨 27%、破净遇险今年只涨 22%；另有「从 240 已经涨到 880，从大底 180」与「266 涨了 3.7%、轮动大涨 13.7%」的含混表述。</li><li>素材称组合优势为涵盖所有市场、精准捕捉行业、智能介入更轻松省力。</li></ul><div class="key-box gd-warn"><div class="kb-title">平台自述</div><p>端口开放与预约引导属推广话术，整理时已剔除；「智能轮动已实现程序自动计算与自动切换」为课程陈述，未见可独立核实的实现细节。</p></div></div>
+  </div>
+</section>
+<section class="content" id="sec7" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">口 径 与 风 险</div>
+    <h2 class="section-title">阅读本课数据时的口径提示与素材硬伤</h2>
+<p class="sec-lead">本课的数字大多没有给出统计区间与实现细节，下面几条是阅读时必须留意的口径问题。</p>
+    <div class="gd-blocks"><ul class="gd-list"><li>课程演示口径未说明统计区间、是否含费、是否为回测：2400 多累计收益、16.8% 最大回撤、900 / 300 / 1000 子策略收益、20 / 19 / 14 单独回撤均属此类。</li><li>初版策略的 2500 多累计收益、16.89% 最大回撤出现在端口预约推广段落，属平台自述口径。</li><li>同一区间收益读数不一致：四合猛进 10 月底切换后一处为 625→960，另一处为 625→905。</li><li>收益口径混用：266→316 为累计收益变化，而「266 涨了 3.7%、轮动大涨 13.7%」是阶段涨幅，两者不可直接比较。</li><li>阈值转写不一致：沪深300 一档标准在逐字稿中被读作「一年分位小于等于 6%」，据智能总结与重点速览应为 ≤76%。</li><li>切换区间口误：8 月一档在素材同一句中先读作「7 月 28 号」，随后更正为「8 月 28 号」。</li><li>胜率与持仓口径含混：「4 月 20 号到 7 月 14 号」「7 月 19 号」「执行 14 只股票、其中 10 只胜率 71%」同句互不一致。</li><li>素材约 00:36 之后混入大量诊室叫号与开药对话，策略数字与诊疗噪声交替出现，个别数字归属需回看原视频复核。</li><li>名称语音转写变体众多（破净遇险、龙虎霸天、四合猛进、强买裂风各有多处变体），已按首现规范名归一。</li><li>口述转写讹误：素材在 4258 点处读到「CPU 开始回暖」，按上下文应为板块或题材表述，素材未给出对应板块名称。</li></ul><div class="key-box gd-info"><div class="kb-title">名称对照提示</div><p>本课策略名与在册策略清单并非一一对应：四合猛进在清单中同名；破净遇险在清单中无同名项；龙虎霸天、强买裂风为机制同族的候选，无法确定具体对应；猛进破天是三条策略的组合轮动名，不属单条策略。</p></div></div>
+  </div>
+</section>
+<section class="content" id="numbers">
+  <div class="container">
+    <div class="section-tag">关 键 数 字</div>
+    <h2 class="section-title">本节关键数字一览（照录课程口径）</h2>
+    <p class="sec-lead">下列数字<strong>全部照录课程原始内容</strong>；凡课程未说明统计区间、是否含费、是否为回测的，均在第三列注明。</p>
+    <div class="table-scroll"><table class="lesson-table"><thead><tr><th>名称</th><th>数值</th><th>口径与出处</th></tr></thead><tbody><tr><td class="lt-title">课程时长</td><td class="lt-title">59 分钟</td><td>素材「音频信息」栏标注的时长</td></tr><tr><td class="lt-title">授课时间</td><td class="lt-title">2026-12-22 16:05:20</td><td>素材「音频信息」栏标注</td></tr><tr><td class="lt-title">估值分位阈值</td><td class="lt-title">76%</td><td>三档切换标准的分位阈值；取最近一年估值序列的分位，素材未说明起止日期与是否含费</td></tr><tr><td class="lt-title">切换确认天数</td><td class="lt-title">连续 6 个交易日</td><td>素材三档切换标准中的连续确认条件</td></tr><tr><td class="lt-title">分位点计算公式</td><td class="lt-title">分位点 =（当日估值排名 − 1）÷（总交易数 − 1）</td><td>素材给出的公式；总交易数指纳入排序的最近一年估值数据条数，素材未说明是否随区间固定</td></tr><tr><td class="lt-title">估值取值指标</td><td class="lt-title">市盈率TTM（SYLTTM）</td><td>素材演示在日K 线副图调用的指标；非统计值</td></tr><tr><td class="lt-title">中证1000 指数代码</td><td class="lt-title">000852</td><td>素材演示所用指数代码；非统计值</td></tr><tr><td class="lt-title">估值序列区间</td><td class="lt-title">最近一年</td><td>用于计算分位的估值数据区间；素材未给出具体起止交易日</td></tr><tr><td class="lt-title">资金雷达观察窗口</td><td class="lt-title">过去 5 天 / 10 天 / 20 天 / 30 天</td><td>四合猛进「四合一」因子中资金雷达的中长线资金流入窗口</td></tr><tr><td class="lt-title">破净遇险筛选条件</td><td class="lt-title">市净率 ≤ 1 倍、营业收入 ≥ 1 亿</td><td>素材口述的破净遇险选股门槛</td></tr><tr><td class="lt-title">市场宽度触发条件</td><td class="lt-title">突破 20 日均线</td><td>素材对比用：市场宽度需等越来越多股票突破 20 日均线</td></tr><tr><td class="lt-title">立春比喻温度</td><td class="lt-title">0℃ 以下 / 平均气温 5 度到 10 度</td><td>素材比喻中的气温数值，非市场数据</td></tr><tr><td class="lt-title">估值示例读数</td><td class="lt-title">39 倍、37.18 倍</td><td>素材在中证1000 估值曲线上演示取样的两日市盈率TTM</td></tr><tr><td class="lt-title">估值倍数举例</td><td class="lt-title">20 倍 / 10 倍</td><td>素材用于说明估值需动态看待的举例，非统计结果</td></tr><tr><td class="lt-title">当日创业板跌幅</td><td class="lt-title">跌 3.4%</td><td>素材行情简评口述的授课当日盘面表现，统计区间为当日</td></tr><tr><td class="lt-title">当日上证指数跌幅</td><td class="lt-title">只跌了 0.几%</td><td>素材仅给出「0.几%」的口述表述，未给出具体数值</td></tr><tr><td class="lt-title">个股涨跌家数</td><td class="lt-title">4000 多家上涨 / 4000 多家下跌 / 1600 家上涨 / 2700 家上涨</td><td>素材口述近几个交易日的上涨家数变化，未标注与各数值对应的具体日期</td></tr><tr><td class="lt-title">9 月大盘点位</td><td class="lt-title">三度攻击 4000 点未果，跌到 3455 点</td><td>素材复盘 9 月至今大盘调整的指数位置；素材未标注对应指数名称与具体交易日</td></tr><tr><td class="lt-title">2026 年大盘高点</td><td class="lt-title">4258 点</td><td>素材口述大盘震荡下跌中「打新高 4258 点」的位置，素材未标注对应指数名称；紧接的「CPU 开始回暖」为语音转写</td></tr><tr><td class="lt-title">2025 年热点分段</td><td class="lt-title">1—3 月半导体；4—6 月白酒、银行、券商护盘；7—9 月半导体与消费电子；年末商业银行</td><td>素材对 2025 年各阶段领涨方向的复盘</td></tr><tr><td class="lt-title">年末连涨表述</td><td class="lt-title">17 连</td><td>素材口述「继续走出 17 连」，具体含义未明确</td></tr><tr><td class="lt-title">四合猛进收益（组合内）</td><td class="lt-title">900 收益</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">破净遇险收益（组合内）</td><td class="lt-title">300 收益</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">龙虎霸天收益（组合内）</td><td class="lt-title">1000 收益</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">猛进破天累计收益</td><td class="lt-title">2400 多</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">猛进破天最大回撤</td><td class="lt-title">16.8%</td><td>课程演示口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">三条子策略单独最大回撤</td><td class="lt-title">20 / 19 / 14</td><td>课程演示口径；素材按四合猛进、破净遇险、龙虎霸天顺序口述</td></tr><tr><td class="lt-title">组合相对收益提升</td><td class="lt-title">至少两倍以上；相对破净遇险提升 7 倍以上</td><td>课程演示口径下的相对提升表述</td></tr><tr><td class="lt-title">4 月切换区间</td><td class="lt-title">4 月 10 日—17 日（连续 6 个交易日）</td><td>复盘用切换区间；素材按 2026 年行情口述</td></tr><tr><td class="lt-title">4 月估值分位读数</td><td class="lt-title">中证1000 为 82 / 85 / 88，沪深300 为 83 / 87 / 93</td><td>课程演示口径；素材口述的区间内估值分位读数，取最近一年估值序列，素材未说明具体起止交易日</td></tr><tr><td class="lt-title">龙虎霸天 4 月切换后收益</td><td class="lt-title">从 42 涨到 313</td><td>课程演示口径的累计收益变化；素材称此前 2 月—4 月横盘甚至回撤</td></tr><tr><td class="lt-title">7 月切换区间</td><td class="lt-title">7 月 6 日—13 日（连续 6 个交易日）</td><td>复盘用切换区间</td></tr><tr><td class="lt-title">四合猛进 7 月切换后收益</td><td class="lt-title">7 月 14 日 315 涨到 9 月 7 日 585</td><td>课程演示口径的累计收益变化</td></tr><tr><td class="lt-title">8 月底切换区间</td><td class="lt-title">8 月 28 日—9 月 4 日</td><td>素材同一句先口误为「7 月 28 号」后更正为「8 月 28 号」</td></tr><tr><td class="lt-title">破净遇险 8 月底切换后收益</td><td class="lt-title">266 涨到 316</td><td>课程演示口径；素材称该阶段不到两个月且为逆市上涨</td></tr><tr><td class="lt-title">9 月个股跌幅</td><td class="lt-title">很多股票跌幅已经超过 50%</td><td>课程演示口径；素材口述 9 月爆雷阶段的个股跌幅情况，未给出样本范围</td></tr><tr><td class="lt-title">10 月底切换区间</td><td class="lt-title">10 月 26 日—11 月 2 日</td><td>素材另提到 11 月 3 日为智能切换日</td></tr><tr><td class="lt-title">四合猛进 10 月底切换后收益</td><td class="lt-title">625 涨到 960</td><td>课程演示口径；同一素材另有一处口述为「625 涨到 905」，两处不一致</td></tr><tr><td class="lt-title">调仓期涨幅</td><td class="lt-title">20% 多、21%、29%、24%</td><td>课程演示口径；素材口述切换后调仓期出现的多次大涨</td></tr><tr><td class="lt-title">龙虎霸天持仓与胜率</td><td class="lt-title">执行 14 只股票，其中 10 只胜率 71%</td><td>课程演示口径；素材口述句含混，区间表述在 4 月 20 号—7 月（7 月 14 号 / 19 号两处口述不一）</td></tr><tr><td class="lt-title">同期年度涨幅对比</td><td class="lt-title">四合猛进今年只涨 27%，破净遇险今年只涨 22%</td><td>课程演示口径；素材口述的年度涨幅对比，未说明是否为完整自然年</td></tr><tr><td class="lt-title">11 月阶段涨幅</td><td class="lt-title">破净遇险 266 涨了 3.7%，轮动大涨 13.7%</td><td>课程演示口径；素材口述的阶段涨幅，与「266 涨到 316」的累计收益口径不同</td></tr><tr><td class="lt-title">轮动区间涨幅（口述）</td><td class="lt-title">从 240 已经涨到 880，从大底 180</td><td>课程演示口径；素材在对比段落中的口述，标的与区间指代含混</td></tr><tr><td class="lt-title">初版策略累计收益</td><td class="lt-title">2500 多</td><td>出现在端口预约推广段落，属平台自述口径；素材未说明统计区间、是否含费、是否为回测</td></tr><tr><td class="lt-title">初版策略最大回撤</td><td class="lt-title">16.89%</td><td>同上，平台自述口径</td></tr><tr><td class="lt-title">听众偏好估计</td><td class="lt-title">90% 甚至 95%</td><td>素材对听众偏好的口述估计，非统计口径</td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="content" id="names" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">名 称 对 照</div>
+    <h2 class="section-title">课程里说的策略名，对得上在册清单吗</h2>
+    <p class="sec-lead">对照基准是<strong>财源滚滚在册策略清单（223 条）</strong>。名称不一致的一律<strong>照录、不强行合并</strong>；判定依据与状态逐条给出。</p>
+    <div class="table-scroll"><table class="lesson-table"><thead><tr><th>课程里的名称</th><th>清单中的可能对应</th><th>判定依据</th><th>状态</th></tr></thead><tbody><tr><td class="lt-title">四合猛进</td><td class="lt-title">四合猛进</td><td>名称与在册清单完全相同；机制亦吻合——清单条目述「四维度因子共振选股……特色复合信号……流动性门槛」，与课程所述「四合一」四因子同红、流通市值小到大排序的小市值低吸机制相符。清单登记收益 +895.14%，与课程演示口径「900 收益」一致。</td><td><span class="lt-state live">一致</span></td></tr><tr><td class="lt-title">破净遇险</td><td class="lt-title">清单中无同名项</td><td>课程机制为：市净率 ≤ 1 倍（破净）、营业收入 ≥ 1 亿、换手率小到大排序，指向银行、周期、钢铁、煤炭、有色、港口等大市值传统股。清单中含「市净率」因子的条目（芙蓉聚流、三雕寻脊、凌云破箭、潜龙战法、龙脊掘金、高毛利价值、旭日东升、低价高增、牛散领航、龙起天阙2号等）均无「破净 ≤ 1 倍 + 营收 ≥ 1 亿 + 换手率小到大排序」这一组合口径；其中高毛利价值同为流通市值由大到小排序，但市净率 ≤ 5、总市值 ≥ 100 亿，阈值与排序依据均不同。</td><td><span class="lt-state plan">待确认</span></td></tr><tr><td class="lt-title">龙虎霸天</td><td class="lt-title">清单中无同名项；机制同族候选：龙虎寻金、龙虎破阵、龙虎破阵2号</td><td>课程机制为「资金揭秘中龙虎资金 + 主力资金红柱，跟随龙虎 / 主力资金抱团」，用于两个估值分位都偏高、机会与风险并存时。清单中以龙虎榜资金为核心并叠加主力资金信号的条目机制吻合——龙虎寻金（龙虎榜 + 主力资金红柱 + 蓝粉彩带）、龙虎破阵与龙虎破阵2号（龙虎资金池 + 日线主力资金持续净流入）；候选不止一条，无法确定具体对应。</td><td><span class="lt-state plan">疑似族对应</span></td></tr><tr><td class="lt-title">猛进破天</td><td class="lt-title">清单中无同名项</td><td>课程明示其为组合轮动策略名：由四合猛进、破净遇险、龙虎霸天三条策略按估值分位自动切换组成，名称与「四合猛进」为谐音派生，属产品 / 组合名而非单条策略，清单中无对应单条策略。</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">强买裂风</td><td class="lt-title">清单中无同名项；机制同族候选：主力起爆、主力擒龙、红柱猎手、红柱猎板、主力跟踪等涨停追涨类条目</td><td>课程机制为「主力资金做涨停的追涨风格，对市场赚钱效应要求极高，情绪弱时持续回撤，适配时涨得比四合猛进更快」。清单中带涨停基因、主力资金红柱一类条目机制同族，但无一条同时具备上述全部特征，无法确定具体对应。</td><td><span class="lt-state plan">疑似族对应</span></td></tr><tr><td class="lt-title">收盘价分位点</td><td class="lt-title">清单中无同名项</td><td>课程中作为前序课程的方法口径出现（与市场宽度分位点并列，用于判断中证1000 与沪深300 的分位），属于计算方法而非单条策略，清单中无对应策略条目。</td><td><span class="lt-state plan">清单无此策略</span></td></tr><tr><td class="lt-title">市场宽度分位点</td><td class="lt-title">清单中无同名项</td><td>课程中作为前序课程的方法口径出现（需等越来越多股票突破 20 日均线后计算宽度分位，偏右侧交易信号），属于计算方法而非单条策略，清单中无对应策略条目。</td><td><span class="lt-state plan">清单无此策略</span></td></tr></tbody></table></div>
+  </div>
+</section>
+<section class="content" id="risks">
+  <div class="container">
+    <div class="section-tag">口 径 与 风 险</div>
+    <h2 class="section-title">读这一节时该留意的 10 处</h2>
+    <div class="case-grid"><div class="case-card"><div class="ct">收益与回撤口径整体缺失</div><p>累计收益 2400 多、最大回撤 16.8%、三条子策略的 900 / 300 / 1000 收益与 20 / 19 / 14 单独回撤，均为课程演示口径，素材未说明统计区间、是否含费、是否为回测；推广段落另有一套 2500 多 / 16.89% 的「初版策略」口径，与主口径极易混淆。</p></div><div class="case-card"><div class="ct">同一区间收益读数不一致</div><p>四合猛进 10 月底切换后的收益，素材一处口述「625 涨到 960」，另一处口述「从 625 涨到 905」，两处数字互斥。</p></div><div class="case-card"><div class="ct">累计收益与阶段涨幅混用</div><p>「266 涨到 316」为累计收益变化，而「266 涨了 3.7%、轮动大涨 13.7%」是阶段涨幅；另有「从 240 已经涨到 880，从大底 180」的含混口述，三者不可直接比较。</p></div><div class="case-card"><div class="ct">阈值转写不一致</div><p>沪深300 一档标准在逐字稿中被读作「一年分位小于等于 6%」，据智能总结与重点速览应为 ≤76%；两种读法会得出完全不同的切换结论，需回看原视频确认。</p></div><div class="case-card"><div class="ct">切换区间口误</div><p>8 月一档的切换区间在素材同一句中先被读作「7 月 28 号到 9 月 4 号」，随后更正为「8 月 28 号到 9 月 4 号」。</p></div><div class="case-card"><div class="ct">持仓与胜率口径含混</div><p>「4 月 20 号到 7 月 14 号」「龙虎霸天 4 月 20 号到 7 月 19 号」「执行 14 只股票，其中 10 只胜率 71%」出现在同一句内且互相不一致，且该句与诊室叫号噪声交叠。</p></div><div class="case-card"><div class="ct">后半段录音混入无关诊疗对话</div><p>约 00:36 之后录音混入大量诊室叫号与开药对话，策略数字与诊疗噪声交替出现，个别数字的归属需人工对照原视频复核。</p></div><div class="case-card"><div class="ct">策略名存在多处语音转写变体</div><p>破净遇险、龙虎霸天、四合猛进、强买裂风在逐字稿中各有多种转写变体，整理时按首现的规范名称归一，回看原视频时需注意对应关系。</p></div><div class="case-card"><div class="ct">估值分位是课程自定义算法</div><p>取值来自中证1000 / 沪深300 的市盈率TTM 最近一年序列自行排序计算，素材未说明数据源、是否复权、缺失值处理、分位区间起点与是否随年度滚动，与平台系统的实际取值可能存在差异。</p></div><div class="case-card"><div class="ct">口述点位与板块名称存在讹误</div><p>「4258 点时 CPU 开始回暖」中的 CPU 按上下文应为板块或题材表述，素材未给出对应板块名称；「17 连」的具体含义亦未说明；「9 月三度攻击 4000 点未果、跌到 3455 点」未标注对应指数。</p></div></div>
+  </div>
+</section>
+<section class="content" id="replay" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">课 堂 实 录</div>
+    <h2 class="section-title">按时间戳逐段拆解</h2>
+    <p class="sec-lead">时间戳与标题<strong>照录课程章节概要</strong>，每条补一句内容说明，便于回看定位。</p>
+    <div class="timeline"><div class="tl-item"><div class="tl-time">00:00:00</div><div class="tl-title">开场：从内在价值引出估值主题</div><div class="tl-desc">从林奇看 PEG、巴菲特看 ROE 切入，引出第四大能力「估值分位点」。</div></div><div class="tl-item"><div class="tl-time">00:01:05</div><div class="tl-title">行情简评：分化加剧，坚持轮动</div><div class="tl-desc">年末机构排名战下分化加剧，创业板跌 3.4%、上证抗跌，维持头肩底右肩判断。</div></div><div class="tl-item"><div class="tl-time">00:02:28</div><div class="tl-title">案例铺垫：2025 年热点轮动复盘</div><div class="tl-desc">复盘 2025 年各阶段领涨热点轮换，论证轮动的必要性。</div></div><div class="tl-item"><div class="tl-time">00:04:46</div><div class="tl-title">分析四合猛进策略</div><div class="tl-desc">拆解流通市值小到大排序与「四合一」四红因子，并现场调出个股演示四个红色信号。</div></div><div class="tl-item"><div class="tl-time">00:08:23</div><div class="tl-title">对比强买裂风：策略风格与市场适配</div><div class="tl-desc">追涨风格在情绪弱时持续回撤，引出春夏秋冬穿衣的比喻。</div></div><div class="tl-item"><div class="tl-time">00:11:26</div><div class="tl-title">策略轮动的难点与今日主题</div><div class="tl-desc">季节轮动按固定周期易把握、策略轮动需实时感知市场温度，引出压轴策略。</div></div><div class="tl-item"><div class="tl-time">00:13:39</div><div class="tl-title">猛进破天的构成与效果</div><div class="tl-desc">三条子策略组合，累计收益 2400 多、最大回撤 16.8%，回撤低于单独水平。</div></div><div class="tl-item"><div class="tl-time">00:14:46</div><div class="tl-title">第一步：选取低相关性高互补性策略（因子角度）</div><div class="tl-desc">从流通市值、市净率与营收门槛、资金抱团三方面判定各自风格。</div></div><div class="tl-item"><div class="tl-time">00:17:45</div><div class="tl-title">第一步验证：曲线角度</div><div class="tl-desc">拆分三条策略曲线，验证各阶段表现不同步、低相关高互补。</div></div><div class="tl-item"><div class="tl-time">00:18:48</div><div class="tl-title">第二步：估值分位判断风格适配（记录标准）</div><div class="tl-desc">给出连续 6 个交易日与 76% 阈值的三档切换标准。</div></div><div class="tl-item"><div class="tl-time">00:22:23</div><div class="tl-title">估值分位与市场宽度的对比（立春比喻）</div><div class="tl-desc">估值分位看底部、偏左侧，市场宽度偏右侧，二者不存在替代关系。</div></div><div class="tl-item"><div class="tl-time">00:25:28</div><div class="tl-title">估值分位的具体计算与取值</div><div class="tl-desc">中证1000（000852）日K 线副图调用市盈率TTM（SYLTTM），排序后按公式算分位并每日滚动更新。</div></div><div class="tl-item"><div class="tl-time">00:28:17</div><div class="tl-title">实盘复盘一：4 月估值双高切龙虎霸天</div><div class="tl-desc">4 月 10 日—17 日两个分位均高于 76，切龙虎霸天后从 42 涨到 313。</div></div><div class="tl-item"><div class="tl-time">00:31:48</div><div class="tl-title">实盘复盘二：7 月小盘低估切四合猛进</div><div class="tl-desc">7 月 6 日—13 日切四合猛进，几乎买在最低点，315 涨到 585。</div></div><div class="tl-item"><div class="tl-time">00:33:04</div><div class="tl-title">实盘复盘三：8 月底大盘低估切破净遇险</div><div class="tl-desc">8 月 28 日—9 月 4 日切破净遇险，266 涨到 316，逆市上涨。</div></div><div class="tl-item"><div class="tl-time">00:34:15</div><div class="tl-title">实盘复盘四：10 月底再切四合猛进</div><div class="tl-desc">10 月 26 日—11 月 2 日再切四合猛进，625 涨到 960 并不断新高。</div></div><div class="tl-item"><div class="tl-time">00:36:39</div><div class="tl-title">智能轮动与4×100 米接力比喻</div><div class="tl-desc">程序自动计算与切换，每个圆点即一次切换点，轮动价值在组合最优而非单兵最强。</div></div><div class="tl-item"><div class="tl-time">00:40:20</div><div class="tl-title">调仓细节与策略对比</div><div class="tl-desc">调仓期出现 20% 多、21%、29%、24% 等大涨；对比继续执行破净遇险会错过龙虎霸天。</div></div><div class="tl-item"><div class="tl-time">00:47:09</div><div class="tl-title">猛进破天的优势总结与端口说明</div><div class="tl-desc">概括组合优势（涵盖所有市场、精准捕捉行业、智能介入更轻松省力），并转入端口开放说明。</div></div><div class="tl-item"><div class="tl-time">00:49:31</div><div class="tl-title">杂音混入与课程收尾</div><div class="tl-desc">录音混入诊室叫号与开药对话，穿插提及开户成本与初版策略数据。</div></div></div>
+  </div>
+</section>
+<section class="content" id="keypoints">
+  <div class="container">
+    <div class="section-tag">重 点 速 览</div>
+    <h2 class="section-title">这一节最该记住的几条</h2>
+    <div class="key-box"><div class="kb-title">📎 本节速览</div><ul class="gd-list"><li>本课是估值分位轮动策略的压轴方法课，承接前面学过的收盘价分位点与市场宽度分位点。</li><li>搭建轮动策略第一步：选低相关性、高互补性的策略，从因子角度与曲线角度双重验证。</li><li>四合猛进＝小市值低吸（流通市值小到大排序 + 四合一四红共振：蓝粉彩带、操盘提醒、主力追踪、资金雷达），适合大盘下跌阶段，历史上也有不涨与回撤阶段。</li><li>强买裂风＝主力做涨停的追涨风格，依赖市场赚钱效应，适配时涨得更快、情绪弱时持续回撤；策略表现由风格与市场环境的匹配度决定。</li><li>估值分位三档切换标准：连续 6 个交易日中证1000 一年分位 ≤ 76% 且低于沪深300 → 四合猛进；连续 6 个交易日沪深300 ≤ 76% 且低于中证1000 → 破净遇险；两者均 &gt; 76% → 龙虎霸天抱团。</li><li>方向别搞反：估值谁低谁好（越低性价比越高），市场宽度谁高谁好（赚钱效应）；估值由股价与业绩共同决定，与涨跌有时反向。</li><li>估值分位与市场宽度不存在替代关系：估值分位看底部、可能买在最低点（立春），市场宽度偏右侧、需等股票突破 20 日均线（平均气温 5—10℃）。</li><li>取值与计算：中证1000（000852）日K 线副图输入市盈率TTM（SYLTTM），逐日记录估值数值（非收盘价），取最近一年排序，分位点 =（当日估值排名 − 1）÷（总交易数 − 1），每日去最老、加最新滚动更新。</li><li>四次实盘复盘：4 月 10—17 日双高分位切龙虎霸天（42→313）；7 月 6—13 日切四合猛进（7 月 14 日 315→9 月 7 日 585）；8 月 28 日—9 月 4 日切破净遇险（266→316）；10 月 26 日—11 月 2 日再切四合猛进（625→960）。</li><li>组合口径：累计收益 2400 多、最大回撤 16.8%，低于三条子策略单独的 20 / 19 / 14；素材以「策略是菜，轮动是盐」概括轮动的价值，智能轮动由程序自动计算并切换。</li></ul></div>
+  </div>
+</section>
+<section class="content" id="boundary" style="background: var(--navy-deep);">
+  <div class="container">
+    <div class="section-tag">页 面 说 明</div>
+    <h2 class="section-title">本页内容边界</h2>
+    <div class="key-box"><div class="kb-title">⚠ 阅读前请知悉</div><ul class="gd-list"><li>本页是《高阶实战沙龙》课程内容整理，不构成投资建议，也不构成任何收益承诺。</li><li>页面中的收益率、最大回撤、点位等均为课程演示口径；素材未说明统计区间、是否含费、是否为回测数据。</li><li>关于指数点位、行情分化与跨年行情的表述均为授课当时（2026 年 12 月 22 日）的观点，不构成对后市的预测。</li><li>平台宣传性自述与产品功能描述（如端口开放、预约流程、智能轮动的实现方式）未经独立核实。</li><li>机构名与讲师、主持人姓名及称谓已按规范脱敏，统一写作「讲师」「课程方」；素材中出现的第三方患者姓名等个人信息未收录。</li><li>素材为第三方课程导出内容，版权归原方；页面仅作学习整理与引用。</li><li>素材中包含直播互动、领取引导与端口推广等营销话术，整理时已剔除，相关推广类数字未收录。</li><li>策略名称为课程中的口述名，与在册策略清单并非一一对应，对照结果见「名称对照」，清单中查不到不代表课程内容有误。</li></ul></div>
+<div class="lesson-nav four"><a href="quant-course-adv-02.html"><div class="lnk">上一节</div><div class="lnt">← 第 2 节 · 平台量化“踏火掘金”策略轮动实战</div></a><a href="quant-courses.html"><div class="lnk">返回</div><div class="lnt">课程中心 · 人工智能量化因子类 →</div></a><a href="quant-courses.html#gjsalon"><div class="lnk">课程集</div><div class="lnt">《高阶实战沙龙》课次清单 →</div></a><a href="quant-course-adv-01.html"><div class="lnk">回到第 1 节</div><div class="lnt">《高阶实战沙龙》第 1 节 →</div></a></div>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="container">
+    <div class="section-tag">乾 元 量 化 其 他 页 面</div>
+    <div class="sibling-grid" style="margin-top: 16px;">
+      <a href="quant.html" class="sibling-link"><div class="sl-tag">总览</div><div class="sl-name">乾元量化总览</div></a>
+      <a href="quant-trading.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">交易事业部</div></a>
+      <a href="quant-rd.html" class="sibling-link"><div class="sl-tag">事业部</div><div class="sl-name">研发事业部</div></a>
+      <a href="quant-courses.html" class="sibling-link"><div class="sl-tag">栏目</div><div class="sl-name">课程中心</div></a>
+      <a href="quant-strategies.html" class="sibling-link"><div class="sl-tag">档案</div><div class="sl-name">策略总览</div></a>
+      <a href="quant-course-salon-01.html" class="sibling-link"><div class="sl-tag">系列</div><div class="sl-name">《实战沙龙》</div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><strong style="color: var(--brand);">《高阶实战沙龙》第 3 节 · 估值分位点轮动策略与年末市场分化应对</strong></p>
+    <p><a href="quant-course-adv-02.html">← 第 2 节</a> · <a href="quant-course-adv-03a.html">第 3a 节 →</a> · <a href="quant-courses.html">课程中心</a> · <a href="quant-strategies.html">策略总览</a> · <a href="quant.html">乾元量化总览</a></p>
+    <p>© 2026 乾元资本· 本网站为个人博客性质，不构成投资建议或商业承诺</p>
+  </div>
+</footer>
+
+</body>
+</html>

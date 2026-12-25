@@ -1,0 +1,68 @@
+/* ============================================================
+   《高阶实战沙龙》课次详情页 · 专用样式
+   沿用全站设计系统（深海蓝 #0A2540 + 金 #D4AF37）
+   仅新增本页需要的少量组件，不改动共享 _sub.css / quant-courses.css
+   ============================================================ */
+
+/* ===== 板块内的通用内容容器 ===== */
+.gd-blocks > *:last-child { margin-bottom: 0; }
+.gd-blocks p { font-size: 14px; line-height: 2; color: var(--text-dim); margin-bottom: 14px; }
+.gd-blocks p strong { color: var(--text); }
+.gd-blocks h3 { font-size: 19px; color: var(--brand); margin: 28px 0 12px; }
+
+/* ===== 正文行内代码 ===== */
+.gd-blocks code, .key-box code, .tl-desc code, .lt-title code {
+  padding: 1px 6px;
+  font-size: 13px;
+  color: var(--gold-light);
+  background: rgba(0, 0, 0, 0.32);
+  border-radius: 4px;
+}
+
+/* ===== 列表 ===== */
+.gd-list {
+  margin: 12px 0 0;
+  padding-left: 4px;
+  list-style: none;
+}
+.gd-list li {
+  position: relative;
+  padding: 7px 0 7px 24px;
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--text-dim);
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+}
+.gd-list li:last-child { border-bottom: none; }
+.gd-list li::before {
+  content: '·';
+  position: absolute;
+  left: 6px;
+  top: 7px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--brand);
+}
+.gd-list li strong { color: var(--text); }
+
+/* ===== 提示框色调 ===== */
+.key-box.gd-info {
+  background: rgba(79, 195, 247, 0.07);
+  border-color: rgba(79, 195, 247, 0.3);
+}
+.key-box.gd-info .kb-title { color: #4FC3F7; }
+.key-box.gd-warn {
+  background: rgba(255, 138, 128, 0.07);
+  border-color: rgba(255, 138, 128, 0.28);
+}
+.key-box.gd-warn .kb-title { color: #ff8a80; }
+.key-box.gd-list { margin-top: 4px; }
+
+/* ===== 表格内的说明列 ===== */
+.lesson-table td { font-size: 13.5px; line-height: 1.85; }
+
+/* ===== 响应式 ===== */
+@media (max-width: 900px) {
+  .gd-list li { font-size: 13.5px; }
+  .gd-blocks p { font-size: 13.5px; }
+}
